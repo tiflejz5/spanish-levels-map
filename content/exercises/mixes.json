@@ -175,6 +175,19 @@
         "b1-verbs-subjunctive-wishes-requests",
         "b1-verbs-imperative-full"
       ]
+    },
+    {
+      "id": "mix-b1-u2",
+      "title": "Unit review: Telling stories",
+      "description": "Indefinido and imperfecto in a story, the pluperfect, and time expressions, mixed.",
+      "level": "B1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b1-verbs-preterite-vs-imperfect",
+        "b1-verbs-pluperfect",
+        "b1-grammar-time-expressions"
+      ]
     }
   ]
 }

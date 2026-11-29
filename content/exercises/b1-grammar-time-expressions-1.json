@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "id": "b1-grammar-time-expressions-1",
+  "topic": "b1-grammar-time-expressions",
+  "level": "B1",
+  "title": "Time and duration: check yourself",
+  "intro": "10 tasks: hace, desde hace, llevar + gerund, durante, dentro de, mientras and en cuanto.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b1-grammar-time-expressions-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "time-expressions",
+        "desde"
+      ],
+      "prompt": "Trabajo en este hospital ___ 2019.",
+      "options": [
+        "desde",
+        "desde hace",
+        "hace",
+        "durante"
+      ],
+      "correct": 0,
+      "explanation": "Desde + a point in time (a year, a date).",
+      "optionNotes": [
+        null,
+        "Desde hace needs a length of time.",
+        "Hace means “ago” or goes with que.",
+        "Durante is for a finished period."
+      ]
+    },
+    {
+      "id": "b1-grammar-time-expressions-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "time-expressions",
+        "hace-que"
+      ],
+      "prompt": "___ seis meses que estudio español.",
+      "options": [
+        "Desde",
+        "Hace",
+        "Llevo",
+        "Durante"
+      ],
+      "correct": 1,
+      "explanation": "Hace + length + que + present: hace seis meses que estudio.",
+      "optionNotes": [
+        "Desde does not go with que like this.",
+        null,
+        "Llevo seis meses takes a gerund, not que.",
+        "Durante does not go with que."
+      ]
+    },
+    {
+      "id": "b1-grammar-time-expressions-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "time-expressions",
+        "durante"
+      ],
+      "prompt": "Viví en Montevideo ___ dos años, pero ahora vivo en Madrid.",
+      "options": [
+        "desde hace",
+        "durante",
+        "desde",
+        "dentro de"
+      ],
+      "correct": 1,
+      "explanation": "A finished period in the past: durante (or no word at all).",
+      "optionNotes": [
+        "Desde hace is for something still true.",
+        null,
+        "Desde needs a point in time: desde 2020.",
+        "Dentro de is for the future."
+      ]
+    },
+    {
+      "id": "b1-grammar-time-expressions-1-04",
+      "type": "gap-fill",
+      "tags": [
+        "time-expressions",
+        "llevar"
+      ],
+      "context": "To a friend: “How long have you been working here?”",
+      "text": "¿Cuánto tiempo {{1}} {{2}} aquí?",
+      "gaps": [
+        {
+          "accepted": [
+            "llevas"
+          ],
+          "hint": "llevar"
+        },
+        {
+          "accepted": [
+            "trabajando"
+          ],
+          "hint": "trabajar"
+        }
+      ],
+      "explanation": "Llevar + time + gerund: ¿Cuánto tiempo llevas trabajando aquí?"
+    },
+    {
+      "id": "b1-grammar-time-expressions-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "time-expressions",
+        "llevar",
+        "sin"
+      ],
+      "context": "I haven't slept well for three nights.",
+      "text": "Llevo tres noches {{1}} {{2}} bien.",
+      "gaps": [
+        {
+          "accepted": [
+            "sin"
+          ],
+          "hint": "without"
+        },
+        {
+          "accepted": [
+            "dormir"
+          ],
+          "hint": "dormir"
+        }
+      ],
+      "explanation": "Negative with llevar: sin + infinitive."
+    },
+    {
+      "id": "b1-grammar-time-expressions-1-06",
+      "type": "transformation",
+      "tags": [
+        "time-expressions",
+        "llevar"
+      ],
+      "source": "Hace dos horas que espero aquí. (Same meaning.)",
+      "keyword": "llevo",
+      "before": "",
+      "after": "aquí.",
+      "answers": [
+        "Llevo dos horas esperando",
+        "Llevo esperando dos horas"
+      ],
+      "explanation": "Hace + time + que + present = llevar + time + gerund."
+    },
+    {
+      "id": "b1-grammar-time-expressions-1-07",
+      "type": "find-error",
+      "tags": [
+        "time-expressions",
+        "desde-hace"
+      ],
+      "tokens": [
+        "Vivimos",
+        "en",
+        "Lima",
+        "desde",
+        "cinco",
+        "años."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "desde hace"
+      ],
+      "explanation": "A length of time still going on: desde hace."
+    },
+    {
+      "id": "b1-grammar-time-expressions-1-08",
+      "type": "find-error",
+      "tags": [
+        "time-expressions",
+        "ago"
+      ],
+      "tokens": [
+        "Me",
+        "mudé",
+        "a",
+        "Quito",
+        "dos",
+        "años",
+        "hace."
+      ],
+      "errorRange": [
+        4,
+        6
+      ],
+      "fixes": [
+        "hace dos años"
+      ],
+      "explanation": "“Ago” is hace, placed before the time: hace dos años."
+    },
+    {
+      "id": "b1-grammar-time-expressions-1-09",
+      "type": "match",
+      "tags": [
+        "time-expressions",
+        "meanings"
+      ],
+      "mode": "translation",
+      "prompt": "Match each Spanish word with its meaning.",
+      "pairs": [
+        [
+          "mientras",
+          "while"
+        ],
+        [
+          "en cuanto",
+          "as soon as"
+        ],
+        [
+          "dentro de",
+          "in (from now)"
+        ],
+        [
+          "hace",
+          "ago"
+        ]
+      ],
+      "explanation": "Mientras = while, en cuanto = as soon as, dentro de + time = in (from now), hace + time = ago."
+    },
+    {
+      "id": "b1-grammar-time-expressions-1-10",
+      "type": "translate",
+      "tags": [
+        "time-expressions",
+        "ago"
+      ],
+      "source": "We met ten years ago.",
+      "accepted": [
+        "Nos conocimos hace diez años.",
+        "Hace diez años que nos conocimos.",
+        "Hace diez años nos conocimos."
+      ],
+      "hint": "to meet (for the first time) = conocerse",
+      "explanation": "Hace + time (ago) with the preterite."
+    }
+  ]
+}

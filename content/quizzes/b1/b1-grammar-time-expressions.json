@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-grammar-time-expressions",
+  "topic": "b1-grammar-time-expressions",
+  "level": "B1",
+  "title": "Stop: time and duration",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-grammar-time-expressions-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Vivo en Sevilla ___ tres años.",
+      "options": [
+        "desde",
+        "desde hace",
+        "hace que",
+        "durante"
+      ],
+      "correct": 1,
+      "explanation": "Still true now + a length of time: desde hace.",
+      "optionNotes": [
+        "Desde needs a point in time: desde 2022.",
+        null,
+        "Hace… que goes at the start: Hace tres años que vivo…",
+        "Durante is for a finished period."
+      ]
+    },
+    {
+      "id": "b1-grammar-time-expressions-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Conocí a Elena ___ cinco años.",
+      "options": [
+        "hace",
+        "desde hace",
+        "por",
+        "antes"
+      ],
+      "correct": 0,
+      "explanation": "“Ago” is hace before the time: hace cinco años.",
+      "optionNotes": [
+        null,
+        "Desde hace is for something still going on.",
+        "Por does not mean “ago”.",
+        "Antes does not go before a time like this."
+      ]
+    },
+    {
+      "id": "b1-grammar-time-expressions-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Llevo dos horas ___ el autobús.",
+      "options": [
+        "espero",
+        "esperar",
+        "esperando",
+        "esperado"
+      ],
+      "correct": 2,
+      "explanation": "Llevar + time + gerund: llevo dos horas esperando.",
+      "optionNotes": [
+        "After llevar + time, the verb is a gerund.",
+        "After llevar + time, the verb is a gerund.",
+        null,
+        "Esperado is the participle."
+      ]
+    },
+    {
+      "id": "b1-grammar-time-expressions-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "La película empieza ___ diez minutos.",
+      "options": [
+        "hace",
+        "dentro de",
+        "desde",
+        "durante"
+      ],
+      "correct": 1,
+      "explanation": "“In ten minutes” (from now) = dentro de diez minutos.",
+      "optionNotes": [
+        "Hace means “ago”.",
+        null,
+        "Desde means “since”.",
+        "Durante means “during, for”."
+      ]
+    }
+  ]
+}

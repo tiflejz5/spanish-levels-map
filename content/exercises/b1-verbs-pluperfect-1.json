@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "id": "b1-verbs-pluperfect-1",
+  "topic": "b1-verbs-pluperfect",
+  "level": "B1",
+  "title": "The pluperfect: check yourself",
+  "intro": "10 tasks: forms, irregular participles and the order of past events.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b1-verbs-pluperfect-1-01",
+      "type": "paradigm",
+      "tags": [
+        "pluperfect",
+        "paradigm"
+      ],
+      "prompt": "Write the pluperfect of salir.",
+      "lemma": "salir",
+      "gloss": "to go out, to leave",
+      "cells": [
+        {
+          "label": "yo",
+          "accepted": [
+            "había salido"
+          ],
+          "given": true
+        },
+        {
+          "label": "tú",
+          "accepted": [
+            "habías salido"
+          ]
+        },
+        {
+          "label": "él, ella, usted",
+          "accepted": [
+            "había salido"
+          ]
+        },
+        {
+          "label": "nosotros",
+          "accepted": [
+            "habíamos salido"
+          ]
+        },
+        {
+          "label": "vosotros (Spain)",
+          "accepted": [
+            "habíais salido"
+          ]
+        },
+        {
+          "label": "ellos, ustedes",
+          "accepted": [
+            "habían salido"
+          ]
+        }
+      ],
+      "explanation": "The imperfect of haber (había, habías…) + the participle salido, which never changes."
+    },
+    {
+      "id": "b1-verbs-pluperfect-1-02",
+      "type": "match",
+      "tags": [
+        "pluperfect",
+        "participles"
+      ],
+      "mode": "halves",
+      "prompt": "Match each infinitive with its participle.",
+      "pairs": [
+        [
+          "hacer",
+          "hecho"
+        ],
+        [
+          "decir",
+          "dicho"
+        ],
+        [
+          "volver",
+          "vuelto"
+        ],
+        [
+          "romper",
+          "roto"
+        ],
+        [
+          "poner",
+          "puesto"
+        ]
+      ],
+      "explanation": "Common irregular participles: hecho, dicho, vuelto, roto, puesto."
+    },
+    {
+      "id": "b1-verbs-pluperfect-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "pluperfect",
+        "sequence"
+      ],
+      "prompt": "Cuando entré en el cine, la película ya ___.",
+      "options": [
+        "empezó",
+        "había empezado",
+        "empezaba",
+        "ha empezado"
+      ],
+      "correct": 1,
+      "explanation": "With ya and a past moment, the earlier action takes the pluperfect.",
+      "optionNotes": [
+        "Empezó says it started after I came in.",
+        null,
+        "Empezaba would mean it was starting at that moment.",
+        "Ha empezado does not fit a past moment."
+      ]
+    },
+    {
+      "id": "b1-verbs-pluperfect-1-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "pluperfect",
+        "sequence"
+      ],
+      "prompt": "Ayer ___ a las siete, me duché y salí.",
+      "options": [
+        "me había levantado",
+        "me levanté",
+        "me levantaba",
+        "me he levantado"
+      ],
+      "correct": 1,
+      "explanation": "Events told in order need only the preterite; me duché and salí decide the tense here.",
+      "optionNotes": [
+        "The pluperfect is for jumping back in time.",
+        null,
+        "The imperfect would describe a habit.",
+        "The sentence goes on with preterites (me duché, salí), so use the preterite here too."
+      ]
+    },
+    {
+      "id": "b1-verbs-pluperfect-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "pluperfect",
+        "participles"
+      ],
+      "context": "When I came back, someone had opened the window and had broken a glass.",
+      "text": "Cuando volví, alguien {{1}} la ventana y {{2}} un vaso.",
+      "gaps": [
+        {
+          "accepted": [
+            "había abierto"
+          ],
+          "hint": "abrir"
+        },
+        {
+          "accepted": [
+            "había roto"
+          ],
+          "hint": "romper"
+        }
+      ],
+      "explanation": "Pluperfect with irregular participles: abierto, roto."
+    },
+    {
+      "id": "b1-verbs-pluperfect-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "pluperfect",
+        "reported"
+      ],
+      "context": "She told me she had left her keys in the car.",
+      "text": "Me dijo que {{1}} las llaves en el coche.",
+      "gaps": [
+        {
+          "accepted": [
+            "había dejado"
+          ],
+          "hint": "dejar"
+        }
+      ],
+      "explanation": "Reporting an earlier action in the past: pluperfect."
+    },
+    {
+      "id": "b1-verbs-pluperfect-1-07",
+      "type": "find-error",
+      "tags": [
+        "pluperfect",
+        "participles"
+      ],
+      "tokens": [
+        "Ya",
+        "habíamos",
+        "escribido",
+        "el",
+        "correo."
+      ],
+      "errorRange": [
+        2,
+        2
+      ],
+      "fixes": [
+        "escrito"
+      ],
+      "explanation": "Escribir has an irregular participle: escrito."
+    },
+    {
+      "id": "b1-verbs-pluperfect-1-08",
+      "type": "find-error",
+      "tags": [
+        "pluperfect",
+        "sequence"
+      ],
+      "tokens": [
+        "Cuando",
+        "llamé,",
+        "Ana",
+        "ya",
+        "ha",
+        "salido."
+      ],
+      "errorRange": [
+        4,
+        4
+      ],
+      "fixes": [
+        "había"
+      ],
+      "explanation": "She left before a past moment (cuando llamé): pluperfect, ya había salido."
+    },
+    {
+      "id": "b1-verbs-pluperfect-1-09",
+      "type": "transformation",
+      "tags": [
+        "pluperfect",
+        "sequence"
+      ],
+      "source": "Llegué a la fiesta. Antes de eso, todos se fueron. (Join the sentences.)",
+      "keyword": "ya",
+      "before": "Cuando llegué a la fiesta,",
+      "after": ".",
+      "answers": [
+        "todos ya se habían ido",
+        "ya todos se habían ido",
+        "ya se habían ido todos",
+        "todos se habían ido ya"
+      ],
+      "explanation": "They left before I arrived: pluperfect. Se goes in front of había."
+    },
+    {
+      "id": "b1-verbs-pluperfect-1-10",
+      "type": "translate",
+      "tags": [
+        "pluperfect",
+        "never"
+      ],
+      "source": "I had never been to Mexico.",
+      "accepted": [
+        "Nunca había estado en México.",
+        "No había estado nunca en México.",
+        "Nunca había ido a México.",
+        "No había ido nunca a México."
+      ],
+      "hint": "to be (somewhere) = estar",
+      "explanation": "Nunca + pluperfect: a first time in the past."
+    }
+  ]
+}

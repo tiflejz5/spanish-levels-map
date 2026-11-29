@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-verbs-pluperfect",
+  "topic": "b1-verbs-pluperfect",
+  "level": "B1",
+  "title": "Stop: the pluperfect",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-verbs-pluperfect-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Cuando llegamos a la estación, el tren ya ___.",
+      "options": [
+        "salió",
+        "había salido",
+        "ha salido",
+        "salía"
+      ],
+      "correct": 1,
+      "explanation": "The train left before we arrived: the earlier action takes the pluperfect.",
+      "optionNotes": [
+        "Salió says it left after we arrived.",
+        null,
+        "Ha salido is the present perfect; it does not fit a past moment.",
+        "Salía would mean it was leaving at that moment."
+      ]
+    },
+    {
+      "id": "b1-verbs-pluperfect-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Los niños ya habían ___ la cena.",
+      "options": [
+        "hacido",
+        "hecho",
+        "hechos",
+        "hacer"
+      ],
+      "correct": 1,
+      "explanation": "Hacer has an irregular participle: hecho. It does not agree after haber.",
+      "optionNotes": [
+        "Hacer has no regular participle.",
+        null,
+        "After haber the participle does not change.",
+        "Haber takes the participle, not the infinitive."
+      ]
+    },
+    {
+      "id": "b1-verbs-pluperfect-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Nunca ___ el mar antes de ese viaje.",
+      "options": [
+        "había visto",
+        "habí visto",
+        "había vido",
+        "he visto"
+      ],
+      "correct": 0,
+      "explanation": "Haber in the imperfect (había) + the irregular participle visto.",
+      "optionNotes": [
+        null,
+        "The yo form is había.",
+        "Ver has an irregular participle: visto.",
+        "Before a past moment, use the pluperfect, not the present perfect."
+      ]
+    },
+    {
+      "id": "b1-verbs-pluperfect-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Estaba muy cansado porque la noche anterior no ___ bien.",
+      "options": [
+        "durmió",
+        "había dormido",
+        "dormía",
+        "ha dormido"
+      ],
+      "correct": 1,
+      "explanation": "The cause happened earlier: pluperfect. No había dormido bien.",
+      "optionNotes": [
+        "The preterite does not show that it happened before.",
+        null,
+        "Dormía would describe a habit; la noche anterior is one night before the moment in the story.",
+        "Ha dormido is the present perfect; the story is in the past."
+      ]
+    }
+  ]
+}

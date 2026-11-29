@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-functions-storytelling",
+  "topic": "b1-functions-storytelling",
+  "level": "B1",
+  "title": "Stop: telling an anecdote",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-functions-storytelling-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your friend says: “Me encontré cien euros en la calle.” React.",
+      "options": [
+        "¡Qué mala suerte!",
+        "¡Qué vergüenza!",
+        "¡Qué suerte!",
+        "¡Menos mal!"
+      ],
+      "correct": 2,
+      "explanation": "Good luck: ¡Qué suerte!",
+      "optionNotes": [
+        "This is for bad luck.",
+        "This is for something embarrassing.",
+        null,
+        "This is relief after a danger or worry."
+      ]
+    },
+    {
+      "id": "b1-functions-storytelling-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to start a story. What do you say?",
+      "options": [
+        "¿A que no sabes qué me pasó ayer?",
+        "¿A que no sabes qué me pasaba ayer?",
+        "¿Sabes qué me pasaré ayer?",
+        "¿Y luego?"
+      ],
+      "correct": 0,
+      "explanation": "A classic hook: ¿A que no sabes qué me pasó…? One event takes the preterite.",
+      "optionNotes": [
+        null,
+        "One event that happened is preterite, not imperfect.",
+        "Pasaré is the future.",
+        "¿Y luego? asks for the rest of someone else's story."
+      ]
+    },
+    {
+      "id": "b1-functions-storytelling-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "—Y entonces apareció mi exnovio en la fiesta.\n—___ ¿Y qué hiciste?",
+      "options": [
+        "¡No me dices!",
+        "¡No me digas!",
+        "¡No dime!",
+        "¡No me lo dices!"
+      ],
+      "correct": 1,
+      "explanation": "¡No me digas! is a fixed reaction of surprise (a negative command with the subjunctive).",
+      "optionNotes": [
+        "Dices is the indicative; the fixed phrase uses digas.",
+        null,
+        "A negative command needs the subjunctive and the pronoun before it.",
+        "Dices is the indicative; the fixed phrase is ¡No me digas!"
+      ]
+    },
+    {
+      "id": "b1-functions-storytelling-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "What does “Total, que…” do in a story?",
+      "options": [
+        "It starts the story.",
+        "It shows surprise.",
+        "It asks a question.",
+        "It sums up and leads to the end."
+      ],
+      "correct": 3,
+      "explanation": "Total, que… (so anyway…) sums up and leads to the end of the story.",
+      "optionNotes": [
+        "Openers are ¿A que no sabes…? or El otro día…",
+        "Surprise is ¿En serio? or ¡No me digas!",
+        "It is not a question.",
+        null
+      ]
+    }
+  ]
+}
