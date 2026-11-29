@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "id": "b1-verbs-present-subjunctive-forms-1",
+  "topic": "b1-verbs-present-subjunctive-forms",
+  "level": "B1",
+  "title": "Present subjunctive forms: check yourself",
+  "intro": "10 tasks: regular, irregular and stem-changing forms of the present subjunctive.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-01",
+      "type": "paradigm",
+      "tags": [
+        "subjunctive",
+        "paradigm",
+        "yo-irregular"
+      ],
+      "prompt": "Write the present subjunctive of tener.",
+      "lemma": "tener",
+      "gloss": "to have",
+      "cells": [
+        {
+          "label": "yo",
+          "accepted": [
+            "tenga"
+          ],
+          "given": true
+        },
+        {
+          "label": "tú",
+          "accepted": [
+            "tengas"
+          ]
+        },
+        {
+          "label": "él, ella, usted",
+          "accepted": [
+            "tenga"
+          ]
+        },
+        {
+          "label": "nosotros",
+          "accepted": [
+            "tengamos"
+          ]
+        },
+        {
+          "label": "vosotros (Spain)",
+          "accepted": [
+            "tengáis"
+          ]
+        },
+        {
+          "label": "ellos, ustedes",
+          "accepted": [
+            "tengan"
+          ]
+        }
+      ],
+      "explanation": "From the yo form tengo: drop -o and add -a, -as, -a, -amos, -áis, -an."
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-02",
+      "type": "match",
+      "tags": [
+        "subjunctive",
+        "irregular"
+      ],
+      "mode": "halves",
+      "prompt": "Match each infinitive with its present subjunctive (yo).",
+      "pairs": [
+        [
+          "ir",
+          "vaya"
+        ],
+        [
+          "ser",
+          "sea"
+        ],
+        [
+          "saber",
+          "sepa"
+        ],
+        [
+          "dar",
+          "dé"
+        ]
+      ],
+      "explanation": "These verbs do not come from the yo form of the present: vaya, sea, sepa, dé."
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "subjunctive",
+        "spelling"
+      ],
+      "prompt": "Espero que (vosotros) ___ a tiempo. (Spain)",
+      "options": [
+        "lleguéis",
+        "llegáis",
+        "llegéis",
+        "llegues"
+      ],
+      "correct": 0,
+      "explanation": "Llegar keeps its hard g sound with gu before e: lleguéis.",
+      "optionNotes": [
+        null,
+        "Llegáis is the present indicative.",
+        "Without u, g before e sounds like a Spanish j.",
+        "Llegues is the tú form."
+      ]
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "subjunctive",
+        "spelling",
+        "stem-change"
+      ],
+      "prompt": "Ojalá la película ___ pronto.",
+      "options": [
+        "empiece",
+        "empieze",
+        "empieza",
+        "empiezca"
+      ],
+      "correct": 0,
+      "explanation": "Empezar: e → ie, and z becomes c before e: empiece.",
+      "optionNotes": [
+        null,
+        "Spanish writes c, not z, before e.",
+        "Empieza is the present indicative.",
+        "There is no added c; that pattern is for verbs like conocer."
+      ]
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "subjunctive",
+        "yo-irregular"
+      ],
+      "context": "I hope Pablo can come and my friends get to meet him.",
+      "text": "Ojalá Pablo {{1}} venir y mis amigos lo {{2}}.",
+      "gaps": [
+        {
+          "accepted": [
+            "pueda"
+          ],
+          "hint": "poder"
+        },
+        {
+          "accepted": [
+            "conozcan"
+          ],
+          "hint": "conocer"
+        }
+      ],
+      "explanation": "Ojalá + subjunctive in both parts. Poder: o → ue (pueda). Conocer keeps the yo form conozco: conozcan."
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "subjunctive",
+        "yo-irregular",
+        "irregular"
+      ],
+      "context": "To a friend: “I need you to tell me the truth and not to be so serious.”",
+      "text": "Necesito que me {{1}} la verdad y que no {{2}} tan serio.",
+      "gaps": [
+        {
+          "accepted": [
+            "digas"
+          ],
+          "hint": "decir"
+        },
+        {
+          "accepted": [
+            "seas"
+          ],
+          "hint": "ser"
+        }
+      ],
+      "explanation": "Decir → digo → digas. Ser is irregular: seas."
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-07",
+      "type": "find-error",
+      "tags": [
+        "subjunctive",
+        "estar"
+      ],
+      "tokens": [
+        "Espero",
+        "que",
+        "tus",
+        "padres",
+        "están",
+        "bien."
+      ],
+      "errorRange": [
+        4,
+        4
+      ],
+      "fixes": [
+        "estén"
+      ],
+      "explanation": "Esperar que (to hope) takes the subjunctive: estén, with an accent."
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-08",
+      "type": "find-error",
+      "tags": [
+        "subjunctive",
+        "stem-change"
+      ],
+      "tokens": [
+        "Mis",
+        "amigos",
+        "quieren",
+        "que",
+        "pedamos",
+        "una",
+        "paella."
+      ],
+      "errorRange": [
+        4,
+        4
+      ],
+      "fixes": [
+        "pidamos"
+      ],
+      "explanation": "Pedir is an -ir stem-changer: e → i also in nosotros: pidamos."
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-09",
+      "type": "transformation",
+      "tags": [
+        "subjunctive",
+        "ojala",
+        "saber"
+      ],
+      "source": "Tú sabes la respuesta. (Turn it into a wish with ojalá.)",
+      "keyword": "ojalá",
+      "before": "",
+      "after": "la respuesta.",
+      "answers": [
+        "Ojalá sepas",
+        "Ojalá que sepas",
+        "Ojalá tú sepas",
+        "Ojalá que tú sepas"
+      ],
+      "explanation": "Ojalá takes the subjunctive; saber is irregular: sepas."
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-1-10",
+      "type": "translate",
+      "tags": [
+        "subjunctive",
+        "stem-change"
+      ],
+      "source": "I hope you sleep well. (to a friend)",
+      "accepted": [
+        "Espero que duermas bien.",
+        "Ojalá duermas bien.",
+        "Ojalá que duermas bien.",
+        "Espero que tú duermas bien.",
+        "Ojalá tú duermas bien.",
+        "Ojalá que tú duermas bien."
+      ],
+      "hint": "to sleep = dormir",
+      "explanation": "Dormir: o → ue in the tú form: duermas."
+    }
+  ]
+}

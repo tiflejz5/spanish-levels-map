@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-verbs-imperative-full",
+  "topic": "b1-verbs-imperative-full",
+  "level": "B1",
+  "title": "Stop: negative imperative and pronouns",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-verbs-imperative-full-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "(to a friend) No ___ eso, por favor.",
+      "options": [
+        "haz",
+        "hagas",
+        "haces",
+        "haga"
+      ],
+      "correct": 1,
+      "explanation": "A negative command uses the present subjunctive: no hagas.",
+      "optionNotes": [
+        "Haz is only for positive commands.",
+        null,
+        "Haces is the present indicative.",
+        "Haga is the usted form."
+      ]
+    },
+    {
+      "id": "b1-verbs-imperative-full-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "(to a friend) No te ___. Todo va a salir bien.",
+      "options": [
+        "preocupas",
+        "preocupa",
+        "preocupes",
+        "preocupe"
+      ],
+      "correct": 2,
+      "explanation": "Don't worry = no te preocupes: the negative tú command is the subjunctive.",
+      "optionNotes": [
+        "Preocupas is the present indicative.",
+        "No te preocupa means “it doesn't worry you” (él form).",
+        null,
+        "Preocupe is the usted form; with te, the speaker uses tú."
+      ]
+    },
+    {
+      "id": "b1-verbs-imperative-full-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "El pastel es para Marta. ___ (Don't eat it!)",
+      "options": [
+        "¡No cómelo!",
+        "¡No lo comas!",
+        "¡No comas lo!",
+        "¡No lo come!"
+      ],
+      "correct": 1,
+      "explanation": "In a negative command the pronoun goes before the verb, and the verb is subjunctive: no lo comas.",
+      "optionNotes": [
+        "Negative commands do not attach pronouns or use the positive form.",
+        null,
+        "The pronoun goes before the verb, not after.",
+        "Come is the indicative or positive form."
+      ]
+    },
+    {
+      "id": "b1-verbs-imperative-full-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "(formal) Por favor, ___ aquí y espere un momento.",
+      "options": [
+        "siéntate",
+        "siéntese",
+        "se siente",
+        "siéntase"
+      ],
+      "correct": 1,
+      "explanation": "Positive usted command with the pronoun attached: siéntese.",
+      "optionNotes": [
+        "Siéntate is the tú form.",
+        null,
+        "Se before the verb is a statement or a negative command (no se siente).",
+        "Siéntase is the usted command of sentirse (to feel), a different verb."
+      ]
+    }
+  ]
+}

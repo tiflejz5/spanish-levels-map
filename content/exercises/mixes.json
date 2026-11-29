@@ -162,6 +162,32 @@
         "a2-grammar-por-para-basics",
         "a2-grammar-saber-conocer"
       ]
+    },
+    {
+      "id": "mix-b1-u1",
+      "title": "Unit review: The subjunctive arrives",
+      "description": "Present subjunctive forms, wishes and requests with que, and negative commands with pronouns, mixed.",
+      "level": "B1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b1-verbs-present-subjunctive-forms",
+        "b1-verbs-subjunctive-wishes-requests",
+        "b1-verbs-imperative-full"
+      ]
+    },
+    {
+      "id": "mix-b1-u2",
+      "title": "Unit review: Telling stories",
+      "description": "Indefinido and imperfecto in a story, the pluperfect, and time expressions, mixed.",
+      "level": "B1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b1-verbs-preterite-vs-imperfect",
+        "b1-verbs-pluperfect",
+        "b1-grammar-time-expressions"
+      ]
     }
   ]
 }

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-vocabulary-life-events-relationships",
+  "topic": "b1-vocabulary-life-events-relationships",
+  "level": "B1",
+  "title": "Stop: life events and relationships",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-vocabulary-life-events-relationships-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Mi hermana se casó ___ un chico de Lima.",
+      "options": [
+        "a",
+        "con",
+        "de",
+        "por"
+      ],
+      "correct": 1,
+      "explanation": "Casarse takes con: se casó con…",
+      "optionNotes": [
+        "Casarse does not take a.",
+        null,
+        "De is for enamorarse de.",
+        "Por is wrong here."
+      ]
+    },
+    {
+      "id": "b1-vocabulary-life-events-relationships-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Se ___ de su compañera de clase.",
+      "options": [
+        "casó",
+        "llevó",
+        "rompió",
+        "enamoró"
+      ],
+      "correct": 3,
+      "explanation": "Enamorarse de = to fall in love with.",
+      "optionNotes": [
+        "Casarse takes con.",
+        "Llevarse bien takes con.",
+        "Romper takes con.",
+        null
+      ]
+    },
+    {
+      "id": "b1-vocabulary-life-events-relationships-q3",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which word means “to move house”?",
+      "options": [
+        "mudarse",
+        "moverse",
+        "quedarse",
+        "llevarse"
+      ],
+      "correct": 0,
+      "explanation": "To move house = mudarse (de casa).",
+      "optionNotes": [
+        null,
+        "Moverse is “to move (your body)”.",
+        "Quedarse is “to stay”.",
+        "Llevarse bien is “to get on well”."
+      ]
+    },
+    {
+      "id": "b1-vocabulary-life-events-relationships-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Echo mucho de menos ___ mis abuelos.",
+      "options": [
+        "—",
+        "con",
+        "a",
+        "de"
+      ],
+      "correct": 2,
+      "explanation": "A person as object takes a: echo de menos a mis abuelos (Latin America: extraño a mis abuelos).",
+      "optionNotes": [
+        "A person as the object needs a.",
+        "Echar de menos does not take con.",
+        null,
+        "The de is already in echar de menos."
+      ]
+    }
+  ]
+}

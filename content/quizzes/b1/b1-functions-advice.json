@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-functions-advice",
+  "topic": "b1-functions-advice",
+  "level": "B1",
+  "title": "Stop: giving advice",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-functions-advice-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Te recomiendo que ___ un poco.",
+      "options": [
+        "descansas",
+        "descanses",
+        "descansar",
+        "descansa"
+      ],
+      "correct": 1,
+      "explanation": "Recomendar que + another person takes the subjunctive: descanses.",
+      "optionNotes": [
+        "Descansas is the present indicative.",
+        null,
+        "After que the verb must be conjugated.",
+        "Descansa is the indicative or the positive command."
+      ]
+    },
+    {
+      "id": "b1-functions-advice-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ ir al médico. (You should see a doctor.)",
+      "options": [
+        "Deberías",
+        "Deberías que",
+        "Deberías a",
+        "Debes que"
+      ],
+      "correct": 0,
+      "explanation": "Deberías takes the infinitive directly: Deberías ir al médico.",
+      "optionNotes": [
+        null,
+        "Deber takes no que; that is tener que.",
+        "Deber takes no preposition.",
+        "Deber takes no que."
+      ]
+    },
+    {
+      "id": "b1-functions-advice-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want a friend's advice. What do you ask?",
+      "options": [
+        "¿Qué me recomiendas?",
+        "¿Qué te recomiendo?",
+        "¿Qué recomiendas a mí?",
+        "¿Qué me recomienda tú?"
+      ],
+      "correct": 0,
+      "explanation": "Me = to me, recomiendas = you (tú) recommend: ¿Qué me recomiendas?",
+      "optionNotes": [
+        null,
+        "This means “What do I recommend to you?”.",
+        "The pronoun me goes before the verb; a mí is only added for emphasis.",
+        "Recomienda is the usted form; it does not match tú."
+      ]
+    },
+    {
+      "id": "b1-functions-advice-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "—Yo que tú, hablaría con ella.\n—___",
+      "options": [
+        "Tienes razón. Gracias por el consejo.",
+        "Gracias por el aviso de hablar.",
+        "De nada, es buena idea.",
+        "Te recomiendo que hables."
+      ],
+      "correct": 0,
+      "explanation": "To react to advice: Tienes razón (you're right) and Gracias por el consejo.",
+      "optionNotes": [
+        null,
+        "Un aviso is a warning, not advice.",
+        "De nada answers thanks; here you have just received advice.",
+        "This repeats advice back instead of reacting to it."
+      ]
+    }
+  ]
+}

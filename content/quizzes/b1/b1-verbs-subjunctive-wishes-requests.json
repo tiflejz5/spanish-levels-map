@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-verbs-subjunctive-wishes-requests",
+  "topic": "b1-verbs-subjunctive-wishes-requests",
+  "level": "B1",
+  "title": "Stop: wishes and requests",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Quiero que me ___ mañana. (I want you to call me tomorrow.)",
+      "options": [
+        "llamas",
+        "llames",
+        "llamar",
+        "llamarás"
+      ],
+      "correct": 1,
+      "explanation": "Querer que + a different subject takes the subjunctive: llames.",
+      "optionNotes": [
+        "Llamas is the present indicative.",
+        null,
+        "The infinitive is for the same subject: quiero llamar.",
+        "The future is not used after querer que."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Prefiero ___ en casa esta noche. (I'd rather stay at home tonight.)",
+      "options": [
+        "que me quede",
+        "quedarme",
+        "que quedo",
+        "me quede"
+      ],
+      "correct": 1,
+      "explanation": "Same subject (I prefer, I stay): use the infinitive, quedarme.",
+      "optionNotes": [
+        "Que + subjunctive is for another person.",
+        null,
+        "Que + indicative is wrong here, and the subject is the same.",
+        "Spanish cannot drop que before a subjunctive."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ojalá no ___ mucho tráfico.",
+      "options": [
+        "hay",
+        "haya",
+        "habrá",
+        "hayan"
+      ],
+      "correct": 1,
+      "explanation": "Ojalá takes the subjunctive; the subjunctive of hay is haya.",
+      "optionNotes": [
+        "Hay is the present indicative.",
+        null,
+        "Habrá is the future.",
+        "Hay has one form for singular and plural: haya."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your friend is ill. What do you say?",
+      "options": [
+        "¡Que te mejores!",
+        "¡Que te mejoras!",
+        "¡Te mejores!",
+        "¡Mejor que tú!"
+      ],
+      "correct": 0,
+      "explanation": "A good wish is que + subjunctive: ¡Que te mejores! (Get well soon!)",
+      "optionNotes": [
+        null,
+        "Mejoras is the indicative; a wish takes the subjunctive.",
+        "The wish needs que at the start.",
+        "This means “better than you”."
+      ]
+    }
+  ]
+}

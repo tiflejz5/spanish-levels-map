@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-verbs-present-subjunctive-forms",
+  "topic": "b1-verbs-present-subjunctive-forms",
+  "level": "B1",
+  "title": "Stop: present subjunctive forms",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-verbs-present-subjunctive-forms-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Espero que (tú) ___ un buen viaje.",
+      "options": [
+        "tienes",
+        "tengas",
+        "tengues",
+        "tenes"
+      ],
+      "correct": 1,
+      "explanation": "The subjunctive comes from the yo form tengo: tenga, tengas.",
+      "optionNotes": [
+        "Tienes is the present indicative.",
+        null,
+        "Tener has no gu: tengo → tengas.",
+        "Tenes is not a standard form."
+      ]
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Quiero que nosotros ___ más esta semana.",
+      "options": [
+        "duermamos",
+        "dormimos",
+        "durmamos",
+        "duerman"
+      ],
+      "correct": 2,
+      "explanation": "Dormir changes o → u in the nosotros subjunctive: durmamos.",
+      "optionNotes": [
+        "The ue change does not happen in nosotros.",
+        "Dormimos is the present indicative.",
+        null,
+        "Duerman is the ellos / ustedes form."
+      ]
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ojalá ___ buen tiempo el sábado.",
+      "options": [
+        "hace",
+        "haga",
+        "hago",
+        "hará"
+      ],
+      "correct": 1,
+      "explanation": "Ojalá takes the subjunctive. Hacer → hago → haga.",
+      "optionNotes": [
+        "Hace is the present indicative.",
+        null,
+        "Hago is the yo form of the present indicative.",
+        "Hará is the future; ojalá needs the subjunctive."
+      ]
+    },
+    {
+      "id": "b1-verbs-present-subjunctive-forms-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Mis padres quieren que (yo) ___ en casa a las diez.",
+      "options": [
+        "estoy",
+        "esté",
+        "este",
+        "estar"
+      ],
+      "correct": 1,
+      "explanation": "Estar has an irregular subjunctive with a written accent: esté.",
+      "optionNotes": [
+        "Estoy is the present indicative.",
+        null,
+        "Este without an accent means “this”.",
+        "With a different subject, querer que needs a conjugated verb."
+      ]
+    }
+  ]
+}

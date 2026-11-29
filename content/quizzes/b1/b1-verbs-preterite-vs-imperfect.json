@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-verbs-preterite-vs-imperfect",
+  "topic": "b1-verbs-preterite-vs-imperfect",
+  "level": "B1",
+  "title": "Stop: past tenses in a story",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-verbs-preterite-vs-imperfect-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ durmiendo cuando sonó el teléfono.",
+      "options": [
+        "Estuve",
+        "Estaba",
+        "Estoy",
+        "Estaré"
+      ],
+      "correct": 1,
+      "explanation": "The interrupted action is background: estaba + gerund.",
+      "optionNotes": [
+        "Estuve presents it as a closed event, not as the background.",
+        null,
+        "Estoy is the present.",
+        "Estaré is the future."
+      ]
+    },
+    {
+      "id": "b1-verbs-preterite-vs-imperfect-q2",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "What does this mean? “Conocí a Luis en 2018.”",
+      "options": [
+        "I met Luis in 2018.",
+        "I knew Luis in 2018.",
+        "I used to know Luis in 2018.",
+        "I have known Luis since 2018."
+      ],
+      "correct": 0,
+      "explanation": "Conocer in the preterite is the event of meeting someone: conocí = I met.",
+      "optionNotes": [
+        null,
+        "I knew Luis would be conocía.",
+        "A state in the past is conocía.",
+        "That would be Conozco a Luis desde 2018."
+      ]
+    },
+    {
+      "id": "b1-verbs-preterite-vs-imperfect-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Llegamos al hotel, ___ las maletas y salimos a cenar.",
+      "options": [
+        "dejábamos",
+        "dejamos",
+        "dejaremos",
+        "estábamos dejando"
+      ],
+      "correct": 1,
+      "explanation": "A chain of events, one after another: preterite. Dejar → dejamos.",
+      "optionNotes": [
+        "The imperfect would turn one event into background.",
+        null,
+        "Dejaremos is the future.",
+        "Estar + gerund is for an action in progress, not a step in a sequence."
+      ]
+    },
+    {
+      "id": "b1-verbs-preterite-vs-imperfect-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ a llamarte, pero me quedé sin batería.",
+      "options": [
+        "Fui",
+        "Iba",
+        "Voy",
+        "Había ido"
+      ],
+      "correct": 1,
+      "explanation": "Iba a + infinitive is a plan in the past that did not happen.",
+      "optionNotes": [
+        "Fui a llamarte suggests you actually went to call.",
+        null,
+        "Voy a is the present: a plan now.",
+        "Había ido means “I had gone”."
+      ]
+    }
+  ]
+}
