@@ -14,6 +14,7 @@
  *   syl.groups(levelId)            [{ id, name, topics }] by category, in order of first appearance on that level
  *   syl.routeOf(id)                "#/a1/verbs-gustar"; topicFromPath("a1/verbs-gustar") → topic or null
  *   syl.hasPage(id)                the topic page exists in LM.PAGES
+ *   syl.wikiTarget(id)             target of a [[topic-id]] link: { href, level, title, soon } or null (unknown id)
  *   syl.stats(levelId, progress)   { done, total, percent } over the level's topics
  *   syl.countDone(progress)        ticked topics that exist in the syllabus
  *   syl.landName(levelId)          "Meadow"
@@ -101,6 +102,19 @@ window.LM = window.LM || {};
     return !!(t && LM.PAGES && LM.PAGES.pages && LM.PAGES.pages[t.file]);
   }
 
+  /**
+   * Target of a [[topic-id]] link in Markdown. A topic whose page exists in an available level →
+   * { href: "#/a1/verbs-gustar", level, title, soon: false }. A syllabus topic with no page yet, or in a
+   * "soon" level → { href: null, level, title, soon: true } (shown as a non-link chip). Unknown id → null.
+   * title is the syllabus title; the caller may swap in the page title.
+   */
+  function wikiTarget(id) {
+    const t = topic(id);
+    if (!t) return null;
+    const live = hasPage(id) && isAvailable(t.level);
+    return { href: live ? "#/" + t.path : null, level: t.level, title: t.title, soon: !live };
+  }
+
   function stats(levelId, progress) {
     const list = topics(levelId);
     const done = list.filter(function (t) { return progress && progress[t.id] === true; }).length;
@@ -122,7 +136,7 @@ window.LM = window.LM || {};
   LM.syl = {
     levels: levels, level: level, status: status, isAvailable: isAvailable, availableLevels: availableLevels, startLevelFor: startLevelFor,
     categories: categories, categoryName: categoryName, topics: topics, topic: topic, groups: groups,
-    routeOf: routeOf, topicFromPath: topicFromPath, hasPage: hasPage, stats: stats, countDone: countDone,
+    routeOf: routeOf, topicFromPath: topicFromPath, hasPage: hasPage, wikiTarget: wikiTarget, stats: stats, countDone: countDone,
     landName: landName, reset: reset
   };
 })(window.LM);

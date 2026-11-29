@@ -205,8 +205,10 @@ window.LM = window.LM || {};
 
   /**
    * [[id]] links — replaced through LM.markdown.resolveWiki(id),
-   * which returns { href, text } or null (unknown id → plain text
-   * + a console warning). Without that function [[id]] stays as it is.
+   * which returns { href, text, level?, soon? } or null (unknown id → plain text
+   * + a console warning). href null (soon: true) → a chip that is not a link
+   * (the topic exists in the syllabus, its page does not yet).
+   * Without that function [[id]] stays as it is.
    */
   function appendWikiLinks(parent, text) {
     const resolver = LM.markdown.resolveWiki;
@@ -217,12 +219,14 @@ window.LM = window.LM || {};
       const target = resolver(m[1]);
       if (target) {
         // [[id]] link as a small chip in the level colour of the target page
-        const cls = "wiki-link wiki-chip" + (target.level ? " lvl-" + target.level : "");
-        parent.appendChild(el("a", { href: target.href, class: cls }, [
+        const cls = "wiki-chip" + (target.level ? " lvl-" + target.level : "");
+        const inner = [
           LM.icon ? LM.icon("notebook-text", { size: 14 }) : null,
           target.level ? el("span", { class: "wiki-chip-level", text: target.level }) : null,
           el("span", { class: "wiki-chip-text", text: target.text })
-        ]));
+        ];
+        if (target.href) parent.appendChild(el("a", { href: target.href, class: "wiki-link " + cls }, inner));
+        else parent.appendChild(el("span", { class: cls + " is-soon" }, inner.concat(el("span", { class: "wiki-chip-soon", text: "coming soon" }))));
       } else {
         console.warn("Unknown link [[" + m[1] + "]] — shown as plain text.");
         parent.appendChild(document.createTextNode(m[1]));
