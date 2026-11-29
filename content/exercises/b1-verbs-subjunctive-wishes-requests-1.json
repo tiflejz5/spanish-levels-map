@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "id": "b1-verbs-subjunctive-wishes-requests-1",
+  "topic": "b1-verbs-subjunctive-wishes-requests",
+  "level": "B1",
+  "title": "Wishes and requests: check yourself",
+  "intro": "10 tasks: infinitive or que + subjunctive, ojalá, requests and good wishes.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "ser"
+      ],
+      "prompt": "Mi madre quiere que (yo) ___ médico.",
+      "options": [
+        "sea",
+        "soy",
+        "ser",
+        "es"
+      ],
+      "correct": 0,
+      "explanation": "Different subjects (my mother wants, I am): que + subjunctive. Ser → sea.",
+      "optionNotes": [
+        null,
+        "Soy is the indicative.",
+        "The infinitive is for the same subject.",
+        "Es is the él form of the indicative."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "infinitive"
+      ],
+      "prompt": "Espero ___ pronto. (I hope to finish soon.)",
+      "options": [
+        "terminar",
+        "que termine",
+        "que termino",
+        "termine"
+      ],
+      "correct": 0,
+      "explanation": "Same subject (I hope, I finish): use the infinitive.",
+      "optionNotes": [
+        null,
+        "Que + subjunctive is for another person: “I hope he / she finishes”.",
+        "Que + indicative is wrong after esperar (to hope).",
+        "Spanish cannot drop que before a subjunctive."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-03",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "decir"
+      ],
+      "prompt": "What does this mean? “Dice que la llames.”",
+      "options": [
+        "She says you should call her.",
+        "She says you call her.",
+        "She says she will call you.",
+        "She says she called you."
+      ],
+      "correct": 0,
+      "explanation": "Decir que + subjunctive passes on a request: she wants you to call her.",
+      "optionNotes": [
+        null,
+        "That would be Dice que la llamas (indicative).",
+        "That would be Dice que te llamará.",
+        "That would be Dice que te llamó."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-04",
+      "type": "gap-fill",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "pedir-que"
+      ],
+      "text": "Te pido que {{1}} más bajo, por favor. El bebé está durmiendo.",
+      "gaps": [
+        {
+          "accepted": [
+            "hables"
+          ],
+          "hint": "hablar"
+        }
+      ],
+      "explanation": "Pedir que + another person takes the subjunctive: hables."
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "ojala",
+        "infinitive"
+      ],
+      "text": "Ojalá {{1}} sol mañana, porque queremos {{2}} a la playa.",
+      "gaps": [
+        {
+          "accepted": [
+            "haga"
+          ],
+          "hint": "hacer"
+        },
+        {
+          "accepted": [
+            "ir"
+          ],
+          "hint": "ir"
+        }
+      ],
+      "explanation": "Ojalá + subjunctive (haga). Queremos ir: same subject, so the infinitive."
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-06",
+      "type": "reorder",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "word-order"
+      ],
+      "context": "I want you to meet my sister.",
+      "answers": [
+        "Quiero que conozcas a mi hermana."
+      ],
+      "explanation": "Spanish needs que + subjunctive: quiero que conozcas. A person as object takes a."
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-07",
+      "type": "find-error",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "que"
+      ],
+      "tokens": [
+        "Quiero",
+        "que",
+        "tú",
+        "vienes",
+        "a",
+        "mi",
+        "fiesta."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "vengas"
+      ],
+      "explanation": "Quiero que + another person takes the subjunctive: venir → vengo → vengas."
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-08",
+      "type": "find-error",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "esperar"
+      ],
+      "tokens": [
+        "Espero",
+        "que",
+        "te",
+        "gusta",
+        "la",
+        "comida."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "guste"
+      ],
+      "explanation": "Esperar que (to hope) takes the subjunctive: te guste."
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-09",
+      "type": "match",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "good-wishes"
+      ],
+      "mode": "response",
+      "prompt": "Match each sentence with the best reply.",
+      "pairs": [
+        [
+          "Mañana tengo un examen.",
+          "¡Que tengas suerte!"
+        ],
+        [
+          "Estoy enfermo.",
+          "¡Que te mejores!"
+        ],
+        [
+          "Me voy a la cama.",
+          "¡Que duermas bien!"
+        ],
+        [
+          "Nos vamos de vacaciones.",
+          "¡Que lo paséis bien! (Spain)"
+        ]
+      ],
+      "explanation": "Good wishes are que + subjunctive: que tengas, que te mejores, que duermas, que lo paséis."
+    },
+    {
+      "id": "b1-verbs-subjunctive-wishes-requests-1-10",
+      "type": "translate",
+      "tags": [
+        "subjunctive",
+        "wishes",
+        "necesitar-que"
+      ],
+      "source": "We need you to help us. (to a friend)",
+      "accepted": [
+        "Necesitamos que nos ayudes.",
+        "Necesitamos que tú nos ayudes."
+      ],
+      "hint": "to help = ayudar",
+      "explanation": "Two subjects (we need, you help): que + subjunctive."
+    }
+  ]
+}
