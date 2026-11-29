@@ -2487,7 +2487,7 @@ console.log("\nSyllabus: the only list of levels, units, categories and topics (
     assert.strictEqual(S.topicFromPath("a1/no-such-topic"), null);
     assert.strictEqual(S.topic("e_a1_g01"), null, "checklist ids of the reference app are gone");
   });
-  test("wikiTarget: link for a page in an available level, non-link chip without a page or in a soon level, null for an unknown id", function () {
+  test("wikiTarget: link when the page exists (also in a soon level), non-link chip without a page, null for an unknown id", function () {
     const keepPages = global.LM.PAGES, keepStatus = global.LM.LEVEL_STATUS;
     try {
       global.LM.PAGES = { pages: { "a1/verbs-present-regular.md": "x", "b1/verbs-preterite-vs-imperfect.md": "x" } };
@@ -2497,7 +2497,7 @@ console.log("\nSyllabus: the only list of levels, units, categories and topics (
       const noPage = S.topics("A1").find(function (t) { return t.id !== "a1-verbs-present-regular"; });
       assert.deepStrictEqual(S.wikiTarget(noPage.id), { href: null, level: "A1", title: noPage.title, soon: true });
       const b1 = S.topic("b1-verbs-preterite-vs-imperfect");
-      if (b1) assert.deepStrictEqual(S.wikiTarget(b1.id), { href: null, level: "B1", title: b1.title, soon: true }, "page exists but the level is soon");
+      if (b1) assert.deepStrictEqual(S.wikiTarget(b1.id), { href: "#/b1/verbs-preterite-vs-imperfect", level: "B1", title: b1.title, soon: false }, "page exists, level is soon");
       assert.strictEqual(S.wikiTarget("no-such-topic"), null);
       assert.strictEqual(S.wikiTarget(""), null);
     } finally { global.LM.PAGES = keepPages; global.LM.LEVEL_STATUS = keepStatus; }

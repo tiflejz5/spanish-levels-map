@@ -379,8 +379,8 @@ window.LM = window.LM || {};
 
   // =====================================================================
   // [[topic-id]] LINKS IN MARKDOWN (base resolver; exam-core.js wraps it for exam pages)
-  //   page exists in an available level → link chip with the page title
-  //   syllabus topic without a page, or in a "soon" level → non-link chip with the syllabus title
+  //   page exists (any level status) → link chip with the page title
+  //   syllabus topic without a page yet → non-link chip with the syllabus title
   // =====================================================================
 
   LM.markdown.resolveWiki = function (id) {
