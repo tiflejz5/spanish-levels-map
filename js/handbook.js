@@ -377,6 +377,18 @@ window.LM = window.LM || {};
     LM.app.goToList({ levelId: topic ? topic.level : LM.state.ui.levelId });
   }
 
+  // =====================================================================
+  // [[topic-id]] LINKS IN MARKDOWN (base resolver; exam-core.js wraps it for exam pages)
+  //   page exists in an available level → link chip with the page title
+  //   syllabus topic without a page, or in a "soon" level → non-link chip with the syllabus title
+  // =====================================================================
+
+  LM.markdown.resolveWiki = function (id) {
+    const w = LM.syl.wikiTarget(id);
+    if (!w) return null;
+    return { href: w.href, text: w.href ? titleOf(LM.syl.topic(id)) : w.title, level: w.level, kind: "topic", soon: w.soon };
+  };
+
   LM.handbook = {
     routeOf: routeOf,
     parseRoute: parseRoute,

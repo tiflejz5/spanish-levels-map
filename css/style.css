@@ -1938,6 +1938,10 @@ textarea.field { overflow: auto; }
 .wiki-chip .icon { width: 14px; height: 14px; }
 .wiki-chip-level { font-family: var(--font-display); font-weight: 600; }
 .wiki-chip-text { overflow: hidden; text-overflow: ellipsis; }
+/* topic without a page yet: not a link, dashed edge + "coming soon" text (not colour alone) */
+.wiki-chip.is-soon { background: transparent; color: var(--ink-muted); box-shadow: none; outline: 1px dashed var(--line-control); outline-offset: -1px; }
+.wiki-chip.is-soon:hover { box-shadow: none; }
+.wiki-chip-soon { font-weight: 500; font-size: 0.85em; }
 
 /* ---------- "I know this" on a topic page: a sticky bar on narrow screens ---------- */
 @media (max-width: 760px) {

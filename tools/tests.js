@@ -2487,6 +2487,36 @@ console.log("\nSyllabus: the only list of levels, units, categories and topics (
     assert.strictEqual(S.topicFromPath("a1/no-such-topic"), null);
     assert.strictEqual(S.topic("e_a1_g01"), null, "checklist ids of the reference app are gone");
   });
+  test("wikiTarget: link for a page in an available level, non-link chip without a page or in a soon level, null for an unknown id", function () {
+    const keepPages = global.LM.PAGES, keepStatus = global.LM.LEVEL_STATUS;
+    try {
+      global.LM.PAGES = { pages: { "a1/verbs-present-regular.md": "x", "b1/verbs-preterite-vs-imperfect.md": "x" } };
+      global.LM.LEVEL_STATUS = { A1: "available", A2: "available", B1: "soon", B2: "soon", C1: "soon", C2: "soon" };
+      const a1 = S.topic("a1-verbs-present-regular");
+      assert.deepStrictEqual(S.wikiTarget("a1-verbs-present-regular"), { href: "#/a1/verbs-present-regular", level: "A1", title: a1.title, soon: false });
+      const noPage = S.topics("A1").find(function (t) { return t.id !== "a1-verbs-present-regular"; });
+      assert.deepStrictEqual(S.wikiTarget(noPage.id), { href: null, level: "A1", title: noPage.title, soon: true });
+      const b1 = S.topic("b1-verbs-preterite-vs-imperfect");
+      if (b1) assert.deepStrictEqual(S.wikiTarget(b1.id), { href: null, level: "B1", title: b1.title, soon: true }, "page exists but the level is soon");
+      assert.strictEqual(S.wikiTarget("no-such-topic"), null);
+      assert.strictEqual(S.wikiTarget(""), null);
+    } finally { global.LM.PAGES = keepPages; global.LM.LEVEL_STATUS = keepStatus; }
+  });
+  test("every [[id]] in topic pages names a syllabus topic", function () {
+    const bad = [];
+    (function walk(dir) {
+      fsS.readdirSync(dir, { withFileTypes: true }).forEach(function (d) {
+        const f = path.join(dir, d.name);
+        if (d.isDirectory()) return walk(f);
+        if (!/\.(md|json)$/.test(d.name)) return;
+        (fsS.readFileSync(f, "utf8").match(/\[\[[^\]\s]+\]\]/g) || []).forEach(function (m) {
+          const id = m.slice(2, -2);
+          if (!S.topic(id)) bad.push(path.relative(root, f) + ": " + m);
+        });
+      });
+    })(path.join(root, "content", "pages"));
+    assert.deepStrictEqual(bad, []);
+  });
   test("groups(level): categories in order of first appearance, every topic once, unit order inside", function () {
     S.levels().forEach(function (l) {
       const flat = S.topics(l.id);
