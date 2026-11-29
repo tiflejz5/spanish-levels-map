@@ -103,15 +103,16 @@ window.LM = window.LM || {};
   }
 
   /**
-   * Target of a [[topic-id]] link in Markdown. A topic whose page exists in an available level →
-   * { href: "#/a1/verbs-gustar", level, title, soon: false }. A syllabus topic with no page yet, or in a
-   * "soon" level → { href: null, level, title, soon: true } (shown as a non-link chip). Unknown id → null.
+   * Target of a [[topic-id]] link in Markdown. A topic whose page exists → { href: "#/a1/verbs-gustar",
+   * level, title, soon: false }, also in a "soon" level (its pages open while the level is being written).
+   * A syllabus topic with no page yet → { href: null, level, title, soon: true } (shown as a non-link chip).
+   * Unknown id → null.
    * title is the syllabus title; the caller may swap in the page title.
    */
   function wikiTarget(id) {
     const t = topic(id);
     if (!t) return null;
-    const live = hasPage(id) && isAvailable(t.level);
+    const live = hasPage(id);
     return { href: live ? "#/" + t.path : null, level: t.level, title: t.title, soon: !live };
   }
 
