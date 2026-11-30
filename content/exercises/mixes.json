@@ -200,6 +200,19 @@
         "b1-verbs-subjunctive-emotion-opinion",
         "b1-grammar-ser-estar-adjectives"
       ]
+    },
+    {
+      "id": "mix-b1-u4",
+      "title": "Unit review: Possibilities",
+      "description": "The conditional and guesses with the future, the subjunctive after cuando and para que, and real conditions with si, mixed.",
+      "level": "B1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b1-verbs-future-conditional",
+        "b1-verbs-subjunctive-time-purpose",
+        "b1-grammar-si-clauses-real"
+      ]
     }
   ]
 }

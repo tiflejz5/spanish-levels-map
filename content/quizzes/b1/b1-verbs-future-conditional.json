@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-verbs-future-conditional",
+  "topic": "b1-verbs-future-conditional",
+  "level": "B1",
+  "title": "Stop: future and conditional",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-verbs-future-conditional-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿___ ayudarme con esta maleta? (Could you…? to a friend)",
+      "options": [
+        "Pudiste",
+        "Podrías",
+        "Puedrías",
+        "Poderías"
+      ],
+      "correct": 1,
+      "explanation": "A polite request uses the conditional: poder → podr- → podrías.",
+      "optionNotes": [
+        "Pudiste is the preterite: \"you were able to\".",
+        null,
+        "There is no ue in the conditional: the stem is podr-.",
+        "Poder has the short stem podr-, not poder-."
+      ]
+    },
+    {
+      "id": "b1-verbs-future-conditional-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Yo que tú, no lo ___. (If I were you, I wouldn't do it.)",
+      "options": [
+        "haría",
+        "hacería",
+        "haré",
+        "hago"
+      ],
+      "correct": 0,
+      "explanation": "Advice with yo que tú takes the conditional. Hacer has the stem har-: haría.",
+      "optionNotes": [
+        null,
+        "Hacer has the short stem har-, not hacer-.",
+        "Haré is the future: \"I will do\".",
+        "Hago is the present."
+      ]
+    },
+    {
+      "id": "b1-verbs-future-conditional-q3",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "—¿Dónde está Marta?\n—Estará en el trabajo.\nWhat does the answer mean?",
+      "options": [
+        "She will be at work later.",
+        "She was at work.",
+        "She would be at work.",
+        "She's probably at work."
+      ],
+      "correct": 3,
+      "explanation": "The future can express a guess about the present: estará = she's probably.",
+      "optionNotes": [
+        "Here the future is a guess about now, not a future event.",
+        "That would be Estaba en el trabajo.",
+        "Estaría would be a guess about the past or an imagined situation.",
+        null
+      ]
+    },
+    {
+      "id": "b1-verbs-future-conditional-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "—¿Qué hora es?\n—No sé, ___ las nueve. (It's probably about nine.)",
+      "options": [
+        "sería",
+        "seremos",
+        "serán",
+        "será"
+      ],
+      "correct": 2,
+      "explanation": "A guess about now: the future. Hours after one are plural: son las nueve → serán las nueve.",
+      "optionNotes": [
+        "The conditional guesses about the past, and it is singular.",
+        "Seremos is \"we will be\".",
+        null,
+        "Las nueve is plural: serán."
+      ]
+    }
+  ]
+}
