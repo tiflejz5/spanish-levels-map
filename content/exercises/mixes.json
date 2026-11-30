@@ -188,6 +188,18 @@
         "b1-verbs-pluperfect",
         "b1-grammar-time-expressions"
       ]
+    },
+    {
+      "id": "mix-b1-u3",
+      "title": "Unit review: Opinions and feelings",
+      "description": "The subjunctive after feelings, judgments and no creo que, and ser or estar with adjectives that change meaning, mixed.",
+      "level": "B1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b1-verbs-subjunctive-emotion-opinion",
+        "b1-grammar-ser-estar-adjectives"
+      ]
     }
   ]
 }

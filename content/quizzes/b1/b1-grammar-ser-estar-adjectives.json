@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-grammar-ser-estar-adjectives",
+  "topic": "b1-grammar-ser-estar-adjectives",
+  "level": "B1",
+  "title": "Stop: ser and estar with adjectives",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-grammar-ser-estar-adjectives-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿___ lista? El taxi ya está abajo. (Are you ready?)",
+      "options": [
+        "Eres",
+        "Es",
+        "Estar",
+        "Estás"
+      ],
+      "correct": 3,
+      "explanation": "\"Ready\" is estar listo / lista.",
+      "optionNotes": [
+        "¿Eres lista? means \"Are you clever?\"",
+        "Es is the él / ella form of ser.",
+        "You need a conjugated verb.",
+        null
+      ]
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-q2",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "What does this mean? “Mi profesor es muy aburrido.”",
+      "options": [
+        "My teacher is very tired.",
+        "My teacher gets bored easily.",
+        "My teacher is very boring.",
+        "My teacher is very bored."
+      ],
+      "correct": 2,
+      "explanation": "Ser aburrido = boring (a quality). Estar aburrido = bored (a state).",
+      "optionNotes": [
+        "That would be está muy cansado.",
+        "That would be se aburre fácilmente.",
+        null,
+        "That would be está muy aburrido."
+      ]
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No sé si viene Carlos. No ___ seguro.",
+      "options": [
+        "hay",
+        "estoy",
+        "soy",
+        "tengo"
+      ],
+      "correct": 1,
+      "explanation": "\"Sure\" is estar seguro.",
+      "optionNotes": [
+        "Hay means \"there is\".",
+        null,
+        "Ser seguro means \"to be safe\".",
+        "Tener does not go with seguro here."
+      ]
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which sentence means “The bananas are unripe”?",
+      "options": [
+        "Los plátanos están verdes.",
+        "Los plátanos son verdes.",
+        "Los plátanos tienen verde.",
+        "Los plátanos están verde."
+      ],
+      "correct": 0,
+      "explanation": "Estar verde = unripe. Ser verde = green in color.",
+      "optionNotes": [
+        null,
+        "Son verdes means their color is green.",
+        "Tener verde is not Spanish.",
+        "The adjective agrees: verdes."
+      ]
+    }
+  ]
+}
