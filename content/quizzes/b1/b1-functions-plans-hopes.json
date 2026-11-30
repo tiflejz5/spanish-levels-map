@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-functions-plans-hopes",
+  "topic": "b1-functions-plans-hopes",
+  "level": "B1",
+  "title": "Stop: plans, hopes and dreams",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-functions-plans-hopes-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Estoy pensando ___ cambiar de trabajo.",
+      "options": [
+        "sobre",
+        "en",
+        "de",
+        "a"
+      ],
+      "correct": 1,
+      "explanation": "\"To be thinking of doing\" is estar pensando en + infinitive.",
+      "optionNotes": [
+        "Sobre is not used before an infinitive here.",
+        null,
+        "Pensar de is a common mistake here.",
+        "Pensar does not take a here."
+      ]
+    },
+    {
+      "id": "b1-functions-plans-hopes-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Espero ___ ir a tu boda. (I hope I can go.)",
+      "options": [
+        "poder",
+        "que puedo",
+        "de poder",
+        "puedo"
+      ],
+      "correct": 0,
+      "explanation": "Same subject (I hope, I can): esperar + infinitive, espero poder.",
+      "optionNotes": [
+        null,
+        "Que + indicative is wrong after esperar, and the subject is the same.",
+        "Esperar takes no preposition.",
+        "You need the infinitive after espero."
+      ]
+    },
+    {
+      "id": "b1-functions-plans-hopes-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your friend has a job interview tomorrow. What do you say?",
+      "options": [
+        "¡Que tienes suerte!",
+        "¡Qué suerte tienes!",
+        "¡Tengas suerte!",
+        "¡Que tengas suerte!"
+      ],
+      "correct": 3,
+      "explanation": "A good wish: que + subjunctive, ¡Que tengas suerte!",
+      "optionNotes": [
+        "A wish takes the subjunctive: tengas.",
+        "This means \"How lucky you are!\"",
+        "The wish needs que at the start.",
+        null
+      ]
+    },
+    {
+      "id": "b1-functions-plans-hopes-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which phrase talks about a dream, not a decided plan?",
+      "options": [
+        "He decidido…",
+        "Voy a…",
+        "Mi sueño es…",
+        "Tengo pensado…"
+      ],
+      "correct": 2,
+      "explanation": "Mi sueño es… = My dream is…",
+      "optionNotes": [
+        "He decidido is a decision.",
+        "Voy a… is a plan.",
+        null,
+        "Tengo pensado is a firm plan."
+      ]
+    }
+  ]
+}

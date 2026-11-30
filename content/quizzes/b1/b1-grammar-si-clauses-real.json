@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-grammar-si-clauses-real",
+  "topic": "b1-grammar-si-clauses-real",
+  "level": "B1",
+  "title": "Stop: real conditions with si",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-grammar-si-clauses-real-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si ___ mañana, no iremos a la playa.",
+      "options": [
+        "llovería",
+        "llueve",
+        "lloverá",
+        "llueva"
+      ],
+      "correct": 1,
+      "explanation": "In a real condition, si takes the present: si llueve.",
+      "optionNotes": [
+        "The conditional is not used after si.",
+        null,
+        "No future after si.",
+        "No present subjunctive after si."
+      ]
+    },
+    {
+      "id": "b1-grammar-si-clauses-real-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si tienes hambre, ___ algo. (Eat something! – to a friend)",
+      "options": [
+        "come",
+        "comas",
+        "comerías",
+        "comiste"
+      ],
+      "correct": 0,
+      "explanation": "The result can be an imperative: come (tú).",
+      "optionNotes": [
+        null,
+        "Comas is the negative command form: no comas.",
+        "The conditional is for imagined situations.",
+        "Comiste is the preterite."
+      ]
+    },
+    {
+      "id": "b1-grammar-si-clauses-real-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ tienes tiempo, llámame.",
+      "options": [
+        "Sí",
+        "Se",
+        "Así",
+        "Si"
+      ],
+      "correct": 3,
+      "explanation": "\"If\" is si, without an accent.",
+      "optionNotes": [
+        "Sí with an accent means \"yes\".",
+        "Se is a pronoun.",
+        "Así means \"like this\".",
+        null
+      ]
+    },
+    {
+      "id": "b1-grammar-si-clauses-real-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si ya ___ terminado, puedes irte.",
+      "options": [
+        "habrás",
+        "habrías",
+        "has",
+        "hayas"
+      ],
+      "correct": 2,
+      "explanation": "Si + present perfect for something that may already be done: si has terminado.",
+      "optionNotes": [
+        "No future after si.",
+        "The conditional is not used after si.",
+        null,
+        "No present subjunctive after si."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-verbs-subjunctive-time-purpose",
+  "topic": "b1-verbs-subjunctive-time-purpose",
+  "level": "B1",
+  "title": "Stop: cuando, para que, hasta que",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-verbs-subjunctive-time-purpose-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Cuando ___ a Madrid, llámame.",
+      "options": [
+        "llegas",
+        "llegarás",
+        "llegar",
+        "llegues"
+      ],
+      "correct": 3,
+      "explanation": "Cuando + a future moment takes the subjunctive: llegues.",
+      "optionNotes": [
+        "The indicative after cuando is for habits: cuando llegas a casa, cenas.",
+        "No future after cuando.",
+        "After cuando you need a conjugated verb.",
+        null
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-time-purpose-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Cuando ___ pequeña, vivía en un pueblo.",
+      "options": [
+        "seré",
+        "ser",
+        "era",
+        "sea"
+      ],
+      "correct": 2,
+      "explanation": "A past situation is real, so cuando takes the indicative: era.",
+      "optionNotes": [
+        "Seré is the future.",
+        "After cuando you need a conjugated verb.",
+        null,
+        "The subjunctive after cuando is for the future."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-time-purpose-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Te lo explico otra vez para que lo ___.",
+      "options": [
+        "entenderás",
+        "entiendas",
+        "entiendes",
+        "entender"
+      ],
+      "correct": 1,
+      "explanation": "Para que always takes the subjunctive: entiendas.",
+      "optionNotes": [
+        "No future after para que.",
+        null,
+        "Para que never takes the indicative.",
+        "Para + infinitive is for the same subject; here there are two people."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-time-purpose-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ahorro dinero para ___ un coche. (I'm saving to buy a car.)",
+      "options": [
+        "comprar",
+        "que compre",
+        "que compro",
+        "compre"
+      ],
+      "correct": 0,
+      "explanation": "Same subject (I save, I buy): para + infinitive.",
+      "optionNotes": [
+        null,
+        "Para que + subjunctive is for another person.",
+        "Para que never takes the indicative.",
+        "Para cannot be followed by a conjugated verb."
+      ]
+    }
+  ]
+}

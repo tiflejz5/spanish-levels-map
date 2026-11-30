@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-vocabulary-work-education",
+  "topic": "b1-vocabulary-work-education",
+  "level": "B1",
+  "title": "Stop: work and education",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-vocabulary-work-education-q1",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which word means “library”?",
+      "options": [
+        "la librería",
+        "la carrera",
+        "la asignatura",
+        "la biblioteca"
+      ],
+      "correct": 3,
+      "explanation": "A library is la biblioteca.",
+      "optionNotes": [
+        "La librería is a bookshop.",
+        "La carrera is a degree course.",
+        "La asignatura is a school subject (Spain).",
+        null
+      ]
+    },
+    {
+      "id": "b1-vocabulary-work-education-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Estudié mucho y ___ el examen. (I passed it.)",
+      "options": [
+        "atendí",
+        "asistí",
+        "aprobé",
+        "suspendí"
+      ],
+      "correct": 2,
+      "explanation": "To pass an exam is aprobar.",
+      "optionNotes": [
+        "Atender means to look after or serve someone.",
+        "Asistir a means to attend.",
+        null,
+        "Suspendí means \"I failed\" (Spain)."
+      ]
+    },
+    {
+      "id": "b1-vocabulary-work-education-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ana ___ a clase todos los días.",
+      "options": [
+        "visita",
+        "asiste",
+        "atiende",
+        "asista"
+      ],
+      "correct": 1,
+      "explanation": "\"To attend class\" is asistir a clase.",
+      "optionNotes": [
+        "Visitar is for people and places, not classes.",
+        null,
+        "Atender is a false friend: to look after, to serve.",
+        "Asista is the subjunctive."
+      ]
+    },
+    {
+      "id": "b1-vocabulary-work-education-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Mi padre trabaja ___ médico en un hospital.",
+      "options": [
+        "como",
+        "como un",
+        "como el",
+        "para"
+      ],
+      "correct": 0,
+      "explanation": "No article before a job after como: trabaja como médico.",
+      "optionNotes": [
+        null,
+        "No un before a job after como.",
+        "No el before a job after como.",
+        "Para is wrong here; trabaja para means \"works for\" a company or person."
+      ]
+    }
+  ]
+}

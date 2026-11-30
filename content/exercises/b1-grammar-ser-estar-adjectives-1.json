@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "id": "b1-grammar-ser-estar-adjectives-1",
+  "topic": "b1-grammar-ser-estar-adjectives",
+  "level": "B1",
+  "title": "ser and estar with adjectives: check yourself",
+  "intro": "10 tasks: boring or bored, clever or ready, safe or sure, and more pairs.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "ser-estar",
+        "aburrido"
+      ],
+      "prompt": "Llevo dos horas esperando y ___ muy aburrida.",
+      "options": [
+        "soy",
+        "es",
+        "tengo",
+        "estoy"
+      ],
+      "correct": 3,
+      "explanation": "How you feel now (bored) takes estar: estoy aburrida.",
+      "optionNotes": [
+        "Soy aburrida means \"I'm boring\".",
+        "Es is the él / ella form of ser.",
+        "Tener does not go with aburrido.",
+        null
+      ]
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "ser-estar",
+        "listo"
+      ],
+      "prompt": "Mi hermano ___ muy listo: siempre saca buenas notas.",
+      "options": [
+        "son",
+        "estar",
+        "es",
+        "está"
+      ],
+      "correct": 2,
+      "explanation": "Clever is a quality: ser listo.",
+      "optionNotes": [
+        "The subject is singular.",
+        "You need a conjugated verb.",
+        null,
+        "Está listo means \"he's ready\"."
+      ]
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-03",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "ser-estar",
+        "cansado"
+      ],
+      "prompt": "What does this mean? “El viaje es muy cansado.”",
+      "options": [
+        "The journey was canceled.",
+        "The journey is very tiring.",
+        "I'm very tired after the journey.",
+        "The journey is very long."
+      ],
+      "correct": 1,
+      "explanation": "Ser cansado describes a thing that makes you tired: tiring. (Much of Latin America says es cansador.)",
+      "optionNotes": [
+        "Canceled is cancelado.",
+        null,
+        "That would be Estoy muy cansado del viaje.",
+        "Long is largo."
+      ]
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-04",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "ser-estar",
+        "malo"
+      ],
+      "prompt": "A friend in Madrid says: “Hoy Juan está malo.” What does it mean?",
+      "options": [
+        "Juan is ill today.",
+        "Juan is a bad person.",
+        "Juan is bad at it today.",
+        "Juan is angry today."
+      ],
+      "correct": 0,
+      "explanation": "In Spain, estar malo means \"to be ill\". Ser malo is about character or quality.",
+      "optionNotes": [
+        null,
+        "That would be Juan es malo.",
+        "That would be lo hace mal.",
+        "Angry is enfadado (Spain) or enojado (Latin America)."
+      ]
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "ser-estar",
+        "aburrido"
+      ],
+      "context": "“The film is so boring that we're all bored.”",
+      "text": "La película {{1}} tan aburrida que todos {{2}} aburridos.",
+      "gaps": [
+        {
+          "accepted": [
+            "es"
+          ],
+          "hint": "ser / estar"
+        },
+        {
+          "accepted": [
+            "estamos"
+          ],
+          "hint": "ser / estar"
+        }
+      ],
+      "explanation": "The film's quality: es aburrida (boring). Our state: estamos aburridos (bored)."
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "ser-estar",
+        "abierto"
+      ],
+      "context": "“The pharmacy is open until ten, and my grandmother is a very open-minded person.”",
+      "text": "La farmacia {{1}} abierta hasta las diez, y mi abuela {{2}} una persona muy abierta.",
+      "gaps": [
+        {
+          "accepted": [
+            "está"
+          ],
+          "hint": "ser / estar"
+        },
+        {
+          "accepted": [
+            "es"
+          ],
+          "hint": "ser / estar"
+        }
+      ],
+      "explanation": "Open (a door, a shop) is a state: está abierta. Open-minded is a quality, and before a noun phrase you need ser: es una persona."
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-07",
+      "type": "find-error",
+      "tags": [
+        "ser-estar",
+        "cansado"
+      ],
+      "tokens": [
+        "Soy",
+        "muy",
+        "cansado",
+        "después",
+        "del",
+        "trabajo."
+      ],
+      "errorRange": [
+        0,
+        0
+      ],
+      "fixes": [
+        "Estoy"
+      ],
+      "explanation": "Tired is a state: estar cansado. Ser cansado means \"tiring\"."
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-08",
+      "type": "find-error",
+      "tags": [
+        "ser-estar",
+        "interesado"
+      ],
+      "tokens": [
+        "Soy",
+        "muy",
+        "interesado",
+        "en",
+        "el",
+        "arte",
+        "moderno."
+      ],
+      "errorRange": [
+        0,
+        0
+      ],
+      "fixes": [
+        "Estoy"
+      ],
+      "explanation": "Interested is estar interesado en. Ser interesado means \"self-interested\"."
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-09",
+      "type": "match",
+      "tags": [
+        "ser-estar",
+        "meaning-change"
+      ],
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "ser aburrido",
+          "to be boring"
+        ],
+        [
+          "estar aburrido",
+          "to be bored"
+        ],
+        [
+          "ser listo",
+          "to be clever"
+        ],
+        [
+          "estar listo",
+          "to be ready"
+        ],
+        [
+          "ser seguro",
+          "to be safe"
+        ],
+        [
+          "estar seguro",
+          "to be sure"
+        ]
+      ],
+      "explanation": "Ser gives the quality; estar gives the state at the moment."
+    },
+    {
+      "id": "b1-grammar-ser-estar-adjectives-1-10",
+      "type": "translate",
+      "tags": [
+        "ser-estar",
+        "orgulloso"
+      ],
+      "source": "We're very proud of you. (to a friend)",
+      "accepted": [
+        "Estamos muy orgullosos de ti.",
+        "Estamos muy orgullosas de ti.",
+        "Nosotros estamos muy orgullosos de ti.",
+        "Nosotras estamos muy orgullosas de ti."
+      ],
+      "hint": "proud = orgulloso",
+      "explanation": "Proud of someone is estar orgulloso de. Ser orgulloso means \"arrogant\"."
+    }
+  ]
+}

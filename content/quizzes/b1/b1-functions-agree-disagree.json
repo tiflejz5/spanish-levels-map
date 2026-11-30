@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-functions-agree-disagree",
+  "topic": "b1-functions-agree-disagree",
+  "level": "B1",
+  "title": "Stop: agreeing and disagreeing",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-functions-agree-disagree-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Estoy ___ acuerdo contigo.",
+      "options": [
+        "en",
+        "a",
+        "con",
+        "de"
+      ],
+      "correct": 3,
+      "explanation": "The phrase is estar de acuerdo.",
+      "optionNotes": [
+        "En is wrong in this phrase.",
+        "A is wrong in this phrase.",
+        "Con comes after acuerdo: de acuerdo con…",
+        null
+      ]
+    },
+    {
+      "id": "b1-functions-agree-disagree-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "—No me gusta nada el frío.\n—A mí ___. (You don't like it either.)",
+      "options": [
+        "también no",
+        "sí",
+        "tampoco",
+        "también"
+      ],
+      "correct": 2,
+      "explanation": "To agree with a negative sentence, use tampoco.",
+      "optionNotes": [
+        "\"Me neither\" is one word: tampoco.",
+        "A mí sí means you DO like it.",
+        null,
+        "También answers a positive sentence."
+      ]
+    },
+    {
+      "id": "b1-functions-agree-disagree-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your friend says it's too late to go out. You think the same. What do you say?",
+      "options": [
+        "Eres de acuerdo.",
+        "Tienes razón.",
+        "Tienes derecho.",
+        "Estás razón."
+      ],
+      "correct": 1,
+      "explanation": "\"You're right\" is tener razón.",
+      "optionNotes": [
+        "Agreeing is estar de acuerdo, not ser.",
+        null,
+        "Tener derecho means \"to have the right to\".",
+        "Razón goes with tener, not estar."
+      ]
+    },
+    {
+      "id": "b1-functions-agree-disagree-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You only partly agree with your colleague's idea. What do you say first?",
+      "options": [
+        "Puede ser, pero…",
+        "¡Qué va!",
+        "Exacto.",
+        "Yo tampoco."
+      ],
+      "correct": 0,
+      "explanation": "Puede ser, pero… accepts part of the idea before you give your view.",
+      "optionNotes": [
+        null,
+        "¡Qué va! is a strong, informal \"no way\".",
+        "Exacto means you fully agree.",
+        "Yo tampoco answers a negative sentence."
+      ]
+    }
+  ]
+}

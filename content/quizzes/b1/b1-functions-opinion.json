@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-functions-opinion",
+  "topic": "b1-functions-opinion",
+  "level": "B1",
+  "title": "Stop: giving an opinion",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-functions-opinion-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know what your friend thinks of your new jacket. What do you say?",
+      "options": [
+        "¿Qué opinas mi chaqueta nueva?",
+        "¿Qué te parece mi chaqueta nueva?",
+        "¿Qué te pareces mi chaqueta nueva?",
+        "¿Qué piensas de que mi chaqueta nueva?"
+      ],
+      "correct": 1,
+      "explanation": "¿Qué te parece…? asks for an opinion about something.",
+      "optionNotes": [
+        "Opinar needs de: ¿Qué opinas de…?",
+        null,
+        "Parecer works like gustar: te parece, not te pareces.",
+        "De que is wrong here; say ¿Qué piensas de mi chaqueta?"
+      ]
+    },
+    {
+      "id": "b1-functions-opinion-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Pienso ___ es una buena idea.",
+      "options": [
+        "que",
+        "de que",
+        "en que",
+        "si"
+      ],
+      "correct": 0,
+      "explanation": "Pensar and creer take que directly: pienso que…",
+      "optionNotes": [
+        null,
+        "Pienso de que is a common mistake.",
+        "Pensar en means \"to think about\".",
+        "Si means \"if\" or \"whether\"."
+      ]
+    },
+    {
+      "id": "b1-functions-opinion-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No sé si vamos a ir. Depende ___ precio.",
+      "options": [
+        "en el",
+        "por el",
+        "a el",
+        "del"
+      ],
+      "correct": 3,
+      "explanation": "Depender takes de: depende del precio (de + el = del).",
+      "optionNotes": [
+        "English says \"depends on\", but Spanish says depender de.",
+        "Por is wrong after depender.",
+        "A + el contracts to al, and depender does not take a.",
+        null
+      ]
+    },
+    {
+      "id": "b1-functions-opinion-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Me gusta vivir en el centro ___ todo está cerca.",
+      "options": [
+        "sin embargo",
+        "además",
+        "porque",
+        "por eso"
+      ],
+      "correct": 2,
+      "explanation": "Porque gives the reason: I like it because everything is close.",
+      "optionNotes": [
+        "Sin embargo means \"however\".",
+        "Además means \"besides\".",
+        null,
+        "Por eso means \"that's why\"; it comes before a result."
+      ]
+    }
+  ]
+}

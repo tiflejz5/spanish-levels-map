@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-verbs-subjunctive-emotion-opinion",
+  "topic": "b1-verbs-subjunctive-emotion-opinion",
+  "level": "B1",
+  "title": "Stop: emotion and opinion",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-verbs-subjunctive-emotion-opinion-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Me alegra que ___ aquí. (I'm glad you're here.)",
+      "options": [
+        "estés",
+        "estar",
+        "estarás",
+        "estás"
+      ],
+      "correct": 0,
+      "explanation": "A feeling about another person's action takes que + subjunctive: estés.",
+      "optionNotes": [
+        null,
+        "The infinitive is for the same subject: me alegra estar aquí.",
+        "The future is not used after me alegra que.",
+        "Estás is the indicative."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-emotion-opinion-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No creo que ___ verdad.",
+      "options": [
+        "ser",
+        "será",
+        "es",
+        "sea"
+      ],
+      "correct": 3,
+      "explanation": "A negated opinion (no creo que) takes the subjunctive: sea.",
+      "optionNotes": [
+        "After que you need a conjugated verb.",
+        "The future is not used here; the subjunctive already covers the future.",
+        "Es is the indicative; it follows a positive opinion: creo que es.",
+        null
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-emotion-opinion-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Creo que Ana ___ razón.",
+      "options": [
+        "tengas",
+        "tiene",
+        "tenga",
+        "tener"
+      ],
+      "correct": 1,
+      "explanation": "A positive opinion (creo que) takes the indicative: tiene.",
+      "optionNotes": [
+        "Tengas is the tú form, and the subjunctive.",
+        null,
+        "The subjunctive follows no creo que, not creo que.",
+        "After que you need a conjugated verb."
+      ]
+    },
+    {
+      "id": "b1-verbs-subjunctive-emotion-opinion-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Es importante ___ bien antes de un examen. (in general, for everybody)",
+      "options": [
+        "dormir",
+        "que duermes",
+        "que dormir",
+        "duermas"
+      ],
+      "correct": 0,
+      "explanation": "A general rule with no second subject takes the infinitive: es importante dormir.",
+      "optionNotes": [
+        null,
+        "Es importante que takes the subjunctive, and here there is no second person.",
+        "Que is not used before an infinitive.",
+        "Spanish cannot drop que before a subjunctive."
+      ]
+    }
+  ]
+}

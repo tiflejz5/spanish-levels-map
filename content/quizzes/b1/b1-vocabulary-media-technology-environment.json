@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-vocabulary-media-technology-environment",
+  "topic": "b1-vocabulary-media-technology-environment",
+  "level": "B1",
+  "title": "Stop: media, technology, environment",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-vocabulary-media-technology-environment-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Las noticias de hoy ___ muy buenas.",
+      "options": [
+        "está",
+        "hay",
+        "son",
+        "es"
+      ],
+      "correct": 2,
+      "explanation": "Noticias is plural, so the verb is plural: son.",
+      "optionNotes": [
+        "Está is singular, and a quality takes ser.",
+        "Hay means \"there is / there are\".",
+        null,
+        "\"The news\" is singular in English but plural in Spanish."
+      ]
+    },
+    {
+      "id": "b1-vocabulary-media-technology-environment-q2",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "How do you say “Save the document” (on a computer)? (to a friend)",
+      "options": [
+        "Borra el documento.",
+        "Guarda el documento.",
+        "Cuida el documento.",
+        "Ahorra el documento."
+      ],
+      "correct": 1,
+      "explanation": "A file is saved with guardar.",
+      "optionNotes": [
+        "Borrar means to delete.",
+        null,
+        "Cuidar means to look after.",
+        "Ahorrar is for money, water or energy."
+      ]
+    },
+    {
+      "id": "b1-vocabulary-media-technology-environment-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Hay que ___ agua en verano. (save)",
+      "options": [
+        "ahorrar",
+        "guardar",
+        "salvar",
+        "gastar"
+      ],
+      "correct": 0,
+      "explanation": "Water, money and energy are saved with ahorrar.",
+      "optionNotes": [
+        null,
+        "Guardar is to keep or save a file.",
+        "Salvar means to rescue.",
+        "Gastar means to spend or use up."
+      ]
+    },
+    {
+      "id": "b1-vocabulary-media-technology-environment-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "What does “actualmente” mean?",
+      "options": [
+        "actually",
+        "really",
+        "finally",
+        "currently"
+      ],
+      "correct": 3,
+      "explanation": "Actualmente = currently, nowadays.",
+      "optionNotes": [
+        "\"Actually\" is en realidad or de hecho.",
+        "\"Really\" is de verdad or realmente.",
+        "\"Finally\" is por fin or al final.",
+        null
+      ]
+    }
+  ]
+}
