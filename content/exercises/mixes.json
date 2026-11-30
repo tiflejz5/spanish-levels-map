@@ -213,6 +213,20 @@
         "b1-verbs-subjunctive-time-purpose",
         "b1-grammar-si-clauses-real"
       ]
+    },
+    {
+      "id": "mix-b1-u5",
+      "title": "Unit review: Precision",
+      "description": "Relative clauses, por and para, two object pronouns together and verbal periphrases, mixed.",
+      "level": "B1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b1-grammar-relative-clauses",
+        "b1-grammar-por-para",
+        "b1-grammar-pronoun-combinations",
+        "b1-grammar-verbal-periphrases"
+      ]
     }
   ]
 }

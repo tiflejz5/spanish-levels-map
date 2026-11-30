@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-grammar-verbal-periphrases",
+  "topic": "b1-grammar-verbal-periphrases",
+  "level": "B1",
+  "title": "Stop: verbal periphrases",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-grammar-verbal-periphrases-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Acabo ___ comer, no tengo hambre.",
+      "options": [
+        "de",
+        "a",
+        "que",
+        "en"
+      ],
+      "correct": 0,
+      "explanation": "\"I've just eaten\" is acabar de + infinitive.",
+      "optionNotes": [
+        null,
+        "Acabar a is not Spanish.",
+        "Acabar que is not Spanish.",
+        "Acabar en means \"to end in\"."
+      ]
+    },
+    {
+      "id": "b1-grammar-verbal-periphrases-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿Sigues ___ en la misma empresa?",
+      "options": [
+        "trabajar",
+        "trabajando",
+        "a trabajar",
+        "de trabajar"
+      ],
+      "correct": 1,
+      "explanation": "Seguir takes a gerund: sigues trabajando (still working).",
+      "optionNotes": [
+        "Seguir does not take an infinitive.",
+        null,
+        "Seguir a is not used with an infinitive.",
+        "Seguir de is not used with an infinitive."
+      ]
+    },
+    {
+      "id": "b1-grammar-verbal-periphrases-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Los domingos ___ comer con mis abuelos.",
+      "options": [
+        "suelo a",
+        "suelo",
+        "soleo",
+        "suelo de"
+      ],
+      "correct": 1,
+      "explanation": "Soler takes the infinitive directly and changes o → ue: suelo comer.",
+      "optionNotes": [
+        "Soler has no preposition.",
+        null,
+        "The stem changes o → ue: suelo.",
+        "Soler has no preposition."
+      ]
+    },
+    {
+      "id": "b1-grammar-verbal-periphrases-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "What does this mean? \"Ha vuelto a llover.\"",
+      "options": [
+        "It's raining again.",
+        "It has stopped raining.",
+        "It has just rained.",
+        "It's about to rain."
+      ],
+      "correct": 0,
+      "explanation": "Volver a + infinitive means \"again\".",
+      "optionNotes": [
+        null,
+        "That is ha dejado de llover.",
+        "That is acaba de llover.",
+        "That is está a punto de llover."
+      ]
+    }
+  ]
+}

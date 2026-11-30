@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-functions-complaints-problems",
+  "topic": "b1-functions-complaints-problems",
+  "level": "B1",
+  "title": "Stop: complaints and misunderstandings",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-functions-complaints-problems-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to make an official complaint in a shop. What do you say?",
+      "options": [
+        "Quería hacer una reclamación.",
+        "Quería quejar del servicio.",
+        "Quería hacer un malentendido.",
+        "Quería pedir por una reclamación."
+      ],
+      "correct": 0,
+      "explanation": "Quería hacer una reclamación is the polite, standard way to start.",
+      "optionNotes": [
+        null,
+        "Quejarse is reflexive: quejarme del servicio.",
+        "A malentendido is a misunderstanding.",
+        "Pedir does not take por."
+      ]
+    },
+    {
+      "id": "b1-functions-complaints-problems-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Creo que ha habido un ___.",
+      "options": [
+        "malentendimiento",
+        "malentendido",
+        "mal entender",
+        "desentendido"
+      ],
+      "correct": 1,
+      "explanation": "\"A misunderstanding\" is un malentendido.",
+      "optionNotes": [
+        "This word does not exist; the noun is malentendido.",
+        null,
+        "This is not a noun.",
+        "This is not the right word."
+      ]
+    },
+    {
+      "id": "b1-functions-complaints-problems-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Quiero que me ___ el dinero.",
+      "options": [
+        "devuelven",
+        "devuelvan",
+        "devolver",
+        "devolverán"
+      ],
+      "correct": 1,
+      "explanation": "Quiero que + another person takes the subjunctive: devuelvan.",
+      "optionNotes": [
+        "This is the present indicative; quiero que needs the subjunctive.",
+        null,
+        "The infinitive is only for the same subject: quiero devolver.",
+        "The future is not used after quiero que."
+      ]
+    },
+    {
+      "id": "b1-functions-complaints-problems-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The waiter brings you fish, but you ordered meat. What do you say?",
+      "options": [
+        "Perdone, esto no es lo que pedí.",
+        "Perdone, esto no es que pedí.",
+        "Perdone, esto no es lo que pregunté.",
+        "Perdone, esto no es lo que pedí por."
+      ],
+      "correct": 0,
+      "explanation": "\"What I ordered\" is lo que pedí.",
+      "optionNotes": [
+        null,
+        "\"What\" meaning \"the thing that\" is lo que.",
+        "Preguntar is to ask a question; to order is pedir.",
+        "Pedir does not take por, and a preposition never goes at the end."
+      ]
+    }
+  ]
+}

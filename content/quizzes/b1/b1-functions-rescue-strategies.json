@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-functions-rescue-strategies",
+  "topic": "b1-functions-rescue-strategies",
+  "level": "B1",
+  "title": "Stop: rescue strategies",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-functions-rescue-strategies-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You don't know the word for \"scissors\". How do you describe them?",
+      "options": [
+        "Es una cosa que sirve para cortar papel.",
+        "Es una cosa que sirve por cortar papel.",
+        "Es una cosa sirve para cortar papel.",
+        "Es una cosa quien sirve para cortar papel."
+      ],
+      "correct": 0,
+      "explanation": "Es una cosa que sirve para + infinitive: que joins the description, para gives the purpose.",
+      "optionNotes": [
+        null,
+        "Purpose takes para.",
+        "Spanish never drops que.",
+        "Quien is only for people."
+      ]
+    },
+    {
+      "id": "b1-functions-rescue-strategies-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿Cómo se ___ esto en español?",
+      "options": [
+        "llaman",
+        "llamo",
+        "llama",
+        "llamado"
+      ],
+      "correct": 2,
+      "explanation": "\"What is this called?\" is ¿Cómo se llama esto?",
+      "optionNotes": [
+        "Esto is singular: se llama.",
+        "Llamo is \"I call\".",
+        null,
+        "Spanish does not use \"is called\" with a participle here."
+      ]
+    },
+    {
+      "id": "b1-functions-rescue-strategies-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Es un lugar ___ la gente va a bailar.",
+      "options": [
+        "que",
+        "donde",
+        "quien",
+        "lo que"
+      ],
+      "correct": 1,
+      "explanation": "A place in a relative clause takes donde.",
+      "optionNotes": [
+        "Que alone does not say \"where\": you would need al que.",
+        null,
+        "Quien is for people.",
+        "Lo que does not follow a noun."
+      ]
+    },
+    {
+      "id": "b1-functions-rescue-strategies-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your friend has just told you about her weekend. You want her to tell you more. What do you say?",
+      "options": [
+        "No me sale la palabra.",
+        "Me he expresado mal.",
+        "¿Cómo se llama esto?",
+        "¿Ah, sí? ¿Y qué pasó?"
+      ],
+      "correct": 3,
+      "explanation": "¿Ah, sí? ¿Y qué pasó? shows interest and keeps the conversation going.",
+      "optionNotes": [
+        "This says you can't find a word.",
+        "This says you didn't put something well.",
+        "This asks for the name of a thing.",
+        null
+      ]
+    }
+  ]
+}

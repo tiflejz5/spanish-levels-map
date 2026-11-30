@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "id": "b1-grammar-relative-clauses-1",
+  "topic": "b1-grammar-relative-clauses",
+  "level": "B1",
+  "title": "Relative clauses: check yourself",
+  "intro": "10 tasks: que, quien, donde, lo que, and a preposition before the relative word.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b1-grammar-relative-clauses-1-01",
+      "type": "multiple-choice",
+      "tags": [
+        "relative-clauses",
+        "que"
+      ],
+      "kind": "form",
+      "prompt": "El chico ___ trabaja en la panadería es mi primo.",
+      "options": [
+        "quien",
+        "que",
+        "lo que",
+        "cual"
+      ],
+      "correct": 1,
+      "explanation": "Straight after a noun, without a comma, use que.",
+      "optionNotes": [
+        "Quien is not used straight after a noun without a comma.",
+        null,
+        "Lo que does not follow a noun.",
+        "Cual is not used like this."
+      ]
+    },
+    {
+      "id": "b1-grammar-relative-clauses-1-02",
+      "type": "multiple-choice",
+      "tags": [
+        "relative-clauses",
+        "lo-que"
+      ],
+      "kind": "form",
+      "prompt": "Haz ___ te digo, por favor.",
+      "options": [
+        "que",
+        "lo que",
+        "qué",
+        "el que"
+      ],
+      "correct": 1,
+      "explanation": "\"Do what I tell you\": \"what\" meaning \"the thing that\" is lo que.",
+      "optionNotes": [
+        "Que alone cannot mean \"what\" here.",
+        null,
+        "Qué with an accent asks a question.",
+        "El que needs a masculine noun to refer to."
+      ]
+    },
+    {
+      "id": "b1-grammar-relative-clauses-1-03",
+      "type": "multiple-choice",
+      "tags": [
+        "relative-clauses",
+        "prepositions"
+      ],
+      "kind": "form",
+      "prompt": "La empresa ___ trabajo tiene oficinas en Lima.",
+      "options": [
+        "para la que",
+        "que",
+        "para que",
+        "para el que"
+      ],
+      "correct": 0,
+      "explanation": "\"The company I work for\": preposition + article + que, with the article agreeing with empresa.",
+      "optionNotes": [
+        null,
+        "The preposition is missing.",
+        "Para que means \"so that\".",
+        "Empresa is feminine: la que."
+      ]
+    },
+    {
+      "id": "b1-grammar-relative-clauses-1-04",
+      "type": "gap-fill",
+      "tags": [
+        "relative-clauses",
+        "donde"
+      ],
+      "context": "The restaurant where we met has closed.",
+      "text": "El restaurante {{1}} nos conocimos ha cerrado.",
+      "gaps": [
+        {
+          "accepted": [
+            "donde",
+            "en el que",
+            "en que",
+            "en el cual"
+          ]
+        }
+      ],
+      "explanation": "A place: donde or en el que."
+    },
+    {
+      "id": "b1-grammar-relative-clauses-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "relative-clauses",
+        "prepositions"
+      ],
+      "context": "The friend I told you about is coming tomorrow.",
+      "text": "El amigo {{1}} te hablé viene mañana.",
+      "gaps": [
+        {
+          "accepted": [
+            "del que",
+            "de quien",
+            "del cual"
+          ]
+        }
+      ],
+      "explanation": "Hablar de: the preposition goes first. De + el que = del que (or de quien for a person)."
+    },
+    {
+      "id": "b1-grammar-relative-clauses-1-06",
+      "type": "find-error",
+      "tags": [
+        "relative-clauses",
+        "quien"
+      ],
+      "tokens": [
+        "La",
+        "chica",
+        "quien",
+        "vive",
+        "arriba",
+        "es",
+        "enfermera."
+      ],
+      "errorRange": [
+        2,
+        2
+      ],
+      "fixes": [
+        "que"
+      ],
+      "explanation": "No quien straight after a noun without a comma: la chica que vive arriba."
+    },
+    {
+      "id": "b1-grammar-relative-clauses-1-07",
+      "type": "find-error",
+      "tags": [
+        "relative-clauses",
+        "lo-que"
+      ],
+      "tokens": [
+        "Hice",
+        "todo",
+        "que",
+        "pude",
+        "para",
+        "ayudarte."
+      ],
+      "errorRange": [
+        1,
+        2
+      ],
+      "fixes": [
+        "todo lo que"
+      ],
+      "explanation": "After todo, an idea needs lo que: todo lo que pude."
+    },
+    {
+      "id": "b1-grammar-relative-clauses-1-08",
+      "type": "reorder",
+      "tags": [
+        "relative-clauses",
+        "prepositions",
+        "word-order"
+      ],
+      "context": "The girl I live with is from Bolivia.",
+      "answers": [
+        "La chica con la que vivo es de Bolivia."
+      ],
+      "explanation": "The preposition con goes before la que, never at the end."
+    },
+    {
+      "id": "b1-grammar-relative-clauses-1-09",
+      "type": "transformation",
+      "tags": [
+        "relative-clauses",
+        "prepositions"
+      ],
+      "source": "Te hablé de una película. Es muy buena.",
+      "keyword": "que",
+      "before": "La película",
+      "after": "es muy buena.",
+      "answers": [
+        "de la que te hablé"
+      ],
+      "explanation": "Hablar de + la película → la película de la que te hablé."
+    },
+    {
+      "id": "b1-grammar-relative-clauses-1-10",
+      "type": "translate",
+      "tags": [
+        "relative-clauses",
+        "lo-que"
+      ],
+      "source": "What I like most is the sea.",
+      "accepted": [
+        "Lo que más me gusta es el mar.",
+        "Lo que me gusta más es el mar.",
+        "A mí lo que más me gusta es el mar."
+      ],
+      "hint": "the sea = el mar",
+      "explanation": "\"What\" meaning \"the thing that\" is lo que."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-grammar-por-para",
+  "topic": "b1-grammar-por-para",
+  "level": "B1",
+  "title": "Stop: por vs para",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-grammar-por-para-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Trabajo ___ una empresa de software.",
+      "options": [
+        "por",
+        "para",
+        "a",
+        "de"
+      ],
+      "correct": 1,
+      "explanation": "The employer takes para: trabajo para una empresa.",
+      "optionNotes": [
+        "Por is a typical mistake here; the company you work for takes para.",
+        null,
+        "Trabajar a is not used for an employer.",
+        "Trabajar de means \"to work as\" (trabajo de camarero)."
+      ]
+    },
+    {
+      "id": "b1-grammar-por-para-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Voy a natación tres veces ___ semana.",
+      "options": [
+        "para",
+        "por",
+        "en",
+        "de"
+      ],
+      "correct": 1,
+      "explanation": "\"Per\" is por: tres veces por semana (also: a la semana).",
+      "optionNotes": [
+        "Para is not used for \"per\".",
+        null,
+        "En semana is not Spanish.",
+        "De semana is not used for \"per\"."
+      ]
+    },
+    {
+      "id": "b1-grammar-por-para-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ cierto, ¿sabes algo de Andrés?",
+      "options": [
+        "En",
+        "Con",
+        "Por",
+        "Para"
+      ],
+      "correct": 2,
+      "explanation": "\"By the way\" is the fixed phrase por cierto.",
+      "optionNotes": [
+        "En cierto is not a phrase.",
+        "Con cierto is not a phrase.",
+        null,
+        "Para cierto is a typical mistake."
+      ]
+    },
+    {
+      "id": "b1-grammar-por-para-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Habla muy bien inglés ___ tener solo seis años.",
+      "options": [
+        "por",
+        "en",
+        "de",
+        "para"
+      ],
+      "correct": 3,
+      "explanation": "Para compares with what you expect: very good for a six-year-old.",
+      "optionNotes": [
+        "Por + infinitive gives the reason (because he is six), which makes no sense here.",
+        "En tener is not Spanish.",
+        "De tener is not used like this.",
+        null
+      ]
+    }
+  ]
+}
