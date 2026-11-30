@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "id": "b1-grammar-por-para-1",
+  "topic": "b1-grammar-por-para",
+  "level": "B1",
+  "title": "por vs para: check yourself",
+  "intro": "10 tasks: employers, per, for someone's sake, compared with what you expect, routes and fixed phrases.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b1-grammar-por-para-1-01",
+      "type": "multiple-choice",
+      "tags": [
+        "por-para",
+        "employer"
+      ],
+      "kind": "form",
+      "prompt": "Mi madre trabaja ___ un hotel de lujo.",
+      "options": [
+        "por",
+        "para",
+        "a",
+        "con"
+      ],
+      "correct": 1,
+      "explanation": "The employer takes para.",
+      "optionNotes": [
+        "Por is a typical mistake here.",
+        null,
+        "Trabajar a is not used for an employer.",
+        "Trabajar con means \"to work with\"."
+      ]
+    },
+    {
+      "id": "b1-grammar-por-para-1-02",
+      "type": "multiple-choice",
+      "tags": [
+        "por-para",
+        "reason"
+      ],
+      "kind": "form",
+      "prompt": "Me pusieron una multa ___ ir demasiado rápido.",
+      "options": [
+        "para",
+        "por",
+        "de",
+        "a"
+      ],
+      "correct": 1,
+      "explanation": "The reason for a fine is por + infinitive.",
+      "optionNotes": [
+        "Para + infinitive is a purpose (in order to).",
+        null,
+        "Una multa de is followed by an amount.",
+        "A is not used for a reason."
+      ]
+    },
+    {
+      "id": "b1-grammar-por-para-1-03",
+      "type": "multiple-choice",
+      "tags": [
+        "por-para",
+        "opinion"
+      ],
+      "kind": "meaning",
+      "prompt": "What does this mean? \"Por mí, no hay problema.\"",
+      "options": [
+        "It's fine by me.",
+        "In my opinion, it's a problem.",
+        "It's not a problem because of me.",
+        "There's no problem, thanks to me."
+      ],
+      "correct": 0,
+      "explanation": "Por mí means \"as far as I'm concerned, I don't mind\".",
+      "optionNotes": [
+        null,
+        "In my opinion is para mí, and the sentence says there is no problem.",
+        "Por mí here is a fixed way to agree, not a cause.",
+        "Por mí here is a fixed way to agree, not a cause."
+      ]
+    },
+    {
+      "id": "b1-grammar-por-para-1-04",
+      "type": "multiple-choice",
+      "tags": [
+        "por-para",
+        "comparison"
+      ],
+      "kind": "form",
+      "prompt": "___ ser lunes, hay muchísima gente en la playa. (It's surprising for a Monday.)",
+      "options": [
+        "Por",
+        "Para",
+        "En",
+        "De"
+      ],
+      "correct": 1,
+      "explanation": "Para compares with what you expect: for a Monday.",
+      "optionNotes": [
+        "Por ser lunes would mean \"because it's Monday\".",
+        null,
+        "En ser is not Spanish.",
+        "De ser is not used like this."
+      ]
+    },
+    {
+      "id": "b1-grammar-por-para-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "por-para",
+        "fixed-phrases"
+      ],
+      "context": "Thanks for coming. By the way, the party is at my place.",
+      "text": "Gracias {{1}} venir. {{2}} cierto, la fiesta es en mi casa.",
+      "gaps": [
+        {
+          "accepted": [
+            "por"
+          ]
+        },
+        {
+          "accepted": [
+            "por"
+          ]
+        }
+      ],
+      "explanation": "Thanks take por (+ infinitive), and \"by the way\" is por cierto."
+    },
+    {
+      "id": "b1-grammar-por-para-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "por-para",
+        "destination"
+      ],
+      "context": "Tomorrow I'm leaving for Cusco; I'll go through Lima.",
+      "text": "Mañana salgo {{1}} Cusco; pasaré {{2}} Lima.",
+      "gaps": [
+        {
+          "accepted": [
+            "para",
+            "hacia"
+          ]
+        },
+        {
+          "accepted": [
+            "por"
+          ]
+        }
+      ],
+      "explanation": "Heading for a place is para; going through a place is por."
+    },
+    {
+      "id": "b1-grammar-por-para-1-07",
+      "type": "find-error",
+      "tags": [
+        "por-para",
+        "per"
+      ],
+      "tokens": [
+        "Voy",
+        "al",
+        "gimnasio",
+        "tres",
+        "veces",
+        "para",
+        "semana."
+      ],
+      "errorRange": [
+        5,
+        5
+      ],
+      "fixes": [
+        "por",
+        "a la"
+      ],
+      "explanation": "\"Per\" is por (or a la): tres veces por semana."
+    },
+    {
+      "id": "b1-grammar-por-para-1-08",
+      "type": "find-error",
+      "tags": [
+        "por-para",
+        "reason"
+      ],
+      "tokens": [
+        "Perdón",
+        "para",
+        "el",
+        "retraso:",
+        "había",
+        "mucho",
+        "tráfico."
+      ],
+      "errorRange": [
+        1,
+        1
+      ],
+      "fixes": [
+        "por"
+      ],
+      "explanation": "The reason for an apology takes por."
+    },
+    {
+      "id": "b1-grammar-por-para-1-09",
+      "type": "match",
+      "tags": [
+        "por-para",
+        "fixed-phrases"
+      ],
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "por cierto",
+          "by the way"
+        ],
+        [
+          "por lo menos",
+          "at least"
+        ],
+        [
+          "por eso",
+          "that's why"
+        ],
+        [
+          "por si acaso",
+          "just in case"
+        ],
+        [
+          "para siempre",
+          "forever"
+        ]
+      ],
+      "explanation": "Fixed phrases are learned as words: most of them use por."
+    },
+    {
+      "id": "b1-grammar-por-para-1-10",
+      "type": "translate",
+      "tags": [
+        "por-para",
+        "comparison"
+      ],
+      "source": "She speaks very well for her age.",
+      "accepted": [
+        "Habla muy bien para su edad.",
+        "Ella habla muy bien para su edad.",
+        "Para su edad, habla muy bien.",
+        "Para su edad, ella habla muy bien."
+      ],
+      "hint": "age = la edad",
+      "explanation": "Para compares with what you expect."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b1-grammar-pronoun-combinations",
+  "topic": "b1-grammar-pronoun-combinations",
+  "level": "B1",
+  "title": "Stop: two pronouns together",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b1-grammar-pronoun-combinations-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "—¿Le diste el regalo a tu madre?\n—Sí, ya ___ di.",
+      "options": [
+        "le lo",
+        "se lo",
+        "lo le",
+        "se le"
+      ],
+      "correct": 1,
+      "explanation": "Le + lo becomes se lo.",
+      "optionNotes": [
+        "Le never stands before lo, la, los, las; it becomes se.",
+        null,
+        "The person goes first, and le still becomes se.",
+        "Le is the person; the thing (lo) is missing."
+      ]
+    },
+    {
+      "id": "b1-grammar-pronoun-combinations-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿Las fotos? ___ envío mañana. (to you, a friend)",
+      "options": [
+        "Te las",
+        "Las te",
+        "Te los",
+        "Se las"
+      ],
+      "correct": 0,
+      "explanation": "Person first (te), then the thing (las, for las fotos): te las envío.",
+      "optionNotes": [
+        null,
+        "The person comes before the thing.",
+        "Las fotos is feminine: las.",
+        "Se las would mean to him, to her or to them."
+      ]
+    },
+    {
+      "id": "b1-grammar-pronoun-combinations-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Choose the correct sentence: \"I'm going to tell you (it).\"",
+      "options": [
+        "Te lo voy a decir.",
+        "Te voy a decirlo.",
+        "Voy a te lo decir.",
+        "Lo te voy a decir."
+      ],
+      "correct": 0,
+      "explanation": "The two pronouns stay together: before the first verb (te lo voy a decir) or attached (voy a decírtelo).",
+      "optionNotes": [
+        null,
+        "The pronouns cannot be split.",
+        "Pronouns never go between the two verbs.",
+        "The person comes before the thing."
+      ]
+    },
+    {
+      "id": "b1-grammar-pronoun-combinations-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Necesito tu bolígrafo un momento. ¿___?",
+      "options": [
+        "Me lo dejas",
+        "Me le dejas",
+        "Lo me dejas",
+        "Se lo dejas"
+      ],
+      "correct": 0,
+      "explanation": "To me (me) + it (lo, el bolígrafo): ¿Me lo dejas?",
+      "optionNotes": [
+        null,
+        "The thing needs lo, not le.",
+        "The person comes before the thing.",
+        "Se lo would mean to him or to her."
+      ]
+    }
+  ]
+}
