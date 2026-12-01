@@ -8,7 +8,7 @@
  *
  * Ported from validate_plan.py (same rule, same severity): syllabus (levels, units, topic ids, categories), topic pages
  * (front matter, file name, fixed sections in order, mistakes and practice format, length, links, characters), trail
- * quizzes, exercise sets and final tests (shape, ids, every item type), decks, placement pool, lab files.
+ * quizzes, exercise sets and final tests (shape, ids, every item type), decks, placement pool, lab files, phrase bank.
  * Spec 06 E11 on top:
  *   1. an accepted answer that starts with a subject pronoun needs the variant without it (warning; translate, short-answer, typed cards)
  *   2. an -o / -a adjective after a gender link ("I am" / "you are", LM.lang.content.genderLinks) without its other-gender
@@ -477,6 +477,55 @@ function checkLabDir(dir, topics) {
   });
 }
 
+/**
+ * Phrase bank writing/phrases.json (spec 07 §8; the rules of the reference phrase validator, with the fields of spec 07:
+ * text = target language, en = English): at least 14 groups of 8–14 phrases, 140–180 in all; unique group and phrase ids
+ * (<group id>-NN); group genres from GENRES, phrase genres a subset of the group's; level B1 / B2 / C1; register formal,
+ * neutral or informal; text and en required; no repeated text in the bank; example and note at most 200 characters.
+ * Warning: a group whose phrases all have one level.
+ */
+const PHRASE_GENRES = ["email", "letter", "blog", "forum", "essay", "article", "review", "report", "proposal", "story"];
+function checkPhrases(p) {
+  const d = load(p);
+  if (!d) return;
+  const w = rel(p);
+  const groups = d.groups || [];
+  const norm = function (x) { return str(x).replace(/…/g, "").replace(PUNCT, "").trim().replace(/\s+/g, " ").toLowerCase(); };
+  if (groups.length < 14) err(w, groups.length + " groups, at least 14");
+  const gids = {}, ids = {}, texts = {};
+  let total = 0;
+  groups.forEach(function (g) {
+    const ph = g.phrases || [];
+    const gw = w + " group " + JSON.stringify(g.id);
+    total += ph.length;
+    if (!g.id || gids[g.id]) err(gw, "missing or repeated group id");
+    gids[g.id] = true;
+    if (!g.label) err(gw, "label missing");
+    if (ph.length < 8 || ph.length > 14) err(gw, ph.length + " phrases (8–14)");
+    if (!(g.genres || []).length || g.genres.some(function (x) { return PHRASE_GENRES.indexOf(x) === -1; })) err(gw, "genres must come from " + PHRASE_GENRES.join(", "));
+    const levels = {};
+    ph.forEach(function (x) {
+      const at = w + " " + JSON.stringify(x.id);
+      if (!x.id || ids[x.id]) err(at, "missing or repeated id");
+      ids[x.id] = true;
+      if (!new RegExp("^" + str(g.id) + "-\\d{2}$").test(str(x.id))) err(at, "id must be " + g.id + "-NN");
+      if (["B1", "B2", "C1"].indexOf(x.level) === -1) err(at, "level must be B1, B2 or C1");
+      levels[x.level] = true;
+      if (["formal", "neutral", "informal"].indexOf(x.register) === -1) err(at, "register must be formal, neutral or informal");
+      if (x.genres && x.genres.some(function (y) { return (g.genres || []).indexOf(y) === -1; })) err(at, "genres must be a subset of the group's genres");
+      if (!x.text || !x.en) err(at, "text (target language) and en (English) required");
+      const key = norm(x.text);
+      if (key && texts[key]) err(at, "repeats " + texts[key]);
+      texts[key] = x.id;
+      if (str(x.example).length > 200 || str(x.note).length > 200) err(at, "example and note: at most 200 characters");
+      charset(at, x.text);
+      if (x.example != null) charset(at, x.example);
+    });
+    if (ph.length > 1 && Object.keys(levels).length < 2) warn(gw, "all phrases have one level");
+  });
+  if (total < 140 || total > 180) err(w, total + " phrases in all (140–180)");
+}
+
 function checkTree(root, topics, full) {
   subdirs(path.join(root, "pages")).forEach(function (lv) { list(path.join(root, "pages", lv), /\.md$/).forEach(function (p) { checkPage(p, topics); }); });
   subdirs(path.join(root, "quizzes")).forEach(function (lv) { list(path.join(root, "quizzes", lv), /\.json$/).forEach(function (p) { checkQuiz(p, topics); }); });
@@ -486,6 +535,7 @@ function checkTree(root, topics, full) {
   list(path.join(root, "tests"), /^placement.*\.json$/).forEach(function (p) { checkPlacement(p, topics, full && p.indexOf("sample") === -1); });
   list(path.join(root, "lab"), /\.json$/).forEach(function (p) { if (p.indexOf("trees") === -1) checkLab(p, topics); });
   checkLabDir(path.join(root, "lab"), topics);
+  if (fs.existsSync(path.join(root, "writing", "phrases.json"))) checkPhrases(path.join(root, "writing", "phrases.json"));
 }
 
 const topics = checkSyllabus(path.join(ARG, "syllabus.json"));
