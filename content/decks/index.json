@@ -40,10 +40,10 @@
     {
       "id": "ser-estar",
       "title": "ser or estar",
-      "description": "Choose and conjugate ser or estar in everyday sentences (A1–B1). The A1 part covers identity, origin, jobs, location, states and events; the A2 part adds the past tenses, estar + gerund and adjectives whose meaning changes with the verb.",
+      "description": "Choose and conjugate ser or estar in everyday sentences (A1–B1). The A1 part covers identity, origin, jobs, location, states and events; the A2 part adds the past tenses, estar + gerund and adjectives whose meaning changes with the verb; the B1 part adds more of those adjectives (listo, seguro, rico, verde, abierto, orgulloso).",
       "level": "A1",
       "file": "ser-estar.json",
-      "count": 30,
+      "count": 40,
       "enabled": false
     },
     {
@@ -103,19 +103,19 @@
     {
       "id": "verbs-like-gustar",
       "title": "Verbs like gustar",
-      "description": "gustar, encantar, doler, quedar, apetecer (Spain) and faltar, where the thing is the subject (A2–B1). This A2 part covers the present and the past.",
+      "description": "gustar, encantar, doler, quedar, apetecer (Spain), faltar, molestar, parecer, preocupar and interesar, where the thing is the subject (A2–B1). The A2 part covers the present and the past; the B1 part adds opinions and feelings and the conditional me encantaría.",
       "level": "A2",
       "file": "verbs-like-gustar.json",
-      "count": 16,
+      "count": 24,
       "enabled": false
     },
     {
       "id": "por-para",
       "title": "por or para",
-      "description": "Choose por or para in everyday sentences (A2–B1). This A2 part covers purpose, people, places, deadlines, thanks, causes, means and prices.",
+      "description": "Choose por or para in everyday sentences (A2–B1). The A2 part covers purpose, people, places, deadlines, thanks, causes, means and prices; the B1 part adds the employer, \"for his age\", for someone's sake, instead of, per, by, the reason (por + infinitive), an approximate place, por cierto and para que.",
       "level": "A2",
       "file": "por-para.json",
-      "count": 20,
+      "count": 30,
       "enabled": false
     },
     {
@@ -125,6 +125,69 @@
       "level": "A1",
       "file": "verbs-core-100.json",
       "count": 100,
+      "enabled": false
+    },
+    {
+      "id": "vocab-b1-life-events-relationships",
+      "title": "Life events and relationships",
+      "description": "Life events, relationships and feelings, for the topic b1-vocabulary-life-events-relationships.",
+      "level": "B1",
+      "file": "vocab-b1-life-events-relationships.json",
+      "count": 30,
+      "enabled": false
+    },
+    {
+      "id": "vocab-b1-work-education",
+      "title": "Work and education",
+      "description": "Studying, looking for a job and working, for the topic b1-vocabulary-work-education.",
+      "level": "B1",
+      "file": "vocab-b1-work-education.json",
+      "count": 30,
+      "enabled": false
+    },
+    {
+      "id": "vocab-b1-media-technology-environment",
+      "title": "Media, technology and the environment",
+      "description": "The news, devices and the internet, and the environment, for the topic b1-vocabulary-media-technology-environment.",
+      "level": "B1",
+      "file": "vocab-b1-media-technology-environment.json",
+      "count": 30,
+      "enabled": false
+    },
+    {
+      "id": "subjunctive-triggers",
+      "title": "Subjunctive triggers",
+      "description": "Subjunctive or indicative after que, ojalá, cuando, para que and the other triggers, with a few look-alikes that keep the indicative (B1–B2). This B1 part covers the present subjunctive.",
+      "level": "B1",
+      "file": "subjunctive-triggers.json",
+      "count": 24,
+      "enabled": false
+    },
+    {
+      "id": "connectors",
+      "title": "Connectors",
+      "description": "Words that link ideas and events: además, sin embargo, por eso, ya que, así que, de repente, al final… (B1–C1). This B1 part covers the connectors of the B1 pages.",
+      "level": "B1",
+      "file": "connectors.json",
+      "count": 10,
+      "enabled": false
+    },
+    {
+      "id": "verbs-with-prepositions",
+      "title": "Verbs with prepositions",
+      "description": "Verbs and their fixed prepositions: pensar en, depender de, casarse con, acordarse de, dejar de… (B1–C1). This B1 part covers the verbs of the B1 pages.",
+      "level": "B1",
+      "file": "verbs-with-prepositions.json",
+      "count": 12,
+      "enabled": false
+    },
+    {
+      "id": "false-friends",
+      "title": "False friends",
+      "description": "Words that look like English but mean something else: embarazada, actualmente, librería, carrera, éxito… (B1–B2). This B1 part covers common B1 false friends.",
+      "level": "B1",
+      "file": "false-friends.json",
+      "count": 16,
       "enabled": false
     }
   ]

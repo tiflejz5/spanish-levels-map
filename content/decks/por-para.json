@@ -2,7 +2,7 @@
   "version": 1,
   "id": "por-para",
   "title": "por or para",
-  "description": "Choose por or para in everyday sentences (A2–B1). This A2 part covers purpose, people, places, deadlines, thanks, causes, means and prices.",
+  "description": "Choose por or para in everyday sentences (A2–B1). The A2 part covers purpose, people, places, deadlines, thanks, causes, means and prices; the B1 part adds the employer, \"for his age\", for someone's sake, instead of, per, by, the reason (por + infinitive), an approximate place, por cierto and para que.",
   "level": "A2",
   "cards": [
     {
@@ -222,6 +222,117 @@
       "hint": "por or para?",
       "en": "Do you have anything for a cough?",
       "level": "A2",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-021",
+      "type": "cloze",
+      "text": "Habla muy bien {{para}} su edad.",
+      "hint": "por or para? (compared with)",
+      "en": "He speaks very well for his age.",
+      "level": "B1",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-022",
+      "type": "cloze",
+      "text": "Mi madre trabaja {{para}} una empresa alemana.",
+      "hint": "por or para? (employer)",
+      "en": "My mother works for a German company.",
+      "level": "B1",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-023",
+      "type": "cloze",
+      "text": "No lo hice por mí; lo hice {{por}} ti.",
+      "hint": "por or para? (for your sake)",
+      "en": "I didn't do it for my own sake; I did it for yours.",
+      "level": "B1",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-024",
+      "type": "cloze",
+      "text": "¿Puedes ir tú a la reunión {{por}} mí?",
+      "hint": "por or para? (instead of)",
+      "en": "Can you go to the meeting instead of me?",
+      "level": "B1",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-025",
+      "type": "cloze",
+      "text": "Voy a clase de baile dos veces {{por}} semana.",
+      "hint": "por or para? (per)",
+      "en": "I go to dance class twice a week.",
+      "level": "B1",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-026",
+      "type": "cloze",
+      "text": "Me multaron {{por}} aparcar mal.",
+      "hint": "por or para? (the reason)",
+      "en": "I got a ticket for parking illegally.",
+      "note": "Latin America: estacionar.",
+      "level": "B1",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-027",
+      "type": "cloze",
+      "text": "Mi tía vive {{por}} el centro.",
+      "hint": "por or para? (somewhere around)",
+      "en": "My aunt lives somewhere downtown.",
+      "level": "B1",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-028",
+      "type": "cloze",
+      "text": "Es un cuadro pintado {{por}} mi abuela.",
+      "hint": "por or para? (by)",
+      "en": "It's a painting by my grandmother.",
+      "level": "B1",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-029",
+      "type": "cloze",
+      "text": "{{Por}} cierto, ¿has visto a Marta?",
+      "hint": "by the way",
+      "en": "By the way, have you seen Marta?",
+      "level": "B1",
+      "tags": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "por-para-030",
+      "type": "cloze",
+      "text": "Te lo digo {{para}} que lo sepas.",
+      "hint": "por or para? (so that)",
+      "en": "I'm telling you so that you know.",
+      "level": "B1",
       "tags": [
         "por-para"
       ]

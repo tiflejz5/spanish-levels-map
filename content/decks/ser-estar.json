@@ -2,7 +2,7 @@
   "version": 1,
   "id": "ser-estar",
   "title": "ser or estar",
-  "description": "Choose and conjugate ser or estar in everyday sentences (A1–B1). The A1 part covers identity, origin, jobs, location, states and events; the A2 part adds the past tenses, estar + gerund and adjectives whose meaning changes with the verb.",
+  "description": "Choose and conjugate ser or estar in everyday sentences (A1–B1). The A1 part covers identity, origin, jobs, location, states and events; the A2 part adds the past tenses, estar + gerund and adjectives whose meaning changes with the verb; the B1 part adds more of those adjectives (listo, seguro, rico, verde, abierto, orgulloso).",
   "level": "A1",
   "cards": [
     {
@@ -332,6 +332,119 @@
       "hint": "ser or estar? (before an exam)",
       "en": "My sister is always nervous before an exam.",
       "level": "A2",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-031",
+      "type": "cloze",
+      "text": "Mi sobrino {{es}} muy listo: siempre saca buenas notas.",
+      "hint": "ser or estar? (clever)",
+      "en": "My nephew is very smart: he always gets good grades.",
+      "level": "B1",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-032",
+      "type": "cloze",
+      "text": "Este barrio {{es}} muy seguro.",
+      "hint": "ser or estar? (safe, always)",
+      "en": "This neighborhood is very safe.",
+      "level": "B1",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-033",
+      "type": "cloze",
+      "text": "{{Estoy}} segura de que viene.",
+      "hint": "ser or estar? (sure, yo)",
+      "en": "I'm sure she's coming.",
+      "level": "B1",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-034",
+      "type": "cloze",
+      "text": "¡Qué rica {{está}} la sopa!",
+      "hint": "ser or estar? (tasty)",
+      "en": "The soup is delicious!",
+      "level": "B1",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-035",
+      "type": "cloze",
+      "text": "Rafa {{es}} muy rico: tiene tres casas.",
+      "hint": "ser or estar? (rich)",
+      "en": "Rafa is very rich: he has three houses.",
+      "level": "B1",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-036",
+      "type": "cloze",
+      "text": "Los plátanos todavía {{están}} verdes.",
+      "hint": "ser or estar? (unripe)",
+      "en": "The bananas are still unripe.",
+      "note": "Latin America also: las bananas.",
+      "level": "B1",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-037",
+      "type": "cloze",
+      "text": "La farmacia {{está}} abierta hasta las diez.",
+      "hint": "ser or estar? (open)",
+      "en": "The pharmacy is open until ten.",
+      "level": "B1",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-038",
+      "type": "cloze",
+      "text": "Mi abuelo {{es}} muy abierto: habla con todo el mundo.",
+      "hint": "ser or estar? (outgoing)",
+      "en": "My grandfather is very outgoing: he talks to everybody.",
+      "level": "B1",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-039",
+      "type": "cloze",
+      "text": "Mis padres {{están}} muy orgullosos de mí.",
+      "hint": "ser or estar? (proud of)",
+      "en": "My parents are very proud of me.",
+      "note": "Ser orgulloso means \"arrogant, too proud\".",
+      "level": "B1",
+      "tags": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ser-estar-040",
+      "type": "cloze",
+      "text": "La conferencia {{era|fue|ha sido}} aburridísima.",
+      "hint": "ser or estar? (boring, past)",
+      "en": "The lecture was really boring.",
+      "note": "About how an event turned out, estuvo is also heard.",
+      "level": "B1",
       "tags": [
         "ser-estar"
       ]
