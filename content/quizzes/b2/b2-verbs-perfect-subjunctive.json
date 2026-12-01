@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-verbs-perfect-subjunctive",
+  "topic": "b2-verbs-perfect-subjunctive",
+  "level": "B2",
+  "title": "Stop: the perfect subjunctive",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-verbs-perfect-subjunctive-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Espero que ___ un buen viaje. (The trip is over.)",
+      "options": [
+        "has tenido",
+        "hayas tenido",
+        "habrás tenido",
+        "hubieras tenido"
+      ],
+      "correct": 1,
+      "explanation": "Esperar que takes the subjunctive; for something already done, haya + participle: hayas tenido.",
+      "optionNotes": [
+        "Has tenido is the indicative; esperar que needs the subjunctive.",
+        null,
+        "No future after esperar que.",
+        "Hubieras tenido follows a past trigger, but espero is present."
+      ]
+    },
+    {
+      "id": "b2-verbs-perfect-subjunctive-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No creo que Javier ___ el examen todavía.",
+      "options": [
+        "ha terminado",
+        "haya terminado",
+        "terminó",
+        "haya terminando"
+      ],
+      "correct": 1,
+      "explanation": "A negated opinion (no creo que) takes the subjunctive: haya terminado.",
+      "optionNotes": [
+        "No creo que needs the subjunctive, not the indicative.",
+        null,
+        "Terminó is the indicative.",
+        "After haya comes the participle (terminado), not the gerund."
+      ]
+    },
+    {
+      "id": "b2-verbs-perfect-subjunctive-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Cuando ___ de cenar, lavaremos los platos.",
+      "options": [
+        "hayamos terminado",
+        "habremos terminado",
+        "hemos terminado",
+        "terminaremos"
+      ],
+      "correct": 0,
+      "explanation": "Cuando about the future takes the subjunctive; for an action finished before another, haya + participle. (Cuando terminemos is also correct, but it is not an option here.)",
+      "optionNotes": [
+        null,
+        "No future after cuando.",
+        "Hemos terminado is the indicative; cuando about the future needs the subjunctive.",
+        "No future after cuando."
+      ]
+    },
+    {
+      "id": "b2-verbs-perfect-subjunctive-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Dudo que Carmen lo ___.",
+      "options": [
+        "ha dicho",
+        "haya dicho",
+        "dijo",
+        "habrá dicho"
+      ],
+      "correct": 1,
+      "explanation": "Dudar que takes the subjunctive: haya dicho.",
+      "optionNotes": [
+        "Ha dicho is the indicative; dudar que needs the subjunctive.",
+        null,
+        "Dijo is the indicative.",
+        "No future after dudar que."
+      ]
+    }
+  ]
+}

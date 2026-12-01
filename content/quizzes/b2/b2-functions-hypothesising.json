@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-functions-hypothesising",
+  "topic": "b2-functions-hypothesising",
+  "level": "B2",
+  "title": "Stop: speculating",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-functions-hypothesising-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "A lo mejor ___ más tarde.",
+      "options": [
+        "viene",
+        "venga",
+        "viniera",
+        "venir"
+      ],
+      "correct": 0,
+      "explanation": "A lo mejor always takes the indicative: viene.",
+      "optionNotes": [
+        null,
+        "A lo mejor never takes the subjunctive.",
+        "A lo mejor never takes the subjunctive.",
+        "You need a conjugated verb after a lo mejor."
+      ]
+    },
+    {
+      "id": "b2-functions-hypothesising-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Puede que ___ en casa.",
+      "options": [
+        "está",
+        "esté",
+        "estará",
+        "estar"
+      ],
+      "correct": 1,
+      "explanation": "Puede que always takes the subjunctive: esté.",
+      "optionNotes": [
+        "Puede que needs the subjunctive, not the indicative.",
+        null,
+        "No future after puede que.",
+        "You need a conjugated verb after que."
+      ]
+    },
+    {
+      "id": "b2-functions-hypothesising-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "—¿Dónde está Rosa? —No sé. ___ en la oficina. (She's probably there now.)",
+      "options": [
+        "Estará",
+        "Estaría",
+        "Será",
+        "Esté"
+      ],
+      "correct": 0,
+      "explanation": "The future makes a guess about now: estará = she's probably there.",
+      "optionNotes": [
+        null,
+        "The conditional makes a guess about the past.",
+        "Location takes estar, not ser.",
+        "The subjunctive cannot stand alone here; it needs a trigger such as puede que."
+      ]
+    },
+    {
+      "id": "b2-functions-hypothesising-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Es probable que ___ mucha gente en el concierto.",
+      "options": [
+        "haya",
+        "habrá",
+        "hay",
+        "haber"
+      ],
+      "correct": 0,
+      "explanation": "Es probable que takes the subjunctive; the subjunctive of hay is haya.",
+      "optionNotes": [
+        null,
+        "No future after es probable que.",
+        "Es probable que needs the subjunctive, not the indicative.",
+        "You need a conjugated verb after que."
+      ]
+    }
+  ]
+}
