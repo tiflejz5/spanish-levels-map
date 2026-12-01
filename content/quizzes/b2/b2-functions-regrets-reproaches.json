@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-functions-regrets-reproaches",
+  "topic": "b2-functions-regrets-reproaches",
+  "level": "B2",
+  "title": "Stop: regrets and reproaches",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-functions-regrets-reproaches-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ojalá no ___ tanto ayer. (I wish I hadn't eaten so much.)",
+      "options": [
+        "habría comido",
+        "haya comido",
+        "había comido",
+        "hubiera comido"
+      ],
+      "correct": 3,
+      "explanation": "A regret about the past: ojalá + pluperfect subjunctive.",
+      "optionNotes": [
+        "Ojalá never takes the conditional.",
+        "Haya comido is a hope about something that may have happened.",
+        "Había comido is the indicative.",
+        null
+      ]
+    },
+    {
+      "id": "b2-functions-regrets-reproaches-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Deberías ___ antes. (You should have told me.)",
+      "options": [
+        "avisarme",
+        "me haber avisado",
+        "haberme avisado",
+        "haber me avisado"
+      ],
+      "correct": 2,
+      "explanation": "\"Should have\" about the past: deberías + haber + participle; the pronoun joins haber.",
+      "optionNotes": [
+        "Deberías avisarme is about now or the future.",
+        "The pronoun cannot go between deberías and haber.",
+        null,
+        "The pronoun is written together with haber: haberme."
+      ]
+    },
+    {
+      "id": "b2-functions-regrets-reproaches-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Me arrepiento ___ no haber ido.",
+      "options": [
+        "por",
+        "en",
+        "de",
+        "con"
+      ],
+      "correct": 2,
+      "explanation": "Arrepentirse takes de: me arrepiento de…",
+      "optionNotes": [
+        "Arrepentirse does not take por.",
+        "Arrepentirse does not take en.",
+        null,
+        "Arrepentirse does not take con."
+      ]
+    },
+    {
+      "id": "b2-functions-regrets-reproaches-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "—Siento haber llegado tarde.\n—___ (It's fine.)",
+      "options": [
+        "No pasa nada.",
+        "No volverá a pasar.",
+        "Lo siento mucho.",
+        "¡Haberlo dicho antes!"
+      ],
+      "correct": 0,
+      "explanation": "No pasa nada accepts an apology kindly.",
+      "optionNotes": [
+        null,
+        "This is a promise made by the person who apologizes.",
+        "This is another apology, not an answer to one.",
+        "This is a reproach, not a kind reaction."
+      ]
+    }
+  ]
+}

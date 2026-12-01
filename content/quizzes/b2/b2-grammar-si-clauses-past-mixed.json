@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-grammar-si-clauses-past-mixed",
+  "topic": "b2-grammar-si-clauses-past-mixed",
+  "level": "B2",
+  "title": "Stop: past and mixed conditions",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-grammar-si-clauses-past-mixed-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si ___ antes, habríamos llegado a tiempo.",
+      "options": [
+        "habríamos salido",
+        "hubiéramos salido",
+        "habíamos salido",
+        "saliéramos"
+      ],
+      "correct": 1,
+      "explanation": "A past that did not happen: si + pluperfect subjunctive, hubiéramos salido.",
+      "optionNotes": [
+        "No conditional after si.",
+        null,
+        "Si + pluperfect indicative does not express an unreal past.",
+        "Saliéramos is about the present or future, but the result is in the past."
+      ]
+    },
+    {
+      "id": "b2-grammar-si-clauses-past-mixed-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si me lo hubieras dicho, te ___.",
+      "options": [
+        "ayudé",
+        "había ayudado",
+        "habré ayudado",
+        "habría ayudado"
+      ],
+      "correct": 3,
+      "explanation": "The result of an unreal past condition takes the conditional perfect: habría ayudado.",
+      "optionNotes": [
+        "Ayudé says it really happened.",
+        "Había ayudado means \"I had helped\".",
+        "Habré ayudado means \"I will have helped\".",
+        null
+      ]
+    },
+    {
+      "id": "b2-grammar-si-clauses-past-mixed-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si hubiera aceptado ese trabajo, ahora ___ en Bogotá.",
+      "options": [
+        "habría vivido",
+        "viviera",
+        "viviría",
+        "vivo"
+      ],
+      "correct": 2,
+      "explanation": "Past cause, result now (ahora): the conditional, viviría.",
+      "optionNotes": [
+        "Habría vivido puts the result in the past, but the sentence says ahora.",
+        "The imperfect subjunctive goes after si, not in the result.",
+        null,
+        "The present says it is true now."
+      ]
+    },
+    {
+      "id": "b2-grammar-si-clauses-past-mixed-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Si no hubiera llovido, habríamos ido a la playa. What happened?",
+      "options": [
+        "It didn't rain, so they went.",
+        "It rained, but they went anyway.",
+        "It rained, so they didn't go.",
+        "It may rain, so they may not go."
+      ],
+      "correct": 2,
+      "explanation": "An unreal past condition describes the opposite of what happened: it rained and they didn't go.",
+      "optionNotes": [
+        "That is the imagined situation, not what happened.",
+        "Habríamos ido says they did not go.",
+        null,
+        "The sentence is about the past, not the future."
+      ]
+    }
+  ]
+}

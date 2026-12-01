@@ -270,6 +270,19 @@
         "b2-grammar-si-clauses-unreal",
         "b2-verbs-perfect-subjunctive"
       ]
+    },
+    {
+      "id": "mix-b2-u2",
+      "title": "Unit review: Regrets and what-ifs",
+      "description": "hubiera and habría, conditions about the past, and the future perfect for deadlines and guesses, mixed.",
+      "level": "B2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+        "b2-grammar-si-clauses-past-mixed",
+        "b2-verbs-future-perfect-probability"
+      ]
     }
   ]
 }

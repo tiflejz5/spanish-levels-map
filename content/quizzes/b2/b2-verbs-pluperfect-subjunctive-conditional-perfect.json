@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+  "topic": "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+  "level": "B2",
+  "title": "Stop: hubiera and habría",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ojalá ___ más atención en clase. (I wish I had paid more attention.)",
+      "options": [
+        "habría prestado",
+        "había prestado",
+        "hubiera prestado",
+        "haya prestado"
+      ],
+      "correct": 2,
+      "explanation": "A regret about the past: ojalá + pluperfect subjunctive, hubiera prestado.",
+      "optionNotes": [
+        "Ojalá never takes the conditional.",
+        "Había prestado is the indicative; ojalá needs the subjunctive.",
+        null,
+        "Haya prestado is a hope about something that may have happened, not a regret."
+      ]
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Yo en tu lugar no ___ eso. (I wouldn't have said that.)",
+      "options": [
+        "habría dicho",
+        "habré dicho",
+        "había dicho",
+        "habría decido"
+      ],
+      "correct": 0,
+      "explanation": "\"Would have\" is the conditional perfect: habría + participle, dicho.",
+      "optionNotes": [
+        null,
+        "Habré dicho is the future perfect (\"will have said\").",
+        "Había dicho is the pluperfect indicative (\"had said\").",
+        "The participle of decir is dicho."
+      ]
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Me sorprendió que no me ___.",
+      "options": [
+        "habían llamado",
+        "han llamado",
+        "habrían llamado",
+        "hubieran llamado"
+      ],
+      "correct": 3,
+      "explanation": "A feeling in the past (me sorprendió que) about an earlier action: pluperfect subjunctive.",
+      "optionNotes": [
+        "A feeling with que needs the subjunctive, not the indicative.",
+        "Han llamado is the indicative and does not fit a past trigger.",
+        "The conditional does not follow sorprender que.",
+        null
+      ]
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Me miró como si ___ un fantasma.",
+      "options": [
+        "había visto",
+        "hubiera visto",
+        "habría visto",
+        "ha visto"
+      ],
+      "correct": 1,
+      "explanation": "Como si always takes the subjunctive; for an earlier action, the pluperfect subjunctive: hubiera visto.",
+      "optionNotes": [
+        "No indicative after como si.",
+        null,
+        "No conditional after como si.",
+        "No indicative after como si."
+      ]
+    }
+  ]
+}
