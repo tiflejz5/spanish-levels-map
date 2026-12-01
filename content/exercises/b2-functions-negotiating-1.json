@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "id": "b2-functions-negotiating-1",
+  "topic": "b2-functions-negotiating",
+  "level": "B2",
+  "title": "Negotiating: check yourself",
+  "intro": "8 tasks: offers, conditions, closing the deal and the false friend compromiso.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-functions-negotiating-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Te hago un descuento siempre que ___ dos camisetas.",
+      "options": [
+        "compras",
+        "compres",
+        "comprarás",
+        "comprarías"
+      ],
+      "correct": 1,
+      "explanation": "Siempre que meaning \"as long as\" takes the subjunctive.",
+      "optionNotes": [
+        "With the indicative, siempre que means \"every time\".",
+        null,
+        "The future does not follow siempre que.",
+        "The conditional does not follow siempre que."
+      ],
+      "tags": [
+        "negotiating",
+        "conditions",
+        "subjunctive"
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Podríamos quedar ___ 300 euros.",
+      "options": [
+        "a",
+        "por",
+        "en",
+        "con"
+      ],
+      "correct": 2,
+      "explanation": "You agree on a figure with quedar en.",
+      "optionNotes": [
+        "Quedar a is a typical mistake.",
+        "Quedar por means something is still to be done.",
+        null,
+        "Quedar con means to meet someone."
+      ],
+      "tags": [
+        "negotiating",
+        "prepositions"
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-1-03",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "¡Trato hecho!",
+          "It's a deal!"
+        ],
+        [
+          "A cambio…",
+          "In return…"
+        ],
+        [
+          "Me temo que no es posible.",
+          "I'm afraid that isn't possible."
+        ],
+        [
+          "Estaría dispuesto a…",
+          "I'd be willing to…"
+        ],
+        [
+          "Siempre que…",
+          "As long as…"
+        ]
+      ],
+      "explanation": "These phrases make offers, set conditions and close a deal.",
+      "tags": [
+        "negotiating",
+        "phrases"
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-1-04",
+      "type": "gap-fill",
+      "context": "I'd be willing to wait, as long as you call me tomorrow.",
+      "text": "Estaría dispuesta {{1}} esperar, siempre que me {{2}} mañana.",
+      "gaps": [
+        {
+          "accepted": [
+            "a"
+          ]
+        },
+        {
+          "accepted": [
+            "llames",
+            "llame",
+            "llaméis",
+            "llamen"
+          ],
+          "hint": "llamar"
+        }
+      ],
+      "explanation": "Dispuesto / dispuesta takes a; siempre que (as long as) takes the subjunctive.",
+      "tags": [
+        "negotiating",
+        "conditions",
+        "subjunctive"
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-1-05",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which phrase means \"to reach a compromise\"?",
+      "options": [
+        "hacer un compromiso",
+        "llegar a un acuerdo",
+        "tomar un compromiso",
+        "dar un acuerdo"
+      ],
+      "correct": 1,
+      "explanation": "To meet halfway is llegar a un acuerdo (or a un término medio); un compromiso is a commitment.",
+      "optionNotes": [
+        "False friend: un compromiso is a commitment or an obligation.",
+        null,
+        "Compromiso is a commitment, so this is not a deal.",
+        "Acuerdo goes with llegar a."
+      ],
+      "tags": [
+        "negotiating",
+        "false-friends"
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-1-06",
+      "type": "find-error",
+      "tokens": [
+        "¿Y",
+        "si",
+        "lo",
+        "haríamos",
+        "el",
+        "sábado?"
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "hacemos",
+        "hiciéramos",
+        "hiciésemos"
+      ],
+      "explanation": "¿Y si…? never takes the conditional: hacemos, or more tentatively hiciéramos.",
+      "tags": [
+        "negotiating",
+        "suggestions"
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-1-07",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The buyer offers 200 and you want 260. You suggest meeting halfway.",
+      "options": [
+        "Ni para ti ni para mí: 230.",
+        "¡Trato hecho!",
+        "Lo máximo que puedo ofrecer es 200.",
+        "Me temo que eso no es posible."
+      ],
+      "correct": 0,
+      "explanation": "Ni para ti ni para mí (informal) proposes the figure in the middle.",
+      "optionNotes": [
+        null,
+        "This accepts the buyer's 200.",
+        "This is what the buyer says, not the seller.",
+        "This refuses without offering anything."
+      ],
+      "tags": [
+        "negotiating",
+        "compromise"
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-1-08",
+      "type": "translate",
+      "source": "What if we leave it for Monday?",
+      "accepted": [
+        "¿Y si lo dejamos para el lunes?",
+        "¿Y si lo dejáramos para el lunes?",
+        "¿Y si lo dejásemos para el lunes?",
+        "¿Qué tal si lo dejamos para el lunes?"
+      ],
+      "explanation": "¿Y si…? takes the present, or more tentatively the imperfect subjunctive.",
+      "tags": [
+        "negotiating",
+        "suggestions"
+      ],
+      "hint": "to leave it for = dejarlo para"
+    }
+  ]
+}

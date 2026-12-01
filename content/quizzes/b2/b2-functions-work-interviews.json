@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-functions-work-interviews",
+  "topic": "b2-functions-work-interviews",
+  "level": "B2",
+  "title": "Stop: meetings and interviews",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-functions-work-interviews-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "En mi anterior puesto me encargaba ___ la atención al cliente.",
+      "options": [
+        "con",
+        "de",
+        "por",
+        "en"
+      ],
+      "correct": 1,
+      "explanation": "Encargarse takes de: me encargaba de…",
+      "optionNotes": [
+        "Encargarse con is a typical mistake.",
+        null,
+        "Encargarse does not take por.",
+        "Encargarse does not take en."
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-q2",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which sentence means \"Let me introduce myself\" (formal)?",
+      "options": [
+        "Déjeme introducirme.",
+        "Permítame que me introduzca.",
+        "Permítame que me presente.",
+        "Permítame presentarle."
+      ],
+      "correct": 2,
+      "explanation": "People are introduced with presentar(se); introducir means \"to put in\".",
+      "optionNotes": [
+        "False friend: introducir means \"to put in\".",
+        "False friend: introducir means \"to put in\".",
+        null,
+        "Presentarle means \"to introduce you\" to someone."
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Tengo cinco años de experiencia ___ ventas.",
+      "options": [
+        "con",
+        "en",
+        "por",
+        "a"
+      ],
+      "correct": 1,
+      "explanation": "A field of work takes en: experiencia en ventas.",
+      "optionNotes": [
+        "For a field like ventas, experiencia takes en (con is for people or tools).",
+        null,
+        "Experiencia does not take por.",
+        "Experiencia does not take a."
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "—¿Cuándo podría incorporarse?\n—___",
+      "options": [
+        "Me encargaba de las ventas.",
+        "Desde hace tres años.",
+        "A partir del día uno.",
+        "Me considero una persona organizada."
+      ],
+      "correct": 2,
+      "explanation": "Incorporarse means to start a new job, so the answer is a date.",
+      "optionNotes": [
+        "This describes your old job.",
+        "This says how long something has lasted.",
+        null,
+        "This describes your character."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "id": "b2-functions-interrupting-softening-1",
+  "topic": "b2-functions-interrupting-softening",
+  "level": "B2",
+  "title": "Interrupting and softening: check yourself",
+  "intro": "8 tasks: cutting in, getting the floor back and disagreeing gently, with tú and usted.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-functions-interrupting-softening-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Perdona que te ___, pero tengo que irme.",
+      "options": [
+        "interrumpo",
+        "interrumpa",
+        "interrumpe",
+        "interrumpir"
+      ],
+      "correct": 1,
+      "explanation": "Perdona que takes the subjunctive: interrumpa.",
+      "optionNotes": [
+        "The indicative after perdona que is a typical mistake.",
+        null,
+        "Interrumpe is the indicative for él / ella.",
+        "After que the verb must be conjugated."
+      ],
+      "tags": [
+        "interrupting",
+        "subjunctive"
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ que le interrumpa, señor Gil.",
+      "options": [
+        "Perdona",
+        "Perdone",
+        "Perdonas",
+        "Perdonad"
+      ],
+      "correct": 1,
+      "explanation": "With usted (le, señor Gil) use the usted command: perdone.",
+      "optionNotes": [
+        "Perdona is the tú form; don't mix it with le.",
+        null,
+        "Perdonas is not a command.",
+        "Perdonad is for vosotros."
+      ],
+      "tags": [
+        "interrupting",
+        "register"
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-1-03",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "Como iba diciendo…",
+          "As I was saying…"
+        ],
+        [
+          "Ahora voy a eso.",
+          "I'm coming to that."
+        ],
+        [
+          "Déjame terminar.",
+          "Let me finish."
+        ],
+        [
+          "Antes de que se me olvide…",
+          "Before I forget…"
+        ],
+        [
+          "Igual me equivoco, pero…",
+          "I may be wrong, but…"
+        ]
+      ],
+      "explanation": "Phrases to cut in, hold the floor and soften what you say.",
+      "tags": [
+        "interrupting",
+        "softening",
+        "phrases"
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-1-04",
+      "type": "gap-fill",
+      "context": "I'm not sure I completely agree. I get the feeling that it's too expensive.",
+      "text": "No sé si estoy del todo {{1}} acuerdo. Me da la impresión {{2}} que es demasiado caro.",
+      "gaps": [
+        {
+          "accepted": [
+            "de"
+          ]
+        },
+        {
+          "accepted": [
+            "de"
+          ]
+        }
+      ],
+      "explanation": "Estar de acuerdo; la impresión takes de que.",
+      "tags": [
+        "softening",
+        "prepositions"
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-1-05",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your colleague is in the middle of a sentence. You want to cut in politely.",
+      "options": [
+        "Perdona que te interrumpa, pero…",
+        "Como iba diciendo…",
+        "Déjame terminar.",
+        "Ahora voy a eso."
+      ],
+      "correct": 0,
+      "explanation": "Perdona que te interrumpa is the polite way in.",
+      "optionNotes": [
+        null,
+        "This is for getting back to your own point.",
+        "This is for keeping the floor, not taking it.",
+        "This answers a question you haven't reached yet."
+      ],
+      "tags": [
+        "interrupting"
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-1-06",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You disagree with a friend, but you want to sound soft.",
+      "options": [
+        "¡Qué va!",
+        "No sé si estoy del todo de acuerdo.",
+        "Estás totalmente equivocado.",
+        "Eso es una tontería."
+      ],
+      "correct": 1,
+      "explanation": "No sé si estoy del todo de acuerdo disagrees gently.",
+      "optionNotes": [
+        "¡Qué va! is a strong, informal no.",
+        null,
+        "This is direct and can sound rude.",
+        "This is rude."
+      ],
+      "tags": [
+        "softening",
+        "disagreeing"
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-1-07",
+      "type": "find-error",
+      "tokens": [
+        "Perdona",
+        "que",
+        "te",
+        "interrumpo",
+        "otra",
+        "vez."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "interrumpa"
+      ],
+      "explanation": "Perdona que takes the subjunctive: perdona que te interrumpa.",
+      "tags": [
+        "interrupting",
+        "subjunctive"
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-1-08",
+      "type": "translate",
+      "source": "I'd say it's too late.",
+      "accepted": [
+        "Yo diría que es demasiado tarde.",
+        "Diría que es demasiado tarde.",
+        "Yo diría que ya es demasiado tarde.",
+        "Diría que ya es demasiado tarde."
+      ],
+      "explanation": "The conditional diría softens an opinion, like English \"I'd say\".",
+      "tags": [
+        "softening",
+        "conditional"
+      ]
+    }
+  ]
+}

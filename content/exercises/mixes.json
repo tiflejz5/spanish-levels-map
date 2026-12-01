@@ -310,6 +310,21 @@
         "b2-grammar-se-uses",
         "b2-grammar-relative-pronouns-advanced"
       ]
+    },
+    {
+      "id": "mix-b2-u5",
+      "title": "Unit review: Holding your own",
+      "description": "Arguing a case, negotiating, interrupting and softening, meetings and interviews, and varieties of Spanish, mixed.",
+      "level": "B2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b2-functions-arguing",
+        "b2-functions-negotiating",
+        "b2-functions-interrupting-softening",
+        "b2-functions-work-interviews",
+        "b2-functions-accents-varieties"
+      ]
     }
   ]
 }

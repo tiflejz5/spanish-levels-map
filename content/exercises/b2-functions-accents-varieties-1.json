@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "id": "b2-functions-accents-varieties-1",
+  "topic": "b2-functions-accents-varieties",
+  "level": "B2",
+  "title": "Accents and varieties: check yourself",
+  "intro": "8 tasks: ustedes and vosotros, vos, words from Spain and Latin America, and sounds.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-functions-accents-varieties-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ustedes ___ de Perú, ¿no?",
+      "options": [
+        "sois",
+        "son",
+        "es",
+        "somos"
+      ],
+      "correct": 1,
+      "explanation": "Ustedes takes the third person plural everywhere.",
+      "optionNotes": [
+        "Sois goes with vosotros, not with ustedes.",
+        null,
+        "Es is singular.",
+        "Somos is for nosotros."
+      ],
+      "tags": [
+        "varieties",
+        "ustedes"
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Vos ___ razón. (Argentina)",
+      "options": [
+        "tienes",
+        "tenés",
+        "tenéis",
+        "tiene"
+      ],
+      "correct": 1,
+      "explanation": "With vos the present stresses the ending: vos tenés.",
+      "optionNotes": [
+        "Tienes is the tú form.",
+        null,
+        "Tenéis is the vosotros form.",
+        "Tiene is the él / usted form."
+      ],
+      "tags": [
+        "varieties",
+        "voseo"
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-1-03",
+      "type": "match",
+      "mode": "halves",
+      "prompt": "Match each word used in Spain with the word for the same thing in much of Latin America.",
+      "pairs": [
+        [
+          "el móvil",
+          "el celular"
+        ],
+        [
+          "el ordenador",
+          "la computadora"
+        ],
+        [
+          "el zumo",
+          "el jugo"
+        ],
+        [
+          "conducir",
+          "manejar"
+        ],
+        [
+          "el piso",
+          "el departamento"
+        ]
+      ],
+      "explanation": "Many everyday words differ between Spain and Latin America; both are correct.",
+      "tags": [
+        "varieties",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-1-04",
+      "type": "gap-fill",
+      "context": "Are you (plural) leaving already? (Latin America)",
+      "text": "¿Ustedes {{1}} {{2}} ya?",
+      "gaps": [
+        {
+          "accepted": [
+            "se"
+          ]
+        },
+        {
+          "accepted": [
+            "van"
+          ],
+          "hint": "irse"
+        }
+      ],
+      "explanation": "With ustedes use se and the third person plural: se van.",
+      "tags": [
+        "varieties",
+        "ustedes"
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-1-05",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which sentence means the same as «Vení acá»? (Argentina)",
+      "options": [
+        "Ven aquí.",
+        "Venid aquí.",
+        "Vienes aquí.",
+        "Vino aquí."
+      ],
+      "correct": 0,
+      "explanation": "Vení is the vos command, the same as tú ven.",
+      "optionNotes": [
+        null,
+        "Venid is for vosotros, a group.",
+        "Vienes is a statement, not a command.",
+        "Vino is the past: he came."
+      ],
+      "tags": [
+        "varieties",
+        "voseo"
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-1-06",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Someone uses a word you don't know: «chamba». What do you ask?",
+      "options": [
+        "¿Cómo se llama «chamba»?",
+        "¿Qué significa «chamba»?",
+        "¿Qué dice «chamba»?",
+        "¿Cómo es «chamba»?"
+      ],
+      "correct": 1,
+      "explanation": "To ask about a word you say ¿Qué significa…? or ¿Qué quiere decir…?",
+      "optionNotes": [
+        "Se llama is for the name of a person or thing, not the meaning of a word.",
+        null,
+        "A word does not \"say\" anything: use significa.",
+        "This asks what something is like."
+      ],
+      "tags": [
+        "varieties",
+        "asking"
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-1-07",
+      "type": "find-error",
+      "tokens": [
+        "Señores,",
+        "ustedes",
+        "sois",
+        "muy",
+        "amables."
+      ],
+      "errorRange": [
+        2,
+        2
+      ],
+      "fixes": [
+        "son"
+      ],
+      "explanation": "Señores is formal, so the subject is ustedes, which takes the third person plural: ustedes son.",
+      "tags": [
+        "varieties",
+        "ustedes"
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-1-08",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "In most of Latin America, «caza» (hunting) sounds the same as…",
+      "options": [
+        "casa",
+        "cata",
+        "caja",
+        "calla"
+      ],
+      "correct": 0,
+      "explanation": "In seseo areas z and soft c sound like s, so caza and casa sound the same.",
+      "optionNotes": [
+        null,
+        "T is a different sound everywhere.",
+        "J is a different sound everywhere.",
+        "Ll is a different sound everywhere."
+      ],
+      "tags": [
+        "varieties",
+        "pronunciation"
+      ]
+    }
+  ]
+}

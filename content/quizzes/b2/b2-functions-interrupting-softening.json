@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-functions-interrupting-softening",
+  "topic": "b2-functions-interrupting-softening",
+  "level": "B2",
+  "title": "Stop: interrupting and softening",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-functions-interrupting-softening-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Perdona que te ___, pero ya es muy tarde.",
+      "options": [
+        "interrumpo",
+        "interrumpa",
+        "interrumpir",
+        "interrumpiré"
+      ],
+      "correct": 1,
+      "explanation": "Perdona que takes the subjunctive: perdona que te interrumpa.",
+      "optionNotes": [
+        "The indicative after perdona que is a typical mistake.",
+        null,
+        "After que the verb must be conjugated (perdona por interrumpir is the infinitive version).",
+        "The future does not follow perdona que."
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Perdone que ___ interrumpa, señora Ruiz.",
+      "options": [
+        "te",
+        "se",
+        "le",
+        "os"
+      ],
+      "correct": 2,
+      "explanation": "With usted the pronoun is le (la is also correct for a woman): perdone que le interrumpa.",
+      "optionNotes": [
+        "Te is for tú; it does not match perdone.",
+        "Se is not the object pronoun here.",
+        null,
+        "Os is for vosotros."
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No sé si estoy del todo ___ acuerdo.",
+      "options": [
+        "de",
+        "en",
+        "con",
+        "a"
+      ],
+      "correct": 0,
+      "explanation": "The phrase is estar de acuerdo.",
+      "optionNotes": [
+        null,
+        "Estar en acuerdo is a typical mistake.",
+        "Con goes before the person: de acuerdo con alguien.",
+        "Estar a acuerdo is not used."
+      ]
+    },
+    {
+      "id": "b2-functions-interrupting-softening-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "After an interruption, which phrase takes you back to your point?",
+      "options": [
+        "Antes de que se me olvide…",
+        "Perdona que te interrumpa…",
+        "Igual me equivoco, pero…",
+        "Como iba diciendo…"
+      ],
+      "correct": 3,
+      "explanation": "Como iba diciendo means \"as I was saying\".",
+      "optionNotes": [
+        "This introduces something new before you forget it.",
+        "This is how you interrupt someone else.",
+        "This softens an opinion.",
+        null
+      ]
+    }
+  ]
+}
