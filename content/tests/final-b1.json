@@ -729,11 +729,11 @@
       "pairs": [
         [
           "la carrera",
-          "the degree course"
+          "the degree program"
         ],
         [
           "la librería",
-          "the bookshop"
+          "the bookstore"
         ],
         [
           "la biblioteca",
@@ -748,7 +748,7 @@
           "the scholarship"
         ]
       ],
-      "explanation": "La carrera is a degree course (not a career), la librería a bookshop, la biblioteca a library, el sueldo the salary and la beca a scholarship."
+      "explanation": "La carrera is a degree program (not a job), la librería a bookstore, la biblioteca a library, el sueldo the salary and la beca a scholarship."
     },
     {
       "id": "final-b1-30",

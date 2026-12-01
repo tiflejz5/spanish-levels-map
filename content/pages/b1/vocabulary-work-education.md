@@ -8,7 +8,7 @@ summary: la carrera, aprobar, suspender, solicitar un puesto, el sueldo: talk ab
 
 # Work and education
 
-School and work words are full of traps for English speakers. *La carrera* is a degree course, not a career; *la librería* is a bookshop, not a library; and you do not "attend" a class with *atender* but with *asistir a*. Several words also change between Spain and Latin America: you fail an exam with *suspender* in Spain and *reprobar* in much of Latin America. Jobs come without *un / una* after *ser* and *trabajar como*: *Soy enfermera. Trabajo como profesor.*
+School and work words are full of traps for English speakers. *La carrera* at college is a degree program, not a job; *la librería* is a bookstore, not a library; and you do not "attend" a class with *atender* but with *asistir a*. Several words also change between Spain and Latin America: you fail an exam with *suspender* in Spain and *reprobar* in much of Latin America. Jobs come without *un / una* after *ser* and *trabajar como*: *Soy enfermera. Trabajo como profesor.*
 
 ## Words
 
@@ -19,7 +19,7 @@ School and work words are full of traps for English speakers. *La carrera* is a 
 | el colegio / la escuela | the school |
 | el instituto (Spain) / la secundaria (Latin America), la prepa (Mexico) | the secondary school, high school |
 | la universidad | the university, college |
-| la carrera | the degree course |
+| la carrera | the degree program |
 | la asignatura (Spain) / la materia (Latin America) | the subject |
 | matricularse / inscribirse | to enroll |
 | asistir a clase | to attend class |
@@ -86,7 +86,7 @@ School and work words are full of traps for English speakers. *La carrera* is a 
 
 ## Common mistakes
 
-- ✗ *Estudio en la librería de la universidad.* → ✓ *Estudio en la biblioteca de la universidad.* — *librería* is a bookshop; a library is *biblioteca*.
+- ✗ *Estudio en la librería de la universidad.* → ✓ *Estudio en la biblioteca de la universidad.* — *librería* is a bookstore; a library is *biblioteca*.
 - ✗ *Atiendo a clase todos los días.* → ✓ *Asisto a clase todos los días.* — "to attend" is *asistir a*; *atender* means to look after, to serve.
 - ✗ *Trabajo como un ingeniero.* → ✓ *Trabajo como ingeniero.* — no *un / una* before a job after *como*.
 - ✗ *Soy en paro.* → ✓ *Estoy en paro.* — being unemployed is a situation: *estar*.
