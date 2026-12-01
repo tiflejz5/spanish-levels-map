@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-functions-accents-varieties",
+  "topic": "b2-functions-accents-varieties",
+  "level": "B2",
+  "title": "Stop: accents and varieties",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-functions-accents-varieties-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ustedes ___ muy amables.",
+      "options": [
+        "sois",
+        "son",
+        "eres",
+        "somos"
+      ],
+      "correct": 1,
+      "explanation": "Ustedes takes the third person plural everywhere, also in Spain.",
+      "optionNotes": [
+        "Sois goes with vosotros, not with ustedes.",
+        null,
+        "Eres is for tú.",
+        "Somos is for nosotros."
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Vos ___ de Córdoba, ¿no? (Argentina)",
+      "options": [
+        "eres",
+        "es",
+        "sos",
+        "sois"
+      ],
+      "correct": 2,
+      "explanation": "With vos, ser is sos.",
+      "optionNotes": [
+        "Eres is the tú form.",
+        "Es is the él / usted form.",
+        null,
+        "Sois is the vosotros form."
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-q3",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which word does a speaker in Mexico normally use for el móvil?",
+      "options": [
+        "el celular",
+        "el ordenador",
+        "el carro",
+        "el departamento"
+      ],
+      "correct": 0,
+      "explanation": "El móvil (Spain) is el celular in Latin America.",
+      "optionNotes": [
+        null,
+        "El ordenador is a computer (Spain).",
+        "El carro is a car.",
+        "El departamento is an apartment."
+      ]
+    },
+    {
+      "id": "b2-functions-accents-varieties-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿Ustedes ___ quedan a cenar?",
+      "options": [
+        "os",
+        "nos",
+        "te",
+        "se"
+      ],
+      "correct": 3,
+      "explanation": "With ustedes the reflexive pronoun is se: ustedes se quedan.",
+      "optionNotes": [
+        "Os goes with vosotros.",
+        "Nos goes with nosotros.",
+        "Te goes with tú.",
+        null
+      ]
+    }
+  ]
+}

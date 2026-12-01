@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "id": "b2-functions-work-interviews-1",
+  "topic": "b2-functions-work-interviews",
+  "level": "B2",
+  "title": "Meetings and interviews: check yourself",
+  "intro": "8 tasks: describing your experience, running a meeting and the prepositions that go with job phrases.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-functions-work-interviews-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Me encargaba ___ coordinar el equipo.",
+      "options": [
+        "con",
+        "en",
+        "de",
+        "a"
+      ],
+      "correct": 2,
+      "explanation": "Encargarse takes de: me encargaba de coordinar…",
+      "optionNotes": [
+        "Encargarse con is a typical mistake.",
+        "Encargarse does not take en.",
+        null,
+        "Encargarse does not take a."
+      ],
+      "tags": [
+        "work",
+        "prepositions"
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Tengo experiencia ___ atención al cliente.",
+      "options": [
+        "con",
+        "en",
+        "a",
+        "por"
+      ],
+      "correct": 1,
+      "explanation": "A field of work takes en: experiencia en atención al cliente.",
+      "optionNotes": [
+        "For a field of work, experiencia takes en (experiencia con is for people or tools).",
+        null,
+        "Experiencia does not take a.",
+        "Experiencia does not take por."
+      ],
+      "tags": [
+        "work",
+        "prepositions"
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-1-03",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        [
+          "el puesto",
+          "the position"
+        ],
+        [
+          "el sueldo",
+          "the salary"
+        ],
+        [
+          "la vacante",
+          "the opening"
+        ],
+        [
+          "incorporarse",
+          "to start a new job"
+        ],
+        [
+          "el orden del día",
+          "the agenda"
+        ]
+      ],
+      "explanation": "Key words for job ads, interviews and meetings.",
+      "tags": [
+        "work",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-1-04",
+      "type": "gap-fill",
+      "context": "In my previous job I was responsible for sales.",
+      "text": "En mi anterior {{1}} era responsable {{2}} las ventas.",
+      "gaps": [
+        {
+          "accepted": [
+            "puesto",
+            "trabajo",
+            "empleo"
+          ]
+        },
+        {
+          "accepted": [
+            "de"
+          ]
+        }
+      ],
+      "explanation": "Your previous job is tu anterior puesto (or trabajo); responsable takes de.",
+      "tags": [
+        "work",
+        "interviews",
+        "prepositions"
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-1-05",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "In a meeting, you want to move on to the next item.",
+      "options": [
+        "¿Podría concretar un poco más?",
+        "Me gustaría destacar dos cosas.",
+        "Pasemos al siguiente punto.",
+        "Si os parece, empezamos."
+      ],
+      "correct": 2,
+      "explanation": "Pasemos al siguiente punto moves the meeting on.",
+      "optionNotes": [
+        "This asks someone to be more specific.",
+        "This introduces your main points.",
+        null,
+        "This opens the meeting."
+      ],
+      "tags": [
+        "work",
+        "meetings"
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-1-06",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The interviewer asks: «¿Podría hablarme de su experiencia?» Choose the best answer.",
+      "options": [
+        "Me gustaría saber el sueldo.",
+        "En mi anterior puesto me encargaba de un equipo de diez personas.",
+        "Si les parece, empezamos.",
+        "A partir del lunes."
+      ],
+      "correct": 1,
+      "explanation": "You answer a question about experience with what you did in your previous job.",
+      "optionNotes": [
+        "This is a question of your own, not an answer.",
+        null,
+        "This opens a meeting.",
+        "This answers \"when could you start?\"."
+      ],
+      "tags": [
+        "work",
+        "interviews"
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-1-07",
+      "type": "find-error",
+      "tokens": [
+        "Me",
+        "encargaba",
+        "con",
+        "la",
+        "contabilidad",
+        "de",
+        "la",
+        "empresa."
+      ],
+      "errorRange": [
+        2,
+        2
+      ],
+      "fixes": [
+        "de"
+      ],
+      "explanation": "Encargarse takes de: me encargaba de la contabilidad.",
+      "tags": [
+        "work",
+        "prepositions"
+      ]
+    },
+    {
+      "id": "b2-functions-work-interviews-1-08",
+      "type": "translate",
+      "source": "I'd like to highlight two things.",
+      "accepted": [
+        "Me gustaría destacar dos cosas.",
+        "Quisiera destacar dos cosas.",
+        "Querría destacar dos cosas.",
+        "Me gustaría resaltar dos cosas.",
+        "Quisiera resaltar dos cosas.",
+        "Querría resaltar dos cosas."
+      ],
+      "explanation": "Me gustaría + infinitive introduces your points politely.",
+      "tags": [
+        "work",
+        "meetings"
+      ],
+      "hint": "to highlight = destacar"
+    }
+  ]
+}

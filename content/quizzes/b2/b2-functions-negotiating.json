@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-functions-negotiating",
+  "topic": "b2-functions-negotiating",
+  "level": "B2",
+  "title": "Stop: negotiating",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-functions-negotiating-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Estaría dispuesto ___ bajar el precio.",
+      "options": [
+        "de",
+        "a",
+        "en",
+        "para"
+      ],
+      "correct": 1,
+      "explanation": "Dispuesto takes a: estar dispuesto a + infinitive.",
+      "optionNotes": [
+        "Dispuesto de is a typical mistake.",
+        null,
+        "Dispuesto does not take en.",
+        "Dispuesto does not take para."
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Te lo dejo en 50 euros siempre que me ___ hoy.",
+      "options": [
+        "pagas",
+        "pagarás",
+        "pagarías",
+        "pagues"
+      ],
+      "correct": 3,
+      "explanation": "Siempre que meaning \"as long as\" sets a condition and takes the subjunctive.",
+      "optionNotes": [
+        "With the indicative, siempre que means \"every time\".",
+        "The future does not follow siempre que.",
+        "The conditional does not follow siempre que.",
+        null
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿Y si ___ la reunión para el jueves?",
+      "options": [
+        "dejaríamos",
+        "dejamos",
+        "dejaremos",
+        "dejar"
+      ],
+      "correct": 1,
+      "explanation": "¿Y si…? takes the present indicative (or, more tentatively, the imperfect subjunctive).",
+      "optionNotes": [
+        "¿Y si…? never takes the conditional.",
+        null,
+        "¿Y si…? does not take the future.",
+        "The verb must be conjugated after si."
+      ]
+    },
+    {
+      "id": "b2-functions-negotiating-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which sentence means \"We have to reach a compromise\"?",
+      "options": [
+        "Tenemos que hacer un compromiso.",
+        "Tenemos que llegar a un acuerdo.",
+        "Tenemos que hacer una promesa.",
+        "Tenemos que dar un acuerdo."
+      ],
+      "correct": 1,
+      "explanation": "To meet halfway is llegar a un acuerdo (or a un término medio); un compromiso is a commitment.",
+      "optionNotes": [
+        "False friend: un compromiso is a commitment or an obligation.",
+        null,
+        "Una promesa is a promise.",
+        "Acuerdo goes with llegar a, not dar."
+      ]
+    }
+  ]
+}

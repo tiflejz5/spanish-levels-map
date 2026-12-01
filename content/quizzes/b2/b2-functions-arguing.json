@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-functions-arguing",
+  "topic": "b2-functions-arguing",
+  "level": "B2",
+  "title": "Stop: arguing a case",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-functions-arguing-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si bien es cierto que el alquiler ___ caro, la zona es muy tranquila.",
+      "options": [
+        "sea",
+        "es",
+        "fuera",
+        "ser"
+      ],
+      "correct": 1,
+      "explanation": "Si bien es cierto que accepts a fact, so it takes the indicative.",
+      "optionNotes": [
+        "The subjunctive is for denying or doubting, not for a fact you accept.",
+        null,
+        "Fuera is the imperfect subjunctive; the fact is in the present and accepted.",
+        "The verb must be conjugated."
+      ]
+    },
+    {
+      "id": "b2-functions-arguing-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Eso no quita que ___ razón en parte. (that you're right)",
+      "options": [
+        "tienes",
+        "tener",
+        "tengas",
+        "tendrás"
+      ],
+      "correct": 2,
+      "explanation": "Eso no quita que takes the subjunctive: eso no quita que tengas razón.",
+      "optionNotes": [
+        "The indicative after eso no quita que is a typical mistake.",
+        "The verb must be conjugated after que.",
+        null,
+        "The future does not follow eso no quita que."
+      ]
+    },
+    {
+      "id": "b2-functions-arguing-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Por un lado, el piso es barato; ___, está lejos del centro.",
+      "options": [
+        "en la otra mano",
+        "por otro",
+        "de otra mano",
+        "por otra mano"
+      ],
+      "correct": 1,
+      "explanation": "On the one hand… on the other: por un lado…, por otro (lado).",
+      "optionNotes": [
+        "A word-by-word translation of \"on the other hand\".",
+        null,
+        "Mano is not used in this phrase.",
+        "Mano is not used in this phrase."
+      ]
+    },
+    {
+      "id": "b2-functions-arguing-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "—El teletrabajo aísla a la gente.\n—___, pero también ahorra mucho tiempo.",
+      "options": [
+        "En definitiva",
+        "Por último",
+        "Es verdad",
+        "Es más"
+      ],
+      "correct": 2,
+      "explanation": "Es verdad…, pero… admits the other person's point before you answer it.",
+      "optionNotes": [
+        "En definitiva sums up at the end; it does not admit a point.",
+        "Por último introduces your last point.",
+        null,
+        "Es más adds a stronger point to your own argument."
+      ]
+    }
+  ]
+}
