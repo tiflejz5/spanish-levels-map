@@ -997,6 +997,417 @@
       "setTags": [
         "imperative"
       ]
+    },
+    {
+      "id": "presente-subjuntivo",
+      "name": "Presente de subjuntivo",
+      "nameEn": "Present subjunctive",
+      "column": "present",
+      "row": "subjunctive",
+      "level": "B1",
+      "summary": "The verb after que when you want, ask for, feel, doubt or expect something that is not a plain fact: “that you come”.",
+      "formation": [
+        {
+          "label": "-ar verbs",
+          "text": "yo form of the present, drop -o, add -e: hable, hables, hable, hablemos, habléis, hablen"
+        },
+        {
+          "label": "-er / -ir verbs",
+          "text": "yo form, drop -o, add -a: coma, viva; tenga, haga, venga, diga, salga, conozca"
+        },
+        {
+          "label": "Stem-changers",
+          "text": "the change as in the present, but nosotros / vosotros keep the infinitive vowel: piense, pensemos; -ir verbs take i / u there: pidamos, durmamos"
+        },
+        {
+          "label": "Six verbs not built from the yo form",
+          "text": "sea, esté, vaya, sepa, dé, haya"
+        },
+        {
+          "label": "Spelling",
+          "text": "busque, llegue, empiece: the sound stays the same"
+        }
+      ],
+      "uses": [
+        {
+          "label": "Wishes and requests (two people)",
+          "text": "Quiero que vengas a mi fiesta.",
+          "en": "I want you to come to my party."
+        },
+        {
+          "label": "Feelings and judgments",
+          "text": "Me alegra que estés aquí. Es importante que descanses.",
+          "en": "I'm glad you're here. It's important that you rest."
+        },
+        {
+          "label": "Doubt: no creo que",
+          "text": "No creo que sea verdad.",
+          "en": "I don't think it's true."
+        },
+        {
+          "label": "Future after cuando, en cuanto, hasta que",
+          "text": "Cuando llegues, llámame.",
+          "en": "When you arrive, call me."
+        },
+        {
+          "label": "Purpose with another person",
+          "text": "Te lo explico para que lo entiendas.",
+          "en": "I'm explaining it so that you understand it."
+        },
+        {
+          "label": "Wishes with ojalá and que",
+          "text": "¡Ojalá haga sol! ¡Que tengas buen viaje!",
+          "en": "I hope it's sunny! Have a good trip!"
+        },
+        {
+          "label": "Negative commands and usted",
+          "text": "No te preocupes. Siga recto.",
+          "en": "Don't worry. Go straight on."
+        }
+      ],
+      "signals": [
+        "quiero que",
+        "espero que",
+        "ojalá",
+        "me alegra que",
+        "es importante que",
+        "no creo que",
+        "cuando (future)",
+        "para que",
+        "antes de que"
+      ],
+      "scenes": [
+        {
+          "id": "wish",
+          "label": "A wish about someone else",
+          "description": "Said now about something that is not real yet: you want it to happen.",
+          "elements": [
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "I want…"
+            },
+            {
+              "kind": "point",
+              "at": 0.5,
+              "label": "…that you come"
+            }
+          ]
+        },
+        {
+          "id": "future-moment",
+          "label": "A future moment after cuando",
+          "description": "The first event has not happened yet; the second comes after it.",
+          "elements": [
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now"
+            },
+            {
+              "kind": "point",
+              "at": 0.4,
+              "label": "cuando llegues"
+            },
+            {
+              "kind": "point",
+              "at": 0.6,
+              "label": "llámame"
+            }
+          ]
+        }
+      ],
+      "traps": [
+        "After que it is not automatic: Creo que es verdad (an opinion) and Sé que vienes (a fact) keep the indicative.",
+        "Same subject → infinitive: Quiero ir, not Quiero que yo vaya.",
+        "Si (if) never takes the present subjunctive: Si tienes tiempo, llámame.",
+        "A habit or a past event after cuando is real: Cuando llego a casa, ceno.",
+        "Accents: esté, estés, estén and dé (to tell it from de)."
+      ],
+      "contrasts": [
+        {
+          "with": "presente",
+          "rule": "The indicative states a fact; the subjunctive puts it under a wish, a feeling or a doubt.",
+          "examples": [
+            "Sé que vienes.",
+            "Quiero que vengas."
+          ]
+        },
+        {
+          "with": "imperativo",
+          "rule": "Negative commands and all usted commands are subjunctive forms.",
+          "examples": [
+            "Habla. / No hables.",
+            "Hable usted."
+          ]
+        }
+      ],
+      "topicIds": [
+        "b1-verbs-present-subjunctive-forms",
+        "b1-verbs-subjunctive-wishes-requests",
+        "b1-verbs-subjunctive-emotion-opinion",
+        "b1-verbs-subjunctive-time-purpose"
+      ],
+      "setTags": [
+        "subjunctive",
+        "present-subjunctive"
+      ]
+    },
+    {
+      "id": "pluscuamperfecto",
+      "name": "Pretérito pluscuamperfecto",
+      "nameEn": "Pluperfect",
+      "column": "past",
+      "row": "indicative",
+      "level": "B1",
+      "summary": "The past before the past: something that had already happened at another moment in the past.",
+      "formation": [
+        {
+          "label": "haber in the imperfect",
+          "text": "había, habías, había, habíamos, habíais (Spain), habían"
+        },
+        {
+          "label": "+ participle",
+          "text": "-ar → -ado, -er / -ir → -ido: había hablado, había comido"
+        },
+        {
+          "label": "Irregular participles",
+          "text": "hecho, dicho, visto, puesto, escrito, vuelto, abierto, roto, muerto"
+        },
+        {
+          "label": "Word order",
+          "text": "no and pronouns go before había: No lo había visto."
+        }
+      ],
+      "uses": [
+        {
+          "label": "Earlier than another past event",
+          "text": "Cuando llegamos, el tren ya había salido.",
+          "en": "When we arrived, the train had already left."
+        },
+        {
+          "label": "Explaining a past situation",
+          "text": "Estaba cansado porque no había dormido bien.",
+          "en": "He was tired because he hadn't slept well."
+        },
+        {
+          "label": "A first time in the past",
+          "text": "Nunca había visto el mar antes de ese viaje.",
+          "en": "I had never seen the sea before that trip."
+        },
+        {
+          "label": "Reporting what someone had done",
+          "text": "Me dijo que había perdido las llaves.",
+          "en": "She told me she had lost her keys."
+        }
+      ],
+      "signals": [
+        "ya",
+        "todavía no",
+        "nunca… antes",
+        "antes de ese día",
+        "cuando llegué",
+        "me dijo que"
+      ],
+      "scenes": [
+        {
+          "id": "before-past",
+          "label": "Before another past moment",
+          "description": "Two past events: the pluperfect one happened first.",
+          "elements": [
+            {
+              "kind": "point",
+              "at": -0.75,
+              "label": "the train left"
+            },
+            {
+              "kind": "point",
+              "at": -0.4,
+              "label": "we arrived"
+            },
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now"
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "label": "The reason behind a past state",
+          "description": "A state in the past, explained by something that happened before it.",
+          "elements": [
+            {
+              "kind": "point",
+              "at": -0.8,
+              "label": "didn't sleep"
+            },
+            {
+              "kind": "range",
+              "from": -0.6,
+              "to": -0.3,
+              "label": "was tired"
+            }
+          ]
+        }
+      ],
+      "traps": [
+        "Told in order, events only need the preterite: Desayuné, me duché y salí.",
+        "The participle never agrees after haber: Las chicas habían salido.",
+        "Hacer → hecho, not hacido; volver → vuelto.",
+        "Before a past moment, not the present perfect: No lo había visto antes de ese día."
+      ],
+      "contrasts": [
+        {
+          "with": "preterito-indefinido",
+          "rule": "The indefinido tells events in order; the pluperfect jumps back to something earlier.",
+          "examples": [
+            "Cuando llegué, la película empezó.",
+            "Cuando llegué, la película ya había empezado."
+          ]
+        },
+        {
+          "with": "preterito-perfecto",
+          "rule": "The perfecto looks back from now; the pluperfect looks back from a moment in the past.",
+          "examples": [
+            "Ya he comido.",
+            "Cuando me llamaste, ya había comido."
+          ]
+        }
+      ],
+      "topicIds": [
+        "b1-verbs-pluperfect",
+        "b1-verbs-preterite-vs-imperfect"
+      ],
+      "setTags": [
+        "pluperfect"
+      ]
+    },
+    {
+      "id": "condicional",
+      "name": "Condicional",
+      "nameEn": "Conditional",
+      "column": "future",
+      "row": "other",
+      "level": "B1",
+      "summary": "“Would”: polite requests, wishes, advice and imagined situations; also a guess about the past.",
+      "formation": [
+        {
+          "label": "Infinitive + ending",
+          "text": "-ía, -ías, -ía, -íamos, -íais, -ían: hablaría, comería, viviría"
+        },
+        {
+          "label": "Short stems (as in the future)",
+          "text": "tendr-, pondr-, saldr-, vendr-, podr-, sabr-, querr-, har-, dir-, habr-"
+        },
+        {
+          "label": "yo = él",
+          "text": "hablaría is both “I would” and “she would”: add a subject if needed"
+        }
+      ],
+      "uses": [
+        {
+          "label": "Polite requests",
+          "text": "¿Podrías cerrar la ventana?",
+          "en": "Could you close the window?"
+        },
+        {
+          "label": "Wishes",
+          "text": "Me gustaría vivir en el campo.",
+          "en": "I'd like to live in the country."
+        },
+        {
+          "label": "Advice",
+          "text": "Deberías dormir más. Yo que tú, no lo compraría.",
+          "en": "You should sleep more. If I were you, I wouldn't buy it."
+        },
+        {
+          "label": "Imagined situations",
+          "text": "Con más tiempo, aprendería a tocar la guitarra.",
+          "en": "With more time, I'd learn to play the guitar."
+        },
+        {
+          "label": "A guess about the past",
+          "text": "Cuando llegó, serían las once.",
+          "en": "It must have been about eleven when she arrived."
+        }
+      ],
+      "signals": [
+        "me gustaría",
+        "¿podrías…?",
+        "deberías",
+        "yo que tú",
+        "en tu lugar",
+        "con más tiempo"
+      ],
+      "scenes": [
+        {
+          "id": "polite",
+          "label": "Polite request",
+          "description": "Said now, softer than the present: the listener can say no.",
+          "elements": [
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "¿podrías…?"
+            },
+            {
+              "kind": "point",
+              "at": 0.3,
+              "label": "they help"
+            }
+          ]
+        },
+        {
+          "id": "past-guess",
+          "label": "Guess about the past",
+          "description": "Something in the past that you are not sure of.",
+          "elements": [
+            {
+              "kind": "point",
+              "at": -0.5,
+              "label": "she arrived (about eleven?)"
+            },
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now"
+            }
+          ]
+        }
+      ],
+      "traps": [
+        "Hacer → haría, not hacería; tener → tendría, not tenería.",
+        "Poder → podría: no ue in the stem.",
+        "Me gustaría takes the infinitive directly: Me gustaría viajar, not a viajar.",
+        "A real condition does not take the conditional after si: Si tengo tiempo, iré."
+      ],
+      "contrasts": [
+        {
+          "with": "futuro-simple",
+          "rule": "Same stems and the same idea of a guess: the future guesses about now, the conditional about the past.",
+          "examples": [
+            "Serán las diez.",
+            "Serían las diez."
+          ]
+        },
+        {
+          "with": "presente",
+          "rule": "A request in the present is direct; the conditional is softer.",
+          "examples": [
+            "¿Puedes ayudarme?",
+            "¿Podrías ayudarme?"
+          ]
+        }
+      ],
+      "topicIds": [
+        "b1-verbs-future-conditional",
+        "b1-functions-advice",
+        "b1-functions-plans-hopes"
+      ],
+      "setTags": [
+        "conditional"
+      ]
     }
   ]
 }

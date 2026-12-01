@@ -937,6 +937,203 @@
           }
         ]
       }
+    },
+    {
+      "id": "indicativo-subjuntivo",
+      "level": "B1",
+      "summary": "After que, the indicative states something as a fact; the subjunctive puts it under a wish, a feeling, a doubt or a future moment.",
+      "sides": [
+        {
+          "name": "indicativo",
+          "nameEn": "a fact you state",
+          "rules": [
+            {
+              "label": "Knowing, saying, seeing",
+              "text": "saber que, decir que (to report), ver que, es verdad que.",
+              "examples": [
+                {
+                  "text": "Sé que vienes mañana.",
+                  "en": "I know you're coming tomorrow."
+                }
+              ]
+            },
+            {
+              "label": "A positive opinion",
+              "text": "creo que, pienso que, me parece que.",
+              "examples": [
+                {
+                  "text": "Creo que tienes razón.",
+                  "en": "I think you're right."
+                }
+              ]
+            },
+            {
+              "label": "Habit or past after cuando",
+              "text": "Something that happens or happened.",
+              "examples": [
+                {
+                  "text": "Cuando llego a casa, ceno.",
+                  "en": "When I get home, I have dinner."
+                }
+              ]
+            },
+            {
+              "label": "Real conditions with si",
+              "text": "si + present, never the future or the present subjunctive.",
+              "examples": [
+                {
+                  "text": "Si llueve, nos quedamos en casa.",
+                  "en": "If it rains, we stay at home."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "subjuntivo",
+          "nameEn": "not a stated fact",
+          "rules": [
+            {
+              "label": "Wishes and requests",
+              "text": "querer que, esperar que, pedir que, decir que (to tell someone to), ojalá.",
+              "examples": [
+                {
+                  "text": "Quiero que vengas mañana.",
+                  "en": "I want you to come tomorrow."
+                }
+              ]
+            },
+            {
+              "label": "Feelings and judgments",
+              "text": "me alegra que, me molesta que, es importante que, es una pena que.",
+              "examples": [
+                {
+                  "text": "Me alegra que tengas trabajo.",
+                  "en": "I'm glad you have a job."
+                }
+              ]
+            },
+            {
+              "label": "Doubt or a negated opinion",
+              "text": "no creo que, no pienso que, no es verdad que.",
+              "examples": [
+                {
+                  "text": "No creo que tengas razón.",
+                  "en": "I don't think you're right."
+                }
+              ]
+            },
+            {
+              "label": "Future after cuando; para que, antes de que",
+              "text": "Something that has not happened yet.",
+              "examples": [
+                {
+                  "text": "Cuando llegues a casa, llámame.",
+                  "en": "When you get home, call me."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tip": "Ask: am I stating it as a fact? → indicative. Do I want it, feel something about it, doubt it, or is it still in the future after cuando? → subjunctive. Same person in both parts → infinitive (quiero ir).",
+      "traps": [
+        "*Quiero que vienes → Quiero que vengas. A wish about someone else takes the subjunctive.",
+        "*Creo que sea verdad → Creo que es verdad. A positive opinion takes the indicative.",
+        "*Cuando llegarás → Cuando llegues. No future after cuando.",
+        "*Si tengas tiempo → Si tienes tiempo. Si never takes the present subjunctive.",
+        "Decir que + indicative reports (Dice que la llamas); + subjunctive tells someone to do something (Dice que la llames)."
+      ],
+      "topicIds": [
+        "b1-verbs-subjunctive-wishes-requests",
+        "b1-verbs-subjunctive-emotion-opinion",
+        "b1-verbs-subjunctive-time-purpose",
+        "b1-grammar-si-clauses-real"
+      ],
+      "quiz": {
+        "items": [
+          {
+            "id": "lab-indicativo-subjuntivo-q1",
+            "type": "multiple-choice",
+            "kind": "form",
+            "prompt": "Es una pena que no ___ venir a la boda.",
+            "options": [
+              "puedes",
+              "puedas",
+              "podrás",
+              "poder"
+            ],
+            "correct": 1,
+            "explanation": "A judgment (es una pena que) takes the subjunctive: puedas.",
+            "optionNotes": [
+              "A judgment with es + noun + que takes the subjunctive.",
+              null,
+              "The future does not follow es una pena que.",
+              "After que you need a conjugated verb."
+            ]
+          },
+          {
+            "id": "lab-indicativo-subjuntivo-q2",
+            "type": "multiple-choice",
+            "kind": "form",
+            "prompt": "Me parece que este restaurante ___ muy caro.",
+            "options": [
+              "sea",
+              "es",
+              "esté",
+              "ser"
+            ],
+            "correct": 1,
+            "explanation": "Me parece que gives a positive opinion, so it keeps the indicative: es.",
+            "optionNotes": [
+              "The subjunctive comes after no me parece que; a positive opinion takes the indicative.",
+              null,
+              "Esté is subjunctive; after a positive opinion use the indicative. And a restaurant that is expensive in general takes ser.",
+              "After que you need a conjugated verb."
+            ]
+          },
+          {
+            "id": "lab-indicativo-subjuntivo-q3",
+            "type": "multiple-choice",
+            "kind": "form",
+            "prompt": "En cuanto ___ los resultados, te llamaré.",
+            "options": [
+              "tengo",
+              "tendré",
+              "tenga",
+              "tener"
+            ],
+            "correct": 2,
+            "explanation": "En cuanto about a future moment takes the subjunctive: tenga.",
+            "optionNotes": [
+              "The results are still in the future, so en cuanto takes the subjunctive.",
+              "No future after en cuanto.",
+              null,
+              "En cuanto needs a conjugated verb."
+            ]
+          },
+          {
+            "id": "lab-indicativo-subjuntivo-q4",
+            "type": "multiple-choice",
+            "kind": "form",
+            "prompt": "Mi madre dice que ___ la chaqueta, que hace frío. (She is telling me to do it.)",
+            "options": [
+              "me pongo",
+              "me ponga",
+              "me pondré",
+              "ponerme"
+            ],
+            "correct": 1,
+            "explanation": "Decir que telling someone to do something takes the subjunctive: me ponga.",
+            "optionNotes": [
+              "The indicative would only report what I do; here she is telling me to do it.",
+              null,
+              "The future reports a fact; telling someone to do something needs the subjunctive.",
+              "After que you need a conjugated verb."
+            ]
+          }
+        ]
+      }
     }
   ]
 }
