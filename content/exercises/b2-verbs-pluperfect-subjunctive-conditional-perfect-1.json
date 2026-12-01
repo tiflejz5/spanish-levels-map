@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1",
+  "topic": "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+  "level": "B2",
+  "title": "hubiera and habría: check yourself",
+  "intro": "10 tasks: the pluperfect subjunctive after past triggers and ojalá, and the conditional perfect for \"would have\".",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-01",
+      "type": "paradigm",
+      "tags": [
+        "pluperfect-subjunctive",
+        "paradigm"
+      ],
+      "prompt": "Write the pluperfect subjunctive of volver (-ra or -se).",
+      "lemma": "volver",
+      "gloss": "to come back",
+      "cells": [
+        {
+          "label": "yo",
+          "accepted": [
+            "hubiera vuelto",
+            "hubiese vuelto"
+          ],
+          "given": true
+        },
+        {
+          "label": "tú",
+          "accepted": [
+            "hubieras vuelto",
+            "hubieses vuelto"
+          ]
+        },
+        {
+          "label": "él, ella, usted",
+          "accepted": [
+            "hubiera vuelto",
+            "hubiese vuelto"
+          ]
+        },
+        {
+          "label": "nosotros",
+          "accepted": [
+            "hubiéramos vuelto",
+            "hubiésemos vuelto"
+          ]
+        },
+        {
+          "label": "vosotros (Spain)",
+          "accepted": [
+            "hubierais vuelto",
+            "hubieseis vuelto"
+          ]
+        },
+        {
+          "label": "ellos, ustedes",
+          "accepted": [
+            "hubieran vuelto",
+            "hubiesen vuelto"
+          ]
+        }
+      ],
+      "explanation": "Imperfect subjunctive of haber (hubiera / hubiese…) + the irregular participle vuelto."
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "conditional-perfect",
+        "would-have"
+      ],
+      "prompt": "Con más dinero, ___ un piso más grande. (we would have bought)",
+      "options": [
+        "habíamos comprado",
+        "habremos comprado",
+        "hemos comprado",
+        "habríamos comprado"
+      ],
+      "correct": 3,
+      "explanation": "\"Would have\" is the conditional perfect: habríamos comprado.",
+      "optionNotes": [
+        "Habíamos comprado means \"we had bought\".",
+        "Habremos comprado means \"we will have bought\".",
+        "Hemos comprado means \"we have bought\".",
+        null
+      ]
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "pluperfect-subjunctive",
+        "ojala"
+      ],
+      "prompt": "Ojalá ___ antes de casa. (I wish we had left home earlier.)",
+      "options": [
+        "habríamos salido",
+        "hubiéramos salido",
+        "habíamos salido",
+        "hayamos salido"
+      ],
+      "correct": 1,
+      "explanation": "A regret about the past: ojalá + pluperfect subjunctive.",
+      "optionNotes": [
+        "Ojalá never takes the conditional.",
+        null,
+        "Habíamos salido is the indicative.",
+        "Hayamos salido is a hope about something that may have happened, not a regret."
+      ]
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-04",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "pluperfect-subjunctive",
+        "meaning"
+      ],
+      "prompt": "Ojalá hubiera estudiado más. What does the speaker mean?",
+      "options": [
+        "They hope to study more in the future.",
+        "They didn't study enough and regret it.",
+        "They studied a lot and are happy about it.",
+        "They are studying right now."
+      ],
+      "correct": 1,
+      "explanation": "Ojalá + pluperfect subjunctive is a regret: the past was different from what the speaker wanted.",
+      "optionNotes": [
+        "A hope for the future would be Ojalá pueda estudiar más.",
+        null,
+        "The speaker wishes the past had been different.",
+        "The pluperfect looks back at the past."
+      ]
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "pluperfect-subjunctive",
+        "feelings"
+      ],
+      "context": "I was surprised that they had already made dinner.",
+      "text": "Me sorprendió que ya {{1}} la cena.",
+      "gaps": [
+        {
+          "accepted": [
+            "hubieran hecho",
+            "hubiesen hecho"
+          ],
+          "hint": "hacer"
+        }
+      ],
+      "explanation": "A past feeling about an earlier action: pluperfect subjunctive, hubieran hecho."
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "conditional-perfect",
+        "would-have"
+      ],
+      "context": "It would have been better to take a taxi.",
+      "text": "{{1}} mejor tomar un taxi.",
+      "gaps": [
+        {
+          "accepted": [
+            "Habría sido",
+            "Hubiera sido",
+            "Hubiese sido"
+          ],
+          "hint": "ser"
+        }
+      ],
+      "explanation": "\"Would have been\": habría sido. In this half, hubiera sido is also correct."
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-07",
+      "type": "find-error",
+      "tags": [
+        "pluperfect-subjunctive",
+        "ojala"
+      ],
+      "tokens": [
+        "Ojalá",
+        "lo",
+        "habría",
+        "sabido",
+        "antes."
+      ],
+      "errorRange": [
+        2,
+        2
+      ],
+      "fixes": [
+        "hubiera",
+        "hubiese"
+      ],
+      "explanation": "Ojalá takes the subjunctive, never the conditional: ojalá lo hubiera sabido."
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-08",
+      "type": "find-error",
+      "tags": [
+        "conditional-perfect",
+        "participles"
+      ],
+      "tokens": [
+        "Yo",
+        "no",
+        "habría",
+        "hacido",
+        "lo",
+        "mismo."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "hecho"
+      ],
+      "explanation": "Hacer has the irregular participle hecho."
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-09",
+      "type": "transformation",
+      "tags": [
+        "pluperfect-subjunctive",
+        "ojala"
+      ],
+      "source": "No fui a la boda de mi prima y ahora me da pena.",
+      "keyword": "ojalá",
+      "before": "",
+      "after": "a la boda de mi prima.",
+      "answers": [
+        "Ojalá hubiera ido",
+        "Ojalá hubiese ido",
+        "Ojalá que hubiera ido",
+        "Ojalá que hubiese ido",
+        "Ojalá yo hubiera ido"
+      ],
+      "explanation": "A regret about the past: ojalá + pluperfect subjunctive, hubiera ido."
+    },
+    {
+      "id": "b2-verbs-pluperfect-subjunctive-conditional-perfect-1-10",
+      "type": "translate",
+      "tags": [
+        "conditional-perfect",
+        "questions"
+      ],
+      "source": "What would you have done? (to a friend)",
+      "accepted": [
+        "¿Qué habrías hecho?",
+        "¿Qué hubieras hecho?",
+        "¿Tú qué habrías hecho?",
+        "¿Tú qué hubieras hecho?",
+        "¿Qué habrías hecho tú?",
+        "¿Qué hubieras hecho tú?",
+        "¿Qué hubieses hecho?",
+        "¿Tú qué hubieses hecho?"
+      ],
+      "hint": "to do = hacer",
+      "explanation": "\"Would have done\": habrías hecho (in speech also hubieras hecho)."
+    }
+  ]
+}

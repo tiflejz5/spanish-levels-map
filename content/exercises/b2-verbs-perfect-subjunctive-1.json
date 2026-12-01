@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "id": "b2-verbs-perfect-subjunctive-1",
+  "topic": "b2-verbs-perfect-subjunctive",
+  "level": "B2",
+  "title": "The perfect subjunctive: check yourself",
+  "intro": "10 tasks: haya + participle after hopes, doubts, feelings and cuando.",
+  "passage": null,
+  "items": [
+    {
+      "type": "paradigm",
+      "tags": [
+        "perfect-subjunctive",
+        "paradigm"
+      ],
+      "prompt": "Write the perfect subjunctive of hacer.",
+      "lemma": "hacer",
+      "gloss": "to do, to make",
+      "cells": [
+        {
+          "label": "yo",
+          "accepted": [
+            "haya hecho"
+          ],
+          "given": true
+        },
+        {
+          "label": "tú",
+          "accepted": [
+            "hayas hecho"
+          ]
+        },
+        {
+          "label": "él, ella, usted",
+          "accepted": [
+            "haya hecho"
+          ]
+        },
+        {
+          "label": "nosotros",
+          "accepted": [
+            "hayamos hecho"
+          ]
+        },
+        {
+          "label": "vosotros (Spain)",
+          "accepted": [
+            "hayáis hecho"
+          ]
+        },
+        {
+          "label": "ellos, ustedes",
+          "accepted": [
+            "hayan hecho"
+          ]
+        }
+      ],
+      "explanation": "Present subjunctive of haber (haya, hayas…) + the irregular participle hecho, which never changes.",
+      "id": "b2-verbs-perfect-subjunctive-1-01"
+    },
+    {
+      "id": "b2-verbs-perfect-subjunctive-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "perfect-subjunctive",
+        "feelings"
+      ],
+      "prompt": "Me alegro mucho de que ___ el examen.",
+      "options": [
+        "hayas aprobado",
+        "has aprobado",
+        "aprobaste",
+        "habrás aprobado"
+      ],
+      "correct": 0,
+      "explanation": "A feeling (me alegro de que) takes the subjunctive: hayas aprobado.",
+      "optionNotes": [
+        null,
+        "Has aprobado is the indicative; alegrarse de que needs the subjunctive.",
+        "Aprobaste is the indicative.",
+        "No future after alegrarse de que."
+      ]
+    },
+    {
+      "id": "b2-verbs-perfect-subjunctive-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "perfect-subjunctive",
+        "cuando"
+      ],
+      "prompt": "Cuando ___ las maletas, llámame y bajo.",
+      "options": [
+        "hayas hecho",
+        "habrás hecho",
+        "has hecho",
+        "harás"
+      ],
+      "correct": 0,
+      "explanation": "Cuando about the future takes the subjunctive; finished first: hayas hecho.",
+      "optionNotes": [
+        null,
+        "No future after cuando.",
+        "Has hecho is the indicative; cuando about the future needs the subjunctive.",
+        "No future after cuando."
+      ]
+    },
+    {
+      "id": "b2-verbs-perfect-subjunctive-1-04",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "perfect-subjunctive",
+        "meaning"
+      ],
+      "prompt": "Espero que hayas llegado bien. When did the arrival happen?",
+      "options": [
+        "Before the speaker says this.",
+        "After the speaker says this.",
+        "At the very moment the speaker says this.",
+        "The speaker knows it did not happen."
+      ],
+      "correct": 0,
+      "explanation": "Haya + participle looks at something already finished: the speaker hopes the trip went well.",
+      "optionNotes": [
+        null,
+        "For a future arrival you would say Espero que llegues bien.",
+        "The perfect looks back at something already done.",
+        "Esperar que expresses a hope, not a fact."
+      ]
+    },
+    {
+      "type": "gap-fill",
+      "tags": [
+        "perfect-subjunctive",
+        "doubt"
+      ],
+      "context": "I don't think they've read the email.",
+      "text": "No creo que {{1}} el correo.",
+      "gaps": [
+        {
+          "accepted": [
+            "hayan leído"
+          ],
+          "hint": "leer"
+        }
+      ],
+      "explanation": "No creo que + subjunctive; something already done: hayan leído.",
+      "id": "b2-verbs-perfect-subjunctive-1-05"
+    },
+    {
+      "type": "gap-fill",
+      "tags": [
+        "perfect-subjunctive",
+        "possibility"
+      ],
+      "context": "It's possible that Marta has already left.",
+      "text": "Es posible que Marta ya {{1}}.",
+      "gaps": [
+        {
+          "accepted": [
+            "haya salido"
+          ],
+          "hint": "salir"
+        }
+      ],
+      "explanation": "Es posible que + subjunctive; about the past: haya salido.",
+      "id": "b2-verbs-perfect-subjunctive-1-06"
+    },
+    {
+      "type": "find-error",
+      "tags": [
+        "perfect-subjunctive",
+        "hopes"
+      ],
+      "tokens": [
+        "Espero",
+        "que",
+        "te",
+        "ha",
+        "gustado",
+        "la",
+        "cena."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "haya"
+      ],
+      "explanation": "Esperar que takes the subjunctive: te haya gustado.",
+      "id": "b2-verbs-perfect-subjunctive-1-07"
+    },
+    {
+      "type": "find-error",
+      "tags": [
+        "perfect-subjunctive",
+        "participles"
+      ],
+      "tokens": [
+        "Dudo",
+        "que",
+        "lo",
+        "hayan",
+        "escribido",
+        "ellos",
+        "solos."
+      ],
+      "errorRange": [
+        4,
+        4
+      ],
+      "fixes": [
+        "escrito"
+      ],
+      "explanation": "Escribir has the irregular participle escrito.",
+      "id": "b2-verbs-perfect-subjunctive-1-08"
+    },
+    {
+      "type": "transformation",
+      "tags": [
+        "perfect-subjunctive",
+        "doubt"
+      ],
+      "source": "Seguro que Luis ha encontrado trabajo. (Say that you doubt it.)",
+      "keyword": "dudo",
+      "before": "",
+      "after": "trabajo.",
+      "answers": [
+        "Dudo que Luis haya encontrado",
+        "Yo dudo que Luis haya encontrado",
+        "Dudo mucho que Luis haya encontrado"
+      ],
+      "wordLimit": [
+        2,
+        6
+      ],
+      "explanation": "Dudar que takes the subjunctive: ha encontrado → haya encontrado.",
+      "id": "b2-verbs-perfect-subjunctive-1-09"
+    },
+    {
+      "type": "translate",
+      "tags": [
+        "perfect-subjunctive",
+        "hopes"
+      ],
+      "source": "I hope you enjoyed the concert. (to a friend)",
+      "accepted": [
+        "Espero que te haya gustado el concierto.",
+        "Espero que hayas disfrutado del concierto.",
+        "Espero que hayas disfrutado el concierto.",
+        "Espero que lo hayas pasado bien en el concierto.",
+        "Espero que la hayas pasado bien en el concierto.",
+        "Espero que te gustara el concierto.",
+        "Espero que disfrutaras del concierto."
+      ],
+      "hint": "to enjoy = disfrutar (de)",
+      "explanation": "A hope about something finished: espero que + haya + participle. For a concert some time ago, the imperfect subjunctive is also correct.",
+      "id": "b2-verbs-perfect-subjunctive-1-10"
+    }
+  ]
+}

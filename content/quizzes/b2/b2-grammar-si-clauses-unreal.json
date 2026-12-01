@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-grammar-si-clauses-unreal",
+  "topic": "b2-grammar-si-clauses-unreal",
+  "level": "B2",
+  "title": "Stop: unreal conditions",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-grammar-si-clauses-unreal-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si ___ más dinero, viajaría por todo el mundo.",
+      "options": [
+        "tendría",
+        "tuviera",
+        "tengo",
+        "tenga"
+      ],
+      "correct": 1,
+      "explanation": "An unreal condition: si + imperfect subjunctive (tuviera), and the conditional in the result.",
+      "optionNotes": [
+        "No conditional after si.",
+        null,
+        "Si + present is for a real condition; the result would then be viajaré or viajo, not viajaría.",
+        "No present subjunctive after si."
+      ]
+    },
+    {
+      "id": "b2-grammar-si-clauses-unreal-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si tuviera tiempo, ___ a correr cada mañana.",
+      "options": [
+        "iría",
+        "fuera",
+        "voy",
+        "iré"
+      ],
+      "correct": 0,
+      "explanation": "The result of an unreal condition takes the conditional: iría.",
+      "optionNotes": [
+        null,
+        "The imperfect subjunctive goes after si, not in the result.",
+        "The present does not fit an unreal condition.",
+        "The future goes with a real condition (si tengo tiempo)."
+      ]
+    },
+    {
+      "id": "b2-grammar-si-clauses-unreal-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Habla como si ___ el jefe.",
+      "options": [
+        "es",
+        "fuera",
+        "sería",
+        "sea"
+      ],
+      "correct": 1,
+      "explanation": "Como si always takes the subjunctive; for the present, the imperfect subjunctive: como si fuera.",
+      "optionNotes": [
+        "No indicative after como si.",
+        null,
+        "No conditional after como si.",
+        "No present subjunctive after como si."
+      ]
+    },
+    {
+      "id": "b2-grammar-si-clauses-unreal-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "___, no lo compraría. (If I were you…)",
+      "options": [
+        "Si yo fuera tú",
+        "Si yo sería tú",
+        "Si yo soy tú",
+        "Como si fuera tú"
+      ],
+      "correct": 0,
+      "explanation": "Advice with an imagined situation: si yo fuera tú + conditional.",
+      "optionNotes": [
+        null,
+        "No conditional after si.",
+        "Si + present is for a real condition, but you cannot really be the other person.",
+        "Como si means \"as if\", not \"if\"."
+      ]
+    }
+  ]
+}

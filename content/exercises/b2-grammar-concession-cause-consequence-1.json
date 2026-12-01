@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "id": "b2-grammar-concession-cause-consequence-1",
+  "topic": "b2-grammar-concession-cause-consequence",
+  "level": "B2",
+  "title": "Concession, cause and consequence: check yourself",
+  "intro": "10 tasks: aunque with both moods, a pesar de (que), como, ya que, así que and tan… que.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Aunque ___ cerca, siempre llega tarde. (He lives nearby.)",
+      "options": [
+        "viva",
+        "vive",
+        "viviera",
+        "vivir"
+      ],
+      "correct": 1,
+      "explanation": "Aunque + indicative for a fact: vive.",
+      "optionNotes": [
+        "The subjunctive would mean \"even if he lives nearby\".",
+        null,
+        "The imperfect subjunctive is for unreal or past situations.",
+        "Aunque needs a conjugated verb."
+      ],
+      "tags": [
+        "concession",
+        "aunque"
+      ]
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Aunque me ___ el doble, no voy a trabajar los domingos. (They might.)",
+      "options": [
+        "pagan",
+        "pagarán",
+        "paguen",
+        "pagaron"
+      ],
+      "correct": 2,
+      "explanation": "A possibility that changes nothing: aunque + subjunctive, paguen.",
+      "optionNotes": [
+        "Pagan says they really do pay double.",
+        "The future is not used after aunque for a possibility.",
+        null,
+        "Pagaron is about the past."
+      ],
+      "tags": [
+        "concession",
+        "aunque"
+      ]
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ la lluvia, el concierto fue un éxito.",
+      "options": [
+        "A pesar de que",
+        "Aunque",
+        "A pesar de",
+        "Aun así"
+      ],
+      "correct": 2,
+      "explanation": "Before a noun: a pesar de (a pesar de la lluvia).",
+      "optionNotes": [
+        "A pesar de que needs a conjugated verb after it.",
+        "Aunque needs a clause with a verb.",
+        null,
+        "Aun así starts a new idea; it does not go before a noun."
+      ],
+      "tags": [
+        "concession",
+        "a-pesar-de"
+      ]
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No tenía hambre, ___ no cené.",
+      "options": [
+        "como",
+        "así que",
+        "porque",
+        "aunque"
+      ],
+      "correct": 1,
+      "explanation": "A result in everyday speech: así que.",
+      "optionNotes": [
+        "Como gives a cause, at the start.",
+        null,
+        "Porque would make \"not eating dinner\" the cause.",
+        "Aunque means \"although\"."
+      ],
+      "tags": [
+        "consequence"
+      ]
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "consequence",
+        "tan-que"
+      ],
+      "context": "I was so tired that I fell asleep on the sofa.",
+      "text": "Estaba {{1}} cansada {{2}} me dormí en el sofá.",
+      "gaps": [
+        {
+          "accepted": [
+            "tan"
+          ]
+        },
+        {
+          "accepted": [
+            "que"
+          ]
+        }
+      ],
+      "explanation": "Intensity with a result: tan + adjective + que."
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "cause"
+      ],
+      "context": "Since you're here, help me with this.",
+      "text": "{{1}} estás aquí, ayúdame con esto.",
+      "gaps": [
+        {
+          "accepted": [
+            "Ya que",
+            "Como",
+            "Puesto que",
+            "Dado que",
+            "Visto que"
+          ]
+        }
+      ],
+      "explanation": "Ya que, como or puesto que can give a cause at the start."
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-07",
+      "type": "find-error",
+      "tags": [
+        "concession",
+        "a-pesar-de"
+      ],
+      "tokens": [
+        "A",
+        "pesar",
+        "de",
+        "llovía,",
+        "fuimos",
+        "al",
+        "parque."
+      ],
+      "errorRange": [
+        0,
+        2
+      ],
+      "fixes": [
+        "A pesar de que"
+      ],
+      "explanation": "Before a conjugated verb you need a pesar de que."
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-08",
+      "type": "find-error",
+      "tags": [
+        "consequence",
+        "purpose"
+      ],
+      "tokens": [
+        "Habla",
+        "más",
+        "alto",
+        "así",
+        "que",
+        "todos",
+        "te",
+        "oigan."
+      ],
+      "errorRange": [
+        3,
+        4
+      ],
+      "fixes": [
+        "para que",
+        "de modo que",
+        "de manera que",
+        "a fin de que"
+      ],
+      "explanation": "\"So that\" (purpose) is para que or de modo que + subjunctive, never así que."
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-09",
+      "type": "transformation",
+      "tags": [
+        "concession",
+        "aunque"
+      ],
+      "source": "Estaba enfermo, pero fue a trabajar.",
+      "keyword": "aunque",
+      "before": "Fue a trabajar",
+      "after": "enfermo.",
+      "answers": [
+        "aunque estaba"
+      ],
+      "explanation": "A fact that does not stop something: aunque + indicative, aunque estaba."
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-1-10",
+      "type": "translate",
+      "tags": [
+        "concession",
+        "aunque"
+      ],
+      "source": "Even if it's expensive, I'm going to buy it.",
+      "accepted": [
+        "Aunque sea caro, lo voy a comprar.",
+        "Aunque sea caro, me lo voy a comprar.",
+        "Aunque sea caro, voy a comprarlo.",
+        "Aunque sea caro, lo compraré.",
+        "Lo voy a comprar aunque sea caro.",
+        "Voy a comprarlo aunque sea caro.",
+        "Lo compraré aunque sea caro."
+      ],
+      "hint": "it = el abrigo (the coat)",
+      "explanation": "\"Even if\" is aunque + subjunctive: aunque sea caro."
+    }
+  ]
+}

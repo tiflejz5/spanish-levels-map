@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-grammar-passive-impersonal-se",
+  "topic": "b2-grammar-passive-impersonal-se",
+  "level": "B2",
+  "title": "Stop: passive and impersonal",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-grammar-passive-impersonal-se-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "En esta tienda se ___ bicicletas usadas.",
+      "options": [
+        "vende",
+        "venden",
+        "vendido",
+        "venda"
+      ],
+      "correct": 1,
+      "explanation": "With passive se the verb agrees with the thing: bicicletas → venden.",
+      "optionNotes": [
+        "Se vende is seen on signs, but the plural thing needs the plural verb.",
+        null,
+        "After se you need a conjugated verb.",
+        "The subjunctive does not fit a plain statement."
+      ]
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "La catedral fue ___ en el siglo XVI.",
+      "options": [
+        "terminado",
+        "terminada",
+        "terminando",
+        "terminó"
+      ],
+      "correct": 1,
+      "explanation": "In the ser passive the participle agrees with the subject: la catedral → terminada.",
+      "optionNotes": [
+        "Terminado is masculine; catedral is feminine.",
+        null,
+        "The gerund does not form the passive.",
+        "Fue + preterite is not a form."
+      ]
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "«It is said that the hotel is haunted.»",
+      "options": [
+        "Es dicho que el hotel está encantado.",
+        "Se dice que el hotel está encantado.",
+        "Está dicho que el hotel está encantado.",
+        "Fue dicho que el hotel está encantado."
+      ],
+      "correct": 1,
+      "explanation": "\"It is said that\" is se dice que (or dicen que), not a ser passive.",
+      "optionNotes": [
+        "Es dicho que is a calque of English.",
+        null,
+        "Está dicho means \"it has been said (and that's that)\".",
+        "Fue dicho que is a calque of English."
+      ]
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "«I was given a watch.»",
+      "options": [
+        "Fui dado un reloj.",
+        "Me di un reloj.",
+        "Me dieron un reloj.",
+        "Les di un reloj."
+      ],
+      "correct": 2,
+      "explanation": "English \"I was given\" becomes the ellos form: me dieron.",
+      "optionNotes": [
+        "Spanish does not make the receiver the subject of a passive.",
+        "Me di means \"I gave myself\".",
+        null,
+        "Les di means \"I gave them\"."
+      ]
+    }
+  ]
+}

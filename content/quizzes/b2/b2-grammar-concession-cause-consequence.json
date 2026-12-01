@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-grammar-concession-cause-consequence",
+  "topic": "b2-grammar-concession-cause-consequence",
+  "level": "B2",
+  "title": "Stop: concession, cause, consequence",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-grammar-concession-cause-consequence-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Aunque mañana ___, iremos a la playa. (maybe)",
+      "options": [
+        "llueve",
+        "llueva",
+        "llovía",
+        "llover"
+      ],
+      "correct": 1,
+      "explanation": "A possibility after aunque takes the subjunctive: llueva (\"even if it rains\").",
+      "optionNotes": [
+        "Llueve presents it as a fact.",
+        null,
+        "The imperfect is about the past.",
+        "Aunque needs a conjugated verb."
+      ]
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "A pesar ___ hacía frío, salimos a correr.",
+      "options": [
+        "de",
+        "que",
+        "de que",
+        "a"
+      ],
+      "correct": 2,
+      "explanation": "Before a conjugated verb you need a pesar de que.",
+      "optionNotes": [
+        "A pesar de alone goes before a noun or an infinitive.",
+        "The de is part of the connector.",
+        null,
+        "A pesar a does not exist."
+      ]
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ no había mesas libres, cenamos en casa.",
+      "options": [
+        "Porque",
+        "Como",
+        "Así que",
+        "Aunque"
+      ],
+      "correct": 1,
+      "explanation": "To give the cause at the start of the sentence, use como.",
+      "optionNotes": [
+        "Porque normally goes after the main idea.",
+        null,
+        "Así que introduces a result, not a cause.",
+        "Aunque means \"although\", which makes no sense here."
+      ]
+    },
+    {
+      "id": "b2-grammar-concession-cause-consequence-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Te lo explico otra vez ___ lo entiendas.",
+      "options": [
+        "así que",
+        "porque",
+        "para que",
+        "aunque"
+      ],
+      "correct": 2,
+      "explanation": "\"So that\" (purpose) is para que + subjunctive.",
+      "optionNotes": [
+        "Así que means \"so\" as a result, not \"so that\".",
+        "Porque gives a cause and takes the indicative.",
+        null,
+        "Aunque means \"although\"."
+      ]
+    }
+  ]
+}

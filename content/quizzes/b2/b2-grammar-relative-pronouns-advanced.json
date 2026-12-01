@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-grammar-relative-pronouns-advanced",
+  "topic": "b2-grammar-relative-pronouns-advanced",
+  "level": "B2",
+  "title": "Stop: advanced relatives",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Conocí a una chica ___ padre es piloto.",
+      "options": [
+        "cuya",
+        "cuyo",
+        "que su",
+        "de quien"
+      ],
+      "correct": 1,
+      "explanation": "Cuyo agrees with the thing owned: padre → cuyo.",
+      "optionNotes": [
+        "Cuya would agree with chica, the owner; cuyo agrees with padre.",
+        null,
+        "Que su is common in speech but not correct: use cuyo.",
+        "De quien means \"of / about whom\" (la chica de quien te hablé), not \"whose\"."
+      ]
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Llegó una hora tarde, ___ molestó a todo el mundo.",
+      "options": [
+        "el cual",
+        "lo cual",
+        "la cual",
+        "cual"
+      ],
+      "correct": 1,
+      "explanation": "For a whole idea (that he was late), use lo cual.",
+      "optionNotes": [
+        "El cual refers to a masculine noun, not to an idea.",
+        null,
+        "La cual refers to a feminine noun.",
+        "Cual needs an article."
+      ]
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Es un escritor ___ novelas se leen en todo el mundo.",
+      "options": [
+        "cuyos",
+        "cuyo",
+        "cuyas",
+        "cuya"
+      ],
+      "correct": 2,
+      "explanation": "Cuyo agrees with novelas, feminine plural: cuyas.",
+      "optionNotes": [
+        "Cuyos is masculine plural.",
+        "Cuyo agrees with escritor, the owner; it must agree with novelas.",
+        null,
+        "Cuya is singular; novelas is plural."
+      ]
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Este es el libro ___ compré ayer.",
+      "options": [
+        "el cual",
+        "que",
+        "lo cual",
+        "cuyo"
+      ],
+      "correct": 1,
+      "explanation": "Right after a noun, without a preposition or comma, use que.",
+      "optionNotes": [
+        "El cual needs a preposition or a comma before it.",
+        null,
+        "Lo cual refers to a whole idea.",
+        "Cuyo means \"whose\"."
+      ]
+    }
+  ]
+}

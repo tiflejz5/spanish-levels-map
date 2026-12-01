@@ -257,6 +257,59 @@
         "b1-grammar-time-expressions",
         "b1-grammar-verbal-periphrases"
       ]
+    },
+    {
+      "id": "mix-b2-u1",
+      "title": "Unit review: The past subjunctive",
+      "description": "The imperfect subjunctive, unreal conditions with si and como si, and the perfect subjunctive, mixed.",
+      "level": "B2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b2-verbs-imperfect-subjunctive",
+        "b2-grammar-si-clauses-unreal",
+        "b2-verbs-perfect-subjunctive"
+      ]
+    },
+    {
+      "id": "mix-b2-u2",
+      "title": "Unit review: Regrets and what-ifs",
+      "description": "hubiera and habría, conditions about the past, and the future perfect for deadlines and guesses, mixed.",
+      "level": "B2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+        "b2-grammar-si-clauses-past-mixed",
+        "b2-verbs-future-perfect-probability"
+      ]
+    },
+    {
+      "id": "mix-b2-u3",
+      "title": "Unit review: Reporting and connecting",
+      "description": "Reported speech, indicative or subjunctive after que, aunque and other connectors, and the passive with ser and se, mixed.",
+      "level": "B2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b2-grammar-reported-speech",
+        "b2-grammar-subjunctive-relative-clauses",
+        "b2-grammar-concession-cause-consequence",
+        "b2-grammar-passive-impersonal-se"
+      ]
+    },
+    {
+      "id": "mix-b2-u4",
+      "title": "Unit review: Shades of meaning",
+      "description": "Verbs of change, the many uses of se, and cuyo, el cual and lo cual, mixed.",
+      "level": "B2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b2-grammar-verbs-of-change",
+        "b2-grammar-se-uses",
+        "b2-grammar-relative-pronouns-advanced"
+      ]
     }
   ]
 }

@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "id": "b2-grammar-verbs-of-change-1",
+  "topic": "b2-grammar-verbs-of-change",
+  "level": "B2",
+  "title": "Verbs of change: check yourself",
+  "intro": "10 tasks: ponerse, volverse, hacerse, quedarse and convertirse en.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-grammar-verbs-of-change-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Cuando vio la nota, ___ muy contenta.",
+      "options": [
+        "se hizo",
+        "se puso",
+        "se volvió",
+        "se convirtió"
+      ],
+      "correct": 1,
+      "explanation": "A quick change of mood: se puso contenta.",
+      "optionNotes": [
+        "Hacerse is for gradual changes or changes by effort.",
+        null,
+        "Volverse is for a lasting change of character.",
+        "Convertirse needs en + a noun."
+      ],
+      "tags": [
+        "verbs-of-change",
+        "ponerse"
+      ]
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Desde que trabaja en el banco, Ernesto ___ muy desconfiado.",
+      "options": [
+        "se ha puesto",
+        "se ha vuelto",
+        "se ha hecho",
+        "se ha quedado"
+      ],
+      "correct": 1,
+      "explanation": "A lasting change of character: volverse, se ha vuelto desconfiado.",
+      "optionNotes": [
+        "Ponerse is for a quick, temporary change.",
+        null,
+        "Hacerse desconfiado is not the usual pair; character changes take volverse.",
+        "Quedarse is for the result of one event."
+      ],
+      "tags": [
+        "verbs-of-change",
+        "volverse"
+      ]
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Mi abuelo ___ sordo después del accidente.",
+      "options": [
+        "se hizo",
+        "se puso",
+        "se quedó",
+        "se convirtió"
+      ],
+      "correct": 2,
+      "explanation": "A physical result of an event: quedarse sordo.",
+      "optionNotes": [
+        "Hacerse el sordo (with el) means \"to pretend not to hear\"; the result of an event takes quedarse.",
+        "Ponerse is for quick, temporary changes.",
+        null,
+        "Convertirse needs en + a noun."
+      ],
+      "tags": [
+        "verbs-of-change",
+        "quedarse"
+      ]
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-1-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Con la venta de la empresa, se ___ rico.",
+      "options": [
+        "puso",
+        "hizo",
+        "quedó",
+        "convirtió"
+      ],
+      "correct": 1,
+      "explanation": "Becoming rich through effort or business: hacerse rico.",
+      "optionNotes": [
+        "Ponerse is for moods and colors.",
+        null,
+        "Quedarse is for results such as losses.",
+        "Convertirse needs en + a noun."
+      ],
+      "tags": [
+        "verbs-of-change",
+        "hacerse"
+      ]
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "verbs-of-change",
+        "hacerse"
+      ],
+      "context": "We became friends at university. Last night, chatting, it got late.",
+      "text": "Nos {{1}} amigos en la universidad. Anoche, hablando, se nos {{2}} tarde.",
+      "gaps": [
+        {
+          "accepted": [
+            "hicimos"
+          ],
+          "hint": "hacerse"
+        },
+        {
+          "accepted": [
+            "hizo"
+          ],
+          "hint": "hacerse"
+        }
+      ],
+      "explanation": "Friendship grows over time (hacerse amigos), and hacerse tarde means \"to get late\"."
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "verbs-of-change",
+        "convertirse"
+      ],
+      "context": "The village turned into a tourist town.",
+      "text": "El pueblo se {{1}} {{2}} una ciudad turística.",
+      "gaps": [
+        {
+          "accepted": [
+            "convirtió",
+            "ha convertido"
+          ],
+          "hint": "convertirse"
+        },
+        {
+          "accepted": [
+            "en"
+          ]
+        }
+      ],
+      "explanation": "A complete transformation: convertirse en + noun."
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-1-07",
+      "type": "find-error",
+      "tags": [
+        "verbs-of-change",
+        "convertirse"
+      ],
+      "tokens": [
+        "Después",
+        "de",
+        "la",
+        "película,",
+        "el",
+        "actor",
+        "se",
+        "convirtió",
+        "famoso."
+      ],
+      "errorRange": [
+        7,
+        7
+      ],
+      "fixes": [
+        "hizo",
+        "volvió"
+      ],
+      "explanation": "Convertirse needs en + a noun; with an adjective use hacerse (or volverse): se hizo famoso."
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-1-08",
+      "type": "find-error",
+      "tags": [
+        "verbs-of-change",
+        "quedarse"
+      ],
+      "tokens": [
+        "Me",
+        "volví",
+        "sin",
+        "dinero",
+        "a",
+        "mitad",
+        "del",
+        "viaje."
+      ],
+      "errorRange": [
+        1,
+        1
+      ],
+      "fixes": [
+        "quedé"
+      ],
+      "explanation": "\"To run out of\" is quedarse sin: me quedé sin dinero."
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-1-09",
+      "type": "paradigm",
+      "tags": [
+        "verbs-of-change",
+        "ponerse",
+        "forms"
+      ],
+      "prompt": "Write ponerse in the preterite.",
+      "lemma": "ponerse",
+      "gloss": "to get, to become (quickly)",
+      "cells": [
+        {
+          "label": "yo",
+          "accepted": [
+            "me puse"
+          ],
+          "given": true
+        },
+        {
+          "label": "tú",
+          "accepted": [
+            "te pusiste"
+          ]
+        },
+        {
+          "label": "él, ella, usted",
+          "accepted": [
+            "se puso"
+          ]
+        },
+        {
+          "label": "nosotros",
+          "accepted": [
+            "nos pusimos"
+          ]
+        },
+        {
+          "label": "vosotros (Spain)",
+          "accepted": [
+            "os pusisteis"
+          ]
+        },
+        {
+          "label": "ellos, ellas, ustedes",
+          "accepted": [
+            "se pusieron"
+          ]
+        }
+      ],
+      "explanation": "The preterite stem is pus- with the endings -e, -iste, -o, -imos, -isteis, -ieron, and the reflexive pronoun first."
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-1-10",
+      "type": "translate",
+      "tags": [
+        "verbs-of-change",
+        "ponerse"
+      ],
+      "source": "She went red when she saw him.",
+      "accepted": [
+        "Se puso roja cuando lo vio.",
+        "Se puso roja al verlo.",
+        "Cuando lo vio, se puso roja.",
+        "Se puso colorada cuando lo vio.",
+        "Se puso colorada al verlo.",
+        "Se puso roja cuando le vio.",
+        "Al verlo, se puso roja.",
+        "Cuando lo vio, se puso colorada."
+      ],
+      "hint": "to go red = ponerse rojo / colorado",
+      "explanation": "A quick change of color: ponerse, se puso roja."
+    }
+  ]
+}

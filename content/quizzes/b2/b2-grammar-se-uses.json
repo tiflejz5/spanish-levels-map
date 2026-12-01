@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-grammar-se-uses",
+  "topic": "b2-grammar-se-uses",
+  "level": "B2",
+  "title": "Stop: the uses of se",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-grammar-se-uses-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ayer ___ las llaves en el taxi. (I lost them by accident.)",
+      "options": [
+        "me se perdieron",
+        "se me perdieron",
+        "se me perdió",
+        "me perdí"
+      ],
+      "correct": 1,
+      "explanation": "Accidental se: se + me + verb agreeing with las llaves: se me perdieron.",
+      "optionNotes": [
+        "Se always comes before me.",
+        null,
+        "The verb agrees with the plural thing, las llaves.",
+        "Me perdí means \"I got lost\"."
+      ]
+    },
+    {
+      "id": "b2-grammar-se-uses-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "A Lucía se ___ olvidó la contraseña.",
+      "options": [
+        "la",
+        "se",
+        "le",
+        "lo"
+      ],
+      "correct": 2,
+      "explanation": "The person in accidental se is an indirect object: se le olvidó.",
+      "optionNotes": [
+        "La is a direct object pronoun.",
+        "Se se is not possible.",
+        null,
+        "Lo is a direct object pronoun."
+      ]
+    },
+    {
+      "id": "b2-grammar-se-uses-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ana y Luis ___ escriben todas las semanas. (to each other)",
+      "options": [
+        "les",
+        "se",
+        "los",
+        "nos"
+      ],
+      "correct": 1,
+      "explanation": "\"Each other\" with ellos is se: se escriben.",
+      "optionNotes": [
+        "Les escriben means they write to other people.",
+        null,
+        "Los is a direct object pronoun.",
+        "Nos is for nosotros."
+      ]
+    },
+    {
+      "id": "b2-grammar-se-uses-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Se comió toda la tarta. What does se add?",
+      "options": [
+        "He ate it by accident.",
+        "He ate all of it.",
+        "Someone else ate it.",
+        "They ate it together."
+      ],
+      "correct": 1,
+      "explanation": "With eating and drinking, se stresses the whole thing: he ate the whole cake.",
+      "optionNotes": [
+        "Accidents use se + me / te / le: se le cayó.",
+        null,
+        "The subject is still él.",
+        "Reciprocal se needs a plural subject and \"each other\"."
+      ]
+    }
+  ]
+}

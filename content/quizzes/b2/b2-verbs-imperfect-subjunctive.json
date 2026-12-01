@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-verbs-imperfect-subjunctive",
+  "topic": "b2-verbs-imperfect-subjunctive",
+  "level": "B2",
+  "title": "Stop: the imperfect subjunctive",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-verbs-imperfect-subjunctive-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Mi madre quería que yo ___ más verdura.",
+      "options": [
+        "como",
+        "coma",
+        "comiera",
+        "comería"
+      ],
+      "correct": 2,
+      "explanation": "Quería is a past trigger, so the verb after que is in the imperfect subjunctive: comiera.",
+      "optionNotes": [
+        "Como is the indicative; querer que needs the subjunctive.",
+        "Coma is the present subjunctive, which follows a present trigger (quiere que).",
+        null,
+        "The conditional does not follow querer que."
+      ]
+    },
+    {
+      "id": "b2-verbs-imperfect-subjunctive-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ojalá ___ más tiempo libre. (I wish I had more free time.)",
+      "options": [
+        "tuviera",
+        "teniera",
+        "tendría",
+        "tuve"
+      ],
+      "correct": 0,
+      "explanation": "For a wish that is unlikely or not true now, use ojalá + imperfect subjunctive. The stem comes from the preterite tuvieron: tuviera.",
+      "optionNotes": [
+        null,
+        "The stem comes from the preterite (tuvieron), not from the infinitive.",
+        "The conditional does not follow ojalá.",
+        "Tuve is the preterite indicative."
+      ]
+    },
+    {
+      "id": "b2-verbs-imperfect-subjunctive-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ayer el jefe nos pidió que ___ antes de las ocho.",
+      "options": [
+        "llegáramos",
+        "llegamos",
+        "llegábamos",
+        "llegaríamos"
+      ],
+      "correct": 0,
+      "explanation": "Pedir que takes the subjunctive; with a past trigger (pidió) it is the imperfect subjunctive: llegáramos.",
+      "optionNotes": [
+        null,
+        "Llegamos is the indicative; pedir que needs the subjunctive.",
+        "Llegábamos is the imperfect indicative, not the subjunctive.",
+        "The conditional does not follow pedir que."
+      ]
+    },
+    {
+      "id": "b2-verbs-imperfect-subjunctive-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Me gustaría que ___ a mi cumpleaños. (to a friend)",
+      "options": [
+        "vinieras",
+        "vienes",
+        "venir",
+        "vendrías"
+      ],
+      "correct": 0,
+      "explanation": "After the conditional me gustaría que, use the imperfect subjunctive: vinieras.",
+      "optionNotes": [
+        null,
+        "Vienes is the indicative; me gustaría que needs the subjunctive.",
+        "With a different subject you need que + a conjugated verb, not the infinitive.",
+        "The conditional does not follow que here."
+      ]
+    }
+  ]
+}

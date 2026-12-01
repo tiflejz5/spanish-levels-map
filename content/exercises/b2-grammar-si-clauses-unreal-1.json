@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "id": "b2-grammar-si-clauses-unreal-1",
+  "topic": "b2-grammar-si-clauses-unreal",
+  "level": "B2",
+  "title": "Unreal conditions: check yourself",
+  "intro": "10 tasks: si + imperfect subjunctive, the conditional in the result, and como si.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-grammar-si-clauses-unreal-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "si-clauses",
+        "unreal"
+      ],
+      "prompt": "Si ___ más joven, estudiaría otra carrera.",
+      "options": [
+        "fuera",
+        "sería",
+        "soy",
+        "sea"
+      ],
+      "correct": 0,
+      "explanation": "An unreal condition: si + imperfect subjunctive, fuera.",
+      "optionNotes": [
+        null,
+        "No conditional after si.",
+        "Si + present is for a real condition; it does not fit estudiaría.",
+        "No present subjunctive after si."
+      ]
+    },
+    {
+      "id": "b2-grammar-si-clauses-unreal-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "si-clauses",
+        "unreal"
+      ],
+      "prompt": "Si tuviéramos coche, ___ a la montaña este fin de semana.",
+      "options": [
+        "iríamos",
+        "fuéramos",
+        "vamos",
+        "iremos"
+      ],
+      "correct": 0,
+      "explanation": "The result of an unreal condition takes the conditional: iríamos.",
+      "optionNotes": [
+        null,
+        "The imperfect subjunctive goes after si, not in the result.",
+        "The present does not fit after an unreal condition.",
+        "The future goes with a real condition (si tenemos coche)."
+      ]
+    },
+    {
+      "id": "b2-grammar-si-clauses-unreal-1-03",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "si-clauses",
+        "real-unreal"
+      ],
+      "prompt": "Which sentence presents having time as unlikely or not true?",
+      "options": [
+        "Si tengo tiempo, te ayudaré.",
+        "Si tuviera tiempo, te ayudaría.",
+        "Cuando tenga tiempo, te ayudaré.",
+        "Como tengo tiempo, te ayudaré."
+      ],
+      "correct": 1,
+      "explanation": "Si + imperfect subjunctive presents the condition as unlikely or not true.",
+      "optionNotes": [
+        "Si + present presents it as a real possibility.",
+        null,
+        "Cuando + subjunctive says the speaker will have time.",
+        "Como + indicative means \"since\": the speaker has time."
+      ]
+    },
+    {
+      "type": "gap-fill",
+      "tags": [
+        "si-clauses",
+        "unreal"
+      ],
+      "context": "If we lived downtown, we wouldn't need a car.",
+      "text": "Si {{1}} en el centro, no {{2}} coche.",
+      "gaps": [
+        {
+          "accepted": [
+            "viviéramos",
+            "viviésemos"
+          ],
+          "hint": "vivir"
+        },
+        {
+          "accepted": [
+            "necesitaríamos"
+          ],
+          "hint": "necesitar"
+        }
+      ],
+      "explanation": "Si + imperfect subjunctive (viviéramos), then the conditional (necesitaríamos).",
+      "id": "b2-grammar-si-clauses-unreal-1-04"
+    },
+    {
+      "type": "gap-fill",
+      "tags": [
+        "si-clauses",
+        "como-si"
+      ],
+      "context": "She treats me as if I were her son.",
+      "text": "Me trata como si {{1}} su hijo.",
+      "gaps": [
+        {
+          "accepted": [
+            "fuera",
+            "fuese"
+          ],
+          "hint": "ser"
+        }
+      ],
+      "explanation": "Como si always takes the subjunctive; for the present, the imperfect subjunctive: fuera.",
+      "id": "b2-grammar-si-clauses-unreal-1-05"
+    },
+    {
+      "type": "find-error",
+      "tags": [
+        "si-clauses",
+        "unreal"
+      ],
+      "tokens": [
+        "Si",
+        "tendría",
+        "más",
+        "tiempo,",
+        "leería",
+        "más."
+      ],
+      "errorRange": [
+        1,
+        1
+      ],
+      "fixes": [
+        "tuviera",
+        "tuviese"
+      ],
+      "explanation": "No conditional after si: si tuviera más tiempo.",
+      "id": "b2-grammar-si-clauses-unreal-1-06"
+    },
+    {
+      "type": "find-error",
+      "tags": [
+        "si-clauses",
+        "como-si"
+      ],
+      "tokens": [
+        "Gasta",
+        "dinero",
+        "como",
+        "si",
+        "es",
+        "rico."
+      ],
+      "errorRange": [
+        4,
+        4
+      ],
+      "fixes": [
+        "fuera",
+        "fuese"
+      ],
+      "explanation": "Como si always takes the subjunctive; for the present, the imperfect subjunctive: como si fuera rico.",
+      "id": "b2-grammar-si-clauses-unreal-1-07"
+    },
+    {
+      "type": "reorder",
+      "tags": [
+        "si-clauses",
+        "questions"
+      ],
+      "context": "What would you do if you won the lottery?",
+      "answers": [
+        "¿Qué harías si ganaras la lotería?",
+        "Si ganaras la lotería, ¿qué harías?"
+      ],
+      "explanation": "Conditional in the question, si + imperfect subjunctive for the imagined situation.",
+      "id": "b2-grammar-si-clauses-unreal-1-08"
+    },
+    {
+      "type": "transformation",
+      "tags": [
+        "si-clauses",
+        "unreal"
+      ],
+      "source": "No tengo tiempo, por eso no hago deporte.",
+      "keyword": "si",
+      "before": "",
+      "after": ".",
+      "answers": [
+        "Si tuviera tiempo, haría deporte",
+        "Si tuviese tiempo, haría deporte",
+        "Haría deporte si tuviera tiempo",
+        "Haría deporte si tuviese tiempo",
+        "Si tuviera tiempo, practicaría deporte",
+        "Practicaría deporte si tuviera tiempo"
+      ],
+      "explanation": "Turn the real situation into an unreal condition: si + imperfect subjunctive, then the conditional.",
+      "id": "b2-grammar-si-clauses-unreal-1-09"
+    },
+    {
+      "type": "translate",
+      "tags": [
+        "si-clauses",
+        "advice"
+      ],
+      "source": "If I were you, I wouldn't go. (to a friend)",
+      "accepted": [
+        "Si yo fuera tú, no iría.",
+        "Si fuera tú, no iría.",
+        "Yo que tú, no iría.",
+        "Si yo fuese tú, no iría.",
+        "Si fuese tú, no iría.",
+        "Yo en tu lugar, no iría."
+      ],
+      "hint": "to go = ir",
+      "explanation": "Si yo fuera tú (or yo que tú) + conditional: no iría.",
+      "id": "b2-grammar-si-clauses-unreal-1-10"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-grammar-reported-speech",
+  "topic": "b2-grammar-reported-speech",
+  "level": "B2",
+  "title": "Stop: reported speech",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-grammar-reported-speech-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "«Estoy cansada.» → Ana dijo que ___ cansada.",
+      "options": [
+        "está siendo",
+        "estaba",
+        "estuviera",
+        "estuvo"
+      ],
+      "correct": 1,
+      "explanation": "After dijo que, a present moves back to the imperfect: estaba.",
+      "optionNotes": [
+        "Está siendo is not used for a state like being tired.",
+        null,
+        "Estuviera is subjunctive; a reported statement takes the indicative.",
+        "Estuvo presents it as a finished event, not as her state at that moment."
+      ]
+    },
+    {
+      "id": "b2-grammar-reported-speech-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "«Iré a la fiesta.» → Pablo dijo que ___ a la fiesta.",
+      "options": [
+        "iré",
+        "fuera",
+        "iría",
+        "vaya"
+      ],
+      "correct": 2,
+      "explanation": "After a past reporting verb, the future becomes the conditional: iría.",
+      "optionNotes": [
+        "Iré keeps the speaker's \"I\"; Pablo is now \"he\".",
+        "Fuera is subjunctive and would turn the statement into an order.",
+        null,
+        "Vaya is subjunctive; a reported statement takes the indicative."
+      ]
+    },
+    {
+      "id": "b2-grammar-reported-speech-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "«¿Tienes coche?» → Me preguntó ___ coche.",
+      "options": [
+        "que tenía",
+        "si tenía",
+        "si tuviera",
+        "qué tenía"
+      ],
+      "correct": 1,
+      "explanation": "A yes / no question is reported with si: me preguntó si tenía coche.",
+      "optionNotes": [
+        "Que alone reports a statement, not a question.",
+        null,
+        "Reported questions take the indicative.",
+        "Qué asks \"what\"; the question was yes / no."
+      ]
+    },
+    {
+      "id": "b2-grammar-reported-speech-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "«Espérame aquí.» (He said it yesterday.) → Me dijo que lo ___ allí.",
+      "options": [
+        "esperaba",
+        "esperar",
+        "espere",
+        "esperara"
+      ],
+      "correct": 3,
+      "explanation": "A command reported after a past verb is que + imperfect subjunctive: esperara.",
+      "optionNotes": [
+        "With the indicative, decir reports a fact, not an order.",
+        "Spanish does not use an infinitive here, unlike English \"told me to wait\".",
+        "After dijo, a past trigger, the subjunctive moves to the imperfect.",
+        null
+      ]
+    }
+  ]
+}

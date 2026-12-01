@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-verbs-future-perfect-probability",
+  "topic": "b2-verbs-future-perfect-probability",
+  "level": "B2",
+  "title": "Stop: the future perfect",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-verbs-future-perfect-probability-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Para el lunes ya ___ el informe.",
+      "options": [
+        "habré terminado",
+        "habría terminado",
+        "haya terminado",
+        "había terminado"
+      ],
+      "correct": 0,
+      "explanation": "Finished before a future moment (para el lunes): future perfect, habré terminado.",
+      "optionNotes": [
+        null,
+        "Habría terminado means \"would have finished\".",
+        "The subjunctive needs a trigger such as cuando.",
+        "Había terminado is about the past."
+      ]
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Marta no ha llegado. ___ el tren. (She must have missed it.)",
+      "options": [
+        "Habría perdido",
+        "Haya perdido",
+        "Hubiera perdido",
+        "Habrá perdido"
+      ],
+      "correct": 3,
+      "explanation": "A guess about what has just happened: future perfect, habrá perdido.",
+      "optionNotes": [
+        "Habría perdido means \"would have missed\".",
+        "The subjunctive cannot stand alone here.",
+        "The subjunctive cannot stand alone here.",
+        null
+      ]
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿Qué le ___? Está muy serio. (I wonder what has happened to him.)",
+      "options": [
+        "haya pasado",
+        "habrá pasado",
+        "hubiera pasado",
+        "pasaría"
+      ],
+      "correct": 1,
+      "explanation": "Wondering about something that has happened: future perfect in a question, habrá pasado.",
+      "optionNotes": [
+        "The subjunctive cannot stand alone in this question.",
+        null,
+        "The subjunctive cannot stand alone in this question.",
+        "Pasaría guesses about a moment in the past (then), not about what has happened up to now."
+      ]
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Lo tendré listo ___ las cinco. (by five)",
+      "options": [
+        "por",
+        "para",
+        "en",
+        "hasta"
+      ],
+      "correct": 1,
+      "explanation": "\"By\" a time is para: para las cinco.",
+      "optionNotes": [
+        "Por does not mean \"by\" with a time.",
+        null,
+        "En is not used with clock times.",
+        "Hasta means \"until\"."
+      ]
+    }
+  ]
+}

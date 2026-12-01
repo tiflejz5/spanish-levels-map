@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "id": "b2-verbs-future-perfect-probability-1",
+  "topic": "b2-verbs-future-perfect-probability",
+  "level": "B2",
+  "title": "The future perfect: check yourself",
+  "intro": "10 tasks: habré + participle for deadlines and for guesses about what has happened.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-verbs-future-perfect-probability-1-01",
+      "type": "paradigm",
+      "tags": [
+        "future-perfect",
+        "paradigm"
+      ],
+      "prompt": "Write the future perfect of volver.",
+      "lemma": "volver",
+      "gloss": "to come back",
+      "cells": [
+        {
+          "label": "yo",
+          "accepted": [
+            "habré vuelto"
+          ],
+          "given": true
+        },
+        {
+          "label": "tú",
+          "accepted": [
+            "habrás vuelto"
+          ]
+        },
+        {
+          "label": "él, ella, usted",
+          "accepted": [
+            "habrá vuelto"
+          ]
+        },
+        {
+          "label": "nosotros",
+          "accepted": [
+            "habremos vuelto"
+          ]
+        },
+        {
+          "label": "vosotros (Spain)",
+          "accepted": [
+            "habréis vuelto"
+          ]
+        },
+        {
+          "label": "ellos, ustedes",
+          "accepted": [
+            "habrán vuelto"
+          ]
+        }
+      ],
+      "explanation": "Future of haber (habré, habrás…) + the irregular participle vuelto."
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "future-perfect",
+        "deadline"
+      ],
+      "prompt": "Dentro de un mes, ya ___ a la casa nueva.",
+      "options": [
+        "nos habremos mudado",
+        "nos habríamos mudado",
+        "nos hayamos mudado",
+        "nos habíamos mudado"
+      ],
+      "correct": 0,
+      "explanation": "Finished before a future moment (dentro de un mes): future perfect.",
+      "optionNotes": [
+        null,
+        "Habríamos means \"would have\".",
+        "The subjunctive needs a trigger.",
+        "Habíamos is about the past."
+      ]
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "future-perfect",
+        "cuando"
+      ],
+      "prompt": "Cuando ___, avísame.",
+      "options": [
+        "habrás terminado",
+        "has terminado",
+        "habías terminado",
+        "hayas terminado"
+      ],
+      "correct": 3,
+      "explanation": "No future after cuando: use the perfect subjunctive, hayas terminado.",
+      "optionNotes": [
+        "No future perfect after cuando.",
+        "Cuando about the future needs the subjunctive.",
+        "Habías terminado is about the past.",
+        null
+      ]
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-1-04",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "future-perfect",
+        "probability"
+      ],
+      "prompt": "No contesta. Habrá salido. What does the speaker mean?",
+      "options": [
+        "She will go out later.",
+        "She has probably gone out.",
+        "She had gone out before then.",
+        "She would go out if she could."
+      ],
+      "correct": 1,
+      "explanation": "Habrá + participle is a guess about something that has happened (up to now).",
+      "optionNotes": [
+        "A future action would be Saldrá más tarde.",
+        null,
+        "That would be Había salido.",
+        "That would be the conditional: Saldría."
+      ]
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "future-perfect",
+        "deadline"
+      ],
+      "context": "By the end of the year, I will have read twenty books.",
+      "text": "Para finales de año, {{1}} veinte libros.",
+      "gaps": [
+        {
+          "accepted": [
+            "habré leído",
+            "ya habré leído"
+          ],
+          "hint": "leer"
+        }
+      ],
+      "explanation": "Finished before a future moment: habré leído."
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "future-perfect",
+        "probability"
+      ],
+      "context": "Luis isn't here yet; he must have gotten lost.",
+      "text": "Luis no ha llegado todavía; se {{1}}.",
+      "gaps": [
+        {
+          "accepted": [
+            "habrá perdido"
+          ],
+          "hint": "perderse"
+        }
+      ],
+      "explanation": "A guess about what has happened: se habrá perdido."
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-1-07",
+      "type": "find-error",
+      "tags": [
+        "future-perfect",
+        "participles"
+      ],
+      "tokens": [
+        "¿Dónde",
+        "habré",
+        "ponido",
+        "las",
+        "llaves?"
+      ],
+      "errorRange": [
+        2,
+        2
+      ],
+      "fixes": [
+        "puesto"
+      ],
+      "explanation": "Poner has the irregular participle puesto."
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-1-08",
+      "type": "find-error",
+      "tags": [
+        "future-perfect",
+        "cuando"
+      ],
+      "tokens": [
+        "Cuando",
+        "habrás",
+        "terminado,",
+        "llámame."
+      ],
+      "errorRange": [
+        1,
+        1
+      ],
+      "fixes": [
+        "hayas"
+      ],
+      "explanation": "No future after cuando: cuando hayas terminado. (Cuando termines is also correct.)"
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-1-09",
+      "type": "transformation",
+      "tags": [
+        "future-perfect",
+        "probability"
+      ],
+      "source": "Seguramente se ha quedado dormido.",
+      "keyword": "habrá",
+      "before": "",
+      "after": "dormido.",
+      "answers": [
+        "Se habrá quedado"
+      ],
+      "explanation": "Seguramente + present perfect = a guess, which the future perfect says alone: se habrá quedado."
+    },
+    {
+      "id": "b2-verbs-future-perfect-probability-1-10",
+      "type": "translate",
+      "tags": [
+        "future-perfect",
+        "questions"
+      ],
+      "source": "I wonder who has called.",
+      "accepted": [
+        "¿Quién habrá llamado?",
+        "Me pregunto quién habrá llamado."
+      ],
+      "hint": "use the future perfect",
+      "explanation": "\"I wonder\" + something that has happened: a question with the future perfect."
+    }
+  ]
+}

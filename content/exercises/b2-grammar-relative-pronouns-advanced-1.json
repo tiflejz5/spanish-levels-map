@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "id": "b2-grammar-relative-pronouns-advanced-1",
+  "topic": "b2-grammar-relative-pronouns-advanced",
+  "level": "B2",
+  "title": "Advanced relatives: check yourself",
+  "intro": "10 tasks: cuyo, el cual, lo cual, and relatives after prepositions.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Tengo un vecino ___ perro ladra toda la noche.",
+      "options": [
+        "que su",
+        "cuyo",
+        "cuya",
+        "el cual"
+      ],
+      "correct": 1,
+      "explanation": "\"Whose\" is cuyo, agreeing with perro.",
+      "optionNotes": [
+        "Que su is heard in speech but is not correct.",
+        null,
+        "Cuya would need a feminine noun.",
+        "El cual does not mean \"whose\"."
+      ],
+      "tags": [
+        "relatives",
+        "cuyo"
+      ]
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Es una ciudad ___ calles son muy estrechas.",
+      "options": [
+        "cuyos",
+        "cuya",
+        "cuyas",
+        "cuyo"
+      ],
+      "correct": 2,
+      "explanation": "Cuyo agrees with calles, feminine plural: cuyas.",
+      "optionNotes": [
+        "Cuyos is masculine.",
+        "Cuya agrees with ciudad, the owner; it must agree with calles.",
+        null,
+        "Cuyo is masculine singular."
+      ],
+      "tags": [
+        "relatives",
+        "cuyo",
+        "agreement"
+      ]
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No me contestó, ___ me pareció muy raro.",
+      "options": [
+        "que",
+        "el cual",
+        "lo cual",
+        "cual"
+      ],
+      "correct": 2,
+      "explanation": "A comment on the whole previous sentence: lo cual (or lo que).",
+      "optionNotes": [
+        "Que alone after a comma would refer to a noun, not an idea.",
+        "El cual refers to a masculine noun.",
+        null,
+        "Cual needs an article."
+      ],
+      "tags": [
+        "relatives",
+        "lo-cual"
+      ]
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Esa es la razón por ___ me fui.",
+      "options": [
+        "quien",
+        "la cual",
+        "lo cual",
+        "cuya"
+      ],
+      "correct": 1,
+      "explanation": "After a preposition, use article + cual / que agreeing with the noun: por la cual.",
+      "optionNotes": [
+        "Quien is only for people; la razón is a thing.",
+        null,
+        "Lo cual refers to an idea, not to la razón.",
+        "Cuya means \"whose\"."
+      ],
+      "tags": [
+        "relatives",
+        "prepositions"
+      ]
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "relatives",
+        "prepositions",
+        "el-cual"
+      ],
+      "context": "This is the project I've been working on for two years.",
+      "text": "Este es el proyecto {{1}} {{2}} {{3}} trabajo desde hace dos años.",
+      "gaps": [
+        {
+          "accepted": [
+            "en"
+          ]
+        },
+        {
+          "accepted": [
+            "el"
+          ]
+        },
+        {
+          "accepted": [
+            "cual",
+            "que"
+          ]
+        }
+      ],
+      "explanation": "The preposition goes first: en el cual (or en el que)."
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "relatives",
+        "prepositions"
+      ],
+      "context": "The person you spoke to is my boss.",
+      "text": "La persona con {{1}} hablaste es mi jefa.",
+      "gaps": [
+        {
+          "accepted": [
+            "quien",
+            "la que",
+            "la cual"
+          ]
+        }
+      ],
+      "explanation": "After con: con quien, con la que or con la cual."
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-07",
+      "type": "find-error",
+      "tags": [
+        "relatives",
+        "cuyo",
+        "agreement"
+      ],
+      "tokens": [
+        "Es",
+        "el",
+        "chico",
+        "cuyo",
+        "hermana",
+        "vive",
+        "en",
+        "Lima."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "cuya"
+      ],
+      "explanation": "Cuyo agrees with the thing owned: hermana → cuya."
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-08",
+      "type": "find-error",
+      "tags": [
+        "relatives",
+        "el-cual"
+      ],
+      "tokens": [
+        "Este",
+        "es",
+        "el",
+        "móvil",
+        "el",
+        "cual",
+        "me",
+        "regalaron."
+      ],
+      "errorRange": [
+        4,
+        5
+      ],
+      "fixes": [
+        "que"
+      ],
+      "explanation": "Without a preposition or comma, use que: el móvil que me regalaron."
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-09",
+      "type": "transformation",
+      "tags": [
+        "relatives",
+        "cuyo"
+      ],
+      "source": "Conozco a una escritora. Sus libros son muy famosos.",
+      "keyword": "cuyos",
+      "before": "Conozco a una escritora",
+      "after": "son muy famosos.",
+      "answers": [
+        "cuyos libros"
+      ],
+      "explanation": "Sus libros becomes cuyos libros: cuyo agrees with libros."
+    },
+    {
+      "id": "b2-grammar-relative-pronouns-advanced-1-10",
+      "type": "translate",
+      "tags": [
+        "relatives",
+        "cuyo"
+      ],
+      "source": "I met a woman whose son is a doctor.",
+      "accepted": [
+        "Conocí a una mujer cuyo hijo es médico.",
+        "Conocí a una señora cuyo hijo es médico.",
+        "He conocido a una mujer cuyo hijo es médico.",
+        "He conocido a una señora cuyo hijo es médico.",
+        "Conocí a una mujer cuyo hijo es doctor."
+      ],
+      "hint": "whose = cuyo",
+      "explanation": "Whose = cuyo, agreeing with hijo (not with mujer)."
+    }
+  ]
+}
