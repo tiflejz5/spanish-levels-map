@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-grammar-subjunctive-relative-clauses",
+  "topic": "b2-grammar-subjunctive-relative-clauses",
+  "level": "B2",
+  "title": "Stop: mood in relative clauses",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-grammar-subjunctive-relative-clauses-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Busco a alguien que ___ hablar japonés.",
+      "options": [
+        "sabe",
+        "sepa",
+        "supo",
+        "sabía"
+      ],
+      "correct": 1,
+      "explanation": "You don't know who the person is yet, so the relative clause takes the subjunctive: sepa.",
+      "optionNotes": [
+        "Sabe would mean you know such a person exists.",
+        null,
+        "The preterite says something happened; here you describe the person you want.",
+        "The imperfect describes a known person in the past."
+      ]
+    },
+    {
+      "id": "b2-grammar-subjunctive-relative-clauses-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Tengo una vecina que ___ en el aeropuerto.",
+      "options": [
+        "trabaje",
+        "trabajara",
+        "trabaja",
+        "trabajar"
+      ],
+      "correct": 2,
+      "explanation": "Your neighbor is real and known, so the indicative: trabaja.",
+      "optionNotes": [
+        "The subjunctive is for people you don't know exist.",
+        "The imperfect subjunctive is also for unknown people, in the past.",
+        null,
+        "After que you need a conjugated verb."
+      ]
+    },
+    {
+      "id": "b2-grammar-subjunctive-relative-clauses-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No hay ningún restaurante por aquí que ___ los lunes.",
+      "options": [
+        "abre",
+        "abra",
+        "abrirá",
+        "abría"
+      ],
+      "correct": 1,
+      "explanation": "Something that does not exist takes the subjunctive: no hay ningún… que abra.",
+      "optionNotes": [
+        "The indicative would say such a restaurant exists.",
+        null,
+        "The future does not express that nothing fits.",
+        "The imperfect indicative describes something that existed."
+      ]
+    },
+    {
+      "id": "b2-grammar-subjunctive-relative-clauses-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Queríamos un piso que ___ terraza.",
+      "options": [
+        "tenga",
+        "tiene",
+        "tenía",
+        "tuviera"
+      ],
+      "correct": 3,
+      "explanation": "Something wanted in the past takes the imperfect subjunctive: tuviera.",
+      "optionNotes": [
+        "After a past trigger (queríamos), the subjunctive moves to the imperfect.",
+        "Tiene says you know the flat exists.",
+        "Tenía describes a known flat.",
+        null
+      ]
+    }
+  ]
+}

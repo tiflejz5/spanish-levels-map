@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "id": "b2-grammar-passive-impersonal-se-1",
+  "topic": "b2-grammar-passive-impersonal-se",
+  "level": "B2",
+  "title": "Passive and impersonal: check yourself",
+  "intro": "10 tasks: ser + participle, passive and impersonal se, dicen que and uno.",
+  "passage": null,
+  "items": [
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Desde la terraza se ___ las montañas.",
+      "options": [
+        "ve",
+        "ven",
+        "vemos",
+        "visto"
+      ],
+      "correct": 1,
+      "explanation": "Passive se: the verb agrees with las montañas, plural: se ven.",
+      "optionNotes": [
+        "Se ve would fit one thing (se ve el mar).",
+        null,
+        "Vemos is \"we see\", without se.",
+        "After se you need a conjugated verb."
+      ],
+      "tags": [
+        "passive-se",
+        "agreement"
+      ]
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Aquí se ___ muy bien: hay playa, buena comida y poco tráfico.",
+      "options": [
+        "viven",
+        "vive",
+        "vivimos",
+        "vivido"
+      ],
+      "correct": 1,
+      "explanation": "Impersonal se with no subject: the él form, se vive.",
+      "optionNotes": [
+        "There is no plural subject, so the verb is singular.",
+        null,
+        "Se vivimos is not a form.",
+        "After se you need a conjugated verb."
+      ],
+      "tags": [
+        "impersonal-se"
+      ]
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Los ganadores ___ anunciados mañana por la tarde.",
+      "options": [
+        "serán",
+        "estarán",
+        "se",
+        "habrán"
+      ],
+      "correct": 0,
+      "explanation": "The ser passive in the future: serán anunciados.",
+      "optionNotes": [
+        null,
+        "Estar + participle describes a state, not an action.",
+        "Se + participle is not a form.",
+        "Habrán anunciados is not a form."
+      ],
+      "tags": [
+        "ser-passive"
+      ]
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Cuando ___ está cansado, no piensa bien.",
+      "options": [
+        "se",
+        "uno",
+        "tú",
+        "ellos"
+      ],
+      "correct": 1,
+      "explanation": "A general \"you\" that is the subject of both verbs: uno.",
+      "optionNotes": [
+        "With se you would also need se in the main clause (cuando se está cansado, no se piensa bien); piensa without se needs uno.",
+        null,
+        "Tú needs the tú form: cuando estás cansado.",
+        "Ellos needs the plural verb and means a group."
+      ],
+      "tags": [
+        "impersonal",
+        "uno"
+      ]
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "passive-se",
+        "signs"
+      ],
+      "context": "Rooms for rent. Waiter wanted. (camarero: Spain; Latin America: mesero; alquilar: Mexico also rentar)",
+      "text": "Se {{1}} habitaciones. Se {{2}} camarero.",
+      "gaps": [
+        {
+          "accepted": [
+            "alquilan",
+            "rentan"
+          ],
+          "hint": "alquilar"
+        },
+        {
+          "accepted": [
+            "busca",
+            "necesita"
+          ],
+          "hint": "buscar"
+        }
+      ],
+      "explanation": "Passive se agrees with the thing: habitaciones → alquilan; camarero → busca."
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-06",
+      "type": "find-error",
+      "tags": [
+        "ser-passive",
+        "agreement"
+      ],
+      "tokens": [
+        "La",
+        "casa",
+        "fue",
+        "construido",
+        "en",
+        "1950."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "construida"
+      ],
+      "explanation": "The participle agrees with the subject: la casa → construida."
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-07",
+      "type": "find-error",
+      "tags": [
+        "impersonal-se",
+        "calques"
+      ],
+      "tokens": [
+        "Fue",
+        "dicho",
+        "que",
+        "el",
+        "museo",
+        "va",
+        "a",
+        "cerrar."
+      ],
+      "errorRange": [
+        0,
+        1
+      ],
+      "fixes": [
+        "Se dice",
+        "Dicen",
+        "Se ha dicho",
+        "Han dicho",
+        "Se dijo",
+        "Dijeron"
+      ],
+      "explanation": "\"It is said that\" is se dice que or dicen que."
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-08",
+      "type": "paradigm",
+      "tags": [
+        "ser-passive",
+        "forms"
+      ],
+      "prompt": "Write the ser passive of «construir el puente» in each tense.",
+      "lemma": "construir",
+      "gloss": "to build (el puente)",
+      "cells": [
+        {
+          "label": "present",
+          "accepted": [
+            "es construido"
+          ],
+          "given": true
+        },
+        {
+          "label": "preterite",
+          "accepted": [
+            "fue construido"
+          ]
+        },
+        {
+          "label": "imperfect",
+          "accepted": [
+            "era construido"
+          ]
+        },
+        {
+          "label": "present perfect",
+          "accepted": [
+            "ha sido construido"
+          ]
+        },
+        {
+          "label": "future",
+          "accepted": [
+            "será construido"
+          ]
+        },
+        {
+          "label": "pluperfect",
+          "accepted": [
+            "había sido construido"
+          ]
+        }
+      ],
+      "explanation": "Ser changes tense; the participle stays and agrees with el puente: construido."
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-09",
+      "type": "transformation",
+      "tags": [
+        "impersonal",
+        "ellos-form"
+      ],
+      "source": "Alguien me ha robado la bici.",
+      "keyword": "han",
+      "before": "Me",
+      "after": "la bici.",
+      "answers": [
+        "han robado"
+      ],
+      "explanation": "When the doer is unknown, Spanish uses the ellos form: me han robado."
+    },
+    {
+      "id": "b2-grammar-passive-impersonal-se-1-10",
+      "type": "translate",
+      "tags": [
+        "impersonal-se"
+      ],
+      "source": "How do you say \"sink\" in Spanish?",
+      "accepted": [
+        "¿Cómo se dice \"sink\" en español?",
+        "¿Cómo se dice sink en español?",
+        "¿Cómo se dice «sink» en español?"
+      ],
+      "explanation": "A general question about language: impersonal se, se dice."
+    }
+  ]
+}

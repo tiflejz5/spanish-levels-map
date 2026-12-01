@@ -283,6 +283,20 @@
         "b2-grammar-si-clauses-past-mixed",
         "b2-verbs-future-perfect-probability"
       ]
+    },
+    {
+      "id": "mix-b2-u3",
+      "title": "Unit review: Reporting and connecting",
+      "description": "Reported speech, indicative or subjunctive after que, aunque and other connectors, and the passive with ser and se, mixed.",
+      "level": "B2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b2-grammar-reported-speech",
+        "b2-grammar-subjunctive-relative-clauses",
+        "b2-grammar-concession-cause-consequence",
+        "b2-grammar-passive-impersonal-se"
+      ]
     }
   ]
 }

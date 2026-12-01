@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-vocabulary-collocations-idioms",
+  "topic": "b2-vocabulary-collocations-idioms",
+  "level": "B2",
+  "title": "Stop: collocations and idioms",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-vocabulary-collocations-idioms-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Tengo que ___ una decisión antes del viernes.",
+      "options": [
+        "hacer",
+        "tomar",
+        "dar",
+        "poner"
+      ],
+      "correct": 1,
+      "explanation": "\"Make a decision\" is tomar una decisión.",
+      "optionNotes": [
+        "Hacer una decisión is a calque of English.",
+        null,
+        "Dar does not go with decisión.",
+        "Poner does not go with decisión."
+      ]
+    },
+    {
+      "id": "b2-vocabulary-collocations-idioms-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Si no ___ atención, no vas a entender nada.",
+      "options": [
+        "pagas",
+        "haces",
+        "prestas",
+        "das"
+      ],
+      "correct": 2,
+      "explanation": "\"Pay attention\" is prestar atención.",
+      "optionNotes": [
+        "Pagar atención is a calque of English.",
+        "Hacer atención is not used.",
+        null,
+        "Dar atención is not the usual pair."
+      ]
+    },
+    {
+      "id": "b2-vocabulary-collocations-idioms-q3",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Le hablé a Pedro de su fiesta sorpresa. Metí la pata. What happened?",
+      "options": [
+        "I gave him a hand.",
+        "I put my foot in it.",
+        "I went blank.",
+        "I pulled his leg."
+      ],
+      "correct": 1,
+      "explanation": "Meter la pata means to say or do something you shouldn't have.",
+      "optionNotes": [
+        "That is echar una mano.",
+        null,
+        "That is quedarse en blanco.",
+        "That is tomar el pelo."
+      ]
+    },
+    {
+      "id": "b2-vocabulary-collocations-idioms-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Lo que dices no ___ sentido.",
+      "options": [
+        "hace",
+        "da",
+        "tiene",
+        "toma"
+      ],
+      "correct": 2,
+      "explanation": "\"Make sense\" is tener sentido.",
+      "optionNotes": [
+        "Hacer sentido is a calque of English.",
+        "Dar sentido means to give meaning to something.",
+        null,
+        "Tomar does not go with sentido."
+      ]
+    }
+  ]
+}
