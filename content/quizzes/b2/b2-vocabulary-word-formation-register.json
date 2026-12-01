@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-vocabulary-word-formation-register",
+  "topic": "b2-vocabulary-word-formation-register",
+  "level": "B2",
+  "title": "Stop: word formation and register",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-vocabulary-word-formation-register-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "What is the opposite of feliz?",
+      "options": [
+        "desfeliz",
+        "infeliz",
+        "imfeliz",
+        "antifeliz"
+      ],
+      "correct": 1,
+      "explanation": "The opposite of feliz takes in-: infeliz.",
+      "optionNotes": [
+        "Des- does not combine with feliz.",
+        null,
+        "Im- is only used before p and b.",
+        "Anti- means \"against\"."
+      ]
+    },
+    {
+      "id": "b2-vocabulary-word-formation-register-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Which noun comes from libre?",
+      "options": [
+        "la libredad",
+        "la libreza",
+        "la libertad",
+        "la librería"
+      ],
+      "correct": 2,
+      "explanation": "Libre makes la libertad, with -tad.",
+      "optionNotes": [
+        "This is a typical learner mistake: the ending is -tad, with a change in the stem.",
+        "-eza does not combine with libre.",
+        null,
+        "La librería is a bookstore; it comes from libro."
+      ]
+    },
+    {
+      "id": "b2-vocabulary-word-formation-register-q3",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Salió de la habitación y dio un portazo. What did she do?",
+      "options": [
+        "She opened the door wide.",
+        "She slammed the door.",
+        "She knocked on the door.",
+        "She locked the door."
+      ],
+      "correct": 1,
+      "explanation": "-azo can mean a blow: un portazo is the slam of a door.",
+      "optionNotes": [
+        "The -azo ending is a blow, not \"big\" here.",
+        null,
+        "Knocking is llamar a la puerta.",
+        "Locking is cerrar con llave."
+      ]
+    },
+    {
+      "id": "b2-vocabulary-word-formation-register-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "In a formal email: «Le escribo para ___ información sobre el curso.»",
+      "options": [
+        "pillar",
+        "solicitar",
+        "currar",
+        "pedir por"
+      ],
+      "correct": 1,
+      "explanation": "In formal writing, solicitar (to request) fits best.",
+      "optionNotes": [
+        "Pillar is colloquial (Spain).",
+        null,
+        "Currar is colloquial (Spain) and means \"to work\".",
+        "Pedir por means \"to pray / ask on behalf of\"; to ask for something is pedir + noun."
+      ]
+    }
+  ]
+}

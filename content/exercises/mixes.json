@@ -297,6 +297,19 @@
         "b2-grammar-concession-cause-consequence",
         "b2-grammar-passive-impersonal-se"
       ]
+    },
+    {
+      "id": "mix-b2-u4",
+      "title": "Unit review: Shades of meaning",
+      "description": "Verbs of change, the many uses of se, and cuyo, el cual and lo cual, mixed.",
+      "level": "B2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "b2-grammar-verbs-of-change",
+        "b2-grammar-se-uses",
+        "b2-grammar-relative-pronouns-advanced"
+      ]
     }
   ]
 }

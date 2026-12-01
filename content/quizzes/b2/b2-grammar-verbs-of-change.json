@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-grammar-verbs-of-change",
+  "topic": "b2-grammar-verbs-of-change",
+  "level": "B2",
+  "title": "Stop: verbs of change",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-grammar-verbs-of-change-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Antes de la entrevista, Marcos se ___ muy nervioso.",
+      "options": [
+        "hizo",
+        "puso",
+        "convirtió",
+        "quedó"
+      ],
+      "correct": 1,
+      "explanation": "A quick change of mood: ponerse, se puso nervioso.",
+      "optionNotes": [
+        "Hacerse is for changes by effort or over time.",
+        null,
+        "Convertirse needs en + a noun.",
+        "Quedarse is for the result of an event, often a loss."
+      ]
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Después de años de trabajo, mi tía se ___ médica.",
+      "options": [
+        "puso",
+        "volvió",
+        "hizo",
+        "quedó"
+      ],
+      "correct": 2,
+      "explanation": "A job reached by effort: hacerse, se hizo médica.",
+      "optionNotes": [
+        "Ponerse is for quick changes of mood or color.",
+        "Volverse is for a change of character.",
+        null,
+        "Quedarse is for the result of an event."
+      ]
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Me quedé ___ batería y no pude llamarte.",
+      "options": [
+        "sin",
+        "en",
+        "de",
+        "con"
+      ],
+      "correct": 0,
+      "explanation": "\"To run out of\" is quedarse sin.",
+      "optionNotes": [
+        null,
+        "Quedarse en means \"to stay in\" (quedar en, without se, means \"to agree on\").",
+        "Quedarse de does not mean \"run out of\".",
+        "Quedarse con means \"to keep\"."
+      ]
+    },
+    {
+      "id": "b2-grammar-verbs-of-change-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "La vieja estación se ___ en un museo.",
+      "options": [
+        "hizo",
+        "volvió",
+        "puso",
+        "convirtió"
+      ],
+      "correct": 3,
+      "explanation": "A complete transformation into something else: convertirse en + noun.",
+      "optionNotes": [
+        "Hacerse en is not used.",
+        "Volverse en is not used.",
+        "Ponerse en is not a verb of change.",
+        null
+      ]
+    }
+  ]
+}

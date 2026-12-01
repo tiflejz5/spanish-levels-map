@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "b2-vocabulary-false-friends",
+  "topic": "b2-vocabulary-false-friends",
+  "level": "B2",
+  "title": "Stop: false friends",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "b2-vocabulary-false-friends-q1",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "What does actualmente mean?",
+      "options": [
+        "currently",
+        "actually",
+        "exactly",
+        "eventually"
+      ],
+      "correct": 0,
+      "explanation": "Actualmente means currently, nowadays. \"Actually\" is en realidad.",
+      "optionNotes": [
+        null,
+        "\"Actually\" is en realidad.",
+        "\"Exactly\" is exactamente.",
+        "\"Eventually\" is al final."
+      ]
+    },
+    {
+      "id": "b2-vocabulary-false-friends-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "I realized I had left the door open. → ___ de que había dejado la puerta abierta.",
+      "options": [
+        "Realicé",
+        "Me di cuenta",
+        "Me realicé",
+        "Noté"
+      ],
+      "correct": 1,
+      "explanation": "\"To realize\" is darse cuenta de: me di cuenta de que…",
+      "optionNotes": [
+        "Realizar means to carry out.",
+        null,
+        "Realizarse means to fulfill yourself.",
+        "Notar takes no de: noté que…"
+      ]
+    },
+    {
+      "id": "b2-vocabulary-false-friends-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Más de cien personas ___ a la boda.",
+      "options": [
+        "atendieron",
+        "realizaron",
+        "soportaron",
+        "asistieron"
+      ],
+      "correct": 3,
+      "explanation": "\"To attend\" an event is asistir a.",
+      "optionNotes": [
+        "Atender means to look after or to serve.",
+        "Realizar means to carry out.",
+        "Soportar means to put up with.",
+        null
+      ]
+    },
+    {
+      "id": "b2-vocabulary-false-friends-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Mi hermana está embarazada. What does it mean?",
+      "options": [
+        "My sister is embarrassed.",
+        "My sister is pregnant.",
+        "My sister is busy.",
+        "My sister is engaged."
+      ],
+      "correct": 1,
+      "explanation": "Embarazada means pregnant.",
+      "optionNotes": [
+        "\"Embarrassed\" is avergonzada, or me da vergüenza.",
+        null,
+        "\"Busy\" is ocupada.",
+        "\"Engaged\" is prometida."
+      ]
+    }
+  ]
+}
