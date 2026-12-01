@@ -152,9 +152,32 @@
       "id": "pick-past-tense",
       "title": "Pick the past tense",
       "level": "A2",
-      "intro": "You want to say something about the past. A few questions lead to the indefinido, the imperfecto or the perfecto.",
-      "start": "start",
+      "intro": "You want to say something about the past. A few questions lead to the indefinido, the imperfecto, the perfecto or the pluscuamperfecto.",
+      "start": "earlier",
       "nodes": {
+        "earlier": {
+          "question": "Did it happen before another past event that you mention?",
+          "help": "Look for a second past moment: cuando llegué, ya… cuando, nunca… antes de ese viaje, me dijo que…",
+          "options": [
+            {
+              "label": "Yes, it had already happened at that past moment (B1)",
+              "result": [
+                "pluscuamperfecto",
+                "preterito-indefinido"
+              ],
+              "answer": "pluscuamperfecto",
+              "why": "Something that had already happened before another past event takes the pluperfect (había + participle).",
+              "example": {
+                "text": "Cuando llegué, la película ya había empezado.",
+                "en": "When I arrived, the movie had already started."
+              }
+            },
+            {
+              "label": "No, there is only one past moment, or the events come in order",
+              "next": "start"
+            }
+          ]
+        },
         "start": {
           "question": "Do you say when it happened?",
           "help": "Look for a time word in your sentence.",
@@ -177,7 +200,7 @@
               }
             },
             {
-              "label": "No, it is about my life up to now: ever, never, already, not yet",
+              "label": "No, it is about my life up to now: ever, never, already, not yet (until now)",
               "result": [
                 "preterito-perfecto",
                 "perfecto-indefinido"
@@ -279,6 +302,200 @@
               "example": {
                 "text": "Dormía cuando sonó el teléfono.",
                 "en": "I was sleeping when the phone rang."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "indicative-or-subjunctive",
+      "title": "Indicative or subjunctive?",
+      "level": "B1",
+      "intro": "You have a sentence with a main verb in the present, the future or the imperative, and a second verb after que, cuando or si. A few questions tell you which form the second verb needs.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "question": "What comes before the second verb?",
+          "help": "Look at the word that joins the two parts of the sentence.",
+          "options": [
+            {
+              "label": "que, after a verb or a phrase (quiero que, creo que, es importante que…)",
+              "next": "meaning"
+            },
+            {
+              "label": "cuando, en cuanto, hasta que",
+              "next": "time"
+            },
+            {
+              "label": "para que, antes de que",
+              "result": [
+                "presente-subjuntivo",
+                "indicativo-subjuntivo"
+              ],
+              "answer": "subjunctive",
+              "why": "Para que and antes de que always take the subjunctive.",
+              "example": {
+                "text": "Te dejo las llaves para que entres.",
+                "en": "I'm leaving you the keys so that you can get in."
+              }
+            },
+            {
+              "label": "si (if), about now or the future",
+              "result": [
+                "presente",
+                "indicativo-subjuntivo"
+              ],
+              "answer": "indicative (present)",
+              "why": "In a real condition si takes the present, never the future or the present subjunctive.",
+              "example": {
+                "text": "Si tienes tiempo, llámame.",
+                "en": "If you have time, call me."
+              }
+            },
+            {
+              "label": "ojalá",
+              "result": [
+                "presente-subjuntivo"
+              ],
+              "answer": "subjunctive",
+              "why": "Ojalá always takes the subjunctive.",
+              "example": {
+                "text": "Ojalá haga sol mañana.",
+                "en": "I hope it's sunny tomorrow."
+              }
+            }
+          ]
+        },
+        "meaning": {
+          "question": "What does the first part do?",
+          "help": "In a question (¿Crees que…?) use the indicative at this level.",
+          "options": [
+            {
+              "label": "Wants, hopes, asks, advises or tells someone to do something: quiero, espero, te pido, te recomiendo",
+              "next": "wish-subject"
+            },
+            {
+              "label": "Shows a feeling or a judgment: me alegra, me molesta, es importante, es una pena",
+              "next": "feeling-subject"
+            },
+            {
+              "label": "Gives a negative opinion or a doubt: no creo que, no es verdad que",
+              "result": [
+                "presente-subjuntivo",
+                "indicativo-subjuntivo"
+              ],
+              "answer": "subjunctive",
+              "why": "A negated opinion takes the subjunctive.",
+              "example": {
+                "text": "No creo que sea buena idea.",
+                "en": "I don't think it's a good idea."
+              }
+            },
+            {
+              "label": "Gives a positive opinion or states a fact: creo que, sé que, es verdad que, dice que (reporting)",
+              "result": [
+                "presente",
+                "indicativo-subjuntivo"
+              ],
+              "answer": "indicative",
+              "why": "A fact or a positive opinion keeps the indicative, also when both verbs are about the same person.",
+              "example": {
+                "text": "Creo que tengo razón.",
+                "en": "I think I'm right."
+              }
+            }
+          ]
+        },
+        "time": {
+          "question": "Is the second action in the future, or is it a habit or something past?",
+          "options": [
+            {
+              "label": "In the future (it has not happened yet)",
+              "result": [
+                "presente-subjuntivo",
+                "indicativo-subjuntivo"
+              ],
+              "answer": "subjunctive",
+              "why": "A future moment after cuando, en cuanto or hasta que takes the subjunctive.",
+              "example": {
+                "text": "Cuando termine la carrera, buscaré trabajo.",
+                "en": "When I finish my degree, I'll look for a job."
+              }
+            },
+            {
+              "label": "A habit, or something that already happened",
+              "result": [
+                "presente",
+                "preterito-indefinido"
+              ],
+              "answer": "indicative",
+              "why": "Habits and past events are real, so they keep the indicative.",
+              "example": {
+                "text": "En cuanto llegué, me acosté.",
+                "en": "As soon as I arrived, I went to bed."
+              }
+            }
+          ]
+        },
+        "wish-subject": {
+          "question": "Who or what does the second verb talk about?",
+          "options": [
+            {
+              "label": "The same person as the first verb, or no one at all: a general rule",
+              "result": [
+                "presente-subjuntivo",
+                "indicativo-subjuntivo"
+              ],
+              "answer": "infinitive (no que)",
+              "why": "With one subject, or a general rule, Spanish uses the infinitive, as English does.",
+              "example": {
+                "text": "Quiero salir.",
+                "en": "I want to go out."
+              }
+            },
+            {
+              "label": "Another person or thing (the weather too: es normal que haga frío)",
+              "result": [
+                "presente-subjuntivo",
+                "indicativo-subjuntivo"
+              ],
+              "answer": "subjunctive",
+              "why": "A wish, a feeling or a judgment about someone or something else takes que + subjunctive.",
+              "example": {
+                "text": "Te pido que no llegues tarde.",
+                "en": "I'm asking you not to be late."
+              }
+            }
+          ]
+        },
+        "feeling-subject": {
+          "question": "Who or what does the second verb talk about?",
+          "options": [
+            {
+              "label": "The same person as the first verb, or no one at all: a general rule",
+              "result": [
+                "presente-subjuntivo",
+                "indicativo-subjuntivo"
+              ],
+              "answer": "infinitive (no que)",
+              "why": "With one subject, or a general rule, Spanish uses the infinitive, as English does.",
+              "example": {
+                "text": "Es importante dormir bien.",
+                "en": "It's important to sleep well."
+              }
+            },
+            {
+              "label": "Another person or thing (the weather too: es normal que haga frío)",
+              "result": [
+                "presente-subjuntivo",
+                "indicativo-subjuntivo"
+              ],
+              "answer": "subjunctive",
+              "why": "A wish, a feeling or a judgment about someone or something else takes que + subjunctive.",
+              "example": {
+                "text": "Es normal que estés nervioso.",
+                "en": "It's normal for you to be nervous."
               }
             }
           ]

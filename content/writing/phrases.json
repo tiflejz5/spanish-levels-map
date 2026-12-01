@@ -1,0 +1,1645 @@
+{
+  "version": 1,
+  "note": "Phrase bank for writing (spec 07 §8): groups of phrases by function; text = Spanish, en = English. Written in stage X of B1.",
+  "groups": [
+    {
+      "id": "start-informal",
+      "label": "Opening an informal message",
+      "description": "How to start an email or a letter to a friend: relaxed but correct.",
+      "genres": [
+        "email",
+        "letter",
+        "blog",
+        "forum"
+      ],
+      "phrases": [
+        {
+          "id": "start-informal-01",
+          "text": "¡Hola, Marta!",
+          "en": "Hi, Marta!",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "The comma in ¡Hola, Marta! separates the name. In a letter the greeting line ends with a colon, informal letters too (Querida Ana:); a comma there is an English habit."
+        },
+        {
+          "id": "start-informal-02",
+          "text": "Querida Ana:",
+          "en": "Dear Ana,",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "Querido / querida agrees with the person. A colon follows the name."
+        },
+        {
+          "id": "start-informal-03",
+          "text": "¿Qué tal estás?",
+          "en": "How are you?",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "start-informal-04",
+          "text": "¡Cuánto tiempo!",
+          "en": "Long time no see!",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "start-informal-05",
+          "text": "Espero que estés bien.",
+          "en": "I hope you're well.",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "Espero que + subjunctive: estés."
+        },
+        {
+          "id": "start-informal-06",
+          "text": "Gracias por tu mensaje.",
+          "en": "Thanks for your message.",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter",
+            "forum"
+          ]
+        },
+        {
+          "id": "start-informal-07",
+          "text": "Perdona por no escribirte antes.",
+          "en": "Sorry for not writing sooner.",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "start-informal-08",
+          "text": "Perdona que no te haya escrito antes.",
+          "en": "Sorry I haven't written sooner.",
+          "level": "B2",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "Perdona que + subjunctive (B2)."
+        },
+        {
+          "id": "start-informal-09",
+          "text": "Te escribo para contarte que…",
+          "en": "I'm writing to tell you that…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "example": "Te escribo para contarte que por fin tengo trabajo."
+        },
+        {
+          "id": "start-informal-10",
+          "text": "¡Qué alegría recibir noticias tuyas!",
+          "en": "It's so good to hear from you!",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "start-informal-11",
+          "text": "Hace mucho que no hablamos, ¿verdad?",
+          "en": "We haven't talked for ages, have we?",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-formal",
+      "label": "Opening a formal message",
+      "description": "How to start an email or a letter to a company, an office or someone you do not know.",
+      "genres": [
+        "email",
+        "letter",
+        "report",
+        "proposal"
+      ],
+      "phrases": [
+        {
+          "id": "start-formal-01",
+          "text": "Estimado señor López:",
+          "en": "Dear Mr. López,",
+          "level": "B1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "A colon after the name is the norm in formal Spanish letters."
+        },
+        {
+          "id": "start-formal-02",
+          "text": "Estimada señora Ruiz:",
+          "en": "Dear Ms. Ruiz,",
+          "level": "B1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "start-formal-03",
+          "text": "Estimados señores:",
+          "en": "Dear Sir or Madam,",
+          "level": "B1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "For a company or an office when you do not know the name."
+        },
+        {
+          "id": "start-formal-04",
+          "text": "A quien corresponda:",
+          "en": "To whom it may concern,",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "letter"
+          ],
+          "note": "Common in Latin America; Spain also: A quien pueda interesar:"
+        },
+        {
+          "id": "start-formal-05",
+          "text": "Me pongo en contacto con ustedes para…",
+          "en": "I am contacting you to…",
+          "level": "B1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "example": "Me pongo en contacto con ustedes para pedir información sobre el curso."
+        },
+        {
+          "id": "start-formal-06",
+          "text": "Le escribo en relación con…",
+          "en": "I am writing in connection with…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "example": "Le escribo en relación con su anuncio del 3 de mayo."
+        },
+        {
+          "id": "start-formal-07",
+          "text": "En respuesta a su correo del…",
+          "en": "In reply to your email of…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "start-formal-08",
+          "text": "Le agradezco su rápida respuesta.",
+          "en": "Thank you for your quick reply.",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "start-formal-09",
+          "text": "El presente informe tiene como objetivo…",
+          "en": "The aim of this report is to…",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "report",
+            "proposal"
+          ],
+          "example": "El presente informe tiene como objetivo analizar el uso de la biblioteca."
+        },
+        {
+          "id": "start-formal-10",
+          "text": "Mi nombre es… y soy…",
+          "en": "My name is… and I am…",
+          "level": "B1",
+          "register": "neutral",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "example": "Mi nombre es Laura Gil y soy estudiante de segundo año de Derecho."
+        }
+      ]
+    },
+    {
+      "id": "purpose",
+      "label": "Saying why you are writing",
+      "description": "Phrases that state the purpose of a message, a report or a proposal.",
+      "genres": [
+        "email",
+        "letter",
+        "report",
+        "proposal",
+        "forum"
+      ],
+      "phrases": [
+        {
+          "id": "purpose-01",
+          "text": "Te escribo porque…",
+          "en": "I'm writing because…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "purpose-02",
+          "text": "Le escribo para…",
+          "en": "I am writing to…",
+          "level": "B1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "Para + infinitive: le escribo para pedir…"
+        },
+        {
+          "id": "purpose-03",
+          "text": "Quería pedirle información sobre…",
+          "en": "I would like to ask you for information about…",
+          "level": "B1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "Quería sounds polite here, not past."
+        },
+        {
+          "id": "purpose-04",
+          "text": "Quería hacer una reclamación.",
+          "en": "I would like to make a complaint.",
+          "level": "B1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "purpose-05",
+          "text": "Me gustaría saber si…",
+          "en": "I would like to know if…",
+          "level": "B1",
+          "register": "neutral",
+          "genres": [
+            "email",
+            "letter",
+            "forum"
+          ],
+          "example": "Me gustaría saber si el precio incluye el desayuno."
+        },
+        {
+          "id": "purpose-06",
+          "text": "El motivo de este correo es…",
+          "en": "The reason for this email is…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "email"
+          ]
+        },
+        {
+          "id": "purpose-07",
+          "text": "El objetivo de esta propuesta es…",
+          "en": "The aim of this proposal is…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "proposal",
+            "report"
+          ]
+        },
+        {
+          "id": "purpose-08",
+          "text": "Este informe trata de…",
+          "en": "This report is about…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "report"
+          ]
+        },
+        {
+          "id": "purpose-09",
+          "text": "¿Alguien sabe si…?",
+          "en": "Does anyone know if…?",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "forum"
+          ]
+        },
+        {
+          "id": "purpose-10",
+          "text": "Necesito que me ayudéis con…",
+          "en": "I need you to help me with… (Spain)",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "forum",
+            "email"
+          ],
+          "note": "Spain; Latin America: Necesito que me ayuden con…"
+        }
+      ]
+    },
+    {
+      "id": "opinion",
+      "label": "Giving your opinion",
+      "description": "From a simple creo que to more careful, formal ways of saying what you think.",
+      "genres": [
+        "email",
+        "letter",
+        "blog",
+        "forum",
+        "essay",
+        "article",
+        "review"
+      ],
+      "phrases": [
+        {
+          "id": "opinion-01",
+          "text": "Creo que…",
+          "en": "I think (that)…",
+          "level": "B1",
+          "register": "neutral",
+          "example": "Creo que el teletrabajo tiene muchas ventajas."
+        },
+        {
+          "id": "opinion-02",
+          "text": "Pienso que…",
+          "en": "I think (that)…",
+          "level": "B1",
+          "register": "neutral",
+          "note": "Pensar and creer take que directly, never de que."
+        },
+        {
+          "id": "opinion-03",
+          "text": "Me parece que…",
+          "en": "It seems to me that…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "opinion-04",
+          "text": "En mi opinión,…",
+          "en": "In my opinion,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "opinion-05",
+          "text": "Para mí,…",
+          "en": "For me,…",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "opinion-06",
+          "text": "Desde mi punto de vista,…",
+          "en": "From my point of view,…",
+          "level": "B1",
+          "register": "formal"
+        },
+        {
+          "id": "opinion-07",
+          "text": "No creo que…",
+          "en": "I don't think (that)…",
+          "level": "B1",
+          "register": "neutral",
+          "note": "No creo que + subjunctive: No creo que sea buena idea."
+        },
+        {
+          "id": "opinion-08",
+          "text": "Estoy seguro / segura de que…",
+          "en": "I'm sure that…",
+          "level": "B1",
+          "register": "neutral",
+          "note": "Here de que is needed: estar seguro de algo → estar seguro de que…"
+        },
+        {
+          "id": "opinion-09",
+          "text": "A mi juicio,…",
+          "en": "In my view,…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "review"
+          ]
+        },
+        {
+          "id": "opinion-10",
+          "text": "Considero que…",
+          "en": "I believe that…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "letter",
+            "review"
+          ]
+        },
+        {
+          "id": "opinion-11",
+          "text": "Tengo la impresión de que…",
+          "en": "I have the impression that…",
+          "level": "B2",
+          "register": "neutral"
+        },
+        {
+          "id": "opinion-12",
+          "text": "Estoy convencido / convencida de que…",
+          "en": "I'm convinced that…",
+          "level": "B2",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "agreeing",
+      "label": "Agreeing and disagreeing",
+      "description": "Agree, half agree or disagree in a forum post, a letter or an essay.",
+      "genres": [
+        "email",
+        "letter",
+        "blog",
+        "forum",
+        "essay",
+        "article",
+        "review"
+      ],
+      "phrases": [
+        {
+          "id": "agreeing-01",
+          "text": "Estoy de acuerdo con…",
+          "en": "I agree with…",
+          "level": "B1",
+          "register": "neutral",
+          "example": "Estoy de acuerdo con lo que dice Paula."
+        },
+        {
+          "id": "agreeing-02",
+          "text": "No estoy de acuerdo con…",
+          "en": "I don't agree with…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "agreeing-03",
+          "text": "Tienes razón.",
+          "en": "You're right.",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "forum",
+            "email",
+            "letter",
+            "blog"
+          ]
+        },
+        {
+          "id": "agreeing-04",
+          "text": "Tiene razón.",
+          "en": "You are right.",
+          "level": "B1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "agreeing-05",
+          "text": "Puede ser, pero…",
+          "en": "Maybe, but…",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "agreeing-06",
+          "text": "Hasta cierto punto,…",
+          "en": "Up to a point,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "agreeing-07",
+          "text": "Entiendo lo que dices, pero…",
+          "en": "I see what you mean, but…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "forum",
+            "email",
+            "letter",
+            "blog"
+          ]
+        },
+        {
+          "id": "agreeing-08",
+          "text": "No lo veo así.",
+          "en": "I don't see it that way.",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "agreeing-09",
+          "text": "Comparto la opinión de…",
+          "en": "I share the opinion of…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "letter",
+            "review"
+          ]
+        },
+        {
+          "id": "agreeing-10",
+          "text": "No comparto esa idea.",
+          "en": "I don't share that view.",
+          "level": "B2",
+          "register": "formal"
+        },
+        {
+          "id": "agreeing-11",
+          "text": "Estoy totalmente en desacuerdo con…",
+          "en": "I completely disagree with…",
+          "level": "B2",
+          "register": "formal"
+        }
+      ]
+    },
+    {
+      "id": "arguments",
+      "label": "Adding arguments",
+      "description": "Words that add a second or third reason and order your ideas.",
+      "genres": [
+        "essay",
+        "article",
+        "report",
+        "proposal",
+        "blog",
+        "forum",
+        "review"
+      ],
+      "phrases": [
+        {
+          "id": "arguments-01",
+          "text": "Además,…",
+          "en": "Besides,… / What's more,…",
+          "level": "B1",
+          "register": "neutral",
+          "example": "Además, el transporte público es más barato."
+        },
+        {
+          "id": "arguments-02",
+          "text": "También…",
+          "en": "Also…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "arguments-03",
+          "text": "En primer lugar,…",
+          "en": "First of all,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "arguments-04",
+          "text": "En segundo lugar,…",
+          "en": "Secondly,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "arguments-05",
+          "text": "Por último,…",
+          "en": "Finally,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "arguments-06",
+          "text": "Por un lado,… Por otro (lado),…",
+          "en": "On the one hand,… On the other (hand),…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "arguments-07",
+          "text": "Y encima…",
+          "en": "And on top of that…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "blog",
+            "forum"
+          ]
+        },
+        {
+          "id": "arguments-08",
+          "text": "Otro aspecto importante es…",
+          "en": "Another important aspect is…",
+          "level": "B2",
+          "register": "formal"
+        },
+        {
+          "id": "arguments-09",
+          "text": "Asimismo,…",
+          "en": "Likewise,… / Also,…",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "report",
+            "proposal"
+          ]
+        },
+        {
+          "id": "arguments-10",
+          "text": "Cabe añadir que…",
+          "en": "It should be added that…",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "counterargument",
+      "label": "Contrast and concession",
+      "description": "Show the other side of the argument and answer it.",
+      "genres": [
+        "essay",
+        "article",
+        "report",
+        "review",
+        "blog",
+        "forum"
+      ],
+      "phrases": [
+        {
+          "id": "counterargument-01",
+          "text": "Pero…",
+          "en": "But…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "counterargument-02",
+          "text": "Sin embargo,…",
+          "en": "However,…",
+          "level": "B1",
+          "register": "neutral",
+          "example": "El piso es bonito. Sin embargo, es muy caro."
+        },
+        {
+          "id": "counterargument-03",
+          "text": "En cambio,…",
+          "en": "On the other hand,… / In contrast,…",
+          "level": "B2",
+          "register": "neutral"
+        },
+        {
+          "id": "counterargument-04",
+          "text": "Aunque…",
+          "en": "Although…",
+          "level": "B1",
+          "register": "neutral",
+          "note": "Aunque + indicative for a fact: Aunque es caro, vale la pena."
+        },
+        {
+          "id": "counterargument-05",
+          "text": "Es verdad que…, pero…",
+          "en": "It's true that…, but…",
+          "level": "B1",
+          "register": "neutral",
+          "example": "Es verdad que es caro, pero la calidad es muy buena."
+        },
+        {
+          "id": "counterargument-06",
+          "text": "A pesar de…",
+          "en": "In spite of… / Despite…",
+          "level": "B2",
+          "register": "neutral",
+          "example": "A pesar del precio, el viaje vale la pena."
+        },
+        {
+          "id": "counterargument-07",
+          "text": "Por el contrario,…",
+          "en": "On the contrary,…",
+          "level": "B2",
+          "register": "formal"
+        },
+        {
+          "id": "counterargument-08",
+          "text": "No obstante,…",
+          "en": "Nevertheless,…",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "report",
+            "review"
+          ]
+        },
+        {
+          "id": "counterargument-09",
+          "text": "Si bien es cierto que…, …",
+          "en": "While it is true that…, …",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "report"
+          ]
+        },
+        {
+          "id": "counterargument-10",
+          "text": "Hay quien piensa que…",
+          "en": "Some people think that…",
+          "level": "B2",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "label": "Giving examples",
+      "description": "Make an idea concrete with an example.",
+      "genres": [
+        "essay",
+        "article",
+        "report",
+        "blog",
+        "forum",
+        "review",
+        "email"
+      ],
+      "phrases": [
+        {
+          "id": "examples-01",
+          "text": "Por ejemplo,…",
+          "en": "For example,…",
+          "level": "B1",
+          "register": "neutral",
+          "example": "Muchas ciudades, por ejemplo Sevilla, tienen carriles bici."
+        },
+        {
+          "id": "examples-02",
+          "text": "…como, por ejemplo,…",
+          "en": "…such as…",
+          "level": "B1",
+          "register": "neutral",
+          "example": "Hay muchos deportes de agua, como, por ejemplo, el surf o la vela."
+        },
+        {
+          "id": "examples-03",
+          "text": "Un buen ejemplo es…",
+          "en": "A good example is…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "examples-04",
+          "text": "Es el caso de…",
+          "en": "That's the case with…",
+          "level": "B2",
+          "register": "neutral"
+        },
+        {
+          "id": "examples-05",
+          "text": "Así, por ejemplo,…",
+          "en": "So, for example,…",
+          "level": "B2",
+          "register": "neutral"
+        },
+        {
+          "id": "examples-06",
+          "text": "En concreto,…",
+          "en": "Specifically,…",
+          "level": "B2",
+          "register": "neutral"
+        },
+        {
+          "id": "examples-07",
+          "text": "Sin ir más lejos,…",
+          "en": "To give an example close to home,…",
+          "level": "C1",
+          "register": "neutral",
+          "genres": [
+            "essay",
+            "article",
+            "blog"
+          ]
+        },
+        {
+          "id": "examples-08",
+          "text": "Pongamos el caso de…",
+          "en": "Let's take the case of…",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article"
+          ]
+        },
+        {
+          "id": "examples-09",
+          "text": "Mira, a mí me pasó que…",
+          "en": "Look, what happened to me was that…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "blog",
+            "forum",
+            "email"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cause",
+      "label": "Cause and result",
+      "description": "Explain why something happens and what it leads to.",
+      "genres": [
+        "essay",
+        "article",
+        "report",
+        "story",
+        "blog",
+        "email"
+      ],
+      "phrases": [
+        {
+          "id": "cause-01",
+          "text": "…porque…",
+          "en": "…because…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "cause-02",
+          "text": "…ya que…",
+          "en": "…since…",
+          "level": "B1",
+          "register": "neutral",
+          "example": "Me concentro mejor en casa, ya que no hay ruido."
+        },
+        {
+          "id": "cause-03",
+          "text": "Como…, …",
+          "en": "As… / Since…, …",
+          "level": "B1",
+          "register": "neutral",
+          "note": "Como meaning \"since\" goes at the start: Como llovía, nos quedamos en casa."
+        },
+        {
+          "id": "cause-04",
+          "text": "Por eso,…",
+          "en": "That's why… / So,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "cause-05",
+          "text": "Lo digo porque…",
+          "en": "I'm saying this because…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "blog",
+            "email"
+          ]
+        },
+        {
+          "id": "cause-06",
+          "text": "…así que…",
+          "en": "…so…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "cause-07",
+          "text": "Debido a…",
+          "en": "Due to…",
+          "level": "B2",
+          "register": "formal"
+        },
+        {
+          "id": "cause-08",
+          "text": "Por lo tanto,…",
+          "en": "Therefore,…",
+          "level": "B2",
+          "register": "formal"
+        },
+        {
+          "id": "cause-09",
+          "text": "Esto hace que…",
+          "en": "This makes… / This causes… (to…)",
+          "level": "B2",
+          "register": "neutral",
+          "note": "Hace que + subjunctive: Esto hace que la gente use menos el coche."
+        },
+        {
+          "id": "cause-10",
+          "text": "Como consecuencia,…",
+          "en": "As a result,…",
+          "level": "B2",
+          "register": "formal"
+        },
+        {
+          "id": "cause-11",
+          "text": "Dado que…",
+          "en": "Given that…",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "label": "Comparing",
+      "description": "Compare two options, places or products.",
+      "genres": [
+        "essay",
+        "article",
+        "review",
+        "report",
+        "blog"
+      ],
+      "phrases": [
+        {
+          "id": "comparison-01",
+          "text": "…más… que…",
+          "en": "…more… than…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "comparison-02",
+          "text": "…menos… que…",
+          "en": "…less… than…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "comparison-03",
+          "text": "…tan… como…",
+          "en": "…as… as…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "comparison-04",
+          "text": "…es mejor / peor que…",
+          "en": "…is better / worse than…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "comparison-05",
+          "text": "Lo bueno es que…",
+          "en": "The good thing is that…",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "comparison-06",
+          "text": "Lo malo es que…",
+          "en": "The bad thing is that…",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "comparison-07",
+          "text": "Comparado con…",
+          "en": "Compared with…",
+          "level": "B2",
+          "register": "neutral",
+          "note": "Comparado / comparada agrees: Comparada con Madrid, Sevilla es pequeña. Also: en comparación con…"
+        },
+        {
+          "id": "comparison-08",
+          "text": "A diferencia de…",
+          "en": "Unlike…",
+          "level": "B2",
+          "register": "neutral",
+          "example": "A diferencia del tren, el avión es rápido pero caro."
+        },
+        {
+          "id": "comparison-09",
+          "text": "Mientras que…",
+          "en": "Whereas…",
+          "level": "B2",
+          "register": "neutral"
+        },
+        {
+          "id": "comparison-10",
+          "text": "Tanto… como…",
+          "en": "Both… and…",
+          "level": "B2",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "suggestions",
+      "label": "Suggesting and recommending",
+      "description": "Give advice and recommendations in a letter, a review or a proposal.",
+      "genres": [
+        "email",
+        "letter",
+        "proposal",
+        "report",
+        "review",
+        "forum"
+      ],
+      "phrases": [
+        {
+          "id": "suggestions-01",
+          "text": "Te recomiendo que…",
+          "en": "I recommend that you…",
+          "level": "B1",
+          "register": "informal",
+          "note": "Recomendar que + subjunctive: Te recomiendo que vayas en tren."
+        },
+        {
+          "id": "suggestions-02",
+          "text": "Le recomiendo que…",
+          "en": "I recommend that you…",
+          "level": "B1",
+          "register": "formal"
+        },
+        {
+          "id": "suggestions-03",
+          "text": "Deberías…",
+          "en": "You should…",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "suggestions-04",
+          "text": "Yo que tú,…",
+          "en": "If I were you,…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter",
+            "forum"
+          ],
+          "note": "Followed by the conditional: Yo que tú, iría en tren."
+        },
+        {
+          "id": "suggestions-05",
+          "text": "¿Por qué no…?",
+          "en": "Why don't you…?",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "suggestions-06",
+          "text": "Lo mejor es…",
+          "en": "The best thing is to…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "suggestions-07",
+          "text": "Vale la pena… / Merece la pena…",
+          "en": "It's worth…",
+          "level": "B1",
+          "register": "neutral",
+          "example": "Vale la pena visitar el museo.",
+          "note": "Merece la pena is typical of Spain; vale la pena is used everywhere."
+        },
+        {
+          "id": "suggestions-08",
+          "text": "Sería buena idea…",
+          "en": "It would be a good idea to…",
+          "level": "B2",
+          "register": "neutral"
+        },
+        {
+          "id": "suggestions-09",
+          "text": "Propongo que…",
+          "en": "I propose that…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "proposal",
+            "report",
+            "email",
+            "letter"
+          ],
+          "note": "+ subjunctive: Propongo que abramos la biblioteca los sábados."
+        },
+        {
+          "id": "suggestions-10",
+          "text": "Convendría…",
+          "en": "It would be advisable to…",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "proposal",
+            "report"
+          ]
+        },
+        {
+          "id": "suggestions-11",
+          "text": "No dejes de…",
+          "en": "Make sure you…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "email",
+            "letter",
+            "review",
+            "forum"
+          ],
+          "example": "No dejes de ver la catedral."
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "label": "Asking for something",
+      "description": "Polite requests and questions in a formal or informal message.",
+      "genres": [
+        "email",
+        "letter",
+        "proposal",
+        "forum"
+      ],
+      "phrases": [
+        {
+          "id": "requests-01",
+          "text": "¿Podrías…?",
+          "en": "Could you…?",
+          "level": "B1",
+          "register": "informal",
+          "example": "¿Podrías mandarme el enlace?"
+        },
+        {
+          "id": "requests-02",
+          "text": "¿Podría…?",
+          "en": "Could you…?",
+          "level": "B1",
+          "register": "formal"
+        },
+        {
+          "id": "requests-03",
+          "text": "¿Me puedes…?",
+          "en": "Can you…?",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "requests-04",
+          "text": "¿Te importaría…?",
+          "en": "Would you mind…?",
+          "level": "B1",
+          "register": "informal",
+          "note": "+ infinitive: ¿Te importaría cerrar la ventana?"
+        },
+        {
+          "id": "requests-05",
+          "text": "¿Le importaría…?",
+          "en": "Would you mind…?",
+          "level": "B1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "requests-06",
+          "text": "Le agradecería que…",
+          "en": "I would be grateful if you…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "Followed by the imperfect subjunctive (B2): Le agradecería que me enviara el horario."
+        },
+        {
+          "id": "requests-07",
+          "text": "Quiero que me devuelvan el dinero.",
+          "en": "I want my money back.",
+          "level": "B1",
+          "register": "neutral",
+          "genres": [
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "requests-08",
+          "text": "Necesito saber…",
+          "en": "I need to know…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "requests-09",
+          "text": "Le ruego que…",
+          "en": "I kindly ask you to…",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "email",
+            "letter"
+          ],
+          "note": "+ subjunctive: Le ruego que me conteste antes del viernes."
+        }
+      ]
+    },
+    {
+      "id": "sequence",
+      "label": "Telling events in order",
+      "description": "Phrases that move a story or a report of events along.",
+      "genres": [
+        "story",
+        "blog",
+        "email",
+        "letter",
+        "article"
+      ],
+      "phrases": [
+        {
+          "id": "sequence-01",
+          "text": "Una vez…",
+          "en": "Once…",
+          "level": "B1",
+          "register": "neutral",
+          "genres": [
+            "story",
+            "blog",
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "sequence-02",
+          "text": "El otro día…",
+          "en": "The other day…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "story",
+            "blog",
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "sequence-03",
+          "text": "Al principio,…",
+          "en": "At first,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "sequence-04",
+          "text": "Luego,… / Después,…",
+          "en": "Then,… / Afterwards,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "sequence-05",
+          "text": "De repente,…",
+          "en": "Suddenly,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "sequence-06",
+          "text": "En ese momento,…",
+          "en": "At that moment,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "sequence-07",
+          "text": "Resulta que…",
+          "en": "It turns out that…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "story",
+            "blog",
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "sequence-08",
+          "text": "Al final,…",
+          "en": "In the end,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "sequence-09",
+          "text": "Total, que…",
+          "en": "So anyway,…",
+          "level": "B1",
+          "register": "informal",
+          "genres": [
+            "story",
+            "blog",
+            "email",
+            "letter"
+          ]
+        },
+        {
+          "id": "sequence-10",
+          "text": "Mientras tanto,…",
+          "en": "Meanwhile,…",
+          "level": "B2",
+          "register": "neutral"
+        },
+        {
+          "id": "sequence-11",
+          "text": "Poco después,…",
+          "en": "Shortly afterwards,…",
+          "level": "B2",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "label": "Summing up",
+      "description": "End an essay, an article, a review or a report.",
+      "genres": [
+        "essay",
+        "article",
+        "report",
+        "review",
+        "proposal",
+        "blog"
+      ],
+      "phrases": [
+        {
+          "id": "conclusion-01",
+          "text": "En resumen,…",
+          "en": "In short,… / To sum up,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "conclusion-02",
+          "text": "Para terminar,…",
+          "en": "To finish,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "conclusion-03",
+          "text": "En conclusión,…",
+          "en": "In conclusion,…",
+          "level": "B1",
+          "register": "formal"
+        },
+        {
+          "id": "conclusion-04",
+          "text": "Por todo esto,…",
+          "en": "For all these reasons,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "conclusion-05",
+          "text": "En general,…",
+          "en": "In general,…",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "conclusion-06",
+          "text": "Lo / La recomiendo.",
+          "en": "I recommend it.",
+          "level": "B1",
+          "register": "neutral",
+          "genres": [
+            "review",
+            "blog"
+          ],
+          "note": "The pronoun agrees: la película → La recomiendo."
+        },
+        {
+          "id": "conclusion-07",
+          "text": "En definitiva,…",
+          "en": "All in all,…",
+          "level": "B2",
+          "register": "neutral"
+        },
+        {
+          "id": "conclusion-08",
+          "text": "Teniendo en cuenta todo lo anterior,…",
+          "en": "Taking all of the above into account,…",
+          "level": "C1",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "report",
+            "proposal"
+          ]
+        },
+        {
+          "id": "conclusion-09",
+          "text": "Para concluir,…",
+          "en": "To conclude,…",
+          "level": "B2",
+          "register": "formal"
+        },
+        {
+          "id": "conclusion-10",
+          "text": "Por lo tanto, considero que…",
+          "en": "Therefore, I believe that…",
+          "level": "B2",
+          "register": "formal",
+          "genres": [
+            "essay",
+            "article",
+            "report",
+            "proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "label": "Closing a message",
+      "description": "How to end an email or a letter, from friends to formal letters.",
+      "genres": [
+        "email",
+        "letter"
+      ],
+      "phrases": [
+        {
+          "id": "closing-01",
+          "text": "Un abrazo.",
+          "en": "Hugs, / Best,",
+          "level": "B1",
+          "register": "informal",
+          "note": "The norm is a full stop after the closing formula; a comma is also common."
+        },
+        {
+          "id": "closing-02",
+          "text": "Un beso.",
+          "en": "Love,",
+          "level": "B1",
+          "register": "informal",
+          "note": "Between friends and family."
+        },
+        {
+          "id": "closing-03",
+          "text": "Besos.",
+          "en": "Lots of love,",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "closing-04",
+          "text": "¡Hasta pronto!",
+          "en": "See you soon!",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "closing-05",
+          "text": "Escríbeme pronto.",
+          "en": "Write back soon.",
+          "level": "B1",
+          "register": "informal"
+        },
+        {
+          "id": "closing-06",
+          "text": "Saludos.",
+          "en": "Best wishes, / Regards,",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "closing-07",
+          "text": "Muchas gracias por todo.",
+          "en": "Thank you very much for everything.",
+          "level": "B1",
+          "register": "neutral"
+        },
+        {
+          "id": "closing-08",
+          "text": "Atentamente.",
+          "en": "Sincerely,",
+          "level": "B1",
+          "register": "formal"
+        },
+        {
+          "id": "closing-09",
+          "text": "Un cordial saludo.",
+          "en": "Kind regards,",
+          "level": "B2",
+          "register": "formal"
+        },
+        {
+          "id": "closing-10",
+          "text": "Quedo a su disposición para cualquier consulta.",
+          "en": "Please do not hesitate to contact me with any questions.",
+          "level": "C1",
+          "register": "formal"
+        },
+        {
+          "id": "closing-11",
+          "text": "Dale recuerdos a tu familia.",
+          "en": "Say hi to your family for me.",
+          "level": "B1",
+          "register": "informal",
+          "note": "Latin America also: Saludos a tu familia."
+        },
+        {
+          "id": "closing-12",
+          "text": "Quedo a la espera de su respuesta.",
+          "en": "I look forward to your reply.",
+          "level": "B2",
+          "register": "formal"
+        }
+      ]
+    }
+  ]
+}

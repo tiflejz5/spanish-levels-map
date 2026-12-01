@@ -2,7 +2,7 @@
   "version": 1,
   "id": "verbs-like-gustar",
   "title": "Verbs like gustar",
-  "description": "gustar, encantar, doler, quedar, apetecer (Spain) and faltar, where the thing is the subject (A2–B1). This A2 part covers the present and the past.",
+  "description": "gustar, encantar, doler, quedar, apetecer (Spain), faltar, molestar, parecer, preocupar and interesar, where the thing is the subject (A2–B1). The A2 part covers the present and the past; the B1 part adds opinions and feelings and the conditional me encantaría.",
   "level": "A2",
   "cards": [
     {
@@ -178,6 +178,94 @@
       "hint": "encantar (preterite)",
       "en": "My parents loved the trip.",
       "level": "A2",
+      "tags": [
+        "like-gustar"
+      ]
+    },
+    {
+      "id": "verbs-like-gustar-017",
+      "type": "cloze",
+      "text": "Me {{molesta}} el ruido de la calle.",
+      "hint": "bothers (molestar)",
+      "en": "The noise from the street bothers me.",
+      "level": "B1",
+      "tags": [
+        "like-gustar"
+      ]
+    },
+    {
+      "id": "verbs-like-gustar-018",
+      "type": "cloze",
+      "text": "Nos {{molestan}} los mosquitos.",
+      "hint": "bother (molestar, plural)",
+      "en": "Mosquitoes bother us.",
+      "level": "B1",
+      "tags": [
+        "like-gustar"
+      ]
+    },
+    {
+      "id": "verbs-like-gustar-019",
+      "type": "cloze",
+      "text": "¿Qué te {{parece}} el libro?",
+      "hint": "do you think of (parecer, present)",
+      "en": "What do you think of the book?",
+      "level": "B1",
+      "tags": [
+        "like-gustar"
+      ]
+    },
+    {
+      "id": "verbs-like-gustar-020",
+      "type": "cloze",
+      "text": "Me {{parecen}} muy caros estos zapatos.",
+      "hint": "seem (parecer, plural)",
+      "en": "These shoes seem very expensive to me.",
+      "level": "B1",
+      "tags": [
+        "like-gustar"
+      ]
+    },
+    {
+      "id": "verbs-like-gustar-021",
+      "type": "cloze",
+      "text": "Me {{preocupa}} el examen de mañana.",
+      "hint": "worries (preocupar)",
+      "en": "Tomorrow's exam worries me.",
+      "level": "B1",
+      "tags": [
+        "like-gustar"
+      ]
+    },
+    {
+      "id": "verbs-like-gustar-022",
+      "type": "cloze",
+      "text": "A Lucía le {{interesa}} mucho la historia.",
+      "hint": "interests (interesar)",
+      "en": "Lucía is very interested in history.",
+      "level": "B1",
+      "tags": [
+        "like-gustar"
+      ]
+    },
+    {
+      "id": "verbs-like-gustar-023",
+      "type": "cloze",
+      "text": "Me {{faltan}} dos exámenes para terminar la carrera.",
+      "hint": "I have left (faltar, plural)",
+      "en": "I have two exams left to finish my degree.",
+      "level": "B1",
+      "tags": [
+        "like-gustar"
+      ]
+    },
+    {
+      "id": "verbs-like-gustar-024",
+      "type": "cloze",
+      "text": "Me {{encantaría}} ir, pero tengo que trabajar.",
+      "hint": "I'd love (encantar)",
+      "en": "I'd love to go, but I have to work.",
+      "level": "B1",
       "tags": [
         "like-gustar"
       ]

@@ -227,6 +227,36 @@
         "b1-grammar-pronoun-combinations",
         "b1-grammar-verbal-periphrases"
       ]
+    },
+    {
+      "id": "mix-b1-subjunctive",
+      "title": "Mixed: the subjunctive",
+      "description": "Present subjunctive forms and when to use them: wishes and requests, feelings and doubts, cuando and para que, negative and formal commands, and real conditions with si, which never take it.",
+      "level": "B1",
+      "count": 15,
+      "mode": "learn",
+      "topics": [
+        "b1-verbs-present-subjunctive-forms",
+        "b1-verbs-subjunctive-wishes-requests",
+        "b1-verbs-imperative-full",
+        "b1-verbs-subjunctive-emotion-opinion",
+        "b1-verbs-subjunctive-time-purpose",
+        "b1-grammar-si-clauses-real"
+      ]
+    },
+    {
+      "id": "mix-b1-stories",
+      "title": "Mixed: telling a story",
+      "description": "Indefinido and imperfecto, the pluperfect, time expressions and verbal periphrases: everything you need to tell what happened.",
+      "level": "B1",
+      "count": 15,
+      "mode": "learn",
+      "topics": [
+        "b1-verbs-preterite-vs-imperfect",
+        "b1-verbs-pluperfect",
+        "b1-grammar-time-expressions",
+        "b1-grammar-verbal-periphrases"
+      ]
     }
   ]
 }

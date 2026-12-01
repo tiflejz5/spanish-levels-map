@@ -191,17 +191,17 @@ window.LM = window.LM || {};
     return added;
   }
 
-  /** "Add to My words" from the phrase bank: a plain card meaning → phrase ({ en, pl, example?, route, title }); a duplicate (the same phrase) → "Show". */
+  /** "Add to My words" from the phrase bank: a plain card meaning → phrase ({ text, en, example?, route, title }); a duplicate (the same phrase) → "Show". */
   function addPhrase(p) {
     if (!hasProfile()) { LM.app.withProfile("Words are saved in your profile.", function () { addPhrase(p); }); return null; }
-    const phrase = String(p.en || "").replace(/\s*…\s*$/, "").replace(/\s+/g, " ").trim();
-    if (!phrase || !p.pl) return null;
+    const phrase = String(p.text || "").replace(/\s*…\s*$/, "").replace(/\s+/g, " ").trim();
+    if (!phrase || !p.en) return null;
     const dup = findByWord(phrase);
     if (dup) {
       say("“" + phrase + "” is already in My words.", { actions: [{ label: "Show", onClick: function () { showWord(wordOf(dup)); } }] });
       return dup;
     }
-    const res = L().makeCard({ type: "basic", front: p.pl, back: phrase, hint: "", example: p.example || "" });
+    const res = L().makeCard({ type: "basic", front: p.en, back: phrase, hint: "", example: p.example || "" });
     if (res.error) { say(res.error); return null; }
     Object.assign(res.card, L().sanitizeWordFields({ word: phrase, source: { route: p.route, title: p.title }, addedAt: LM.learn.today() }));
     LM.cardsBrowse.ensureDeck(WORDS_ID, WORDS_TITLE, "words");

@@ -17,7 +17,6 @@ const VALIDATORS = ["validate-exercises.js", "validate-content.js"];
 const SKIPPED = [
   "deck rules of the reference deck validator (English theme and exam decks of spec v6 15): replaced by the spec 07 §7 rules in tools/validate-content.js",
 
-  "phrase bank (reference phrase validator): no content/writing/phrases.json yet (stage X of B1)",
   "speaking trainers and model essays (reference validators): exams, stage E",
   "trail (reference trail validator): replaced; the trail is generated from the syllabus by tools/build/trail.js (E9), which checks content/trail-overrides.json",
   "\"real life and exam\" sections and C1 Use of English (reference validators): dropped (D12, D13)"

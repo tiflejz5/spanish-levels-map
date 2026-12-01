@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "id": "connectors",
+  "title": "Connectors",
+  "description": "Words that link ideas and events: además, sin embargo, por eso, ya que, así que, de repente, al final… (B1–C1). This B1 part covers the connectors of the B1 pages.",
+  "level": "B1",
+  "cards": [
+    {
+      "id": "connectors-001",
+      "type": "cloze",
+      "text": "Me gusta mi trabajo. {{Además|Es más}}, está cerca de casa.",
+      "hint": "besides",
+      "en": "I like my job. Besides, it's close to home.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "connectors-002",
+      "type": "cloze",
+      "text": "El piso es bonito. {{Sin embargo|No obstante}}, es muy caro.",
+      "hint": "however",
+      "en": "The apartment is nice. However, it's very expensive.",
+      "note": "Latin America: el departamento.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "connectors-003",
+      "type": "cloze",
+      "text": "Mañana tengo un examen; {{por eso|así que|por lo tanto|por ello}} no salgo esta noche.",
+      "hint": "that's why",
+      "en": "I have an exam tomorrow; that's why I'm not going out tonight.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "connectors-004",
+      "type": "cloze",
+      "text": "Me concentro mejor en casa, {{ya que|puesto que|porque}} no hay ruido.",
+      "hint": "since",
+      "en": "I concentrate better at home, since there's no noise.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "connectors-005",
+      "type": "cloze",
+      "text": "{{Por un lado|Por una parte}}, lo entiendo; por otro, no estoy de acuerdo.",
+      "hint": "on the one hand",
+      "en": "On the one hand, I understand; on the other, I don't agree.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "connectors-006",
+      "type": "cloze",
+      "text": "Hacía sol, {{así que|por eso|de modo que}} decidimos ir a la playa.",
+      "hint": "so",
+      "en": "It was sunny, so we decided to go to the beach.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "connectors-007",
+      "type": "cloze",
+      "text": "Estaba leyendo y, {{de repente|de pronto}}, se fue la luz.",
+      "hint": "suddenly",
+      "en": "I was reading and suddenly the power went out.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "connectors-008",
+      "type": "cloze",
+      "text": "Esperamos dos horas y {{al final|finalmente}} no vino.",
+      "hint": "in the end",
+      "en": "We waited two hours and in the end he didn't come.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "connectors-009",
+      "type": "cloze",
+      "text": "{{Mientras}} yo cocinaba, él ponía la mesa.",
+      "hint": "while",
+      "en": "While I was cooking, he was setting the table.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "connectors-010",
+      "type": "cloze",
+      "text": "{{En cuanto|Tan pronto como|Apenas}} llegué, me acosté.",
+      "hint": "as soon as",
+      "en": "As soon as I arrived, I went to bed.",
+      "note": "Apenas: especially Latin America.",
+      "level": "B1",
+      "tags": [
+        "connectors"
+      ]
+    }
+  ]
+}

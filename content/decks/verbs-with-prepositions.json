@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "id": "verbs-with-prepositions",
+  "title": "Verbs with prepositions",
+  "description": "Verbs and their fixed prepositions: pensar en, depender de, casarse con, acordarse de, dejar de… (B1–C1). This B1 part covers the verbs of the B1 pages.",
+  "level": "B1",
+  "cards": [
+    {
+      "id": "verbs-with-prepositions-001",
+      "type": "cloze",
+      "text": "Pienso mucho {{en}} ti.",
+      "hint": "about (pensar …)",
+      "en": "I think about you a lot.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-002",
+      "type": "cloze",
+      "text": "Estoy pensando {{en}} cambiar de trabajo.",
+      "hint": "of (estar pensando … + infinitive)",
+      "en": "I'm thinking of changing jobs.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-003",
+      "type": "cloze",
+      "text": "Depende {{del}} precio.",
+      "hint": "on the (depender …)",
+      "en": "It depends on the price.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-004",
+      "type": "cloze",
+      "text": "Me enamoré {{de}} Lima en mi primer viaje.",
+      "hint": "with (enamorarse …)",
+      "en": "I fell in love with Lima on my first trip.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-005",
+      "type": "cloze",
+      "text": "Mi prima se casó {{con}} un chico de Quito.",
+      "hint": "(casarse …)",
+      "en": "My cousin married a guy from Quito.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-006",
+      "type": "cloze",
+      "text": "No me acuerdo {{de}} su nombre.",
+      "hint": "(acordarse …)",
+      "en": "I don't remember his name.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-007",
+      "type": "cloze",
+      "text": "Confío {{en}} ti.",
+      "hint": "(confiar …)",
+      "en": "I trust you.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-008",
+      "type": "cloze",
+      "text": "Los vecinos se quejan {{del|por el}} ruido.",
+      "hint": "about the (quejarse …)",
+      "en": "The neighbors complain about the noise.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-009",
+      "type": "cloze",
+      "text": "Empecé {{a}} correr en enero.",
+      "hint": "(empezar … + infinitive)",
+      "en": "I started running in January.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-010",
+      "type": "cloze",
+      "text": "Dejé {{de}} fumar hace un año.",
+      "hint": "(dejar … + infinitive: stop)",
+      "en": "I stopped smoking a year ago.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-011",
+      "type": "cloze",
+      "text": "Acabo {{de}} llegar.",
+      "hint": "(acabar … + infinitive: have just)",
+      "en": "I've just arrived.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    },
+    {
+      "id": "verbs-with-prepositions-012",
+      "type": "cloze",
+      "text": "Asisto {{a}} clase de baile los martes.",
+      "hint": "(asistir …)",
+      "en": "I attend dance class on Tuesdays.",
+      "level": "B1",
+      "tags": [
+        "verbs-prepositions"
+      ]
+    }
+  ]
+}
