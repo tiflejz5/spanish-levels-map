@@ -15,15 +15,17 @@ The engine is a port of `english-levels-map` (the owner's Polish app for learnin
 | A1 | Meadow | available: all 26 topics, summary, cheat sheet, final test |
 | A2 | Forest | available: all 26 topics, summary, cheat sheet, final test |
 | B1 | Hills | available: all 25 topics, summary, cheat sheet, final test |
-| B2 – C2 | Lake, Mountains, Summit | coming soon (the topics are visible) |
+| B2 | Lake | available: all 23 topics, summary, cheat sheet, final test |
+| C1 – C2 | Mountains, Summit | coming soon (the topics are visible) |
 
 Content: 130 topics in `content/syllabus.json`.
 
 - A1: 26 topic pages, 26 trail quizzes (104 items), 19 exercise sets (190 items), 5 unit reviews, a level summary, a cheat sheet, a final-test pool of 30 items.
 - A2: 26 topic pages, 26 trail quizzes (104 items), 16 exercise sets (160 items), 5 unit reviews and 2 thematic mixes, a level summary, a cheat sheet, a final-test pool of 30 items.
 - B1: 25 topic pages, 25 trail quizzes (100 items), 15 exercise sets (150 items), 5 unit reviews and 2 thematic mixes, a level summary, a cheat sheet, a final-test pool of 30 items.
-- Flashcards: 21 decks, 656 cards: 4 A1, 4 A2 and 3 B1 vocabulary decks (30 cards each) and the form decks verbs-core-100 (100), verbs-preterite-irregular (40), ser-estar (40), verbs-stem-changing (30), por-para (30), verbs-like-gustar (24), subjunctive-triggers (24 of 40, B1 part), connectors (10 of 30, B1 part), verbs-with-prepositions (12 of 30, B1 part) and false-friends (16 of 30, B1 part).
-- Placement test: 60 questions (10 per level). Lab: 11 cards, 6 contrast cards, 3 decision trees.
+- B2: 23 topic pages, 23 trail quizzes (92 items), 18 exercise sets (170 items), 5 unit reviews and 2 thematic mixes, a level summary, a cheat sheet, a final-test pool of 30 items.
+- Flashcards: 25 decks, 809 cards: 4 A1, 4 A2, 3 B1 and 3 B2 vocabulary decks (30 cards each) and the form decks verbs-core-100 (100), verbs-preterite-irregular (40), ser-estar (40), verbs-stem-changing (30), por-para (30), verbs-like-gustar (24), subjunctive-triggers (40), false-friends (30), connectors (20 of 30, B1–B2 part), verbs-with-prepositions (20 of 30, B1–B2 part) and idioms (15 of 30, B2 part).
+- Placement test: 60 questions (10 per level). Lab: 16 cards, 6 contrast cards, 4 decision trees.
 - Writing: a phrase bank of 157 phrases in 15 groups (B1–C1).
 
 ## Run it
