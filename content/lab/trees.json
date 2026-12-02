@@ -312,7 +312,7 @@
       "id": "indicative-or-subjunctive",
       "title": "Indicative or subjunctive?",
       "level": "B1",
-      "intro": "You have a sentence with a main verb in the present, the future or the imperative, and a second verb after que, cuando or si. A few questions tell you which form the second verb needs.",
+      "intro": "You have a sentence with two verbs, or a second verb after que, cuando, si, aunque, ojalá or como si. A few questions tell you which form the second verb needs. If the main verb is in the past or the conditional (B2), pick the first option.",
       "start": "start",
       "nodes": {
         "start": {
@@ -320,7 +320,11 @@
           "help": "Look at the word that joins the two parts of the sentence.",
           "options": [
             {
-              "label": "que, after a verb or a phrase (quiero que, creo que, es importante que…)",
+              "label": "The main verb is in the past or the conditional: quería que, me pidió que, me gustaría que, no creía que, te lo expliqué para que (B2)",
+              "next": "past-trigger"
+            },
+            {
+              "label": "que, after a verb in the present, the future or the imperative (quiero que, creo que, es importante que…)",
               "next": "meaning"
             },
             {
@@ -331,17 +335,18 @@
               "label": "para que, antes de que",
               "result": [
                 "presente-subjuntivo",
-                "indicativo-subjuntivo"
+                "indicativo-subjuntivo",
+                "imperfecto-subjuntivo"
               ],
               "answer": "subjunctive",
-              "why": "Para que and antes de que always take the subjunctive.",
+              "why": "Para que and antes de que always take the subjunctive. With a main verb in the past or the conditional, use the imperfect subjunctive (B2): para que lo entendieras, cuando llegara.",
               "example": {
                 "text": "Te dejo las llaves para que entres.",
                 "en": "I'm leaving you the keys so that you can get in."
               }
             },
             {
-              "label": "si (if), about now or the future",
+              "label": "si (if), a real condition about now or the future",
               "result": [
                 "presente",
                 "indicativo-subjuntivo"
@@ -355,15 +360,32 @@
             },
             {
               "label": "ojalá",
+              "next": "ojala"
+            },
+            {
+              "label": "si (if), imagining something not true or unlikely (B2)",
+              "next": "si-unreal"
+            },
+            {
+              "label": "como si (as if) (B2)",
               "result": [
-                "presente-subjuntivo"
+                "imperfecto-subjuntivo",
+                "pluscuamperfecto-subjuntivo"
               ],
-              "answer": "subjunctive",
-              "why": "Ojalá always takes the subjunctive.",
+              "answer": "imperfect subjunctive (or pluperfect for an earlier action)",
+              "why": "Como si always takes the past subjunctive, whatever the tense of the main verb.",
               "example": {
-                "text": "Ojalá haga sol mañana.",
-                "en": "I hope it's sunny tomorrow."
+                "text": "Me trata como si fuera un niño.",
+                "en": "He treats me as if I were a child."
               }
+            },
+            {
+              "label": "aunque (B2)",
+              "next": "aunque"
+            },
+            {
+              "label": "que after a noun, or lo que: a relative clause (un piso que…, alguien que…, lo que…) (B2)",
+              "next": "relative"
             }
           ]
         },
@@ -414,10 +436,11 @@
               "label": "In the future (it has not happened yet)",
               "result": [
                 "presente-subjuntivo",
-                "indicativo-subjuntivo"
+                "indicativo-subjuntivo",
+                "imperfecto-subjuntivo"
               ],
               "answer": "subjunctive",
-              "why": "A future moment after cuando, en cuanto or hasta que takes the subjunctive.",
+              "why": "A future moment after cuando, en cuanto or hasta que takes the subjunctive. With a main verb in the past or the conditional, use the imperfect subjunctive (B2): para que lo entendieras, cuando llegara.",
               "example": {
                 "text": "Cuando termine la carrera, buscaré trabajo.",
                 "en": "When I finish my degree, I'll look for a job."
@@ -458,10 +481,11 @@
               "label": "Another person or thing (the weather too: es normal que haga frío)",
               "result": [
                 "presente-subjuntivo",
-                "indicativo-subjuntivo"
+                "indicativo-subjuntivo",
+                "perfecto-subjuntivo"
               ],
               "answer": "subjunctive",
-              "why": "A wish, a feeling or a judgment about someone or something else takes que + subjunctive.",
+              "why": "A wish, a feeling or a judgment about someone or something else takes que + subjunctive. If the action is already done: haya + participle (B2), espero que hayas dormido bien.",
               "example": {
                 "text": "Te pido que no llegues tarde.",
                 "en": "I'm asking you not to be late."
@@ -489,13 +513,260 @@
               "label": "Another person or thing (the weather too: es normal que haga frío)",
               "result": [
                 "presente-subjuntivo",
-                "indicativo-subjuntivo"
+                "indicativo-subjuntivo",
+                "perfecto-subjuntivo"
               ],
               "answer": "subjunctive",
-              "why": "A wish, a feeling or a judgment about someone or something else takes que + subjunctive.",
+              "why": "A wish, a feeling or a judgment about someone or something else takes que + subjunctive. If the action is already done: haya + participle (B2), espero que hayas dormido bien.",
               "example": {
                 "text": "Es normal que estés nervioso.",
                 "en": "It's normal for you to be nervous."
+              }
+            }
+          ]
+        },
+        "ojala": {
+          "question": "What kind of wish is it?",
+          "options": [
+            {
+              "label": "Something that may already have happened (you don't know yet) (B2)",
+              "result": [
+                "perfecto-subjuntivo"
+              ],
+              "answer": "perfect subjunctive",
+              "why": "Hoping about something already done takes haya + participle.",
+              "example": {
+                "text": "Ojalá hayas aprobado.",
+                "en": "I hope you passed."
+              }
+            },
+            {
+              "label": "Possible: it may still happen",
+              "result": [
+                "presente-subjuntivo"
+              ],
+              "answer": "present subjunctive",
+              "why": "A possible wish takes the present subjunctive.",
+              "example": {
+                "text": "Ojalá haga sol mañana.",
+                "en": "I hope it's sunny tomorrow."
+              }
+            },
+            {
+              "label": "Unlikely or not true now (B2)",
+              "result": [
+                "imperfecto-subjuntivo"
+              ],
+              "answer": "imperfect subjunctive",
+              "why": "An unlikely wish about now takes the imperfect subjunctive.",
+              "example": {
+                "text": "Ojalá tuviera más tiempo.",
+                "en": "I wish I had more time."
+              }
+            },
+            {
+              "label": "A regret about the past (B2)",
+              "result": [
+                "pluscuamperfecto-subjuntivo"
+              ],
+              "answer": "pluperfect subjunctive",
+              "why": "A regret about something that did not happen takes hubiera + participle, never habría.",
+              "example": {
+                "text": "Ojalá lo hubiera sabido.",
+                "en": "I wish I had known."
+              }
+            }
+          ]
+        },
+        "si-unreal": {
+          "question": "Is the imagined situation about now (or later), or about the past?",
+          "options": [
+            {
+              "label": "Now or later: it is not true or unlikely",
+              "result": [
+                "imperfecto-subjuntivo",
+                "condicional",
+                "condicional-perfecto"
+              ],
+              "answer": "imperfect subjunctive after si, conditional in the result",
+              "why": "Unreal now: si + imperfect subjunctive, then the conditional. Never the conditional after si. If the result is in the past, use the conditional perfect: Si fuera más valiente, se lo habría dicho.",
+              "example": {
+                "text": "Si tuviera dinero, viajaría más.",
+                "en": "If I had money, I'd travel more."
+              }
+            },
+            {
+              "label": "The past: it did not happen",
+              "result": [
+                "pluscuamperfecto-subjuntivo",
+                "condicional-perfecto"
+              ],
+              "answer": "pluperfect subjunctive after si, conditional perfect (or conditional for a result now)",
+              "why": "Unreal past: si + hubiera + participle, then habría + participle; a result now takes the simple conditional.",
+              "example": {
+                "text": "Si lo hubiera sabido, habría venido.",
+                "en": "If I had known, I would have come."
+              }
+            }
+          ]
+        },
+        "aunque": {
+          "question": "Are you stating a fact, or a possibility that changes nothing?",
+          "options": [
+            {
+              "label": "A fact (although it is…)",
+              "result": [
+                "presente"
+              ],
+              "answer": "indicative",
+              "why": "Aunque + indicative states a fact that does not stop something.",
+              "example": {
+                "text": "Aunque está cansada, sigue trabajando.",
+                "en": "Although she's tired, she keeps working."
+              }
+            },
+            {
+              "label": "A possibility, or a fact that doesn't matter (even if…)",
+              "result": [
+                "presente-subjuntivo"
+              ],
+              "answer": "subjunctive",
+              "why": "Aunque + subjunctive: maybe, or it doesn't matter.",
+              "example": {
+                "text": "Aunque llueva, iremos de excursión.",
+                "en": "Even if it rains, we'll go on the trip."
+              }
+            }
+          ]
+        },
+        "relative": {
+          "question": "Are you talking about a specific person or thing you know?",
+          "options": [
+            {
+              "label": "Yes: it is real and I know which one",
+              "result": [
+                "presente"
+              ],
+              "answer": "indicative",
+              "why": "A known, real person or thing takes the indicative.",
+              "example": {
+                "text": "Tengo un amigo que sabe alemán.",
+                "en": "I have a friend who knows German."
+              }
+            },
+            {
+              "label": "No: only wanted, asked about, not existing, or not decided yet (lo que quieras)",
+              "result": [
+                "presente-subjuntivo"
+              ],
+              "answer": "subjunctive",
+              "why": "Something only wanted, imagined or non-existent takes the subjunctive (in the past, the imperfect subjunctive).",
+              "example": {
+                "text": "Busco a alguien que sepa alemán.",
+                "en": "I'm looking for someone who knows German."
+              }
+            }
+          ]
+        },
+        "past-trigger": {
+          "question": "Would the second verb take the subjunctive if the main verb were in the present?",
+          "help": "Use the questions of this tree with the present (quiero que, no creo que, creo que…), then come back here.",
+          "options": [
+            {
+              "label": "Yes: a wish, a request, a feeling, a doubt, a purpose",
+              "next": "past-time"
+            },
+            {
+              "label": "No: a fact, a positive opinion, reported information, a real past event",
+              "result": [
+                "preterito-imperfecto",
+                "pluscuamperfecto",
+                "condicional"
+              ],
+              "answer": "indicative (imperfect, pluperfect or conditional)",
+              "why": "Facts stay in the indicative; after a past verb they move back one step, as in reported speech (after diría que the tense does not change).",
+              "example": {
+                "text": "Dijo que estaba cansada.",
+                "en": "She said she was tired."
+              }
+            }
+          ]
+        },
+        "past-time": {
+          "question": "Does the second action happen at the same time or later, or before the main verb?",
+          "options": [
+            {
+              "label": "At the same time or later",
+              "result": [
+                "imperfecto-subjuntivo"
+              ],
+              "answer": "imperfect subjunctive",
+              "why": "After a past or conditional trigger, the subjunctive moves into the past.",
+              "example": {
+                "text": "Me pidió que la llamara.",
+                "en": "She asked me to call her."
+              }
+            },
+            {
+              "label": "Before it",
+              "result": [
+                "pluscuamperfecto-subjuntivo"
+              ],
+              "answer": "pluperfect subjunctive",
+              "why": "An action earlier than a past trigger takes hubiera + participle.",
+              "example": {
+                "text": "Me alegré de que hubieras aprobado.",
+                "en": "I was glad you had passed."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "make-a-guess",
+      "title": "Make a guess",
+      "level": "B2",
+      "intro": "You are not sure and want to guess (\"must be\", \"must have\", \"I wonder…\"). One question about time picks the tense of the guess.",
+      "start": "when",
+      "nodes": {
+        "when": {
+          "question": "What are you guessing about?",
+          "options": [
+            {
+              "label": "Now: how things are at this moment",
+              "result": [
+                "futuro-simple"
+              ],
+              "answer": "future",
+              "why": "The future guesses about now.",
+              "example": {
+                "text": "No contesta. Estará en el metro.",
+                "en": "She isn't answering. She must be on the subway."
+              }
+            },
+            {
+              "label": "Something that has happened up to now",
+              "result": [
+                "futuro-perfecto"
+              ],
+              "answer": "future perfect",
+              "why": "The future perfect guesses about what has happened up to now. In Latin America also: debe de haber perdido el tren, seguramente perdió el tren.",
+              "example": {
+                "text": "Habrá perdido el tren.",
+                "en": "He must have missed the train."
+              }
+            },
+            {
+              "label": "A moment in the past (then)",
+              "result": [
+                "condicional"
+              ],
+              "answer": "conditional",
+              "why": "The conditional guesses about the past.",
+              "example": {
+                "text": "Cuando llegó, serían las once.",
+                "en": "It must have been about eleven when she arrived."
               }
             }
           ]
