@@ -25,7 +25,7 @@ At B1 you gave an opinion ([[b1-functions-opinion]]). Arguing needs more: order 
 
 | Spanish | English |
 | --- | --- |
-| Si bien es cierto que el piso es caro, … | While it's true that the flat is expensive, … |
+| Si bien es cierto que el piso es caro, … (Latin America: el departamento) | While it's true that the apartment is expensive, … |
 | Es verdad que…, pero… | It's true that…, but… |
 | Hay que reconocer que… | You have to admit that… |
 | No digo que sea fácil, pero… | I'm not saying it's easy, but… |

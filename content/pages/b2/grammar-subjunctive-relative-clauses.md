@@ -27,7 +27,7 @@ You already build relative clauses with *que* ([[b1-grammar-relative-clauses]]).
 - Saying it does not exist: *No hay nada que…, No conozco a nadie que…, No tengo ningún amigo que…*
 - "Whatever", "whoever", "wherever" (not decided yet): *lo que quieras, el que llegue primero, donde prefieras*.
 
-*Piso* (flat, apartment) is the Spain word; Latin America says *departamento*.
+*Piso* (apartment) is the Spain word; Latin America says *departamento*.
 
 **In the past**, the subjunctive is imperfect: *Buscábamos un hotel que **estuviera** cerca de la playa.*
 
