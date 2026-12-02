@@ -1,0 +1,791 @@
+{
+  "version": 1,
+  "id": "final-b2",
+  "kind": "level-test",
+  "level": "B2",
+  "title": "B2 final test",
+  "intro": "20 questions drawn from the whole level. Explanations come at the end.",
+  "draw": 20,
+  "passPercent": 80,
+  "defaultMode": "exam",
+  "passage": null,
+  "items": [
+    {
+      "id": "final-b2-01",
+      "type": "paradigm",
+      "topic": "b2-verbs-imperfect-subjunctive",
+      "tags": [
+        "imperfect-subjunctive",
+        "tener",
+        "irregular"
+      ],
+      "prompt": "Write the imperfect subjunctive of tener (-ra or -se).",
+      "lemma": "tener",
+      "gloss": "to have",
+      "cells": [
+        {
+          "label": "yo",
+          "accepted": [
+            "tuviera",
+            "tuviese"
+          ],
+          "given": true
+        },
+        {
+          "label": "tú",
+          "accepted": [
+            "tuvieras",
+            "tuvieses"
+          ]
+        },
+        {
+          "label": "él, ella, usted",
+          "accepted": [
+            "tuviera",
+            "tuviese"
+          ]
+        },
+        {
+          "label": "nosotros",
+          "accepted": [
+            "tuviéramos",
+            "tuviésemos"
+          ]
+        },
+        {
+          "label": "ellos, ellas, ustedes",
+          "accepted": [
+            "tuvieran",
+            "tuviesen"
+          ]
+        }
+      ],
+      "explanation": "The stem comes from the preterite tuvieron: tuviera, tuvieras, tuviera, tuviéramos (with an accent), tuvierais (Spain), tuvieran. The -se forms are also correct."
+    },
+    {
+      "id": "final-b2-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-verbs-imperfect-subjunctive",
+      "tags": [
+        "imperfect-subjunctive",
+        "querer-que",
+        "past-trigger"
+      ],
+      "prompt": "Cuando era pequeño, mis padres no querían que ___ a los videojuegos.",
+      "options": [
+        "jugaba",
+        "jugara",
+        "jugar",
+        "juegue"
+      ],
+      "correct": 1,
+      "explanation": "A wish about another person after a past trigger (querían que) takes the imperfect subjunctive: jugara.",
+      "optionNotes": [
+        "After querer que the verb is subjunctive, not the imperfect indicative.",
+        null,
+        "\"Wanted me to play\" is que + a conjugated verb, not an infinitive.",
+        "The trigger is in the past, so the present subjunctive does not fit."
+      ]
+    },
+    {
+      "id": "final-b2-03",
+      "type": "gap-fill",
+      "topic": "b2-verbs-perfect-subjunctive",
+      "tags": [
+        "perfect-subjunctive",
+        "esperar-que"
+      ],
+      "context": "I hope you've slept well. (to a friend)",
+      "text": "Espero que {{1}} bien.",
+      "gaps": [
+        {
+          "accepted": [
+            "hayas dormido"
+          ],
+          "hint": "dormir"
+        }
+      ],
+      "explanation": "A hope about something already done, after a present trigger: haya + participle, hayas dormido."
+    },
+    {
+      "id": "final-b2-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+      "tags": [
+        "pluperfect-subjunctive",
+        "ojala",
+        "regret"
+      ],
+      "prompt": "Ojalá no le ___ nada a Marta: ahora está molesta conmigo.",
+      "options": [
+        "habría dicho",
+        "hubiera dicho",
+        "había dicho",
+        "diría"
+      ],
+      "correct": 1,
+      "explanation": "A regret about the past with ojalá takes the pluperfect subjunctive: ojalá no le hubiera dicho nada.",
+      "optionNotes": [
+        "Ojalá never takes the conditional perfect.",
+        null,
+        "Ojalá takes the subjunctive, not the pluperfect indicative.",
+        "Ojalá never takes the conditional, and the regret is about the past."
+      ]
+    },
+    {
+      "id": "final-b2-05",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-verbs-future-perfect-probability",
+      "tags": [
+        "future-perfect",
+        "probability"
+      ],
+      "prompt": "Pablo no contesta al teléfono. ___ dormido.",
+      "options": [
+        "Se habrá quedado",
+        "Se habría quedado",
+        "Se haya quedado",
+        "Se hubiera quedado"
+      ],
+      "correct": 0,
+      "explanation": "A guess about something that has happened up to now uses the future perfect: se habrá quedado dormido (he must have fallen asleep).",
+      "optionNotes": [
+        null,
+        "The conditional perfect means \"would have\"; it is not a guess about now.",
+        "The subjunctive needs a trigger; a guess on its own uses the future perfect.",
+        "The pluperfect subjunctive needs a trigger such as ojalá or si."
+      ]
+    },
+    {
+      "id": "final-b2-06",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-grammar-si-clauses-unreal",
+      "tags": [
+        "si-clauses",
+        "unreal-present"
+      ],
+      "prompt": "Si ___ más tiempo libre, aprendería a tocar la guitarra.",
+      "options": [
+        "tendría",
+        "tuviera",
+        "tengo",
+        "tenga"
+      ],
+      "correct": 1,
+      "explanation": "An unreal condition: si + imperfect subjunctive, then the conditional (aprendería).",
+      "optionNotes": [
+        "The conditional never goes after si meaning \"if\".",
+        null,
+        "Si + present is a real condition; with aprendería you need the imperfect subjunctive.",
+        "The present subjunctive never goes after si meaning \"if\"."
+      ]
+    },
+    {
+      "id": "final-b2-07",
+      "type": "find-error",
+      "topic": "b2-grammar-si-clauses-unreal",
+      "tags": [
+        "si-clauses",
+        "no-conditional-after-si"
+      ],
+      "tokens": [
+        "Si",
+        "sería",
+        "más",
+        "barato,",
+        "lo",
+        "compraríamos."
+      ],
+      "errorRange": [
+        1,
+        1
+      ],
+      "fixes": [
+        "fuera",
+        "fuese"
+      ],
+      "explanation": "No conditional after si: si fuera más barato, lo compraríamos."
+    },
+    {
+      "id": "final-b2-08",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-grammar-si-clauses-past-mixed",
+      "tags": [
+        "si-clauses",
+        "unreal-past",
+        "pluperfect-subjunctive"
+      ],
+      "prompt": "Si ___ antes, no habríamos perdido el avión.",
+      "options": [
+        "habríamos salido",
+        "hubiéramos salido",
+        "salíamos",
+        "saldríamos"
+      ],
+      "correct": 1,
+      "explanation": "A condition about the past: si + pluperfect subjunctive (hubiéramos salido), then the conditional perfect.",
+      "optionNotes": [
+        "The conditional perfect never goes after si meaning \"if\".",
+        null,
+        "A past that did not happen needs the subjunctive, not the imperfect.",
+        "The conditional never goes after si meaning \"if\"."
+      ]
+    },
+    {
+      "id": "final-b2-09",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-grammar-si-clauses-past-mixed",
+      "tags": [
+        "si-clauses",
+        "mixed-conditions"
+      ],
+      "prompt": "Si hubiera aceptado aquel trabajo, ahora ___ en Lima.",
+      "options": [
+        "viviría",
+        "habría vivido",
+        "viviera",
+        "hubiera vivido"
+      ],
+      "correct": 0,
+      "explanation": "A past cause with a result now (ahora): the simple conditional, viviría.",
+      "optionNotes": [
+        null,
+        "Habría vivido is a past result; ahora asks for a result now.",
+        "The imperfect subjunctive goes after si, not in the result.",
+        "Hubiera vivido (like habría vivido) is a past result; ahora asks for a result now."
+      ]
+    },
+    {
+      "id": "final-b2-10",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-grammar-reported-speech",
+      "tags": [
+        "reported-speech",
+        "reported-command"
+      ],
+      "prompt": "«Espérame en la puerta», me dijo Ana. → Ana me dijo que la ___ en la puerta.",
+      "options": [
+        "esperaba",
+        "esperara",
+        "esperar",
+        "esperaré"
+      ],
+      "correct": 1,
+      "explanation": "A reported command after a past reporting verb is que + imperfect subjunctive: me dijo que la esperara.",
+      "optionNotes": [
+        "With the indicative, decir que reports a fact, not an order.",
+        null,
+        "A reported command is not an infinitive in Spanish.",
+        "The future does not report a command."
+      ]
+    },
+    {
+      "id": "final-b2-11",
+      "type": "reorder",
+      "topic": "b2-grammar-reported-speech",
+      "tags": [
+        "reported-speech",
+        "reported-question"
+      ],
+      "context": "She asked me if I wanted to go.",
+      "answers": [
+        "Me preguntó si quería ir."
+      ],
+      "explanation": "A yes / no question is reported with si, and the verb moves back after a past reporting verb: quería."
+    },
+    {
+      "id": "final-b2-12",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-grammar-subjunctive-relative-clauses",
+      "tags": [
+        "relative-clauses",
+        "subjunctive",
+        "unknown-person"
+      ],
+      "prompt": "Buscamos a alguien que ___ trabajar los fines de semana.",
+      "options": [
+        "puede",
+        "pueda",
+        "poder",
+        "pudo"
+      ],
+      "correct": 1,
+      "explanation": "The person is wanted, not known yet, so the relative clause takes the subjunctive: pueda.",
+      "optionNotes": [
+        "The indicative is for a person you know exists.",
+        null,
+        "After que the relative clause needs a conjugated verb.",
+        "The search is now and the person is not known: present subjunctive, not the preterite."
+      ]
+    },
+    {
+      "id": "final-b2-13",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-grammar-concession-cause-consequence",
+      "tags": [
+        "aunque",
+        "concession",
+        "subjunctive"
+      ],
+      "prompt": "Even if it rains tomorrow, we'll go to the beach: Aunque mañana ___, iremos a la playa.",
+      "options": [
+        "llueve",
+        "llueva",
+        "lloverá",
+        "llovería"
+      ],
+      "correct": 1,
+      "explanation": "Aunque + subjunctive is a possibility that changes nothing (\"even if\"): aunque llueva.",
+      "optionNotes": [
+        "Aunque + indicative states a fact (\"although it is raining\").",
+        null,
+        "No future after aunque for a possibility; use the subjunctive.",
+        "The conditional does not fit a real future plan with iremos."
+      ]
+    },
+    {
+      "id": "final-b2-14",
+      "type": "find-error",
+      "topic": "b2-grammar-passive-impersonal-se",
+      "tags": [
+        "passive",
+        "ser-passive",
+        "agreement"
+      ],
+      "tokens": [
+        "La",
+        "catedral",
+        "fue",
+        "construido",
+        "en",
+        "el",
+        "siglo",
+        "XV."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "construida"
+      ],
+      "explanation": "In the ser passive the participle agrees with the subject like an adjective: la catedral fue construida."
+    },
+    {
+      "id": "final-b2-15",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-grammar-verbs-of-change",
+      "tags": [
+        "verbs-of-change",
+        "hacerse"
+      ],
+      "prompt": "Después de muchos años de estudio, mi prima ___ abogada.",
+      "options": [
+        "se puso",
+        "se hizo",
+        "se quedó",
+        "se convirtió"
+      ],
+      "correct": 1,
+      "explanation": "A job reached by effort takes hacerse: se hizo abogada.",
+      "optionNotes": [
+        "Ponerse is for quick changes of mood, color or health, not for a job.",
+        null,
+        "Quedarse is for the result of an event, often a loss.",
+        "Convertirse needs en + a noun and means a complete transformation."
+      ]
+    },
+    {
+      "id": "final-b2-16",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-grammar-se-uses",
+      "tags": [
+        "accidental-se",
+        "agreement"
+      ],
+      "prompt": "Perdona, ___ las llaves en casa.",
+      "options": [
+        "se me olvidó",
+        "se me olvidaron",
+        "me se olvidaron",
+        "me olvidaron"
+      ],
+      "correct": 1,
+      "explanation": "Accidental se: se + person + verb, and the verb agrees with the things (las llaves): se me olvidaron.",
+      "optionNotes": [
+        "The verb agrees with las llaves, so it is plural.",
+        null,
+        "Se always comes first: se me, never me se.",
+        "Without se, the sentence would mean that the keys forgot me."
+      ]
+    },
+    {
+      "id": "final-b2-17",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-grammar-relative-pronouns-advanced",
+      "tags": [
+        "cuyo",
+        "whose"
+      ],
+      "prompt": "Conocí a una chica ___ padre es piloto.",
+      "options": [
+        "cuya",
+        "cuyo",
+        "que su",
+        "la cual"
+      ],
+      "correct": 1,
+      "explanation": "\"Whose\" is cuyo, and it agrees with the thing owned (padre), not with the owner: cuyo padre.",
+      "optionNotes": [
+        "Cuyo agrees with padre (masculine), not with la chica.",
+        null,
+        "\"Que su\" for \"whose\" is a typical mistake; use cuyo.",
+        "La cual means \"who / which\", not \"whose\"."
+      ]
+    },
+    {
+      "id": "final-b2-18",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-vocabulary-collocations-idioms",
+      "tags": [
+        "collocations",
+        "tomar"
+      ],
+      "prompt": "Tengo que ___ una decisión antes del lunes.",
+      "options": [
+        "hacer",
+        "tomar",
+        "dar",
+        "poner"
+      ],
+      "correct": 1,
+      "explanation": "\"Make a decision\" is tomar una decisión.",
+      "optionNotes": [
+        "Hacer una decisión is a calque of English \"make\".",
+        null,
+        "Dar does not go with decisión.",
+        "Poner does not go with decisión."
+      ]
+    },
+    {
+      "id": "final-b2-19",
+      "type": "match",
+      "topic": "b2-vocabulary-collocations-idioms",
+      "tags": [
+        "idioms"
+      ],
+      "mode": "translation",
+      "prompt": "Match each idiom with its meaning.",
+      "pairs": [
+        [
+          "meter la pata",
+          "to put your foot in it"
+        ],
+        [
+          "echar una mano",
+          "to give (someone) a hand"
+        ],
+        [
+          "ser pan comido",
+          "to be a piece of cake"
+        ],
+        [
+          "tomar el pelo",
+          "to pull someone's leg"
+        ],
+        [
+          "costar un ojo de la cara",
+          "to cost an arm and a leg"
+        ]
+      ],
+      "explanation": "Idioms are learned as blocks: meter la pata, echar una mano, ser pan comido, tomar el pelo, costar un ojo de la cara."
+    },
+    {
+      "id": "final-b2-20",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "topic": "b2-vocabulary-word-formation-register",
+      "tags": [
+        "prefixes",
+        "in"
+      ],
+      "prompt": "Choose the word that means \"unhappy\".",
+      "options": [
+        "desfeliz",
+        "infeliz",
+        "imfeliz",
+        "antifeliz"
+      ],
+      "correct": 1,
+      "explanation": "The opposite of feliz takes the prefix in-: infeliz.",
+      "optionNotes": [
+        "Des- does not combine with feliz.",
+        null,
+        "Im- is used only before p and b (imposible).",
+        "Anti- means \"against\", not \"not\"."
+      ]
+    },
+    {
+      "id": "final-b2-21",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "topic": "b2-vocabulary-false-friends",
+      "tags": [
+        "false-friends",
+        "actualmente"
+      ],
+      "prompt": "Choose the Spanish for \"Actually, I don't know.\"",
+      "options": [
+        "Actualmente, no lo sé.",
+        "En realidad, no lo sé.",
+        "Eventualmente, no lo sé.",
+        "Al final, no lo sé."
+      ],
+      "correct": 1,
+      "explanation": "\"Actually\" is en realidad; actualmente means \"currently\".",
+      "optionNotes": [
+        "Actualmente is a false friend: it means \"currently\".",
+        null,
+        "Eventualmente means \"possibly\" or \"occasionally\".",
+        "Al final means \"in the end\"."
+      ]
+    },
+    {
+      "id": "final-b2-22",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-functions-hypothesising",
+      "tags": [
+        "speculating",
+        "a-lo-mejor"
+      ],
+      "prompt": "A lo mejor ___ más tarde.",
+      "options": [
+        "venga",
+        "viene",
+        "viniera",
+        "haya venido"
+      ],
+      "correct": 1,
+      "explanation": "A lo mejor always takes the indicative: a lo mejor viene.",
+      "optionNotes": [
+        "A lo mejor never takes the subjunctive.",
+        null,
+        "A lo mejor never takes the subjunctive.",
+        "A lo mejor never takes the subjunctive."
+      ]
+    },
+    {
+      "id": "final-b2-23",
+      "type": "multiple-choice",
+      "kind": "function",
+      "topic": "b2-functions-hypothesising",
+      "tags": [
+        "speculating",
+        "future-of-probability"
+      ],
+      "prompt": "Your friend is late and you wonder where he is right now. What do you say?",
+      "options": [
+        "¿Dónde estará?",
+        "¿Dónde estaría?",
+        "¿Dónde esté?",
+        "¿Dónde estuviera?"
+      ],
+      "correct": 0,
+      "explanation": "The future wonders about now: ¿Dónde estará? (I wonder where he is.)",
+      "optionNotes": [
+        null,
+        "The conditional wonders about the past (then), not about now.",
+        "A question on its own does not take the subjunctive.",
+        "A question on its own does not take the subjunctive."
+      ]
+    },
+    {
+      "id": "final-b2-24",
+      "type": "gap-fill",
+      "topic": "b2-functions-regrets-reproaches",
+      "tags": [
+        "reproaches",
+        "should-have",
+        "pronoun-position"
+      ],
+      "context": "You should have told me.",
+      "text": "Deberías {{1}} avisado.",
+      "gaps": [
+        {
+          "accepted": [
+            "haberme"
+          ],
+          "hint": "haber + me"
+        }
+      ],
+      "explanation": "\"Should have done\" is deberías + haber + participle, and the pronoun joins haber: deberías haberme avisado."
+    },
+    {
+      "id": "final-b2-25",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-functions-regrets-reproaches",
+      "tags": [
+        "regrets",
+        "arrepentirse-de"
+      ],
+      "prompt": "Me arrepiento ___ no haber estudiado más.",
+      "options": [
+        "de",
+        "por",
+        "a",
+        "en"
+      ],
+      "correct": 0,
+      "explanation": "Arrepentirse takes de: me arrepiento de no haber estudiado más.",
+      "optionNotes": [
+        null,
+        "Arrepentirse takes de, not por.",
+        "Arrepentirse takes de, not a.",
+        "Arrepentirse takes de, not en."
+      ]
+    },
+    {
+      "id": "final-b2-26",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-functions-arguing",
+      "tags": [
+        "arguing",
+        "eso-no-quita-que",
+        "subjunctive"
+      ],
+      "prompt": "Es caro, sí, pero eso no quita que ___ la mejor opción.",
+      "options": [
+        "es",
+        "sea",
+        "será",
+        "ser"
+      ],
+      "correct": 1,
+      "explanation": "Eso no quita que takes the subjunctive: eso no quita que sea la mejor opción.",
+      "optionNotes": [
+        "Eso no quita que takes the subjunctive, not the indicative.",
+        null,
+        "No future after eso no quita que.",
+        "After que you need a conjugated verb."
+      ]
+    },
+    {
+      "id": "final-b2-27",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-functions-negotiating",
+      "tags": [
+        "negotiating",
+        "siempre-que",
+        "condition"
+      ],
+      "prompt": "As long as you pay me today: Te lo vendo siempre que me ___ hoy.",
+      "options": [
+        "pagas",
+        "pagues",
+        "pagarás",
+        "pagarías"
+      ],
+      "correct": 1,
+      "explanation": "Siempre que meaning \"as long as\" sets a condition and takes the subjunctive: siempre que me pagues.",
+      "optionNotes": [
+        "With the indicative, siempre que means \"every time\", not \"as long as\".",
+        null,
+        "No future after siempre que.",
+        "No conditional after siempre que."
+      ]
+    },
+    {
+      "id": "final-b2-28",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-functions-interrupting-softening",
+      "tags": [
+        "interrupting",
+        "usted",
+        "subjunctive"
+      ],
+      "prompt": "Perdone que le ___, señor Ruiz, pero tengo una pregunta.",
+      "options": [
+        "interrumpo",
+        "interrumpa",
+        "interrumpe",
+        "interrumpir"
+      ],
+      "correct": 1,
+      "explanation": "Perdone que takes the subjunctive: perdone que le interrumpa.",
+      "optionNotes": [
+        "Perdone que takes the subjunctive; the indicative, heard in casual speech, is non-standard.",
+        null,
+        "The speaker interrupts (yo), and perdone que takes the subjunctive.",
+        "After que you need a conjugated verb; the infinitive goes with perdone por."
+      ]
+    },
+    {
+      "id": "final-b2-29",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-functions-work-interviews",
+      "tags": [
+        "interviews",
+        "encargarse-de"
+      ],
+      "prompt": "En mi anterior puesto me encargaba ___ la contabilidad.",
+      "options": [
+        "de",
+        "con",
+        "en",
+        "para"
+      ],
+      "correct": 0,
+      "explanation": "Encargarse takes de: me encargaba de la contabilidad (I was in charge of the accounts).",
+      "optionNotes": [
+        null,
+        "Encargarse takes de, not con.",
+        "Encargarse takes de, not en.",
+        "Encargarse takes de, not para."
+      ]
+    },
+    {
+      "id": "final-b2-30",
+      "type": "multiple-choice",
+      "kind": "form",
+      "topic": "b2-functions-accents-varieties",
+      "tags": [
+        "vos",
+        "varieties"
+      ],
+      "prompt": "Vos ___ de Rosario, ¿no?",
+      "options": [
+        "eres",
+        "sos",
+        "sois",
+        "es"
+      ],
+      "correct": 1,
+      "explanation": "With vos, ser is sos: vos sos de Rosario (Argentina, Uruguay).",
+      "optionNotes": [
+        "Eres goes with tú, not with vos.",
+        null,
+        "Sois goes with vosotros (Spain).",
+        "Es goes with él, ella or usted."
+      ]
+    }
+  ]
+}
