@@ -247,6 +247,226 @@
       "tags": [
         "false-friends"
       ]
+    },
+    {
+      "id": "false-friends-017",
+      "type": "typed",
+      "front": "eventually (in the end)",
+      "accepted": [
+        "al final",
+        "finalmente",
+        "con el tiempo",
+        "a la larga"
+      ],
+      "back": "al final / finalmente",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Eventualmente means possibly or occasionally."
+    },
+    {
+      "id": "false-friends-018",
+      "type": "typed",
+      "front": "sensible (wise)",
+      "accepted": [
+        "sensato",
+        "sensata",
+        "razonable",
+        "prudente"
+      ],
+      "back": "sensato / sensata",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Sensible means sensitive."
+    },
+    {
+      "id": "false-friends-019",
+      "type": "typed",
+      "front": "polite",
+      "accepted": [
+        "educado",
+        "educada",
+        "cortés"
+      ],
+      "back": "educado / educada",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Educated = culto, con estudios."
+    },
+    {
+      "id": "false-friends-020",
+      "type": "typed",
+      "front": "to carry out (a study, a project)",
+      "accepted": [
+        "realizar",
+        "llevar a cabo",
+        "hacer",
+        "efectuar"
+      ],
+      "back": "realizar / llevar a cabo",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "To realize = darse cuenta de."
+    },
+    {
+      "id": "false-friends-021",
+      "type": "typed",
+      "front": "to intend, to aim (to do something) (looks like 'pretend')",
+      "accepted": [
+        "pretender"
+      ],
+      "back": "pretender",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "To pretend = fingir."
+    },
+    {
+      "id": "false-friends-022",
+      "type": "typed",
+      "front": "to pretend",
+      "accepted": [
+        "fingir",
+        "aparentar",
+        "hacer como que"
+      ],
+      "back": "fingir",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Pretender means to intend."
+    },
+    {
+      "id": "false-friends-023",
+      "type": "typed",
+      "front": "to put up with, to stand",
+      "accepted": [
+        "soportar",
+        "aguantar",
+        "tolerar"
+      ],
+      "back": "soportar / aguantar",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "To support = apoyar."
+    },
+    {
+      "id": "false-friends-024",
+      "type": "typed",
+      "front": "to support (a person, an idea)",
+      "accepted": [
+        "apoyar"
+      ],
+      "back": "apoyar",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Soportar means to put up with."
+    },
+    {
+      "id": "false-friends-025",
+      "type": "typed",
+      "front": "to introduce (a person)",
+      "accepted": [
+        "presentar"
+      ],
+      "back": "presentar",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Introducir = to put in, to insert."
+    },
+    {
+      "id": "false-friends-026",
+      "type": "typed",
+      "front": "to summarize",
+      "accepted": [
+        "resumir"
+      ],
+      "back": "resumir",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "To resume = reanudar, retomar."
+    },
+    {
+      "id": "false-friends-027",
+      "type": "typed",
+      "front": "an incident in the news (looks like 'success')",
+      "accepted": [
+        "el suceso",
+        "suceso"
+      ],
+      "back": "el suceso",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "The success = el éxito."
+    },
+    {
+      "id": "false-friends-028",
+      "type": "typed",
+      "front": "the disappointment",
+      "accepted": [
+        "la decepción",
+        "decepción",
+        "la desilusión",
+        "desilusión"
+      ],
+      "back": "la decepción",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "The deception = el engaño."
+    },
+    {
+      "id": "false-friends-029",
+      "type": "typed",
+      "front": "the factory",
+      "accepted": [
+        "la fábrica",
+        "fábrica"
+      ],
+      "back": "la fábrica",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "The fabric = la tela."
+    },
+    {
+      "id": "false-friends-030",
+      "type": "typed",
+      "front": "the relative (family member)",
+      "accepted": [
+        "el pariente",
+        "pariente",
+        "la pariente",
+        "el familiar",
+        "familiar"
+      ],
+      "back": "el pariente / la pariente",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "The parents = los padres."
     }
   ]
 }

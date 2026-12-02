@@ -325,6 +325,36 @@
         "b2-functions-work-interviews",
         "b2-functions-accents-varieties"
       ]
+    },
+    {
+      "id": "mix-b2-subjunctive",
+      "title": "Mixed: the subjunctive at B2",
+      "description": "The imperfect, perfect and pluperfect subjunctive, reported commands, relative clauses (known or not) and aunque, mixed: which subjunctive, and when not to use it.",
+      "level": "B2",
+      "count": 15,
+      "mode": "learn",
+      "topics": [
+        "b2-verbs-imperfect-subjunctive",
+        "b2-verbs-perfect-subjunctive",
+        "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+        "b2-grammar-reported-speech",
+        "b2-grammar-subjunctive-relative-clauses",
+        "b2-grammar-concession-cause-consequence"
+      ]
+    },
+    {
+      "id": "mix-b2-what-if",
+      "title": "Mixed: what if…",
+      "description": "Unreal conditions about now and the past, mixed conditions, hubiera and habría, and guesses with the future perfect.",
+      "level": "B2",
+      "count": 15,
+      "mode": "learn",
+      "topics": [
+        "b2-grammar-si-clauses-unreal",
+        "b2-grammar-si-clauses-past-mixed",
+        "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+        "b2-verbs-future-perfect-probability"
+      ]
     }
   ]
 }

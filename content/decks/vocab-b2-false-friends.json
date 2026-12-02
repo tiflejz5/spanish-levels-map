@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "id": "vocab-b2-false-friends",
+  "title": "False friends",
+  "description": "Spanish words that look English but mean something else (actualmente, realizar, sensible, éxito, suceso), for the topic b2-vocabulary-false-friends.",
+  "level": "B2",
+  "cards": [
+    {
+      "id": "vocab-b2-false-friends-001",
+      "type": "typed",
+      "front": "currently, nowadays (looks like 'actually')",
+      "accepted": [
+        "actualmente",
+        "en la actualidad",
+        "hoy en día"
+      ],
+      "back": "actualmente",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Actually = en realidad."
+    },
+    {
+      "id": "vocab-b2-false-friends-002",
+      "type": "typed",
+      "front": "actually (in fact)",
+      "accepted": [
+        "en realidad",
+        "de hecho"
+      ],
+      "back": "en realidad / de hecho",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Actualmente means currently."
+    },
+    {
+      "id": "vocab-b2-false-friends-003",
+      "type": "typed",
+      "front": "eventually (in the end)",
+      "accepted": [
+        "al final",
+        "finalmente",
+        "con el tiempo",
+        "a la larga"
+      ],
+      "back": "al final / finalmente",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Eventualmente means possibly or occasionally."
+    },
+    {
+      "id": "vocab-b2-false-friends-004",
+      "type": "typed",
+      "front": "pregnant",
+      "accepted": [
+        "embarazada"
+      ],
+      "back": "embarazada",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Embarrassed = avergonzado; me da vergüenza."
+    },
+    {
+      "id": "vocab-b2-false-friends-005",
+      "type": "typed",
+      "front": "sensitive (emotionally)",
+      "accepted": [
+        "sensible"
+      ],
+      "back": "sensible",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ]
+    },
+    {
+      "id": "vocab-b2-false-friends-006",
+      "type": "typed",
+      "front": "sensible (wise)",
+      "accepted": [
+        "sensato",
+        "sensata",
+        "razonable",
+        "prudente"
+      ],
+      "back": "sensato / sensata",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Sensible means sensitive."
+    },
+    {
+      "id": "vocab-b2-false-friends-007",
+      "type": "typed",
+      "front": "polite",
+      "accepted": [
+        "educado",
+        "educada",
+        "cortés"
+      ],
+      "back": "educado / educada",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Educated = culto, con estudios."
+    },
+    {
+      "id": "vocab-b2-false-friends-008",
+      "type": "typed",
+      "front": "to carry out (a study, a project)",
+      "accepted": [
+        "realizar",
+        "llevar a cabo",
+        "hacer",
+        "efectuar"
+      ],
+      "back": "realizar / llevar a cabo",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "To realize = darse cuenta de."
+    },
+    {
+      "id": "vocab-b2-false-friends-009",
+      "type": "typed",
+      "front": "to realize (become aware of)",
+      "accepted": [
+        "darse cuenta de",
+        "darse cuenta"
+      ],
+      "back": "darse cuenta de / darse cuenta",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Realizar means to carry out."
+    },
+    {
+      "id": "vocab-b2-false-friends-010",
+      "type": "typed",
+      "front": "to attend (a meeting, a class)",
+      "accepted": [
+        "asistir a",
+        "asistir"
+      ],
+      "back": "asistir a / asistir",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Atender = to serve, to look after."
+    },
+    {
+      "id": "vocab-b2-false-friends-011",
+      "type": "typed",
+      "front": "to intend, to aim (to do something) (looks like 'pretend')",
+      "accepted": [
+        "pretender"
+      ],
+      "back": "pretender",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "To pretend = fingir."
+    },
+    {
+      "id": "vocab-b2-false-friends-012",
+      "type": "typed",
+      "front": "to pretend",
+      "accepted": [
+        "fingir",
+        "aparentar",
+        "hacer como que"
+      ],
+      "back": "fingir",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Pretender means to intend."
+    },
+    {
+      "id": "vocab-b2-false-friends-013",
+      "type": "typed",
+      "front": "to put up with, to stand",
+      "accepted": [
+        "soportar",
+        "aguantar",
+        "tolerar"
+      ],
+      "back": "soportar / aguantar",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "To support = apoyar."
+    },
+    {
+      "id": "vocab-b2-false-friends-014",
+      "type": "typed",
+      "front": "to introduce (a person)",
+      "accepted": [
+        "presentar"
+      ],
+      "back": "presentar",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "Introducir = to put in, to insert."
+    },
+    {
+      "id": "vocab-b2-false-friends-015",
+      "type": "typed",
+      "front": "to summarize",
+      "accepted": [
+        "resumir"
+      ],
+      "back": "resumir",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "To resume = reanudar, retomar."
+    },
+    {
+      "id": "vocab-b2-false-friends-016",
+      "type": "typed",
+      "front": "the success",
+      "accepted": [
+        "el éxito",
+        "éxito"
+      ],
+      "back": "el éxito",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "The exit = la salida."
+    },
+    {
+      "id": "vocab-b2-false-friends-017",
+      "type": "typed",
+      "front": "an incident in the news (looks like 'success')",
+      "accepted": [
+        "el suceso",
+        "suceso"
+      ],
+      "back": "el suceso",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "The success = el éxito."
+    },
+    {
+      "id": "vocab-b2-false-friends-018",
+      "type": "typed",
+      "front": "the bookstore",
+      "accepted": [
+        "la librería",
+        "librería"
+      ],
+      "back": "la librería",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "note": "The library = la biblioteca."
+    },
+    {
+      "id": "vocab-b2-false-friends-019",
+      "type": "cloze",
+      "text": "Más de cien personas {{asistieron|han asistido}} a la boda.",
+      "hint": "attended (asistir)",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "Over a hundred people attended the wedding."
+    },
+    {
+      "id": "vocab-b2-false-friends-020",
+      "type": "cloze",
+      "text": "La empresa {{realizó|ha realizado}} un estudio sobre el tema.",
+      "hint": "carried out (realizar)",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "The company carried out a study on the subject."
+    },
+    {
+      "id": "vocab-b2-false-friends-021",
+      "type": "cloze",
+      "text": "Mi hermana es muy {{sensible}}: llora con todas las películas.",
+      "hint": "sensitive",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "My sister is very sensitive: she cries at every movie."
+    },
+    {
+      "id": "vocab-b2-false-friends-022",
+      "type": "cloze",
+      "text": "Guarda los documentos en esta {{carpeta}}.",
+      "hint": "folder",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "Keep the documents in this folder."
+    },
+    {
+      "id": "vocab-b2-false-friends-023",
+      "type": "cloze",
+      "text": "Mi tío trabaja en una {{fábrica}} de muebles.",
+      "hint": "factory",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "My uncle works in a furniture factory."
+    },
+    {
+      "id": "vocab-b2-false-friends-024",
+      "type": "cloze",
+      "text": "El final de la serie fue una gran {{decepción|desilusión}}.",
+      "hint": "disappointment",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "The end of the series was a big disappointment."
+    },
+    {
+      "id": "vocab-b2-false-friends-025",
+      "type": "cloze",
+      "text": "Esta camisa es de una {{tela}} muy suave.",
+      "hint": "fabric (not fábrica)",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "This shirt is made of a very soft fabric."
+    },
+    {
+      "id": "vocab-b2-false-friends-026",
+      "type": "cloze",
+      "text": "En la boda conocí a muchos {{parientes|familiares}} de mi novia.",
+      "hint": "relatives (not parents)",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "At the wedding I met lots of my girlfriend's relatives."
+    },
+    {
+      "id": "vocab-b2-false-friends-027",
+      "type": "cloze",
+      "text": "La {{lectura}} es mi pasatiempo favorito.",
+      "hint": "reading",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "Reading is my favorite pastime."
+    },
+    {
+      "id": "vocab-b2-false-friends-028",
+      "type": "cloze",
+      "text": "No {{soporto}} el ruido de la calle.",
+      "hint": "can't stand (soportar)",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "I can't stand the noise from the street."
+    },
+    {
+      "id": "vocab-b2-false-friends-029",
+      "type": "cloze",
+      "text": "Te {{presento}} a mi prima Ana.",
+      "hint": "introduce (a person)",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "This is my cousin Ana. (I'd like you to meet…)"
+    },
+    {
+      "id": "vocab-b2-false-friends-030",
+      "type": "cloze",
+      "text": "Pásame el {{jabón}}, por favor.",
+      "hint": "soap (not sopa)",
+      "level": "B2",
+      "tags": [
+        "false-friends"
+      ],
+      "en": "Pass me the soap, please."
+    }
+  ]
+}

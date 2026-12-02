@@ -1408,6 +1408,636 @@
       "setTags": [
         "conditional"
       ]
+    },
+    {
+      "id": "imperfecto-subjuntivo",
+      "name": "Imperfecto de subjuntivo",
+      "nameEn": "Imperfect subjunctive",
+      "column": "past",
+      "row": "subjunctive",
+      "level": "B2",
+      "summary": "The subjunctive after a trigger in the past or the conditional, in unreal si clauses, after como si and for unlikely wishes with ojalá.",
+      "formation": [
+        {
+          "label": "From the preterite",
+          "text": "ellos form without -ron, then -ra, -ras, -ra, -ramos, -rais, -ran: hablaron, hablara; comieron, comiera"
+        },
+        {
+          "label": "Irregular preterite, irregular stem",
+          "text": "tuviera, estuviera, hiciera, pudiera, viniera, supiera, dijera, fuera (ser and ir), hubiera (hay)"
+        },
+        {
+          "label": "Two sets of endings",
+          "text": "-ra or -se, same meaning: hablara / hablase; nosotros always has an accent: habláramos"
+        }
+      ],
+      "uses": [
+        {
+          "label": "After a past trigger",
+          "text": "Mis padres querían que estudiara medicina.",
+          "en": "My parents wanted me to study medicine."
+        },
+        {
+          "label": "After the conditional",
+          "text": "Me gustaría que vinieras a la cena.",
+          "en": "I'd like you to come to the dinner."
+        },
+        {
+          "label": "Unreal conditions",
+          "text": "Si tuviera más tiempo, aprendería japonés.",
+          "en": "If I had more time, I'd learn Japanese."
+        },
+        {
+          "label": "As if",
+          "text": "Habla como si lo supiera todo.",
+          "en": "He talks as if he knew everything."
+        },
+        {
+          "label": "Unlikely wishes",
+          "text": "Ojalá tuviera más tiempo.",
+          "en": "I wish I had more time."
+        },
+        {
+          "label": "Polite requests",
+          "text": "Quisiera reservar una mesa para el sábado.",
+          "en": "I'd like to book a table for Saturday."
+        }
+      ],
+      "signals": [
+        "quería que",
+        "me pidió que",
+        "me gustaría que",
+        "si (unreal)",
+        "como si",
+        "ojalá",
+        "quisiera"
+      ],
+      "scenes": [
+        {
+          "id": "past-wish",
+          "label": "A wish in the past",
+          "description": "The trigger is in the past, so the subjunctive moves into the past too.",
+          "elements": [
+            {
+              "kind": "point",
+              "at": -0.6,
+              "label": "they wanted (querían que…)"
+            },
+            {
+              "kind": "point",
+              "at": -0.3,
+              "label": "me to study (que estudiara)"
+            },
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now"
+            }
+          ]
+        },
+        {
+          "id": "unreal-now",
+          "label": "Imagined now",
+          "description": "Not true now, imagined: si + imperfect subjunctive, then the conditional.",
+          "elements": [
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now"
+            },
+            {
+              "kind": "range",
+              "from": -0.2,
+              "to": 0.2,
+              "label": "if I had time (not true)"
+            }
+          ]
+        }
+      ],
+      "traps": [
+        "The stem comes from the preterite: tuviera, not teniera; dijera, not dijiera.",
+        "No conditional after si: Si tuviera dinero, not Si tendría dinero.",
+        "\"Wanted me to\" is que + subjunctive, not an infinitive: Querían que yo estudiara.",
+        "The nosotros form has a written accent: fuéramos, habláramos."
+      ],
+      "contrasts": [
+        {
+          "with": "presente-subjuntivo",
+          "rule": "The trigger decides: present trigger → present subjunctive; past or conditional trigger → imperfect subjunctive.",
+          "examples": [
+            "Quiero que vengas.",
+            "Quería que vinieras."
+          ]
+        },
+        {
+          "with": "condicional",
+          "rule": "In a si clause the imperfect subjunctive goes after si and the conditional in the result, never the other way round.",
+          "examples": [
+            "Si tuviera tiempo, te llamaría.",
+            "Te llamaría si tuviera tiempo."
+          ]
+        }
+      ],
+      "topicIds": [
+        "b2-verbs-imperfect-subjunctive",
+        "b2-grammar-si-clauses-unreal",
+        "b2-grammar-reported-speech"
+      ],
+      "setTags": [
+        "imperfect-subjunctive",
+        "como-si",
+        "unreal"
+      ]
+    },
+    {
+      "id": "perfecto-subjuntivo",
+      "name": "Pretérito perfecto de subjuntivo",
+      "nameEn": "Perfect subjunctive",
+      "column": "past",
+      "row": "subjunctive",
+      "level": "B2",
+      "summary": "Haya + participle: the subjunctive partner of he hecho, for something already done after a present trigger.",
+      "formation": [
+        {
+          "label": "Present subjunctive of haber + participle",
+          "text": "haya, hayas, haya, hayamos, hayáis, hayan + -ado / -ido"
+        },
+        {
+          "label": "Irregular participles",
+          "text": "hecho, dicho, visto, escrito, puesto, vuelto, roto, abierto, muerto"
+        },
+        {
+          "label": "Pronouns",
+          "text": "before haya: No creo que lo haya visto."
+        }
+      ],
+      "uses": [
+        {
+          "label": "Hopes about something done",
+          "text": "Espero que hayas dormido bien.",
+          "en": "I hope you slept well."
+        },
+        {
+          "label": "Doubt about the past",
+          "text": "No creo que Laura haya visto el mensaje.",
+          "en": "I don't think Laura has seen the message."
+        },
+        {
+          "label": "Feelings about what has happened",
+          "text": "Me alegro de que hayáis venido. (Spain) / Me alegro de que hayan venido. (Latin America)",
+          "en": "I'm glad you've come."
+        },
+        {
+          "label": "Possibility about the past",
+          "text": "Es posible que ya hayan salido.",
+          "en": "They may have left already."
+        },
+        {
+          "label": "Finished before a future moment",
+          "text": "Cuando hayas terminado, avísame.",
+          "en": "When you've finished, let me know."
+        }
+      ],
+      "signals": [
+        "espero que",
+        "no creo que",
+        "me alegro de que",
+        "es posible que",
+        "puede que",
+        "cuando (+ finished)"
+      ],
+      "scenes": [
+        {
+          "id": "hope-done",
+          "label": "Hope about something done",
+          "description": "The action is over; you hope, doubt or feel something about it now.",
+          "elements": [
+            {
+              "kind": "point",
+              "at": -0.4,
+              "label": "you arrived (hayas llegado)"
+            },
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now: espero que…"
+            }
+          ]
+        },
+        {
+          "id": "done-by",
+          "label": "Done before a future moment",
+          "description": "After cuando: finished before the next step.",
+          "elements": [
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now"
+            },
+            {
+              "kind": "point",
+              "at": 0.4,
+              "label": "you've finished (hayas terminado)"
+            },
+            {
+              "kind": "point",
+              "at": 0.7,
+              "label": "let me know"
+            }
+          ]
+        }
+      ],
+      "traps": [
+        "Espero que has llegado → Espero que hayas llegado: the trigger asks for the subjunctive.",
+        "No future after cuando: Cuando hayas terminado, not Cuando habrás terminado.",
+        "After a past trigger use hubiera + participle: Me alegré de que hubieras venido."
+      ],
+      "contrasts": [
+        {
+          "with": "preterito-perfecto",
+          "rule": "Same time and same participle: the indicative states it, the subjunctive follows a trigger.",
+          "examples": [
+            "Ha llegado.",
+            "Espero que haya llegado."
+          ]
+        },
+        {
+          "with": "presente-subjuntivo",
+          "rule": "The present subjunctive looks forward; the perfect subjunctive looks at something already done.",
+          "examples": [
+            "Espero que llegues bien.",
+            "Espero que hayas llegado bien."
+          ]
+        }
+      ],
+      "topicIds": [
+        "b2-verbs-perfect-subjunctive",
+        "b2-functions-hypothesising"
+      ],
+      "setTags": [
+        "perfect-subjunctive"
+      ]
+    },
+    {
+      "id": "pluscuamperfecto-subjuntivo",
+      "name": "Pluscuamperfecto de subjuntivo",
+      "nameEn": "Pluperfect subjunctive",
+      "column": "past",
+      "row": "subjunctive",
+      "level": "B2",
+      "summary": "Hubiera + participle: regrets with ojalá, conditions about the past and an earlier action after a past trigger.",
+      "formation": [
+        {
+          "label": "Imperfect subjunctive of haber + participle",
+          "text": "hubiera, hubieras, hubiera, hubiéramos, hubierais, hubieran + -ado / -ido"
+        },
+        {
+          "label": "-se form",
+          "text": "hubiese, hubieses… is also correct"
+        },
+        {
+          "label": "Pronouns",
+          "text": "before hubiera: Ojalá no se lo hubiera dicho."
+        }
+      ],
+      "uses": [
+        {
+          "label": "Regrets with ojalá",
+          "text": "Ojalá lo hubiera sabido.",
+          "en": "I wish I had known."
+        },
+        {
+          "label": "Conditions about the past",
+          "text": "Si hubiera salido antes, no habría perdido el tren.",
+          "en": "If I had left earlier, I wouldn't have missed the train."
+        },
+        {
+          "label": "Earlier than a past trigger",
+          "text": "Me sorprendió que ya hubieran cenado.",
+          "en": "I was surprised they had already had dinner."
+        },
+        {
+          "label": "As if (earlier)",
+          "text": "Me miró como si hubiera visto un fantasma.",
+          "en": "He looked at me as if he had seen a ghost."
+        }
+      ],
+      "signals": [
+        "ojalá",
+        "si (past, unreal)",
+        "como si",
+        "me sorprendió que",
+        "no creía que",
+        "de haber…"
+      ],
+      "scenes": [
+        {
+          "id": "regret",
+          "label": "Regret about the past",
+          "description": "It did not happen; now you wish it had.",
+          "elements": [
+            {
+              "kind": "range",
+              "from": -0.7,
+              "to": -0.4,
+              "label": "I didn't know (I wish I had: hubiera sabido)"
+            },
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now: ojalá…"
+            }
+          ]
+        },
+        {
+          "id": "earlier-past",
+          "label": "Earlier than a past feeling",
+          "description": "A past trigger and an action that happened even before it.",
+          "elements": [
+            {
+              "kind": "point",
+              "at": -0.7,
+              "label": "they had eaten (hubieran cenado)"
+            },
+            {
+              "kind": "point",
+              "at": -0.4,
+              "label": "I was surprised"
+            },
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now"
+            }
+          ]
+        }
+      ],
+      "traps": [
+        "Ojalá never takes habría: Ojalá lo hubiera sabido, not Ojalá lo habría sabido.",
+        "No habría after si meaning \"if\": Si lo hubiera sabido, not Si lo habría sabido.",
+        "\"Had\" is haber, not tener: Si hubiera estudiado, not Si tuviera estudiado."
+      ],
+      "contrasts": [
+        {
+          "with": "pluscuamperfecto",
+          "rule": "Same time and same participle: the indicative states it, the subjunctive follows a trigger.",
+          "examples": [
+            "Ya habían cenado.",
+            "Me sorprendió que ya hubieran cenado."
+          ]
+        },
+        {
+          "with": "imperfecto-subjuntivo",
+          "rule": "After ojalá: the imperfect is about now, the pluperfect about the past.",
+          "examples": [
+            "Ojalá estudiara más.",
+            "Ojalá hubiera estudiado más."
+          ]
+        }
+      ],
+      "topicIds": [
+        "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+        "b2-grammar-si-clauses-past-mixed",
+        "b2-functions-regrets-reproaches"
+      ],
+      "setTags": [
+        "pluperfect-subjunctive",
+        "past"
+      ]
+    },
+    {
+      "id": "condicional-perfecto",
+      "name": "Condicional perfecto",
+      "nameEn": "Conditional perfect",
+      "column": "past",
+      "row": "other",
+      "level": "B2",
+      "summary": "Habría + participle: \"would have\", the result of a condition about the past, and should / could have.",
+      "formation": [
+        {
+          "label": "Conditional of haber + participle",
+          "text": "habría, habrías, habría, habríamos, habríais, habrían + -ado / -ido"
+        },
+        {
+          "label": "In the result only",
+          "text": "hubiera can replace habría in the result: Me habría / hubiera gustado ir"
+        },
+        {
+          "label": "Should / could have",
+          "text": "debería, tendría que, podría + haber + participle: Deberías haberme avisado."
+        }
+      ],
+      "uses": [
+        {
+          "label": "Would have",
+          "text": "Habría sido más fácil ir en tren.",
+          "en": "It would have been easier to go by train."
+        },
+        {
+          "label": "Result of a past condition",
+          "text": "Si lo hubiera sabido, te lo habría dicho.",
+          "en": "If I had known, I would have told you."
+        },
+        {
+          "label": "What would you have done?",
+          "text": "¿Tú qué habrías hecho?",
+          "en": "What would you have done?"
+        },
+        {
+          "label": "Reproaches",
+          "text": "Podrías haberme ayudado.",
+          "en": "You could have helped me."
+        }
+      ],
+      "signals": [
+        "si + hubiera…",
+        "yo en tu lugar",
+        "con más tiempo",
+        "deberías haber",
+        "tendrías que haber"
+      ],
+      "scenes": [
+        {
+          "id": "would-have",
+          "label": "Would have (it didn't happen)",
+          "description": "An imagined result in the past that did not happen.",
+          "elements": [
+            {
+              "kind": "range",
+              "from": -0.7,
+              "to": -0.4,
+              "label": "if I had known"
+            },
+            {
+              "kind": "range",
+              "from": -0.4,
+              "to": -0.2,
+              "label": "I would have come"
+            },
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now"
+            }
+          ]
+        }
+      ],
+      "traps": [
+        "Never after si meaning \"if\" or after ojalá: Si lo hubiera sabido, Ojalá lo hubiera sabido.",
+        "Should have = debería haber + participle, not debería + participle.",
+        "Pronouns go before habría, or on haber / before debería: Lo habría comprado; Deberías haberme llamado / Me deberías haber llamado."
+      ],
+      "contrasts": [
+        {
+          "with": "condicional",
+          "rule": "The conditional imagines now or later; the conditional perfect imagines a past that did not happen.",
+          "examples": [
+            "Iría contigo.",
+            "Habría ido contigo."
+          ]
+        },
+        {
+          "with": "pluscuamperfecto-subjuntivo",
+          "rule": "In a past condition, hubiera goes after si and habría in the result.",
+          "examples": [
+            "Si hubiera estudiado, habría aprobado.",
+            "Habría aprobado si hubiera estudiado."
+          ]
+        }
+      ],
+      "topicIds": [
+        "b2-verbs-pluperfect-subjunctive-conditional-perfect",
+        "b2-grammar-si-clauses-past-mixed",
+        "b2-functions-regrets-reproaches"
+      ],
+      "setTags": [
+        "conditional-perfect",
+        "would-have"
+      ]
+    },
+    {
+      "id": "futuro-perfecto",
+      "name": "Futuro perfecto",
+      "nameEn": "Future perfect",
+      "column": "future",
+      "row": "indicative",
+      "level": "B2",
+      "summary": "Habré + participle: done by a moment in the future, and a guess about something that has happened.",
+      "formation": [
+        {
+          "label": "Future of haber + participle",
+          "text": "habré, habrás, habrá, habremos, habréis, habrán + -ado / -ido"
+        },
+        {
+          "label": "Short stem",
+          "text": "haber → habr-"
+        },
+        {
+          "label": "Pronouns",
+          "text": "before habrá: Se habrá quedado dormido."
+        }
+      ],
+      "uses": [
+        {
+          "label": "Done by a future moment",
+          "text": "Para el lunes habré terminado el informe.",
+          "en": "By Monday I'll have finished the report."
+        },
+        {
+          "label": "A guess about what has happened",
+          "text": "No contesta: se habrá quedado dormido.",
+          "en": "He isn't answering: he must have fallen asleep."
+        },
+        {
+          "label": "Wondering",
+          "text": "¿Qué le habrá pasado?",
+          "en": "I wonder what has happened to him."
+        },
+        {
+          "label": "Admitting a point",
+          "text": "Habrá estudiado mucho, pero no ha aprobado.",
+          "en": "He may have studied a lot, but he hasn't passed."
+        }
+      ],
+      "signals": [
+        "para + time",
+        "dentro de",
+        "ya",
+        "¿qué habrá pasado?"
+      ],
+      "scenes": [
+        {
+          "id": "done-by",
+          "label": "Done by a future moment",
+          "description": "Finished before a point in the future.",
+          "elements": [
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now"
+            },
+            {
+              "kind": "range",
+              "from": 0.1,
+              "to": 0.5,
+              "label": "I finish the report"
+            },
+            {
+              "kind": "point",
+              "at": 0.6,
+              "label": "Monday (para el lunes)"
+            }
+          ]
+        },
+        {
+          "id": "guess-past",
+          "label": "Guess about what has happened",
+          "description": "You are not sure what has happened up to now.",
+          "elements": [
+            {
+              "kind": "point",
+              "at": -0.4,
+              "label": "he fell asleep?"
+            },
+            {
+              "kind": "marker",
+              "at": 0,
+              "label": "now: no contesta"
+            }
+          ]
+        }
+      ],
+      "traps": [
+        "No future perfect after cuando: Cuando haya terminado, te llamo.",
+        "A guess about now is the simple future: Estará en el trabajo, not Habrá estado.",
+        "\"By\" a time is para, not por: para las cinco."
+      ],
+      "contrasts": [
+        {
+          "with": "futuro-simple",
+          "rule": "Both guess: the future about now, the future perfect about what has happened up to now.",
+          "examples": [
+            "Estará en casa.",
+            "Habrá perdido el tren."
+          ]
+        },
+        {
+          "with": "preterito-perfecto",
+          "rule": "The perfect states what has happened; the future perfect guesses it.",
+          "examples": [
+            "Ha perdido el tren.",
+            "Habrá perdido el tren."
+          ]
+        }
+      ],
+      "topicIds": [
+        "b2-verbs-future-perfect-probability",
+        "b2-functions-hypothesising"
+      ],
+      "setTags": [
+        "future-perfect",
+        "probability"
+      ]
     }
   ]
 }
