@@ -136,6 +136,94 @@
       "tags": [
         "verbs-prepositions"
       ]
+    },
+    {
+      "id": "verbs-with-prepositions-013",
+      "type": "cloze",
+      "text": "Me arrepiento {{de}} no haber estudiado más.",
+      "hint": "(arrepentirse …)",
+      "level": "B2",
+      "tags": [
+        "verbs-with-prepositions"
+      ],
+      "en": "I regret not studying more."
+    },
+    {
+      "id": "verbs-with-prepositions-014",
+      "type": "cloze",
+      "text": "En mi anterior puesto me encargaba {{de}} las ventas.",
+      "hint": "(encargarse …: be in charge of)",
+      "level": "B2",
+      "tags": [
+        "verbs-with-prepositions"
+      ],
+      "en": "In my previous job I was in charge of sales."
+    },
+    {
+      "id": "verbs-with-prepositions-015",
+      "type": "cloze",
+      "text": "Quedamos {{en}} vernos el lunes.",
+      "hint": "(quedar …: agree)",
+      "level": "B2",
+      "tags": [
+        "verbs-with-prepositions"
+      ],
+      "en": "We agreed to meet on Monday."
+    },
+    {
+      "id": "verbs-with-prepositions-016",
+      "type": "cloze",
+      "text": "La casa se convirtió {{en}} un museo.",
+      "hint": "(convertirse …: turn into)",
+      "level": "B2",
+      "tags": [
+        "verbs-with-prepositions"
+      ],
+      "en": "The house turned into a museum."
+    },
+    {
+      "id": "verbs-with-prepositions-017",
+      "type": "cloze",
+      "text": "Te pareces mucho {{a}} tu abuela.",
+      "hint": "(parecerse …: look like)",
+      "level": "B2",
+      "tags": [
+        "verbs-with-prepositions"
+      ],
+      "en": "You look a lot like your grandmother."
+    },
+    {
+      "id": "verbs-with-prepositions-018",
+      "type": "cloze",
+      "text": "Me alegro {{de}} que hayas venido.",
+      "hint": "(alegrarse …)",
+      "level": "B2",
+      "tags": [
+        "verbs-with-prepositions"
+      ],
+      "en": "I'm glad you've come."
+    },
+    {
+      "id": "verbs-with-prepositions-019",
+      "type": "cloze",
+      "text": "Con la crisis, se quedó {{sin}} trabajo.",
+      "hint": "(quedarse …: lose, run out of)",
+      "level": "B2",
+      "tags": [
+        "verbs-with-prepositions"
+      ],
+      "en": "With the crisis, he lost his job."
+    },
+    {
+      "id": "verbs-with-prepositions-020",
+      "type": "cloze",
+      "text": "Cuando oyó la noticia, se puso {{a}} llorar.",
+      "hint": "(ponerse … + infinitive: start)",
+      "level": "B2",
+      "tags": [
+        "verbs-with-prepositions"
+      ],
+      "en": "When she heard the news, she started to cry."
     }
   ]
 }

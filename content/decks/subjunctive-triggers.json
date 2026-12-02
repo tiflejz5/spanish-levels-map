@@ -272,6 +272,183 @@
       "tags": [
         "subjunctive"
       ]
+    },
+    {
+      "id": "subjunctive-triggers-025",
+      "type": "cloze",
+      "text": "Mis padres querían que {{estudiara|estudiase}} medicina.",
+      "hint": "study (estudiar, yo; past trigger)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "My parents wanted me to study medicine."
+    },
+    {
+      "id": "subjunctive-triggers-026",
+      "type": "cloze",
+      "text": "Me pidió que la {{llamara|llamase}} al llegar.",
+      "hint": "call (llamar, yo; past trigger)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "She asked me to call her when I arrived."
+    },
+    {
+      "id": "subjunctive-triggers-027",
+      "type": "cloze",
+      "text": "Me gustaría que {{vinieras|vinieses}} a la cena.",
+      "hint": "come (venir, tú; after the conditional)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I'd like you to come to the dinner."
+    },
+    {
+      "id": "subjunctive-triggers-028",
+      "type": "cloze",
+      "text": "Ojalá {{tuviera|tuviese}} más tiempo.",
+      "hint": "had (tener, yo; unlikely wish about now)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I wish I had more time."
+    },
+    {
+      "id": "subjunctive-triggers-029",
+      "type": "cloze",
+      "text": "Te lo expliqué para que lo {{entendieras|entendieses}}.",
+      "hint": "understand (entender, tú; past)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I explained it so that you'd understand."
+    },
+    {
+      "id": "subjunctive-triggers-030",
+      "type": "cloze",
+      "text": "No creía que {{fuera|fuese}} verdad.",
+      "hint": "was (ser; past doubt)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I didn't think it was true."
+    },
+    {
+      "id": "subjunctive-triggers-031",
+      "type": "cloze",
+      "text": "Espero que {{hayas llegado|llegaras|llegases}} bien.",
+      "hint": "got there (llegar, tú; already done)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I hope you got there safely."
+    },
+    {
+      "id": "subjunctive-triggers-032",
+      "type": "cloze",
+      "text": "No creo que Laura {{haya visto}} el mensaje.",
+      "hint": "has seen (ver; already done)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I don't think Laura has seen the message."
+    },
+    {
+      "id": "subjunctive-triggers-033",
+      "type": "cloze",
+      "text": "Me alegré de que ya {{hubieras aprobado|hubieses aprobado}}.",
+      "hint": "had passed (aprobar, tú; earlier past)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I was glad you had already passed."
+    },
+    {
+      "id": "subjunctive-triggers-034",
+      "type": "cloze",
+      "text": "Habla como si lo {{supiera|supiese}} todo.",
+      "hint": "knew (saber, él; as if)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "He talks as if he knew everything."
+    },
+    {
+      "id": "subjunctive-triggers-035",
+      "type": "cloze",
+      "text": "Busco a alguien que {{sepa}} alemán.",
+      "hint": "knows (saber; a person not known yet)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I'm looking for someone who knows German."
+    },
+    {
+      "id": "subjunctive-triggers-036",
+      "type": "cloze",
+      "text": "Tengo un amigo que {{sabe}} alemán.",
+      "hint": "knows (saber; a real, known person)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I have a friend who knows German."
+    },
+    {
+      "id": "subjunctive-triggers-037",
+      "type": "cloze",
+      "text": "Aunque {{llueva}}, iremos a la playa.",
+      "hint": "rains (llover; even if)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "Even if it rains, we'll go to the beach."
+    },
+    {
+      "id": "subjunctive-triggers-038",
+      "type": "cloze",
+      "text": "Aunque {{está}} cansada, sigue trabajando.",
+      "hint": "is (estar; a fact: although)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "Although she's tired, she keeps working."
+    },
+    {
+      "id": "subjunctive-triggers-039",
+      "type": "cloze",
+      "text": "Te lo vendo siempre que me {{pagues}} hoy.",
+      "hint": "pay (pagar, tú; as long as)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "I'll sell it to you as long as you pay me today."
+    },
+    {
+      "id": "subjunctive-triggers-040",
+      "type": "cloze",
+      "text": "A lo mejor {{viene|vendrá|va a venir}} más tarde.",
+      "hint": "come (venir, él; maybe)",
+      "level": "B2",
+      "tags": [
+        "subjunctive-triggers"
+      ],
+      "en": "Maybe he'll come later.",
+      "note": "A lo mejor never takes the subjunctive."
     }
   ]
 }

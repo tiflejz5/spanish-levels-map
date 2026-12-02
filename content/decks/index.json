@@ -155,39 +155,75 @@
       "enabled": false
     },
     {
+      "id": "vocab-b2-collocations-idioms",
+      "title": "Collocations and idioms",
+      "description": "Verb + noun pairs (tomar una decisión, echar una mano, prestar atención) and everyday idioms, for the topic b2-vocabulary-collocations-idioms.",
+      "level": "B2",
+      "file": "vocab-b2-collocations-idioms.json",
+      "count": 30,
+      "enabled": false
+    },
+    {
+      "id": "vocab-b2-word-formation-register",
+      "title": "Word formation and register",
+      "description": "Prefixes and suffixes (des-, in-, re-, -ción, -dad, -ito, -azo) and formal vs everyday words, for the topic b2-vocabulary-word-formation-register.",
+      "level": "B2",
+      "file": "vocab-b2-word-formation-register.json",
+      "count": 30,
+      "enabled": false
+    },
+    {
+      "id": "vocab-b2-false-friends",
+      "title": "False friends",
+      "description": "Spanish words that look English but mean something else (actualmente, realizar, sensible, éxito, suceso), for the topic b2-vocabulary-false-friends.",
+      "level": "B2",
+      "file": "vocab-b2-false-friends.json",
+      "count": 30,
+      "enabled": false
+    },
+    {
       "id": "subjunctive-triggers",
       "title": "Subjunctive triggers",
-      "description": "Subjunctive or indicative after que, ojalá, cuando, para que and the other triggers, with a few look-alikes that keep the indicative (B1–B2). This B1 part covers the present subjunctive.",
+      "description": "Subjunctive or indicative after que, ojalá, cuando, para que and the other triggers, with a few look-alikes that keep the indicative (B1–B2). The B1 part covers the present subjunctive; the B2 part adds the imperfect, perfect and pluperfect subjunctive, como si, relative clauses, aunque, siempre que and a lo mejor.",
       "level": "B1",
       "file": "subjunctive-triggers.json",
-      "count": 24,
+      "count": 40,
       "enabled": false
     },
     {
       "id": "connectors",
       "title": "Connectors",
-      "description": "Words that link ideas and events: además, sin embargo, por eso, ya que, así que, de repente, al final… (B1–C1). This B1 part covers the connectors of the B1 pages.",
+      "description": "Words that link ideas and events: además, sin embargo, por eso, ya que, así que, de repente, al final… (B1–C1). The B1 part covers the connectors of the B1 pages; the B2 part adds a pesar de (que), aun así, como, debido a, de modo que, por lo tanto, si bien and en definitiva.",
       "level": "B1",
       "file": "connectors.json",
-      "count": 10,
+      "count": 20,
       "enabled": false
     },
     {
       "id": "verbs-with-prepositions",
       "title": "Verbs with prepositions",
-      "description": "Verbs and their fixed prepositions: pensar en, depender de, casarse con, acordarse de, dejar de… (B1–C1). This B1 part covers the verbs of the B1 pages.",
+      "description": "Verbs and their fixed prepositions: pensar en, depender de, casarse con, acordarse de, dejar de… (B1–C1). The B1 part covers the verbs of the B1 pages; the B2 part adds arrepentirse de, encargarse de, quedar en, convertirse en, parecerse a, alegrarse de, quedarse sin and ponerse a.",
       "level": "B1",
       "file": "verbs-with-prepositions.json",
-      "count": 12,
+      "count": 20,
       "enabled": false
     },
     {
       "id": "false-friends",
       "title": "False friends",
-      "description": "Words that look like English but mean something else: embarazada, actualmente, librería, carrera, éxito… (B1–B2). This B1 part covers common B1 false friends.",
+      "description": "Words that look like English but mean something else: embarazada, actualmente, librería, carrera, éxito… (B1–B2). The B1 part covers common B1 false friends; the B2 part adds realizar, pretender, soportar, sensato, suceso, fábrica, pariente and more.",
       "level": "B1",
       "file": "false-friends.json",
-      "count": 16,
+      "count": 30,
+      "enabled": false
+    },
+    {
+      "id": "idioms",
+      "title": "Idioms",
+      "description": "Everyday Spanish idioms in sentences (B2–C1). This B2 part covers the idioms of the B2 pages.",
+      "level": "B2",
+      "file": "idioms.json",
+      "count": 15,
       "enabled": false
     }
   ]

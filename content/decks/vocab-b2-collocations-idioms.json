@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "id": "vocab-b2-collocations-idioms",
+  "title": "Collocations and idioms",
+  "description": "Verb + noun pairs (tomar una decisión, echar una mano, prestar atención) and everyday idioms, for the topic b2-vocabulary-collocations-idioms.",
+  "level": "B2",
+  "cards": [
+    {
+      "id": "vocab-b2-collocations-idioms-001",
+      "type": "typed",
+      "front": "to make a decision",
+      "accepted": [
+        "tomar una decisión"
+      ],
+      "back": "tomar una decisión",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Not hacer una decisión."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-002",
+      "type": "typed",
+      "front": "to sunbathe",
+      "accepted": [
+        "tomar el sol",
+        "tomar sol"
+      ],
+      "back": "tomar el sol",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ]
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-003",
+      "type": "typed",
+      "front": "to take (something) seriously",
+      "accepted": [
+        "tomar en serio",
+        "tomarse en serio"
+      ],
+      "back": "tomar en serio",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ]
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-004",
+      "type": "typed",
+      "front": "to ask a question",
+      "accepted": [
+        "hacer una pregunta",
+        "preguntar"
+      ],
+      "back": "hacer una pregunta",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Not preguntar una pregunta."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-005",
+      "type": "typed",
+      "front": "to take notice of (someone), to follow their advice",
+      "accepted": [
+        "hacer caso",
+        "hacerle caso"
+      ],
+      "back": "hacer caso",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Hazme caso = listen to me (take my advice)."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-006",
+      "type": "typed",
+      "front": "to stand in line",
+      "accepted": [
+        "hacer cola",
+        "hacer fila",
+        "hacer la cola",
+        "hacer la fila"
+      ],
+      "back": "hacer cola / hacer fila",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Hacer cola (Spain), hacer fila (Latin America)."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-007",
+      "type": "typed",
+      "front": "to go for a walk",
+      "accepted": [
+        "dar un paseo",
+        "pasear",
+        "dar una vuelta"
+      ],
+      "back": "dar un paseo",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ]
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-008",
+      "type": "typed",
+      "front": "to hurry up",
+      "accepted": [
+        "darse prisa",
+        "apurarse",
+        "apresurarse"
+      ],
+      "back": "darse prisa / apurarse",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Darse prisa (Spain), apurarse (Latin America)."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-009",
+      "type": "typed",
+      "front": "to give (someone) a hand",
+      "accepted": [
+        "echar una mano",
+        "echarle una mano",
+        "dar una mano",
+        "darle una mano"
+      ],
+      "back": "echar una mano",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Dar una mano is common in Latin America."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-010",
+      "type": "typed",
+      "front": "to have a quick look",
+      "accepted": [
+        "echar un vistazo",
+        "echarle un vistazo",
+        "echar una ojeada",
+        "dar un vistazo"
+      ],
+      "back": "echar un vistazo",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ]
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-011",
+      "type": "typed",
+      "front": "to blame (someone)",
+      "accepted": [
+        "echar la culpa",
+        "echarle la culpa",
+        "culpar"
+      ],
+      "back": "echar la culpa",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ]
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-012",
+      "type": "typed",
+      "front": "to take a photo",
+      "accepted": [
+        "sacar una foto",
+        "tomar una foto",
+        "hacer una foto"
+      ],
+      "back": "sacar una foto / tomar una foto",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Hacer una foto is also normal in Spain."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-013",
+      "type": "typed",
+      "front": "to take into account",
+      "accepted": [
+        "tener en cuenta",
+        "tomar en cuenta"
+      ],
+      "back": "tener en cuenta",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Tomar en cuenta is common in Latin America."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-014",
+      "type": "typed",
+      "front": "to make sense",
+      "accepted": [
+        "tener sentido"
+      ],
+      "back": "tener sentido",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Not hacer sentido."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-015",
+      "type": "typed",
+      "front": "to pay attention (concentrate)",
+      "accepted": [
+        "prestar atención",
+        "poner atención"
+      ],
+      "back": "prestar atención",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Not pagar atención."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-016",
+      "type": "typed",
+      "front": "to make a mistake (verb + noun)",
+      "accepted": [
+        "cometer un error"
+      ],
+      "back": "cometer un error",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "note": "Not hacer un error. A verb on its own: equivocarse."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-017",
+      "type": "typed",
+      "front": "to take a risk",
+      "accepted": [
+        "correr un riesgo",
+        "arriesgarse",
+        "asumir un riesgo"
+      ],
+      "back": "correr un riesgo",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ]
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-018",
+      "type": "typed",
+      "front": "to apologize",
+      "accepted": [
+        "pedir perdón",
+        "disculparse",
+        "pedir disculpas"
+      ],
+      "back": "pedir perdón / disculparse",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ]
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-019",
+      "type": "cloze",
+      "text": "Le hablé de la fiesta sorpresa. ¡Qué desastre! {{Metí|He metido}} la pata.",
+      "hint": "put (my foot in it)",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "I told her about the surprise party. What a disaster! I put my foot in it."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-020",
+      "type": "cloze",
+      "text": "Perdona, ¿qué decías? Estaba en las {{nubes}}.",
+      "hint": "daydreaming (in the …)",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "Sorry, what were you saying? I was daydreaming."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-021",
+      "type": "cloze",
+      "text": "No te creo: me estás tomando el {{pelo}}.",
+      "hint": "pulling (my leg)",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "I don't believe you: you're pulling my leg."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-022",
+      "type": "cloze",
+      "text": "Ese coche cuesta un ojo de la {{cara}}.",
+      "hint": "costs an arm and a leg",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "That car costs an arm and a leg."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-023",
+      "type": "cloze",
+      "text": "Tranquilo, el examen fue pan {{comido}}.",
+      "hint": "a piece of cake",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "Relax, the exam was a piece of cake."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-024",
+      "type": "cloze",
+      "text": "Con el ruido de la obra, anoche no pegué {{ojo}}.",
+      "hint": "didn't sleep a wink",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "With the noise from the construction site, I didn't sleep a wink last night."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-025",
+      "type": "cloze",
+      "text": "Tenemos poco tiempo, así que vamos al {{grano}}.",
+      "hint": "get to the point",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "We don't have much time, so let's get to the point."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-026",
+      "type": "cloze",
+      "text": "Céntrate y no te vayas por las {{ramas}}.",
+      "hint": "go off on a tangent",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "Focus and don't go off on a tangent."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-027",
+      "type": "cloze",
+      "text": "Has dado en el {{clavo|blanco}}: ese es el problema.",
+      "hint": "hit the nail on the head",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "You've hit the nail on the head: that's the problem."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-028",
+      "type": "cloze",
+      "text": "En la entrevista me quedé en {{blanco}}.",
+      "hint": "went blank",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "I went blank in the interview."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-029",
+      "type": "cloze",
+      "text": "Si quieres aprobar, tienes que ponerte las {{pilas}}.",
+      "hint": "get your act together",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "If you want to pass, you have to get your act together."
+    },
+    {
+      "id": "vocab-b2-collocations-idioms-030",
+      "type": "cloze",
+      "text": "Es difícil, pero no voy a tirar la {{toalla}}.",
+      "hint": "throw in the towel",
+      "level": "B2",
+      "tags": [
+        "collocations-idioms"
+      ],
+      "en": "It's hard, but I'm not going to throw in the towel."
+    }
+  ]
+}

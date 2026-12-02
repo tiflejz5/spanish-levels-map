@@ -116,6 +116,116 @@
       "tags": [
         "connectors"
       ]
+    },
+    {
+      "id": "connectors-011",
+      "type": "cloze",
+      "text": "{{A pesar de}} la lluvia, el concierto fue un éxito.",
+      "hint": "despite (+ noun)",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "Despite the rain, the concert was a success."
+    },
+    {
+      "id": "connectors-012",
+      "type": "cloze",
+      "text": "{{A pesar de que|Aunque|Si bien}} hacía frío, salimos.",
+      "hint": "although (+ verb)",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "Although it was cold, we went out."
+    },
+    {
+      "id": "connectors-013",
+      "type": "cloze",
+      "text": "Es caro. {{Aun así|Sin embargo|No obstante|De todas formas}}, lo voy a comprar.",
+      "hint": "even so",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "It's expensive. Even so, I'm going to buy it."
+    },
+    {
+      "id": "connectors-014",
+      "type": "cloze",
+      "text": "{{Como|Ya que|Puesto que}} estaba enfermo, no fui a la fiesta.",
+      "hint": "as (cause first)",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "As I was ill, I didn't go to the party."
+    },
+    {
+      "id": "connectors-015",
+      "type": "cloze",
+      "text": "El vuelo se canceló {{debido a|a causa de}} la niebla.",
+      "hint": "due to (formal, + noun)",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "The flight was canceled due to the fog."
+    },
+    {
+      "id": "connectors-016",
+      "type": "cloze",
+      "text": "Ha llovido mucho, {{de modo que|de manera que|así que|por lo que|por eso|por lo tanto|por tanto|por ello}} el río está alto.",
+      "hint": "so (consequence)",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "It has rained a lot, so the river is high."
+    },
+    {
+      "id": "connectors-017",
+      "type": "cloze",
+      "text": "Los datos son incompletos; {{por lo tanto|por tanto|por ello|por eso}}, no podemos concluir nada.",
+      "hint": "therefore (formal)",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "The data are incomplete; therefore, we can't conclude anything."
+    },
+    {
+      "id": "connectors-018",
+      "type": "cloze",
+      "text": "{{Si bien|Aunque}} es cierto que el apartamento es caro, está muy bien situado.",
+      "hint": "while (admitting a point)",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "While it's true that the apartment is expensive, it's very well located."
+    },
+    {
+      "id": "connectors-019",
+      "type": "cloze",
+      "text": "Habla alto, {{de modo que|de manera que|para que}} todos te oigan.",
+      "hint": "so that (+ subjunctive)",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "Speak up so that everyone can hear you."
+    },
+    {
+      "id": "connectors-020",
+      "type": "cloze",
+      "text": "{{En definitiva|En resumen|En conclusión|En suma|Al fin y al cabo|A fin de cuentas}}, creo que es una buena idea.",
+      "hint": "all in all",
+      "level": "B2",
+      "tags": [
+        "connectors"
+      ],
+      "en": "All in all, I think it's a good idea."
     }
   ]
 }
