@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-verbs-periphrases-advanced",
+  "topic": "c1-verbs-periphrases-advanced",
+  "level": "C1",
+  "title": "Stop: advanced verb pairs",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-verbs-periphrases-advanced-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Al oír el chiste, todos se echaron ___ reír.",
+      "options": [
+        "a",
+        "de",
+        "en",
+        "por"
+      ],
+      "correct": 0,
+      "explanation": "Echarse a + infinitive = burst out (laughing, crying): se echaron a reír.",
+      "optionNotes": [
+        null,
+        "Echarse de is not a periphrasis.",
+        "Echarse en is not a periphrasis.",
+        "Echarse por is not a periphrasis."
+      ]
+    },
+    {
+      "id": "c1-verbs-periphrases-advanced-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ya tengo ___ las maletas.",
+      "options": [
+        "hechas",
+        "hecho",
+        "hechos",
+        "hacer"
+      ],
+      "correct": 0,
+      "explanation": "With tener + participle, the participle agrees with the object: las maletas → hechas.",
+      "optionNotes": [
+        null,
+        "Hecho does not agree with las maletas (feminine plural).",
+        "Hechos is masculine.",
+        "Tener here needs a participle."
+      ]
+    },
+    {
+      "id": "c1-verbs-periphrases-advanced-q3",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Llegué a pensar que no volverías. What does llegué a add?",
+      "options": [
+        "I finally arrived.",
+        "I even went as far as thinking it.",
+        "I had just thought it.",
+        "I suddenly started thinking it."
+      ],
+      "correct": 1,
+      "explanation": "Llegar a + infinitive marks an extreme point: \"I even thought\".",
+      "optionNotes": [
+        "Here llegar is not about arriving.",
+        null,
+        "\"Had just\" is acababa de.",
+        "\"Started thinking\" would be me puse a pensar."
+      ]
+    },
+    {
+      "id": "c1-verbs-periphrases-advanced-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Te lo ___ diciendo desde hace semanas: necesitas descansar.",
+      "options": [
+        "vengo",
+        "voy",
+        "acabo",
+        "dejo"
+      ],
+      "correct": 0,
+      "explanation": "Venir + gerund = have been doing for a long time (and still): te lo vengo diciendo.",
+      "optionNotes": [
+        null,
+        "Ir + gerund is a gradual process, not something repeated since a moment.",
+        "Acabar + gerund means \"end up\".",
+        "Dejar does not form a periphrasis with the gerund."
+      ]
+    }
+  ]
+}

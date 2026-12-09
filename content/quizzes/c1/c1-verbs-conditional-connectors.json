@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-verbs-conditional-connectors",
+  "topic": "c1-verbs-conditional-connectors",
+  "level": "C1",
+  "title": "Stop: conditions without si",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-verbs-conditional-connectors-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Te ayudo con la mudanza con tal de que me ___ a cenar.",
+      "options": [
+        "invitas",
+        "invites",
+        "invitarás",
+        "invitaste"
+      ],
+      "correct": 1,
+      "explanation": "Con tal de que always takes the subjunctive: invites.",
+      "optionNotes": [
+        "Con tal de que never takes the indicative.",
+        null,
+        "No future after con tal de que.",
+        "Invitaste is a past fact; a condition needs the subjunctive."
+      ]
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Compra más pan, por si ___ alguien.",
+      "options": [
+        "viene",
+        "venga",
+        "vendrá",
+        "venir"
+      ],
+      "correct": 0,
+      "explanation": "Por si (\"in case\") takes the indicative, like si: por si viene alguien.",
+      "optionNotes": [
+        null,
+        "Por si does not take the present subjunctive.",
+        "No future after por si.",
+        "Por si needs a conjugated verb."
+      ]
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "___ no me llames, me enfado. (a warning)",
+      "options": [
+        "Como",
+        "Si",
+        "Porque",
+        "Ya que"
+      ],
+      "correct": 0,
+      "explanation": "Como at the start + subjunctive is a condition, often a warning: como no me llames.",
+      "optionNotes": [
+        null,
+        "Si never takes the present subjunctive (si no me llamas).",
+        "Porque gives a cause and takes the indicative here.",
+        "Ya que gives a cause and takes the indicative."
+      ]
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Aceptó el puesto a condición de que le ___ el sueldo.",
+      "options": [
+        "suben",
+        "subieran",
+        "subirán",
+        "subieron"
+      ],
+      "correct": 1,
+      "explanation": "A condición de que takes the subjunctive; after the past aceptó, the imperfect subjunctive: subieran.",
+      "optionNotes": [
+        "A condición de que never takes the indicative.",
+        null,
+        "No future after a condición de que.",
+        "A condición de que never takes the indicative."
+      ]
+    }
+  ]
+}

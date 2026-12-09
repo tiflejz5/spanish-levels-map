@@ -355,6 +355,20 @@
         "b2-verbs-pluperfect-subjunctive-conditional-perfect",
         "b2-verbs-future-perfect-probability"
       ]
+    },
+    {
+      "id": "mix-c1-u1",
+      "title": "Unit review: Mood with nuance",
+      "description": "Mood that changes the meaning, conditions without si, tenses outside their time and the C1 verb pairs, mixed.",
+      "level": "C1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "c1-verbs-subjunctive-nuances",
+        "c1-verbs-conditional-connectors",
+        "c1-verbs-tenses-stylistic",
+        "c1-verbs-periphrases-advanced"
+      ]
     }
   ]
 }

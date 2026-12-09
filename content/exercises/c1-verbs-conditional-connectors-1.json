@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "id": "c1-verbs-conditional-connectors-1",
+  "topic": "c1-verbs-conditional-connectors",
+  "level": "C1",
+  "title": "Conditions without si: check yourself",
+  "intro": "10 tasks: con tal de que, a no ser que, en caso de que, por si, como + subjunctive and de + infinitive.",
+  "passage": null,
+  "items": [
+    {
+      "id": "c1-verbs-conditional-connectors-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "conditions",
+        "a-no-ser-que"
+      ],
+      "prompt": "Iremos a pie, a no ser que ___ a llover.",
+      "options": [
+        "empieza",
+        "empiece",
+        "empezará",
+        "empezara"
+      ],
+      "correct": 1,
+      "explanation": "A no ser que (\"unless\") always takes the subjunctive; with a future main clause, the present subjunctive: empiece.",
+      "optionNotes": [
+        "A no ser que never takes the indicative.",
+        null,
+        "No future after a no ser que.",
+        "With a future main clause, the present subjunctive."
+      ]
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "conditions",
+        "por-si"
+      ],
+      "prompt": "Llévate una chaqueta por si ___ frío por la noche.",
+      "options": [
+        "hace",
+        "haga",
+        "hará",
+        "hacer"
+      ],
+      "correct": 0,
+      "explanation": "Por si (\"in case\") takes the indicative, like si: por si hace frío.",
+      "optionNotes": [
+        null,
+        "Por si does not take the present subjunctive.",
+        "No future after por si.",
+        "Por si needs a conjugated verb."
+      ]
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-1-03",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "conditions",
+        "como"
+      ],
+      "prompt": "Como no vienes, me voy. What does como mean here?",
+      "options": [
+        "if",
+        "since",
+        "unless",
+        "as long as"
+      ],
+      "correct": 1,
+      "explanation": "Como + indicative at the start gives a cause: \"since\". With the subjunctive (como no vengas) it would be \"if\".",
+      "optionNotes": [
+        "\"If\" would need the subjunctive: como no vengas.",
+        null,
+        "\"Unless\" is a no ser que or a menos que.",
+        "\"As long as\" is siempre que + subjunctive."
+      ]
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-1-04",
+      "type": "gap-fill",
+      "tags": [
+        "conditions",
+        "sequence-of-tenses"
+      ],
+      "context": "She accepted the job on condition that they let her work from home.",
+      "text": "Aceptó el trabajo a condición de que la {{1}} trabajar desde casa.",
+      "gaps": [
+        {
+          "accepted": [
+            "dejaran",
+            "dejasen"
+          ],
+          "hint": "(dejar)"
+        }
+      ],
+      "explanation": "A condición de que + subjunctive; after the past aceptó, the imperfect subjunctive: dejaran or dejasen."
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "conditions",
+        "en-caso-de-que"
+      ],
+      "context": "In the event that the flight is canceled, the airline will refund the money.",
+      "text": "En caso de que se {{1}} el vuelo, la aerolínea devolverá el dinero.",
+      "gaps": [
+        {
+          "accepted": [
+            "cancele"
+          ],
+          "hint": "(cancelar)"
+        }
+      ],
+      "explanation": "En caso de que always takes the subjunctive: se cancele."
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-1-06",
+      "type": "find-error",
+      "tags": [
+        "conditions",
+        "con-tal-de-que"
+      ],
+      "tokens": [
+        "Te",
+        "lo",
+        "cuento",
+        "con",
+        "tal",
+        "de",
+        "que",
+        "no",
+        "se",
+        "lo",
+        "dices",
+        "a",
+        "nadie."
+      ],
+      "errorRange": [
+        10,
+        10
+      ],
+      "fixes": [
+        "digas"
+      ],
+      "explanation": "Con tal de que always takes the subjunctive: con tal de que no se lo digas a nadie."
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-1-07",
+      "type": "find-error",
+      "tags": [
+        "conditions",
+        "por-si"
+      ],
+      "tokens": [
+        "Llévate",
+        "el",
+        "paraguas",
+        "por",
+        "si",
+        "llueva."
+      ],
+      "errorRange": [
+        5,
+        5
+      ],
+      "fixes": [
+        "llueve"
+      ],
+      "explanation": "Por si takes the indicative, like si: por si llueve."
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-1-08",
+      "type": "transformation",
+      "tags": [
+        "conditions",
+        "salvo-que"
+      ],
+      "source": "Si no hay problemas, la obra terminará en mayo.",
+      "keyword": "salvo",
+      "before": "La obra terminará en mayo,",
+      "after": "problemas.",
+      "answers": [
+        "salvo que haya",
+        "salvo si hay"
+      ],
+      "explanation": "Si no… becomes salvo que (\"unless\") + subjunctive: salvo que haya problemas."
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-1-09",
+      "type": "transformation",
+      "tags": [
+        "conditions",
+        "de-infinitive"
+      ],
+      "source": "Si hubiera sabido que estabas enfermo, te habría llamado.",
+      "keyword": "de",
+      "before": "",
+      "after": "que estabas enfermo, te habría llamado.",
+      "answers": [
+        "De haber sabido"
+      ],
+      "explanation": "De + haber + participle is a short way to say si + pluperfect subjunctive: de haber sabido."
+    },
+    {
+      "id": "c1-verbs-conditional-connectors-1-10",
+      "type": "translate",
+      "tags": [
+        "conditions",
+        "siempre-que"
+      ],
+      "source": "You can stay as long as you don't make noise.",
+      "accepted": [
+        "Puedes quedarte siempre que no hagas ruido.",
+        "Te puedes quedar siempre que no hagas ruido.",
+        "Puedes quedarte siempre y cuando no hagas ruido.",
+        "Te puedes quedar siempre y cuando no hagas ruido.",
+        "Puedes quedarte con tal de que no hagas ruido.",
+        "Te puedes quedar con tal de que no hagas ruido.",
+        "Puedes quedarte mientras no hagas ruido.",
+        "Te puedes quedar mientras no hagas ruido."
+      ],
+      "hint": "to a friend; as long as = siempre que",
+      "explanation": "Siempre que meaning \"as long as\" takes the subjunctive: siempre que no hagas ruido."
+    }
+  ]
+}
