@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-grammar-nonfinite-clauses",
+  "topic": "c1-grammar-nonfinite-clauses",
+  "level": "C1",
+  "title": "Stop: infinitive, gerund and participle clauses",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-grammar-nonfinite-clauses-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ llegar al hotel, nos dimos cuenta de que no había reserva.",
+      "options": [
+        "Para",
+        "Al",
+        "En",
+        "Cuando"
+      ],
+      "correct": 1,
+      "explanation": "\"On arriving, when we arrived\" is al + infinitive.",
+      "optionNotes": [
+        "Para means \"in order to\".",
+        null,
+        "En + infinitive does not mean \"when\".",
+        "Cuando needs a conjugated verb: cuando llegamos."
+      ]
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Recibí una carta ___ el nuevo horario.",
+      "options": [
+        "explicando",
+        "explicada",
+        "explicar",
+        "que explicaba"
+      ],
+      "correct": 3,
+      "explanation": "To describe a noun, use a relative clause; the gerund is never an adjective.",
+      "optionNotes": [
+        "The gerund cannot describe a noun (English \"a letter explaining\").",
+        "Explicada would mean the letter was explained.",
+        "An infinitive does not describe a noun here.",
+        null
+      ]
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Una vez ___ las maletas, salimos hacia el aeropuerto.",
+      "options": [
+        "hacer",
+        "hechas",
+        "hecho",
+        "haciendo"
+      ],
+      "correct": 1,
+      "explanation": "In the absolute participle, the participle agrees with its noun: las maletas → hechas.",
+      "optionNotes": [
+        "Una vez needs a participle, not an infinitive.",
+        null,
+        "Hecho does not agree with las maletas.",
+        "Una vez needs a participle, not a gerund."
+      ]
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Después de ___, fuimos a dar una vuelta.",
+      "options": [
+        "cenar",
+        "cenando",
+        "cenado",
+        "cenamos"
+      ],
+      "correct": 0,
+      "explanation": "After a preposition, Spanish uses the infinitive: después de cenar.",
+      "optionNotes": [
+        null,
+        "English \"after having dinner\" uses -ing, but Spanish needs the infinitive.",
+        "Cenado is a participle.",
+        "Después de does not take a conjugated verb without que."
+      ]
+    }
+  ]
+}

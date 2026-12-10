@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "id": "c1-grammar-nominalization-lo-1",
+  "topic": "c1-grammar-nominalization-lo",
+  "level": "C1",
+  "title": "Lo and the nominal style: check yourself",
+  "intro": "10 tasks: lo + adjective, lo + adjective + que, lo de, lo que and nouns for formal style.",
+  "passage": null,
+  "items": [
+    {
+      "id": "c1-grammar-nominalization-lo-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "lo",
+        "lo-adjective"
+      ],
+      "prompt": "___ mejor del verano fueron las fiestas del pueblo.",
+      "options": [
+        "La",
+        "Las",
+        "Lo",
+        "El"
+      ],
+      "correct": 2,
+      "explanation": "\"The best thing\" is lo + adjective: lo mejor.",
+      "optionNotes": [
+        "La mejor needs a feminine noun.",
+        "Las mejores would need a plural noun.",
+        null,
+        "El mejor would be \"the best one\" (masculine)."
+      ]
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "lo",
+        "lo-adjective-que"
+      ],
+      "prompt": "¡Qué sorpresa ver lo ___ que está tu hijo!",
+      "options": [
+        "alta",
+        "altos",
+        "altura",
+        "alto"
+      ],
+      "correct": 3,
+      "explanation": "In lo + adjective + que, the adjective agrees with tu hijo: alto.",
+      "optionNotes": [
+        "Alta is feminine.",
+        "Altos is plural.",
+        "A noun cannot go in this pattern.",
+        null
+      ]
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-1-03",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "lo",
+        "lo-de"
+      ],
+      "prompt": "Ya está arreglado lo de la factura. What does lo de la factura mean?",
+      "options": [
+        "the person who sent the invoice",
+        "the invoice itself",
+        "the matter of the invoice",
+        "the price on the invoice"
+      ],
+      "correct": 2,
+      "explanation": "Lo de + noun = \"the matter of, the business about\".",
+      "optionNotes": [
+        "Lo de does not refer to a person.",
+        "The invoice itself would be la factura.",
+        null,
+        "Lo de does not name a part of the thing."
+      ]
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-1-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "nominal-style"
+      ],
+      "prompt": "Tras ___ del contrato, empezaron las obras.",
+      "options": [
+        "la firma",
+        "el firmar",
+        "firmando",
+        "la firmada"
+      ],
+      "correct": 0,
+      "explanation": "Formal style uses a noun: la firma del contrato (the signing of the contract).",
+      "optionNotes": [
+        null,
+        "El + infinitive does not take de + noun here.",
+        "A gerund cannot follow tras.",
+        "Firmada is a participle, not a noun."
+      ]
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "lo",
+        "lo-adjective"
+      ],
+      "context": "The good thing about this neighborhood is that it's quiet.",
+      "text": "{{1}} {{2}} de este barrio es que es tranquilo.",
+      "gaps": [
+        {
+          "accepted": [
+            "Lo"
+          ]
+        },
+        {
+          "accepted": [
+            "bueno"
+          ]
+        }
+      ],
+      "explanation": "\"The good thing\" is lo bueno."
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "lo",
+        "lo-adjective-que"
+      ],
+      "context": "You can't imagine how well she sings.",
+      "text": "No te imaginas {{1}} bien {{2}} canta.",
+      "gaps": [
+        {
+          "accepted": [
+            "lo"
+          ]
+        },
+        {
+          "accepted": [
+            "que"
+          ]
+        }
+      ],
+      "explanation": "\"How\" + adverb is lo + adverb + que: lo bien que canta."
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-1-07",
+      "type": "find-error",
+      "tags": [
+        "lo",
+        "lo-adjective"
+      ],
+      "tokens": [
+        "El",
+        "más",
+        "difícil",
+        "fue",
+        "aprender",
+        "los",
+        "verbos."
+      ],
+      "errorRange": [
+        0,
+        0
+      ],
+      "fixes": [
+        "Lo"
+      ],
+      "explanation": "\"The hardest thing\" is lo más difícil."
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-1-08",
+      "type": "find-error",
+      "tags": [
+        "lo",
+        "agreement"
+      ],
+      "tokens": [
+        "Me",
+        "encanta",
+        "lo",
+        "bonito",
+        "que",
+        "son",
+        "tus",
+        "fotos."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "bonitas"
+      ],
+      "explanation": "The adjective agrees with tus fotos: lo bonitas que son."
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-1-09",
+      "type": "transformation",
+      "tags": [
+        "lo",
+        "lo-adjective"
+      ],
+      "source": "Es importante que descanses.",
+      "keyword": "lo",
+      "before": "",
+      "after": "es que descanses.",
+      "answers": [
+        "Lo importante"
+      ],
+      "explanation": "Lo + adjective turns it into the subject: lo importante es que descanses."
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-1-10",
+      "type": "match",
+      "mode": "translation",
+      "tags": [
+        "lo",
+        "nominal-style"
+      ],
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "lo bueno",
+          "the good thing"
+        ],
+        [
+          "lo de ayer",
+          "what happened yesterday"
+        ],
+        [
+          "lo que dices",
+          "what you say"
+        ],
+        [
+          "lo cansado que estoy",
+          "how tired I am"
+        ],
+        [
+          "la puesta en marcha",
+          "the launch"
+        ]
+      ],
+      "explanation": "Lo + adjective, lo de, lo que and lo + adjective + que each have their own English equivalent; la puesta en marcha is a formal noun."
+    }
+  ]
+}

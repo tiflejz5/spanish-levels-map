@@ -369,6 +369,21 @@
         "c1-verbs-tenses-stylistic",
         "c1-verbs-periphrases-advanced"
       ]
+    },
+    {
+      "id": "mix-c1-u2",
+      "title": "Unit review: Shaping the sentence",
+      "description": "Emphasis and word order, lo and the nominal style, non-finite clauses, formal impersonal formulas and verbs with prepositions, mixed.",
+      "level": "C1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "c1-grammar-emphasis-word-order",
+        "c1-grammar-nominalization-lo",
+        "c1-grammar-nonfinite-clauses",
+        "c1-grammar-impersonal-formal",
+        "c1-grammar-prepositional-verbs"
+      ]
     }
   ]
 }

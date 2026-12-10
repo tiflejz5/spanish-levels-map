@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "id": "c1-grammar-nonfinite-clauses-1",
+  "topic": "c1-grammar-nonfinite-clauses",
+  "level": "C1",
+  "title": "Infinitive, gerund and participle clauses: check yourself",
+  "intro": "10 tasks: al + infinitive, the gerund of manner and cause, habiendo + participle and the absolute participle.",
+  "passage": null,
+  "items": [
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "gerund",
+        "manner"
+      ],
+      "prompt": "Aprendí inglés ___ películas en versión original.",
+      "options": [
+        "al ver",
+        "visto",
+        "viendo",
+        "ver"
+      ],
+      "correct": 2,
+      "explanation": "Manner (\"by watching\") is the gerund: viendo.",
+      "optionNotes": [
+        "Al ver means \"when I watched\".",
+        "Visto is a participle.",
+        null,
+        "An infinitive cannot express manner here."
+      ]
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "participle",
+        "fixed-phrases"
+      ],
+      "prompt": "___ esto, pasemos a las preguntas.",
+      "options": [
+        "Diciendo",
+        "Decir",
+        "Al decir",
+        "Dicho"
+      ],
+      "correct": 3,
+      "explanation": "Dicho esto (\"having said this\") is a fixed absolute participle.",
+      "optionNotes": [
+        "The gerund would mean \"while saying this\".",
+        "An infinitive cannot start this clause.",
+        "Al decir means \"when saying\".",
+        null
+      ]
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-03",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "tags": [
+        "infinitive",
+        "con-infinitive"
+      ],
+      "prompt": "Con ser tan joven, ya dirige una empresa. What does con ser tan joven mean?",
+      "options": [
+        "Because she is so young",
+        "Even though she is so young",
+        "If she is so young",
+        "When she was young"
+      ],
+      "correct": 1,
+      "explanation": "Con + infinitive can be concessive: \"even though\".",
+      "optionNotes": [
+        "A cause would be como es tan joven or siendo tan joven.",
+        null,
+        "A condition would be de ser tan joven or si es tan joven.",
+        "That would be de joven or cuando era joven."
+      ]
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "gerund",
+        "habiendo"
+      ],
+      "prompt": "Habiendo ___ el examen, me fui a casa.",
+      "options": [
+        "terminar",
+        "terminada",
+        "terminado",
+        "terminando"
+      ],
+      "correct": 2,
+      "explanation": "Habiendo + participle (with haber, the participle never agrees): habiendo terminado.",
+      "optionNotes": [
+        "Habiendo needs a participle.",
+        "With haber the participle does not agree.",
+        null,
+        "Habiendo needs a participle."
+      ]
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "participle",
+        "agreement"
+      ],
+      "context": "Once the documents are signed, we'll send you a copy.",
+      "text": "Una vez {{1}} los documentos, le enviaremos una copia.",
+      "gaps": [
+        {
+          "accepted": [
+            "firmados"
+          ],
+          "hint": "(firmar)"
+        }
+      ],
+      "explanation": "The absolute participle agrees with its noun: los documentos → firmados."
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "infinitive",
+        "al-infinitive"
+      ],
+      "context": "When she saw us, she burst out laughing.",
+      "text": "{{1}} {{2}}, se echó a reír.",
+      "gaps": [
+        {
+          "accepted": [
+            "Al"
+          ]
+        },
+        {
+          "accepted": [
+            "vernos"
+          ],
+          "hint": "(ver + nos)"
+        }
+      ],
+      "explanation": "\"When she saw us\" is al + infinitive, with the pronoun attached: al vernos."
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-07",
+      "type": "find-error",
+      "tags": [
+        "gerund",
+        "gerund-as-adjective"
+      ],
+      "tokens": [
+        "Me",
+        "mandaron",
+        "un",
+        "paquete",
+        "conteniendo",
+        "dos",
+        "libros."
+      ],
+      "errorRange": [
+        4,
+        4
+      ],
+      "fixes": [
+        "que contenía",
+        "que traía"
+      ],
+      "explanation": "The gerund cannot describe a noun: un paquete que contenía dos libros."
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-08",
+      "type": "find-error",
+      "tags": [
+        "participle",
+        "agreement"
+      ],
+      "tokens": [
+        "Terminado",
+        "la",
+        "clase,",
+        "salimos",
+        "al",
+        "patio."
+      ],
+      "errorRange": [
+        0,
+        0
+      ],
+      "fixes": [
+        "Terminada"
+      ],
+      "explanation": "The participle agrees with la clase: terminada."
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-09",
+      "type": "transformation",
+      "tags": [
+        "participle",
+        "absolute-participle"
+      ],
+      "source": "Cuando terminó la reunión, nos fuimos a comer.",
+      "keyword": "terminada",
+      "before": "",
+      "after": ", nos fuimos a comer.",
+      "answers": [
+        "Terminada la reunión",
+        "Una vez terminada la reunión"
+      ],
+      "explanation": "Absolute participle: terminada la reunión (\"when the meeting was over\")."
+    },
+    {
+      "id": "c1-grammar-nonfinite-clauses-1-10",
+      "type": "translate",
+      "tags": [
+        "infinitive",
+        "antes-de"
+      ],
+      "source": "Before leaving, turn off the lights.",
+      "accepted": [
+        "Antes de salir, apaga las luces.",
+        "Antes de irte, apaga las luces.",
+        "Apaga las luces antes de salir.",
+        "Apaga las luces antes de irte.",
+        "Antes de salir, apague las luces.",
+        "Apague las luces antes de salir.",
+        "Antes de irse, apague las luces.",
+        "Apague las luces antes de irse."
+      ],
+      "hint": "to turn off = apagar",
+      "explanation": "\"Before + -ing\" is antes de + infinitive."
+    }
+  ]
+}

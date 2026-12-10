@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-grammar-prepositional-verbs",
+  "topic": "c1-grammar-prepositional-verbs",
+  "level": "C1",
+  "title": "Stop: verbs with prepositions",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-grammar-prepositional-verbs-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No me di cuenta ___ que era tan tarde.",
+      "options": [
+        "con",
+        "a",
+        "de",
+        "en"
+      ],
+      "correct": 2,
+      "explanation": "Darse cuenta de keeps its de before que: me di cuenta de que…",
+      "optionNotes": [
+        "Darse cuenta takes de, not con.",
+        "Darse cuenta takes de, not a.",
+        null,
+        "Darse cuenta takes de, not en."
+      ]
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Creo ___ tienes razón.",
+      "options": [
+        "a que",
+        "que",
+        "de que",
+        "en que"
+      ],
+      "correct": 1,
+      "explanation": "Creer takes que directly; adding de is dequeísmo.",
+      "optionNotes": [
+        "Creer does not take a.",
+        null,
+        "Creo de que is dequeísmo: test it with eso (creo eso).",
+        "Creer en is \"believe in\" something, not a statement."
+      ]
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Todo depende ___ tiempo que haga.",
+      "options": [
+        "con el",
+        "al",
+        "del",
+        "en el"
+      ],
+      "correct": 2,
+      "explanation": "\"Depend on\" is depender de: depende del tiempo.",
+      "optionNotes": [
+        "Depender takes de, not con.",
+        "Depender takes de, not a.",
+        null,
+        "English \"on\" leads to en, but the verb takes de."
+      ]
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Sueño ___ vivir junto al mar.",
+      "options": [
+        "con",
+        "de",
+        "en",
+        "a"
+      ],
+      "correct": 0,
+      "explanation": "\"Dream of\" is soñar con.",
+      "optionNotes": [
+        null,
+        "English \"of\" leads to de, but the verb takes con.",
+        "Soñar takes con, not en.",
+        "Soñar takes con, not a."
+      ]
+    }
+  ]
+}

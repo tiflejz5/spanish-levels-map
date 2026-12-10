@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-grammar-nominalization-lo",
+  "topic": "c1-grammar-nominalization-lo",
+  "level": "C1",
+  "title": "Stop: lo and the nominal style",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-grammar-nominalization-lo-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ importante es que estés bien.",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Los"
+      ],
+      "correct": 0,
+      "explanation": "\"The important thing\" is lo + adjective: lo importante.",
+      "optionNotes": [
+        null,
+        "El importante would be \"the important one\" (a person or a masculine noun).",
+        "La needs a feminine noun.",
+        "Los needs a plural noun."
+      ]
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No sabes lo ___ que son estos exámenes.",
+      "options": [
+        "dificultad",
+        "difícil",
+        "difíciles",
+        "difícilmente"
+      ],
+      "correct": 2,
+      "explanation": "In lo + adjective + que, the adjective agrees with its noun: estos exámenes → difíciles.",
+      "optionNotes": [
+        "A noun cannot go in this pattern.",
+        "The adjective must agree with estos exámenes (plural).",
+        null,
+        "An adverb does not fit with ser here."
+      ]
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿Te has enterado de ___ Javier? Lo han ascendido.",
+      "options": [
+        "lo que",
+        "de lo",
+        "lo de",
+        "el de"
+      ],
+      "correct": 2,
+      "explanation": "Lo de + noun = \"the business about, what happened with\": lo de Javier.",
+      "optionNotes": [
+        "Lo que needs a verb after it.",
+        "The de is already in enterarse de.",
+        null,
+        "El de means \"the one of\" and needs a masculine noun."
+      ]
+    },
+    {
+      "id": "c1-grammar-nominalization-lo-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ todos los días es bueno para el corazón.",
+      "options": [
+        "Caminado",
+        "El caminando",
+        "Caminar",
+        "Caminando"
+      ],
+      "correct": 2,
+      "explanation": "An action as a subject is the infinitive: caminar (walking).",
+      "optionNotes": [
+        "Caminado is a participle.",
+        "The gerund cannot take an article.",
+        null,
+        "The gerund is never a noun in Spanish."
+      ]
+    }
+  ]
+}
