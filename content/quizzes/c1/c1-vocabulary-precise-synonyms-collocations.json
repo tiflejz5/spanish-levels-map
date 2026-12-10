@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-vocabulary-precise-synonyms-collocations",
+  "topic": "c1-vocabulary-precise-synonyms-collocations",
+  "level": "C1",
+  "title": "Stop: precise synonyms",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Quiero ___ una pregunta sobre el presupuesto.",
+      "options": [
+        "levantar",
+        "plantear",
+        "subir",
+        "alzar"
+      ],
+      "correct": 1,
+      "explanation": "\"Raise a question\" is plantear una pregunta.",
+      "optionNotes": [
+        "Levantar una pregunta is a calque of English \"raise\".",
+        null,
+        "Subir means to go up or to take up, not to raise a question.",
+        "Alzar means to lift physically."
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ a Lucía en el mercado, pero no me saludó. (I happened to see her)",
+      "options": [
+        "Miré",
+        "Observé",
+        "Vi",
+        "Contemplé"
+      ],
+      "correct": 2,
+      "explanation": "Ver is to perceive with your eyes, without choosing to: vi a Lucía.",
+      "optionNotes": [
+        "Mirar means you point your eyes on purpose.",
+        "Observar means to watch closely.",
+        null,
+        "Contemplar means to gaze at calmly."
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "La empresa quiere ___ las ventas un 10 %.",
+      "options": [
+        "crecer",
+        "aumentar",
+        "crecerse",
+        "subirse"
+      ],
+      "correct": 1,
+      "explanation": "Aumentar takes an object: aumentar las ventas. Crecer has no object.",
+      "optionNotes": [
+        "Crecer takes no object: las ventas crecen.",
+        null,
+        "Crecerse means to become bolder; it doesn't fit.",
+        "Subirse means to climb onto something."
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "«Estuve hojeando una revista.» What did you do?",
+      "options": [
+        "I leafed through it.",
+        "I read it carefully.",
+        "I wrote an article for it.",
+        "I threw it away."
+      ],
+      "correct": 0,
+      "explanation": "Hojear (from hoja, page) means to turn the pages quickly.",
+      "optionNotes": [
+        null,
+        "Hojear is quick and light, not careful reading.",
+        "Nothing here is about writing.",
+        "Nothing here is about throwing away."
+      ]
+    }
+  ]
+}

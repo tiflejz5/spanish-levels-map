@@ -400,6 +400,19 @@
         "c1-functions-implicature-irony",
         "c1-functions-paraphrasing-summarizing"
       ]
+    },
+    {
+      "id": "mix-c1-u4",
+      "title": "Unit review: Words",
+      "description": "Precise synonyms and collocations, idioms and colloquial words, and the vocabulary of reports and work, mixed.",
+      "level": "C1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "c1-vocabulary-precise-synonyms-collocations",
+        "c1-vocabulary-idioms-colloquial",
+        "c1-vocabulary-academic-professional"
+      ]
     }
   ]
 }

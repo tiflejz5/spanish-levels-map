@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "id": "c1-vocabulary-idioms-colloquial-1",
+  "topic": "c1-vocabulary-idioms-colloquial",
+  "level": "C1",
+  "title": "Idioms and colloquial Spanish: check yourself",
+  "intro": "8 tasks: idioms, their grammar and colloquial words by region.",
+  "passage": null,
+  "items": [
+    {
+      "id": "c1-vocabulary-idioms-colloquial-1-01",
+      "type": "match",
+      "mode": "definition",
+      "prompt": "Match each idiom with its meaning.",
+      "pairs": [
+        [
+          "estar hecho polvo",
+          "to be exhausted"
+        ],
+        [
+          "ser uña y carne",
+          "to be inseparable"
+        ],
+        [
+          "hacer la vista gorda",
+          "to pretend not to see something"
+        ],
+        [
+          "dar la lata",
+          "to pester someone"
+        ],
+        [
+          "consultarlo con la almohada",
+          "to think about it overnight"
+        ]
+      ],
+      "explanation": "Idioms rarely translate word for word.",
+      "tags": [
+        "idioms"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Ayer llovía a ___ y no teníamos paraguas.",
+      "options": [
+        "cántaros",
+        "gatos y perros",
+        "vasos",
+        "botellas"
+      ],
+      "correct": 0,
+      "explanation": "\"Rain cats and dogs\" is llover a cántaros.",
+      "optionNotes": [
+        null,
+        "Llover gatos y perros is a calque of English.",
+        "Llover a vasos is not an idiom.",
+        "Llover a botellas is not an idiom."
+      ],
+      "tags": [
+        "idioms",
+        "weather"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-1-03",
+      "type": "gap-fill",
+      "context": "When I saw the price, I was stunned. Don't overcomplicate it: the plan is simple.",
+      "text": "Cuando vi el precio, me quedé de {{1}}. No le busques tres {{2}} al gato: el plan es sencillo.",
+      "gaps": [
+        {
+          "accepted": [
+            "piedra",
+            "una pieza"
+          ]
+        },
+        {
+          "accepted": [
+            "pies"
+          ]
+        }
+      ],
+      "explanation": "Quedarse de piedra (to be stunned); buscarle tres pies al gato (to overcomplicate things).",
+      "tags": [
+        "idioms"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-1-04",
+      "type": "find-error",
+      "tokens": [
+        "Mi",
+        "madre",
+        "está",
+        "hecho",
+        "polvo."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "hecha"
+      ],
+      "explanation": "Hecho agrees with the person: mi madre está hecha polvo.",
+      "tags": [
+        "idioms",
+        "agreement"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-1-05",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "A friend asks if you'll take the job offer. You want to think about it overnight.",
+      "options": [
+        "Estoy hecho polvo.",
+        "Lo consultaré con la almohada.",
+        "Hablo por los codos.",
+        "Hago la vista gorda."
+      ],
+      "correct": 1,
+      "explanation": "Consultarlo con la almohada means to sleep on it.",
+      "optionNotes": [
+        "This says you're exhausted.",
+        null,
+        "This says you talk a lot.",
+        "This means you pretend not to see something."
+      ],
+      "tags": [
+        "idioms"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-1-06",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "«Aprobé el examen a duras penas.» How did it go?",
+      "options": [
+        "I passed easily.",
+        "I failed.",
+        "I only just passed.",
+        "I passed with top marks."
+      ],
+      "correct": 2,
+      "explanation": "A duras penas means \"only just, with great difficulty\".",
+      "optionNotes": [
+        "It means the opposite.",
+        "Aprobé means you passed.",
+        null,
+        "It means you barely passed."
+      ],
+      "tags": [
+        "idioms"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-1-07",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Where are you most likely to hear «¡Qué chévere!»?",
+      "options": [
+        "In Venezuela or Colombia",
+        "In Spain",
+        "In Argentina",
+        "In Chile"
+      ],
+      "correct": 0,
+      "explanation": "Chévere (cool) is typical of Venezuela, Colombia and the Caribbean.",
+      "optionNotes": [
+        null,
+        "In Spain people say ¡Qué guay!",
+        "In Argentina people say ¡Qué bueno!; chévere is typical of Venezuela, Colombia and the Caribbean.",
+        "In Chile people say ¡Qué bacán!"
+      ],
+      "tags": [
+        "colloquial",
+        "regional"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-1-08",
+      "type": "translate",
+      "source": "I'll sleep on it.",
+      "hint": "use an idiom",
+      "accepted": [
+        "Lo consultaré con la almohada.",
+        "Voy a consultarlo con la almohada.",
+        "Lo voy a consultar con la almohada.",
+        "Lo consulto con la almohada.",
+        "Déjame consultarlo con la almohada.",
+        "Déjeme consultarlo con la almohada."
+      ],
+      "explanation": "\"Sleep on it\" is consultarlo con la almohada.",
+      "tags": [
+        "idioms"
+      ]
+    }
+  ]
+}

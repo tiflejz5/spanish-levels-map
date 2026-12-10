@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "id": "c1-vocabulary-academic-professional-1",
+  "topic": "c1-vocabulary-academic-professional",
+  "level": "C1",
+  "title": "Academic and professional words: check yourself",
+  "intro": "8 tasks: fixed phrases of reports, connectors and words for work.",
+  "passage": null,
+  "items": [
+    {
+      "id": "c1-vocabulary-academic-professional-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "poner de manifiesto",
+          "to reveal, to show clearly"
+        ],
+        [
+          "hacer hincapié en",
+          "to emphasize"
+        ],
+        [
+          "dar lugar a",
+          "to give rise to"
+        ],
+        [
+          "radicar en",
+          "to lie in"
+        ],
+        [
+          "disponer de",
+          "to have available"
+        ]
+      ],
+      "explanation": "Fixed phrases of formal writing.",
+      "tags": [
+        "academic"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "El problema ___ en la falta de comunicación.",
+      "options": [
+        "radica",
+        "consta",
+        "dispone",
+        "cuenta"
+      ],
+      "correct": 0,
+      "explanation": "Radicar en means \"to lie in\": el problema radica en…",
+      "optionNotes": [
+        null,
+        "Constar de means to be made up of; constar en means to appear in a document.",
+        "Disponer de means to have available.",
+        "Contar con means to have; it takes con."
+      ],
+      "tags": [
+        "academic"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-1-03",
+      "type": "gap-fill",
+      "context": "The study was carried out with a sample of about 500 people.",
+      "text": "El estudio se llevó a {{1}} con una {{2}} de unas 500 personas.",
+      "gaps": [
+        {
+          "accepted": [
+            "cabo"
+          ]
+        },
+        {
+          "accepted": [
+            "muestra"
+          ]
+        }
+      ],
+      "explanation": "Llevar a cabo (to carry out); la muestra (the sample).",
+      "tags": [
+        "academic",
+        "research"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-1-04",
+      "type": "find-error",
+      "tokens": [
+        "La",
+        "reunión",
+        "tomará",
+        "lugar",
+        "el",
+        "martes."
+      ],
+      "errorRange": [
+        2,
+        2
+      ],
+      "fixes": [
+        "tendrá"
+      ],
+      "explanation": "\"Take place\" is tener lugar: la reunión tendrá lugar el martes.",
+      "tags": [
+        "academic",
+        "calques"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-1-05",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Los resultados ponen ___ manifiesto la falta de recursos.",
+      "options": [
+        "en",
+        "de",
+        "a",
+        "al"
+      ],
+      "correct": 1,
+      "explanation": "The phrase is poner de manifiesto.",
+      "optionNotes": [
+        "Poner en manifiesto is a typical mistake.",
+        null,
+        "A does not go in this phrase.",
+        "Al does not go in this phrase."
+      ],
+      "tags": [
+        "academic"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-1-06",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "In a report you want to say \"in order to reduce spending\".",
+      "options": [
+        "con el fin de reducir gastos",
+        "a raíz de reducir gastos",
+        "en función de reducir gastos",
+        "a lo largo de reducir gastos"
+      ],
+      "correct": 0,
+      "explanation": "Con el fin de + infinitive means \"in order to\".",
+      "optionNotes": [
+        null,
+        "A raíz de means \"as a result of\".",
+        "En función de means \"depending on\".",
+        "A lo largo de means \"throughout\"."
+      ],
+      "tags": [
+        "academic",
+        "connectors"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-1-07",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "«Nos han enviado un presupuesto de 3.000 euros.» What did they send?",
+      "options": [
+        "the company's budget for the year",
+        "a quote: the price for a job",
+        "a paid bill",
+        "a salary offer"
+      ],
+      "correct": 1,
+      "explanation": "Presupuesto also means a quote: the price a company asks for a job.",
+      "optionNotes": [
+        "You don't receive another company's yearly budget like this.",
+        null,
+        "A paid bill is una factura pagada.",
+        "A salary is un sueldo."
+      ],
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-1-08",
+      "type": "translate",
+      "source": "The price varies depending on the season.",
+      "hint": "use en función de",
+      "accepted": [
+        "El precio varía en función de la temporada.",
+        "El precio cambia en función de la temporada.",
+        "El precio varía en función de la época del año.",
+        "El precio cambia en función de la época del año."
+      ],
+      "explanation": "En función de means \"depending on\".",
+      "tags": [
+        "academic",
+        "connectors"
+      ]
+    }
+  ]
+}

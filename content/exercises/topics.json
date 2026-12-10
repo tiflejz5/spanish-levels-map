@@ -245,6 +245,15 @@
     ],
     "c1-functions-paraphrasing-summarizing": [
       "c1-functions-paraphrasing-summarizing-1"
+    ],
+    "c1-vocabulary-precise-synonyms-collocations": [
+      "c1-vocabulary-precise-synonyms-collocations-1"
+    ],
+    "c1-vocabulary-idioms-colloquial": [
+      "c1-vocabulary-idioms-colloquial-1"
+    ],
+    "c1-vocabulary-academic-professional": [
+      "c1-vocabulary-academic-professional-1"
     ]
   }
 }

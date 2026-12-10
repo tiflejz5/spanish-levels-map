@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-vocabulary-academic-professional",
+  "topic": "c1-vocabulary-academic-professional",
+  "level": "C1",
+  "title": "Stop: academic and professional words",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-vocabulary-academic-professional-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "El estudio se llevó ___ cabo en 2022.",
+      "options": [
+        "al",
+        "a",
+        "en",
+        "de"
+      ],
+      "correct": 1,
+      "explanation": "The phrase is llevar a cabo, with no article.",
+      "optionNotes": [
+        "Llevar al cabo is a typical mistake; the phrase has no article.",
+        null,
+        "En does not go in this phrase.",
+        "De does not go in this phrase."
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "La conferencia ___ lugar en Quito.",
+      "options": [
+        "tomará",
+        "hará",
+        "tendrá",
+        "dará"
+      ],
+      "correct": 2,
+      "explanation": "\"Take place\" is tener lugar.",
+      "optionNotes": [
+        "Tomar lugar is a calque of English \"take place\".",
+        "Hacer lugar means to make room.",
+        null,
+        "Dar lugar a means to give rise to."
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "El curso consiste ___ cinco módulos.",
+      "options": [
+        "de",
+        "en",
+        "con",
+        "a"
+      ],
+      "correct": 1,
+      "explanation": "Consistir takes en: consiste en cinco módulos.",
+      "optionNotes": [
+        "Consistir de is a calque of English \"consist of\".",
+        null,
+        "Consistir doesn't take con.",
+        "Consistir doesn't take a."
+      ]
+    },
+    {
+      "id": "c1-vocabulary-academic-professional-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "«A raíz de la crisis, la empresa cerró dos oficinas.» What does a raíz de mean?",
+      "options": [
+        "as a result of",
+        "in order to",
+        "in spite of",
+        "around"
+      ],
+      "correct": 0,
+      "explanation": "A raíz de means \"as a result of, following\".",
+      "optionNotes": [
+        null,
+        "That is con el fin de.",
+        "That is a pesar de.",
+        "That is en torno a."
+      ]
+    }
+  ]
+}
