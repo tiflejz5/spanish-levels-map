@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-grammar-emphasis-word-order",
+  "topic": "c1-grammar-emphasis-word-order",
+  "level": "C1",
+  "title": "Stop: emphasis and word order",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-grammar-emphasis-word-order-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Esa película ya ___ he visto.",
+      "options": [
+        "se",
+        "la",
+        "lo",
+        "le"
+      ],
+      "correct": 1,
+      "explanation": "A definite object moved to the front is repeated with a pronoun that agrees with it: esa película → la.",
+      "optionNotes": [
+        "Se is not an object pronoun here.",
+        null,
+        "Lo is masculine; película is feminine.",
+        "Le is an indirect object pronoun."
+      ]
+    },
+    {
+      "id": "c1-grammar-emphasis-word-order-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Fue mi hermana ___ me regaló este libro.",
+      "options": [
+        "cual",
+        "cuya",
+        "quien",
+        "que"
+      ],
+      "correct": 2,
+      "explanation": "In a cleft sentence with a person, use quien or el que / la que: fue mi hermana quien…",
+      "optionNotes": [
+        "Cual needs an article and does not work here.",
+        "Cuya means \"whose\".",
+        null,
+        "Bare que after a person is heard in parts of Latin America, but it is not standard."
+      ]
+    },
+    {
+      "id": "c1-grammar-emphasis-word-order-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ necesito es tiempo.",
+      "options": [
+        "Qué",
+        "Lo que",
+        "El que",
+        "Que"
+      ],
+      "correct": 1,
+      "explanation": "\"What\" without a noun is lo que: lo que necesito es tiempo.",
+      "optionNotes": [
+        "Qué is a question word.",
+        null,
+        "El que refers to a masculine noun (\"the one that\").",
+        "Que alone cannot start this sentence."
+      ]
+    },
+    {
+      "id": "c1-grammar-emphasis-word-order-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "—¿Quién ha roto la ventana? —La ha roto Diego. Why is Diego at the end?",
+      "options": [
+        "Because Diego is the new information.",
+        "Because the verb must always come first.",
+        "Because Diego is the object.",
+        "Because it is a question."
+      ],
+      "correct": 0,
+      "explanation": "Spanish puts the new information, here the answer to \"who\", at the end of the sentence.",
+      "optionNotes": [
+        null,
+        "Spanish word order is flexible: Diego la ha roto is also possible.",
+        "Diego is the subject; la (la ventana) is the object.",
+        "The answer is a statement, not a question."
+      ]
+    }
+  ]
+}

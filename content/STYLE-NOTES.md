@@ -8,6 +8,7 @@ Rules for every writer and reviewer of content (spec 10 §1). The owner's correc
 - Calibration after A2 unit 1 (2026-11-27): no corrections. A2 keeps the A1 style; pages may run close to the 700-word limit.
 - Calibration after B1 unit 1 (2026-11-29): no corrections. B1 keeps the A2 style; forms taught in later B1 units (conditional, double pronouns) appear only as glossed fixed phrases.
 - Calibration after B2 unit 1 (2026-12-01): no corrections. B2 keeps the B1 style; -ra in models, -se always accepted.
+- Calibration after C1 unit 1 (2026-12-10): no corrections. C1 keeps the B2 style; pages stay just under the 1,000-word limit by the validator's count (tables included).
 
 ## From the reviews
 

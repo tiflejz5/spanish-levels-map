@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "id": "c1-grammar-prepositional-verbs-1",
+  "topic": "c1-grammar-prepositional-verbs",
+  "level": "C1",
+  "title": "Verbs with prepositions: check yourself",
+  "intro": "10 tasks: the right preposition, keeping it before que, and no de where none belongs.",
+  "passage": null,
+  "items": [
+    {
+      "id": "c1-grammar-prepositional-verbs-1-01",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "prepositions",
+        "con"
+      ],
+      "prompt": "¿Puedo contar ___ vosotros el sábado? (Spain)",
+      "options": [
+        "en",
+        "de",
+        "a",
+        "con"
+      ],
+      "correct": 3,
+      "explanation": "\"Count on\" is contar con.",
+      "optionNotes": [
+        "English \"on\" leads to en, but the verb takes con.",
+        "Contar takes con for \"count on\".",
+        "Contar a means \"tell to\".",
+        null
+      ]
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "prepositions",
+        "en",
+        "queismo"
+      ],
+      "prompt": "Insistió ___ que nos quedáramos a cenar.",
+      "options": [
+        "con",
+        "en",
+        "de",
+        "a"
+      ],
+      "correct": 1,
+      "explanation": "Insistir en keeps en before que.",
+      "optionNotes": [
+        "Insistir takes en, not con.",
+        null,
+        "Insistir takes en, not de.",
+        "Insistir takes en, not a."
+      ]
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-1-03",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "prepositions",
+        "a"
+      ],
+      "prompt": "Mi hermana se negó ___ hablar con él.",
+      "options": [
+        "a",
+        "de",
+        "en",
+        "con"
+      ],
+      "correct": 0,
+      "explanation": "Negarse a + infinitive = refuse to.",
+      "optionNotes": [
+        null,
+        "Negarse takes a, not de.",
+        "Negarse takes a, not en.",
+        "Negarse takes a, not con."
+      ]
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-1-04",
+      "type": "multiple-choice",
+      "kind": "form",
+      "tags": [
+        "prepositions",
+        "de",
+        "queismo"
+      ],
+      "prompt": "Me alegro ___ que te haya ido bien.",
+      "options": [
+        "por",
+        "de",
+        "en",
+        "con"
+      ],
+      "correct": 1,
+      "explanation": "Alegrarse de keeps de before que.",
+      "optionNotes": [
+        "Before que, alegrarse takes de.",
+        null,
+        "Alegrarse takes de, not en.",
+        "Alegrarse takes de, not con."
+      ]
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-1-05",
+      "type": "gap-fill",
+      "tags": [
+        "prepositions",
+        "en"
+      ],
+      "context": "It took us three hours to get there.",
+      "text": "Tardamos tres horas {{1}} llegar.",
+      "gaps": [
+        {
+          "accepted": [
+            "en"
+          ]
+        }
+      ],
+      "explanation": "Tardar en + infinitive = take (time) to."
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-1-06",
+      "type": "gap-fill",
+      "tags": [
+        "prepositions",
+        "queismo"
+      ],
+      "context": "I'm sure she'll call.",
+      "text": "Estoy segura {{1}} {{2}} llamará.",
+      "gaps": [
+        {
+          "accepted": [
+            "de"
+          ]
+        },
+        {
+          "accepted": [
+            "que"
+          ]
+        }
+      ],
+      "explanation": "Estar seguro de keeps de before que: estoy segura de que…"
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-1-07",
+      "type": "find-error",
+      "tags": [
+        "prepositions",
+        "en"
+      ],
+      "tokens": [
+        "Nos",
+        "fijamos",
+        "de",
+        "que",
+        "nadie",
+        "llevaba",
+        "abrigo."
+      ],
+      "errorRange": [
+        2,
+        2
+      ],
+      "fixes": [
+        "en"
+      ],
+      "explanation": "Fijarse (notice) takes en, also before que: nos fijamos en que…"
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-1-08",
+      "type": "find-error",
+      "tags": [
+        "prepositions",
+        "de"
+      ],
+      "tokens": [
+        "Depende",
+        "en",
+        "lo",
+        "que",
+        "diga",
+        "el",
+        "médico."
+      ],
+      "errorRange": [
+        1,
+        1
+      ],
+      "fixes": [
+        "de"
+      ],
+      "explanation": "\"Depend on\" is depender de."
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-1-09",
+      "type": "transformation",
+      "tags": [
+        "prepositions",
+        "queismo"
+      ],
+      "source": "Recuerdo que cerré la puerta.",
+      "keyword": "acuerdo",
+      "before": "Me",
+      "after": "cerré la puerta.",
+      "answers": [
+        "acuerdo de que"
+      ],
+      "explanation": "Acordarse de keeps de before que: me acuerdo de que…"
+    },
+    {
+      "id": "c1-grammar-prepositional-verbs-1-10",
+      "type": "match",
+      "mode": "halves",
+      "tags": [
+        "prepositions"
+      ],
+      "prompt": "Match the halves.",
+      "pairs": [
+        [
+          "Confío",
+          "en que todo salga bien."
+        ],
+        [
+          "Me olvidé",
+          "de que tenía cita."
+        ],
+        [
+          "Sueña",
+          "con ser actriz."
+        ],
+        [
+          "Se atrevió",
+          "a decírselo."
+        ]
+      ],
+      "explanation": "Each verb keeps its own preposition: confiar en, olvidarse de, soñar con, atreverse a."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-verbs-tenses-stylistic",
+  "topic": "c1-verbs-tenses-stylistic",
+  "level": "C1",
+  "title": "Stop: tenses outside their time",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-verbs-tenses-stylistic-q1",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "«Buenos días, quería hablar con la directora.» Why the imperfect?",
+      "options": [
+        "The speaker wanted to talk earlier, but not anymore.",
+        "It is a polite way to ask for something now.",
+        "It describes a past habit.",
+        "It reports news that is not confirmed."
+      ],
+      "correct": 1,
+      "explanation": "The imperfect of politeness softens a request in the present: quería hablar = I'd like to talk.",
+      "optionNotes": [
+        "The request is about now, not the past.",
+        null,
+        "No habit here: it is one request.",
+        "Unconfirmed news uses the conditional."
+      ]
+    },
+    {
+      "id": "c1-verbs-tenses-stylistic-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Será muy rico, ___ no sabe disfrutar de la vida.",
+      "options": [
+        "pero",
+        "porque",
+        "así que",
+        "si"
+      ],
+      "correct": 0,
+      "explanation": "The concessive future admits a point and needs pero after it: será muy rico, pero…",
+      "optionNotes": [
+        null,
+        "Porque would make his money the cause of not enjoying life.",
+        "Así que gives a result, not an objection.",
+        "Si introduces a condition."
+      ]
+    },
+    {
+      "id": "c1-verbs-tenses-stylistic-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "De niña, ___ a mi abuela todos los domingos. (I would visit)",
+      "options": [
+        "visitaría",
+        "visitaba",
+        "visitaré",
+        "había visitado"
+      ],
+      "correct": 1,
+      "explanation": "English \"would\" for a past habit is the imperfect in Spanish: visitaba.",
+      "optionNotes": [
+        "The conditional is not used for past habits.",
+        null,
+        "Visitaré is the future.",
+        "The pluperfect is for an action before another past one."
+      ]
+    },
+    {
+      "id": "c1-verbs-tenses-stylistic-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Según la prensa, el futbolista ___ un contrato millonario. (not confirmed)",
+      "options": [
+        "habría firmado",
+        "había firmado",
+        "habrá firmado",
+        "hubiera firmado"
+      ],
+      "correct": 0,
+      "explanation": "News that is not confirmed uses the conditional (perfect): habría firmado = reportedly signed.",
+      "optionNotes": [
+        null,
+        "Había firmado states it as a fact before another past moment.",
+        "Habrá firmado is the speaker's own guess, not reported news.",
+        "Hubiera firmado needs a trigger such as si or ojalá."
+      ]
+    }
+  ]
+}

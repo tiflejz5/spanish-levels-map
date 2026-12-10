@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-grammar-impersonal-formal",
+  "topic": "c1-grammar-impersonal-formal",
+  "level": "C1",
+  "title": "Stop: formal impersonal structures",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-grammar-impersonal-formal-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Sign in a library: «___ silencio.»",
+      "options": [
+        "Se ruegan",
+        "Ruega",
+        "Se rogó",
+        "Se ruega"
+      ],
+      "correct": 3,
+      "explanation": "The notice formula is se ruega + noun; silencio is singular.",
+      "optionNotes": [
+        "Silencio is singular, so the verb is singular.",
+        "Without se the sentence needs a subject.",
+        "A notice is in the present.",
+        null
+      ]
+    },
+    {
+      "id": "c1-grammar-impersonal-formal-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Conviene que ___ (tú) los datos antes de enviarlos.",
+      "options": [
+        "revisas",
+        "revisarás",
+        "revisar",
+        "revises"
+      ],
+      "correct": 3,
+      "explanation": "Conviene que takes the subjunctive: revises.",
+      "optionNotes": [
+        "The indicative after conviene que is a typical learner error.",
+        "No future after conviene que.",
+        "Conviene que needs a conjugated verb; without que it would be conviene revisar.",
+        null
+      ]
+    },
+    {
+      "id": "c1-grammar-impersonal-formal-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "La novela ___ de una mujer que vuelve a su pueblo.",
+      "options": [
+        "tratan",
+        "trata",
+        "se trata",
+        "se tratan"
+      ],
+      "correct": 1,
+      "explanation": "With a subject (la novela), use tratar de; se trata de never has a subject.",
+      "optionNotes": [
+        "La novela is singular.",
+        null,
+        "Se trata de cannot have a subject such as la novela.",
+        "Se trata de has no subject and no plural."
+      ]
+    },
+    {
+      "id": "c1-grammar-impersonal-formal-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ destacar el esfuerzo de todo el equipo.",
+      "options": [
+        "Cabe",
+        "Caben",
+        "Se cabe",
+        "Cabemos"
+      ],
+      "correct": 0,
+      "explanation": "Cabe + infinitive (\"it is worth …ing\", \"it should be …ed\") stays in the third person singular.",
+      "optionNotes": [
+        null,
+        "Cabe destacar does not change for number.",
+        "Cabe destacar has no se.",
+        "The formula is impersonal: no nosotros."
+      ]
+    }
+  ]
+}

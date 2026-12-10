@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-verbs-subjunctive-nuances",
+  "topic": "c1-verbs-subjunctive-nuances",
+  "level": "C1",
+  "title": "Stop: mood that changes meaning",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-verbs-subjunctive-nuances-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Mi madre me ha escrito que ___ el abrigo, que hace frío. (She wants me to.)",
+      "options": [
+        "llevo",
+        "lleve",
+        "llevaré",
+        "llevaba"
+      ],
+      "correct": 1,
+      "explanation": "A reported request or order takes the subjunctive: me ha escrito que lleve.",
+      "optionNotes": [
+        "Llevo would pass on information: that I am wearing it.",
+        null,
+        "The future reports a fact, not a request.",
+        "Llevaba would report a past fact."
+      ]
+    },
+    {
+      "id": "c1-verbs-subjunctive-nuances-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Siempre que ___ a Sevilla, comemos en el mismo bar. (every time)",
+      "options": [
+        "vamos",
+        "vayamos",
+        "fuéramos",
+        "iremos"
+      ],
+      "correct": 0,
+      "explanation": "Siempre que meaning \"whenever\" (a habit) takes the indicative: vamos.",
+      "optionNotes": [
+        null,
+        "The subjunctive would turn it into a condition: \"as long as we go\".",
+        "The imperfect subjunctive does not fit a present habit.",
+        "No future after siempre que."
+      ]
+    },
+    {
+      "id": "c1-verbs-subjunctive-nuances-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No es que no ___ ayudarte, es que no tengo tiempo.",
+      "options": [
+        "quiero",
+        "quiera",
+        "querré",
+        "quería"
+      ],
+      "correct": 1,
+      "explanation": "The reason rejected after no es que is in the subjunctive: no es que no quiera.",
+      "optionNotes": [
+        "The indicative after no es que is a typical learner error.",
+        null,
+        "No future after no es que.",
+        "The indicative imperfect is wrong here too; for the past it would be quisiera."
+      ]
+    },
+    {
+      "id": "c1-verbs-subjunctive-nuances-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Esta semana ha llovido sin parar; de ahí que el río ___ tan alto.",
+      "options": [
+        "está",
+        "esté",
+        "estaba",
+        "estará"
+      ],
+      "correct": 1,
+      "explanation": "De ahí que (\"hence\") always takes the subjunctive, even though the river really is high.",
+      "optionNotes": [
+        "The indicative after de ahí que is a typical learner error.",
+        null,
+        "De ahí que needs the subjunctive, and the river is high now.",
+        "No future after de ahí que."
+      ]
+    }
+  ]
+}
