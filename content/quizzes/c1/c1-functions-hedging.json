@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-functions-hedging",
+  "topic": "c1-functions-hedging",
+  "level": "C1",
+  "title": "Stop: hedging",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-functions-hedging-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ cierto punto, tienes razón.",
+      "options": [
+        "Hasta",
+        "Hasta un",
+        "A",
+        "En un"
+      ],
+      "correct": 0,
+      "explanation": "The phrase is hasta cierto punto, with no article.",
+      "optionNotes": [
+        null,
+        "Hasta un cierto punto is a calque of English \"to a certain extent\".",
+        "A cierto punto is not used.",
+        "En un cierto punto is not the phrase."
+      ]
+    },
+    {
+      "id": "c1-functions-hedging-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Que yo ___, no hay clase mañana.",
+      "options": [
+        "sé",
+        "sepa",
+        "sabía",
+        "supiera"
+      ],
+      "correct": 1,
+      "explanation": "Que yo sepa (as far as I know) is a fixed phrase with the subjunctive.",
+      "optionNotes": [
+        "The fixed phrase needs the subjunctive.",
+        null,
+        "The phrase needs the subjunctive, not the imperfect.",
+        "Que yo supiera is for the past; here we talk about now."
+      ]
+    },
+    {
+      "id": "c1-functions-hedging-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "No me atrevería a decir que ___ un fracaso.",
+      "options": [
+        "es",
+        "sea",
+        "será",
+        "ha sido"
+      ],
+      "correct": 1,
+      "explanation": "A negated opinion like no me atrevería a decir que takes the subjunctive: sea.",
+      "optionNotes": [
+        "The subjunctive is the normal choice after a negated opinion.",
+        null,
+        "The future is indicative; you need the subjunctive.",
+        "Ha sido is indicative; the perfect subjunctive would be haya sido."
+      ]
+    },
+    {
+      "id": "c1-functions-hedging-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which sentence makes the claim less absolute?",
+      "options": [
+        "Sin duda, el plan ha funcionado.",
+        "Es evidente que el plan ha funcionado.",
+        "Podría decirse que el plan ha funcionado.",
+        "Está claro que el plan ha funcionado."
+      ],
+      "correct": 2,
+      "explanation": "Podría decirse que (it could be said that) hedges the claim with the conditional.",
+      "optionNotes": [
+        "Sin duda makes the claim stronger.",
+        "Es evidente makes the claim stronger.",
+        null,
+        "Está claro makes the claim stronger."
+      ]
+    }
+  ]
+}

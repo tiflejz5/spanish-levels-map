@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-functions-implicature-irony",
+  "topic": "c1-functions-implicature-irony",
+  "level": "C1",
+  "title": "Stop: implication and irony",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-functions-implicature-irony-q1",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "You tell a friend your bike was stolen. She says «¡Pues qué bien!» in a flat voice. What does she mean?",
+      "options": [
+        "She's happy for you.",
+        "It's bad news.",
+        "She doesn't believe you.",
+        "She wants to change the subject."
+      ],
+      "correct": 1,
+      "explanation": "After bad news, ¡Pues qué bien! is ironic: \"oh, great\" = that's bad.",
+      "optionNotes": [
+        "Here the phrase is ironic, not sincere.",
+        null,
+        "Disbelief would be Ya, claro.",
+        "The phrase reacts to the news; it doesn't change the subject."
+      ]
+    },
+    {
+      "id": "c1-functions-implicature-irony-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¡___ día! He perdido el tren y el móvil. (mainly Spain)",
+      "options": [
+        "Menudo",
+        "Menudo un",
+        "Qué un",
+        "Tan"
+      ],
+      "correct": 0,
+      "explanation": "Menudo goes straight before the noun, with no article: ¡Menudo día!",
+      "optionNotes": [
+        null,
+        "Menudo takes no article.",
+        "¡Qué…! + noun takes no article.",
+        "Tan goes before adjectives and adverbs, not nouns."
+      ]
+    },
+    {
+      "id": "c1-functions-implicature-irony-q3",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "You invite Pablo to your party. He says «Ya veremos». Most likely:",
+      "options": [
+        "He's saying yes.",
+        "He may well not come.",
+        "He's saying no rudely.",
+        "He doesn't understand."
+      ],
+      "correct": 1,
+      "explanation": "Ya veremos is a vague, polite answer that often means \"probably not\".",
+      "optionNotes": [
+        "A real yes usually comes with Sí, claro or a time.",
+        null,
+        "It is a soft answer, not a rude one.",
+        "It's a reply, not a sign of confusion."
+      ]
+    },
+    {
+      "id": "c1-functions-implicature-irony-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Y ahora se ha roto la lavadora. ¡Lo que ___!",
+      "options": [
+        "falta",
+        "faltará",
+        "falte",
+        "faltaba"
+      ],
+      "correct": 3,
+      "explanation": "¡Lo que faltaba! is a fixed phrase with the imperfect: \"that's all I needed\".",
+      "optionNotes": [
+        "The fixed phrase uses the imperfect.",
+        "The future doesn't fit the fixed phrase.",
+        "The subjunctive doesn't fit here.",
+        null
+      ]
+    }
+  ]
+}

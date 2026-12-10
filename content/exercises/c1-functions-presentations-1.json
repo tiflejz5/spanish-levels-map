@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "id": "c1-functions-presentations-1",
+  "topic": "c1-functions-presentations",
+  "level": "C1",
+  "title": "Presentations: check yourself",
+  "intro": "8 tasks: open, guide, close, and handle questions in a formal talk.",
+  "passage": null,
+  "items": [
+    {
+      "id": "c1-functions-presentations-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "Mi intervención se divide en tres partes.",
+          "My talk is divided into three parts."
+        ],
+        [
+          "Paso ahora a…",
+          "I'll now move on to…"
+        ],
+        [
+          "Como pueden ver…",
+          "As you can see…"
+        ],
+        [
+          "Para concluir…",
+          "To conclude…"
+        ],
+        [
+          "Me gustaría detenerme un momento en…",
+          "I'd like to dwell for a moment on…"
+        ]
+      ],
+      "explanation": "Phrases to structure a talk.",
+      "tags": [
+        "presentations",
+        "phrases"
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-1-02",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Someone asks for a figure you don't have. What do you say?",
+      "options": [
+        "Ahora mismo no tengo ese dato, pero se lo envío.",
+        "No es mi problema.",
+        "Paso ahora al segundo punto.",
+        "Como pueden ver, el dato está aquí."
+      ],
+      "correct": 0,
+      "explanation": "Admit it and offer to send the figure: Ahora mismo no tengo ese dato, pero se lo envío.",
+      "optionNotes": [
+        null,
+        "This is rude.",
+        "This ignores the question.",
+        "This claims you have the figure."
+      ],
+      "tags": [
+        "presentations",
+        "questions"
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-1-03",
+      "type": "gap-fill",
+      "context": "As you can see on this slide, prices have gone down 8%. (to an audience)",
+      "text": "Como {{1}} ver en esta {{2}}, los precios han bajado {{3}} 8 %.",
+      "gaps": [
+        {
+          "accepted": [
+            "pueden",
+            "podéis"
+          ],
+          "hint": "poder"
+        },
+        {
+          "accepted": [
+            "diapositiva"
+          ]
+        },
+        {
+          "accepted": [
+            "un"
+          ]
+        }
+      ],
+      "explanation": "Como pueden ver (ustedes); a slide is una diapositiva; bajar un 8 % has no preposition.",
+      "tags": [
+        "presentations",
+        "numbers"
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-1-04",
+      "type": "find-error",
+      "tokens": [
+        "Permítanme",
+        "que",
+        "me",
+        "introduzca",
+        "brevemente."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "presente"
+      ],
+      "explanation": "\"Introduce yourself\" is presentarse: permítanme que me presente.",
+      "tags": [
+        "presentations",
+        "false-friends"
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-1-05",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Gracias por ___ pregunta, señora Lara.",
+      "options": [
+        "tu",
+        "su",
+        "vuestra",
+        "sus"
+      ],
+      "correct": 1,
+      "explanation": "Señora Lara is usted, so the possessive is su.",
+      "optionNotes": [
+        "Tu is for tú; it doesn't match señora Lara.",
+        null,
+        "Vuestra is for vosotros.",
+        "Pregunta is singular: su."
+      ],
+      "tags": [
+        "presentations",
+        "register"
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-1-06",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to check that you understood a difficult question.",
+      "options": [
+        "Pasemos ahora a…",
+        "Para terminar…",
+        "Si no le he entendido mal, usted pregunta si…",
+        "Mi intervención se divide en…"
+      ],
+      "correct": 2,
+      "explanation": "Rephrasing the question checks that you understood and gives you time.",
+      "optionNotes": [
+        "This moves on to the next point.",
+        "This closes the talk.",
+        null,
+        "This presents the plan of the talk."
+      ],
+      "tags": [
+        "presentations",
+        "questions"
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-1-07",
+      "type": "translate",
+      "source": "If I may, I'll come back to that later.",
+      "hint": "formal, to one person",
+      "accepted": [
+        "Si me permite, volveré a eso más adelante.",
+        "Si me permite, volveré a eso más tarde.",
+        "Si me lo permite, volveré a eso más adelante.",
+        "Si me lo permite, volveré a eso más tarde.",
+        "Si me permite, volveré sobre eso más adelante.",
+        "Si me permite, volveré a ello más adelante.",
+        "Si me permite, volveré sobre ello más adelante.",
+        "Si me permite, volveré a eso luego."
+      ],
+      "explanation": "Si me permite + future: a polite way to postpone a question.",
+      "tags": [
+        "presentations",
+        "questions"
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-1-08",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "«Es una cuestión muy interesante, pero se sale un poco del tema de hoy.» What is the speaker saying?",
+      "options": [
+        "It's a question for later in the talk.",
+        "They didn't understand the question.",
+        "It's a silly question.",
+        "It's beyond today's topic."
+      ],
+      "correct": 3,
+      "explanation": "Salirse del tema means to go beyond the topic.",
+      "optionNotes": [
+        "That would be volveré a eso más adelante.",
+        "That would be Si no le he entendido mal…",
+        "The speaker calls it interesting, not silly.",
+        null
+      ],
+      "tags": [
+        "presentations",
+        "questions"
+      ]
+    }
+  ]
+}

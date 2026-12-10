@@ -227,6 +227,24 @@
     ],
     "c1-grammar-prepositional-verbs": [
       "c1-grammar-prepositional-verbs-1"
+    ],
+    "c1-functions-register": [
+      "c1-functions-register-1"
+    ],
+    "c1-functions-hedging": [
+      "c1-functions-hedging-1"
+    ],
+    "c1-functions-discourse-markers": [
+      "c1-functions-discourse-markers-1"
+    ],
+    "c1-functions-presentations": [
+      "c1-functions-presentations-1"
+    ],
+    "c1-functions-implicature-irony": [
+      "c1-functions-implicature-irony-1"
+    ],
+    "c1-functions-paraphrasing-summarizing": [
+      "c1-functions-paraphrasing-summarizing-1"
     ]
   }
 }
