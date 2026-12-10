@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-vocabulary-idioms-colloquial",
+  "topic": "c1-vocabulary-idioms-colloquial",
+  "level": "C1",
+  "title": "Stop: idioms and colloquial Spanish",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-vocabulary-idioms-colloquial-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Después del viaje, Marta está ___ polvo.",
+      "options": [
+        "hecho",
+        "hecha",
+        "hecha de",
+        "hechas"
+      ],
+      "correct": 1,
+      "explanation": "Hecho agrees with the person: Marta está hecha polvo.",
+      "optionNotes": [
+        "Hecho is masculine; Marta needs hecha.",
+        null,
+        "The idiom has no de.",
+        "Hechas is plural."
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Me ___ mucho estas canciones. (Spain)",
+      "options": [
+        "mola",
+        "molo",
+        "molan",
+        "moláis"
+      ],
+      "correct": 2,
+      "explanation": "Molar works like gustar: the verb agrees with the thing you like (estas canciones → molan).",
+      "optionNotes": [
+        "Mola is singular; canciones is plural.",
+        "Molo would mean that I am cool.",
+        null,
+        "Moláis is for vosotros."
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-q3",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "«Mi hermano habla por los codos.» What is he like?",
+      "options": [
+        "He talks a lot.",
+        "He talks with his hands.",
+        "He never talks.",
+        "He talks rudely."
+      ],
+      "correct": 0,
+      "explanation": "Hablar por los codos means to talk a lot, to never stop talking.",
+      "optionNotes": [
+        null,
+        "The idiom is about how much, not gestures.",
+        "It means the opposite.",
+        "It's about quantity, not rudeness."
+      ]
+    },
+    {
+      "id": "c1-vocabulary-idioms-colloquial-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Llegó tarde otra vez: fue la gota que colmó ___.",
+      "options": [
+        "el plato",
+        "la botella",
+        "el agua",
+        "el vaso"
+      ],
+      "correct": 3,
+      "explanation": "The fixed phrase is la gota que colma el vaso (the last straw).",
+      "optionNotes": [
+        "The phrase uses el vaso.",
+        "The phrase uses el vaso.",
+        "The drop fills the glass, not the water.",
+        null
+      ]
+    }
+  ]
+}

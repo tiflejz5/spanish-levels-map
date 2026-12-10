@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-functions-presentations",
+  "topic": "c1-functions-presentations",
+  "level": "C1",
+  "title": "Stop: presentations",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-functions-presentations-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Permítanme que me ___: soy Inés Salgado.",
+      "options": [
+        "introduzca",
+        "presente",
+        "introduce",
+        "presento"
+      ],
+      "correct": 1,
+      "explanation": "\"Introduce yourself\" is presentarse; here in the subjunctive after permítanme que: me presente.",
+      "optionNotes": [
+        "Introducir means to put something in: a false friend.",
+        null,
+        "Introducir is the wrong verb, and que needs the subjunctive.",
+        "Permítanme que needs the subjunctive: presente."
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Las ventas han subido ___ 15 %.",
+      "options": [
+        "un",
+        "por un",
+        "de",
+        "por"
+      ],
+      "correct": 0,
+      "explanation": "A rise or fall by an amount takes no preposition: subir un 15 %.",
+      "optionNotes": [
+        null,
+        "Por un 15 % is a calque of English \"by 15%\".",
+        "De goes after a noun: una subida del 15 %.",
+        "Por is a calque of English \"by\"."
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Someone asks about a point you will cover later. What do you say?",
+      "options": [
+        "Es una pregunta tonta.",
+        "Si me permite, volveré a eso más adelante.",
+        "Paso ahora a las conclusiones.",
+        "Como pueden ver en esta diapositiva…"
+      ],
+      "correct": 1,
+      "explanation": "Si me permite, volveré a eso más adelante postpones the question politely.",
+      "optionNotes": [
+        "This is rude.",
+        null,
+        "This moves on without answering.",
+        "This refers to a slide; it doesn't handle the question."
+      ]
+    },
+    {
+      "id": "c1-functions-presentations-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Muchas gracias por ___ atención. (to a formal audience)",
+      "options": [
+        "vuestra",
+        "tu",
+        "su",
+        "sus"
+      ],
+      "correct": 2,
+      "explanation": "With ustedes the possessive is su: gracias por su atención.",
+      "optionNotes": [
+        "Vuestra is for vosotros, too informal for a formal audience.",
+        "Tu is for one person you call tú.",
+        null,
+        "Atención is singular: su, not sus."
+      ]
+    }
+  ]
+}

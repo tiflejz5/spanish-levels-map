@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-functions-register",
+  "topic": "c1-functions-register",
+  "level": "C1",
+  "title": "Stop: register",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-functions-register-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "A formal email to a client you have never met. ___ señor Ruiz:",
+      "options": [
+        "Querido",
+        "Estimado",
+        "Querida",
+        "Estimada"
+      ],
+      "correct": 1,
+      "explanation": "A business letter or email opens with estimado (estimada for a woman); querido is for people you know well.",
+      "optionNotes": [
+        "Querido is for people you know well, not for a client.",
+        null,
+        "Querida is feminine and too familiar.",
+        "Estimada is feminine; señor Ruiz needs estimado."
+      ]
+    },
+    {
+      "id": "c1-functions-register-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "¿___ usted enviarme la factura, por favor?",
+      "options": [
+        "Puedes",
+        "Puede",
+        "Podéis",
+        "Pueden"
+      ],
+      "correct": 1,
+      "explanation": "With usted the verb is in the third person singular: puede.",
+      "optionNotes": [
+        "Puedes is the tú form; it doesn't go with usted.",
+        null,
+        "Podéis is for vosotros.",
+        "Pueden is for ustedes (more than one person)."
+      ]
+    },
+    {
+      "id": "c1-functions-register-q3",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Your new boss says: «Trátame de tú». What does she want?",
+      "options": [
+        "You should use tú with her, not usted.",
+        "You should speak more slowly.",
+        "You should use her surname.",
+        "You should write to her by email."
+      ],
+      "correct": 0,
+      "explanation": "Tratar de tú means to address someone with tú.",
+      "optionNotes": [
+        null,
+        "That would be Habla más despacio.",
+        "That is the opposite: more distance.",
+        "Tratar de tú is about the form of address, not the channel."
+      ]
+    },
+    {
+      "id": "c1-functions-register-q4",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Spain, a formal meeting: Señores, ¿ustedes ___ alguna pregunta?",
+      "options": [
+        "tienen",
+        "tenéis",
+        "tiene",
+        "tienes"
+      ],
+      "correct": 0,
+      "explanation": "Ustedes always takes the third person plural, in Spain too: tienen.",
+      "optionNotes": [
+        null,
+        "Tenéis is the vosotros form; it doesn't go with ustedes.",
+        "Tiene is for one person (usted).",
+        "Tienes is for tú."
+      ]
+    }
+  ]
+}

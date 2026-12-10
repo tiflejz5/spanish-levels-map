@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "id": "c1-vocabulary-precise-synonyms-collocations-1",
+  "topic": "c1-vocabulary-precise-synonyms-collocations",
+  "level": "C1",
+  "title": "Precise synonyms: check yourself",
+  "intro": "8 tasks: the exact verb for seeing, saying and changing, and formal verb + noun pairs.",
+  "passage": null,
+  "items": [
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each collocation with its meaning.",
+      "pairs": [
+        [
+          "entablar una conversación",
+          "to strike up a conversation"
+        ],
+        [
+          "desempeñar un papel",
+          "to play a role"
+        ],
+        [
+          "conciliar el sueño",
+          "to get to sleep"
+        ],
+        [
+          "barajar varias opciones",
+          "to consider several options"
+        ],
+        [
+          "zanjar un asunto",
+          "to settle a matter"
+        ]
+      ],
+      "explanation": "Formal verb + noun pairs: learn them as blocks.",
+      "tags": [
+        "collocations"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-1-02",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Estuve dos horas ___ el mar desde la terraza. (calmly, with pleasure)",
+      "options": [
+        "viendo",
+        "contemplando",
+        "divisando",
+        "ojeando"
+      ],
+      "correct": 1,
+      "explanation": "Contemplar is to gaze at something calmly, often with pleasure.",
+      "optionNotes": [
+        "Ver just means the sea reached your eyes; the hint asks for calm pleasure.",
+        null,
+        "Divisar is to make out something far away, for a moment.",
+        "Ojear is to glance at, the opposite of a long look."
+      ],
+      "tags": [
+        "synonyms",
+        "seeing"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-1-03",
+      "type": "gap-fill",
+      "context": "We struck up a conversation with a couple from Quito. They played an important role in our trip.",
+      "text": "{{1}} conversación con una pareja de Quito. {{2}} un papel importante en nuestro viaje.",
+      "gaps": [
+        {
+          "accepted": [
+            "Entablamos",
+            "Entablamos una"
+          ],
+          "hint": "entablar"
+        },
+        {
+          "accepted": [
+            "Desempeñaron"
+          ],
+          "hint": "desempeñar"
+        }
+      ],
+      "explanation": "Entablar una conversación; desempeñar un papel.",
+      "tags": [
+        "collocations"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-1-04",
+      "type": "find-error",
+      "tokens": [
+        "Mañana",
+        "tengo",
+        "que",
+        "atender",
+        "una",
+        "reunión",
+        "importante."
+      ],
+      "errorRange": [
+        3,
+        3
+      ],
+      "fixes": [
+        "asistir a",
+        "ir a"
+      ],
+      "explanation": "\"Attend a meeting\" is asistir a una reunión; atender means to look after or to pay attention.",
+      "tags": [
+        "collocations",
+        "false-friends"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-1-05",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Estuve ___ el periódico en la sala de espera. (turning the pages)",
+      "options": [
+        "ojeando",
+        "hojeando",
+        "mirando",
+        "viendo"
+      ],
+      "correct": 1,
+      "explanation": "Hojear (from hoja, page) is turning the pages; ojear (from ojo) is glancing.",
+      "optionNotes": [
+        "Ojear sounds the same but means to glance; the hint says turning pages.",
+        null,
+        "Mirar is just looking; it doesn't say you turn pages.",
+        "Ver is to perceive; it doesn't fit a newspaper you handle."
+      ],
+      "tags": [
+        "synonyms",
+        "seeing"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-1-06",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "«El contrato contempla dos semanas de vacaciones.» What does contempla mean here?",
+      "options": [
+        "gazes at calmly",
+        "includes, provides for",
+        "rejects",
+        "discusses"
+      ],
+      "correct": 1,
+      "explanation": "In formal texts contemplar means to include or provide for.",
+      "optionNotes": [
+        "That is the meaning with people looking at things, not with a contract.",
+        null,
+        "Contemplar doesn't mean to reject.",
+        "Contemplar doesn't mean to discuss."
+      ],
+      "tags": [
+        "synonyms",
+        "formal"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-1-07",
+      "type": "translate",
+      "source": "It's too early to draw conclusions.",
+      "accepted": [
+        "Es demasiado pronto para sacar conclusiones.",
+        "Es pronto para sacar conclusiones.",
+        "Todavía es pronto para sacar conclusiones.",
+        "Aún es pronto para sacar conclusiones.",
+        "Es demasiado temprano para sacar conclusiones.",
+        "Es muy pronto para sacar conclusiones.",
+        "Es muy temprano para sacar conclusiones.",
+        "Es demasiado pronto para extraer conclusiones."
+      ],
+      "explanation": "\"Draw conclusions\" is sacar conclusiones.",
+      "tags": [
+        "collocations"
+      ]
+    },
+    {
+      "id": "c1-vocabulary-precise-synonyms-collocations-1-08",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Queremos ___ el negocio este año.",
+      "options": [
+        "crecer",
+        "hacer crecer",
+        "creciendo",
+        "crecernos"
+      ],
+      "correct": 1,
+      "explanation": "Crecer has no object; \"grow the business\" is hacer crecer el negocio (or ampliar el negocio).",
+      "optionNotes": [
+        "Crecer el negocio is a calque of English \"grow the business\".",
+        null,
+        "After queremos you need an infinitive.",
+        "Crecerse means to become bolder."
+      ],
+      "tags": [
+        "synonyms",
+        "transitivity"
+      ]
+    }
+  ]
+}

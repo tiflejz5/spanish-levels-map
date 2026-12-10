@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-functions-paraphrasing-summarizing",
+  "topic": "c1-functions-paraphrasing-summarizing",
+  "level": "C1",
+  "title": "Stop: paraphrasing and summarizing",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-functions-paraphrasing-summarizing-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "___ la autora, el problema es la vivienda.",
+      "options": [
+        "Según a",
+        "Según",
+        "De acuerdo",
+        "Por"
+      ],
+      "correct": 1,
+      "explanation": "Según is a preposition and takes no other preposition: según la autora.",
+      "optionNotes": [
+        "Según a is a typical mistake: no a.",
+        null,
+        "De acuerdo needs con: de acuerdo con la autora.",
+        "Por does not mean \"according to\"."
+      ]
+    },
+    {
+      "id": "c1-functions-paraphrasing-summarizing-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "El ministro niega que la situación ___ grave.",
+      "options": [
+        "es",
+        "será",
+        "sea",
+        "está"
+      ],
+      "correct": 2,
+      "explanation": "Negar que takes the subjunctive: niega que sea.",
+      "optionNotes": [
+        "The indicative after negar que is a typical mistake.",
+        "The future is indicative.",
+        null,
+        "With situación use ser grave; and negar que needs the subjunctive."
+      ]
+    },
+    {
+      "id": "c1-functions-paraphrasing-summarizing-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Lo que viene ___ decir es que no hay dinero.",
+      "options": [
+        "a",
+        "de",
+        "en",
+        "por"
+      ],
+      "correct": 0,
+      "explanation": "The periphrasis is venir a + infinitive: lo que viene a decir.",
+      "optionNotes": [
+        null,
+        "Venir de decir means \"to have just said\" in some places; it's not the phrase.",
+        "En is not used with venir + infinitive.",
+        "Por is not used here."
+      ]
+    },
+    {
+      "id": "c1-functions-paraphrasing-summarizing-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which phrase introduces a summary?",
+      "options": [
+        "Dicho de otro modo…",
+        "¿Quieres decir que…?",
+        "Según ella…",
+        "A grandes rasgos…"
+      ],
+      "correct": 3,
+      "explanation": "A grandes rasgos means \"broadly speaking\" and introduces a summary.",
+      "optionNotes": [
+        "This rephrases one idea.",
+        "This checks what someone means.",
+        "This reports a position.",
+        null
+      ]
+    }
+  ]
+}

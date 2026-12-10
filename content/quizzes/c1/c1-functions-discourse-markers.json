@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "c1-functions-discourse-markers",
+  "topic": "c1-functions-discourse-markers",
+  "level": "C1",
+  "title": "Stop: discourse markers",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "c1-functions-discourse-markers-q1",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "«Actually, I don't like it.» → ___, no me gusta.",
+      "options": [
+        "Actualmente",
+        "En realidad",
+        "Al final",
+        "Por fin"
+      ],
+      "correct": 1,
+      "explanation": "\"Actually\" (in fact, contrary to what you think) is en realidad.",
+      "optionNotes": [
+        "Actualmente means \"currently\": a false friend.",
+        null,
+        "Al final means \"in the end\".",
+        "Por fin means \"at last\"."
+      ]
+    },
+    {
+      "id": "c1-functions-discourse-markers-q2",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Es mi hermana: ___, tengo que ayudarla.",
+      "options": [
+        "por fin",
+        "por último",
+        "al fin y al cabo",
+        "en cambio"
+      ],
+      "correct": 2,
+      "explanation": "\"After all\" (the reason that settles it) is al fin y al cabo.",
+      "optionNotes": [
+        "Por fin means \"at last\", after waiting.",
+        "Por último closes a list.",
+        null,
+        "En cambio introduces a contrast."
+      ]
+    },
+    {
+      "id": "c1-functions-discourse-markers-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "El apartamento es bonito; ___, no tiene ascensor.",
+      "options": [
+        "ahora bien",
+        "es más",
+        "por cierto",
+        "de hecho"
+      ],
+      "correct": 0,
+      "explanation": "Ahora bien introduces a strong but: \"however, that said\".",
+      "optionNotes": [
+        null,
+        "Es más adds a stronger point in the same direction.",
+        "Por cierto changes the topic.",
+        "De hecho supports or corrects the previous point; it doesn't introduce a drawback."
+      ]
+    },
+    {
+      "id": "c1-functions-discourse-markers-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Which marker introduces a new, unrelated topic?",
+      "options": [
+        "Es decir",
+        "Por cierto",
+        "Encima",
+        "Dicho esto"
+      ],
+      "correct": 1,
+      "explanation": "Por cierto means \"by the way\".",
+      "optionNotes": [
+        "Es decir rephrases what you just said.",
+        null,
+        "Encima adds one more point, often a complaint.",
+        "Dicho esto adds a limit to what you said."
+      ]
+    }
+  ]
+}
