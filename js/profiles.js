@@ -246,6 +246,14 @@ window.LM = window.LM || {};
       });
     }
 
+    // The goal with a date and the weekly target (stage 9)
+    if (activeId && LM.goal) {
+      parts.push(el("button", {
+        type: "button", class: "menu-action", "data-menu-item": "", "data-goal": "",
+        onclick: function () { close(false); LM.goal.editDialog(); }
+      }, LM.ui.withIcon("calendar-days", "Goal and weekly target…")));
+    }
+
     // Voice variant (spec 06 E5): radio buttons from LM.APP.speech.variants; a note when the browser has no voice
     if (activeId && LM.profileData && LM.speech) {
       const variants = LM.speech.variants();

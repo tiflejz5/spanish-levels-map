@@ -197,6 +197,31 @@ window.LM = window.LM || {};
     ]);
   }
 
+  /**
+   * The goal (stage 9): "74 days to <goal>" and "This week: 2 of 5 stops"; without a date, the "Set goal" form.
+   */
+  function goalBlock() {
+    const g = LM.goal ? LM.goal.info() : null;
+    if (!g) return null;
+    if (!g.date) {
+      const f = LM.goal.form({ submitLabel: "Set goal", onSaved: render });
+      return el("div", { class: "goal-set" }, [
+        el("p", { class: "goal-set-title" }, [el("strong", { text: "Set a goal with a date" }), " – Today counts down to it and tracks your trail stops each week."]),
+        f.node
+      ]);
+    }
+    const pct = Math.min(100, Math.round(100 * g.week / Math.max(1, g.target)));
+    return el("div", { class: "goal-now" }, [
+      el("p", { class: "goal-count" }, g.days > 0
+        ? [el("span", { class: "goal-count-n num", text: String(g.days) }), " " + (g.days === 1 ? "day" : "days") + " to ", el("strong", { text: g.name })]
+        : [el("strong", { text: LM.goal.countdownText(g) })]),
+      el("div", { class: "goal-week" }, [
+        el("p", { class: "goal-week-text num", text: LM.goal.weekText(g) }),
+        el("div", { class: "progress goal-week-bar", "aria-hidden": "true" }, el("div", { class: "progress-fill", style: "transform:scaleX(" + pct / 100 + ")" }))
+      ])
+    ]);
+  }
+
   /** Row of the "Shortcuts" list: icon, title, description, chevron. The element is an <a> or a <button>. */
   function shortcutRow(tag, attrs, icon, title, desc) {
     return el("li", null, el(tag, Object.assign({ class: "row" }, attrs), [
@@ -422,6 +447,7 @@ window.LM = window.LM || {};
     view.className = "view tool-view today-view";
     view.dataset.file = HASH;
     view.replaceChildren(el("div", { class: "today-stack" }, [
+      el("section", { class: "card bento-tile goal-card", "aria-label": "Goal" }, goalBlock()),
       map,
       LM.review ? LM.review.todayCard() : null, // "Review": state with a number or a low zero card
       el("div", { class: "today-row" }, [streakTile(), exam || shortcutsTile()])

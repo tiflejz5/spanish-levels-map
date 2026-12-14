@@ -3124,7 +3124,66 @@ console.log("\nDaily session, weekly goal and focus mode (stage 9)");
     assert.strictEqual(D.WEEKLY_TARGET, 5);
   });
 
+  test("prefs: goal, weekly target, focus mode and intro day — defaults, validation, old records", function () {
+    freshPD();
+    const p = PD.prefs();
+    assert.deepStrictEqual([p.goalName, p.goalDate, p.weeklyTarget, p.focusMode, p.introDay], ["", "", 5, true, ""]);
+    PD.setPref("goalName", "  Erasmus in Valencia  ");
+    PD.setPref("goalDate", "2027-02-26");
+    PD.setPref("weeklyTarget", 7);
+    PD.setPref("focusMode", false);
+    PD.setPref("introDay", "2026-12-14");
+    assert.deepStrictEqual(["goalName", "goalDate", "weeklyTarget", "focusMode", "introDay"].map(function (k) { return PD.prefs()[k]; }),
+      ["Erasmus in Valencia", "2027-02-26", 7, false, "2026-12-14"]);
+    PD.setPref("goalDate", "2027-02-30");
+    assert.strictEqual(PD.prefs().goalDate, "", "not a real day");
+    PD.setPref("weeklyTarget", 0);
+    assert.strictEqual(PD.prefs().weeklyTarget, 5, "out of range → the default");
+    PD.setPref("weeklyTarget", 3.7);
+    assert.strictEqual(PD.prefs().weeklyTarget, 3);
+    PD.setPref("goalName", "x".repeat(200));
+    assert.strictEqual(PD.prefs().goalName.length, 60);
+    // An old record (before stage 9) gets focus mode on at runtime, without a migration
+    const parsed = LEARN.parseImport({ prefs: { version: 1, profiles: { p1: { autoJournal: true } } } });
+    LEARN.applyImport(parsed, ["p1"]);
+    const old = PD.prefs();
+    assert.deepStrictEqual([old.focusMode, old.weeklyTarget, old.goalName, old.goalDate], [true, 5, "", ""]);
+    assert.strictEqual(LEARN.exportData().prefs.version, 1, "the schema version stays 1");
+    freshPD();
+  });
 })();
+
+console.log("\nTrail store: dates of passed stops (stage 9)");
+{
+  const SS = global.LM.trailStore;
+  test("recordQuiz keeps the date of the first pass; markKnown dates a stop passed by “I know this”", function () {
+    SS.clearAll();
+    activeProfile = "pa";
+    const d = SS.data();
+    SS.recordQuiz("a1-x", 4);
+    d.stops["a1-x"].at = "2026-12-01T10:00:00.000Z";
+    SS.recordQuiz("a1-x", 2);
+    assert.strictEqual(d.stops["a1-x"].at, "2026-12-01T10:00:00.000Z", "a later attempt keeps the first pass date");
+    assert.strictEqual(d.stops["a1-x"].best, 4);
+    SS.recordQuiz("a1-y", 1);
+    const first = d.stops["a1-y"].at;
+    assert.ok(first);
+    assert.strictEqual(SS.markKnown("a1-z"), true);
+    assert.deepStrictEqual([d.stops["a1-z"].via, d.stops["a1-z"].done], ["known", true]);
+    assert.ok(/^\d{4}-\d{2}-\d{2}T/.test(d.stops["a1-z"].at));
+    assert.strictEqual(SS.markKnown("a1-x"), false, "a passed quiz keeps its date");
+    assert.strictEqual(SS.markKnown("a1-y"), true, "a failed quiz, then “I know this”: passed now");
+    assert.deepStrictEqual([d.stops["a1-y"].via, d.stops["a1-y"].best, d.stops["a1-y"].done], ["quiz", 1, true]);
+    assert.strictEqual(SS.markKnown("a1-z"), false, "already dated");
+    SS.skipStop("a1-s");
+    assert.strictEqual(SS.markKnown("a1-s"), true, "a skipped stop ticked later counts from now");
+    assert.strictEqual(d.stops["a1-s"].via, "known");
+    activeProfile = null;
+    assert.strictEqual(SS.markKnown("a1-q"), false, "no profile");
+    SS.clearAll();
+    activeProfile = "p1";
+  });
+}
 
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
 

@@ -294,6 +294,7 @@ window.LM = window.LM || {};
     if (checked) state.progress[essentialId] = true;
     else delete state.progress[essentialId];
     saveProgressNow();
+    if (checked && LM.trail && LM.trail.noteKnown) LM.trail.noteKnown(essentialId); // dates the trail stop (weekly goal, stage 9)
     LM.markActivity(); // a change of "I know this" = a study day
     if (LM.celebrate) LM.celebrate.check(); // milestones of "I know this" and of levels
     refreshProgress();

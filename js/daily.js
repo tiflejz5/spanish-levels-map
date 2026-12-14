@@ -237,6 +237,13 @@ window.LM = window.LM || {};
     return out;
   }
 
+  /** "<goal> in 74 days" and the week, or nothing without a goal date (stage 9). */
+  function goalFact() {
+    const g = LM.goal ? LM.goal.info() : null;
+    if (!g || g.date === "") return null;
+    return el("li", { class: "daily-goal" }, [el("strong", { text: LM.goal.inDaysText(g) }), el("span", { class: "num", text: LM.goal.weekText(g) })]);
+  }
+
   function renderEnd(view) {
     const today = LM.learn.today();
     const streak = LM.learn.streak(pd().activityDays(), today);
@@ -250,7 +257,8 @@ window.LM = window.LM || {};
       })),
       el("ul", { class: "daily-facts" }, [
         el("li", null, [el("strong", { class: "num", text: plural(streak.current, "day") }), el("span", { text: "streak" })]),
-        el("li", null, [el("strong", { class: "num", text: minutes + " min" }), el("span", { text: "of study" })])
+        el("li", null, [el("strong", { class: "num", text: minutes + " min" }), el("span", { text: "of study" })]),
+        goalFact()
       ]),
       el("div", { class: "tool-actions" }, [el("a", { class: "btn btn-primary", href: TODAY }, LM.ui.withIcon("arrow-left", "Back to Today"))])
     ]));

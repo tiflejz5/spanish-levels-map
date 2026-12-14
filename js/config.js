@@ -33,6 +33,8 @@ window.LM = window.LM || {};
     importSample: "basic\tEstoy de acuerdo.\tI agree.\ncloze\tAyer {{fui}} al cine.",
     mistakesHeading: "Common mistakes",
     lab: { title: "Tense & Mood Lab" },
+    // The goal with a date on Today (stage 9): the default name when the learner leaves the field empty
+    goal: { defaultName: "Trip to Spain" },
     reportUrl: "https://github.com/tiflejz5/spanish-levels-map/issues/new?labels=content&title=",
     reportMail: "",
     sourceUrl: "https://github.com/tiflejz5/spanish-levels-map"

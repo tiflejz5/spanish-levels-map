@@ -4005,3 +4005,17 @@ html[data-voice="none"] .md td.md-target-cell { padding-right: 14px; }
 .daily-facts strong { font-family: var(--font-display); font-size: var(--fs-xl); }
 .daily-facts span { font-size: var(--fs-sm); color: var(--ink-muted); }
 @media (max-width: 640px) { .daily-read, .daily-end { padding: var(--space-4); } }
+
+/* Goal with a date and the weekly target (stage 9, js/goal.js; DESIGN.md 3.2) */
+.goal-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.goal-field .field { width: 100%; }
+.goal-form .btn { margin-top: var(--space-1); }
+.goal-set-title { margin: 0 0 var(--space-3); }
+.goal-now { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+.goal-count { margin: 0; font-size: var(--fs-md); }
+.goal-count-n { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 600; color: var(--accent); }
+.goal-week { flex: 0 1 260px; min-width: 180px; }
+.goal-week-text { margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
+.goal-week-bar .progress-fill { background: var(--accent-bg); }
+.daily-goal strong { font-size: var(--fs-md); font-family: var(--font); }
+@media (max-width: 640px) { .goal-fields { grid-template-columns: minmax(0, 1fr); } }

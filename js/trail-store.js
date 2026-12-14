@@ -3,7 +3,7 @@
  *
  *   Key per profile: slm.trail.<profileId>
  *   { version: 1, start: { level, source: "test"|"manual"|"default", at } | null,
- *     stops: { <stopId>: { done, via: "quiz"|"known"|"skip"|"set", best?, at } },
+ *     stops: { <stopId>: { done, via: "quiz"|"known"|"skip"|"set", best?, at } },   at = when first passed (stage 9), else the last attempt
  *     reviews: { <checkpointId>: { best, of, at } } }
  *
  * Export / import / reset and profile deletion go through the storage key registry (js/profile-data.js),
@@ -70,7 +70,9 @@ window.LM = window.LM || {};
     const prev = d.stops[stopId];
     const prevBest = prev && prev.via === "quiz" && typeof prev.best === "number" ? prev.best : 0;
     const best = Math.max(score, prevBest);
-    d.stops[stopId] = { done: best >= L().PASS_QUIZ, via: "quiz", best: best, at: stamp() };
+    // "at" = when the stop was first passed (the weekly goal counts it once); before a pass: the last attempt
+    const at = prevBest >= L().PASS_QUIZ && prev.at ? prev.at : stamp();
+    d.stops[stopId] = { done: best >= L().PASS_QUIZ || !!(prev && prev.done), via: "quiz", best: best, at: at };
     save();
     return d.stops[stopId];
   }
@@ -81,6 +83,20 @@ window.LM = window.LM || {};
     const cur = d.stops[stopId];
     if (cur && cur.via === "quiz" && cur.best >= L().PASS_QUIZ) return false; // passed by a quiz stays passed
     d.stops[stopId] = { done: false, via: "skip", at: stamp() };
+    return save();
+  }
+
+  /**
+   * The stop was just passed by "I know this" (stage 9: the weekly goal needs a date). No record or a skip → { via: "known" };
+   * a failed quiz keeps its best score and becomes done with today's date. A passed quiz or a dated stop stays as it is.
+   */
+  function markKnown(stopId) {
+    if (!activeId()) return false;
+    const d = data();
+    const cur = d.stops[stopId];
+    if (cur && cur.done) return false;
+    if (cur && cur.via === "quiz") d.stops[stopId] = Object.assign({}, cur, { done: true, at: stamp() });
+    else d.stops[stopId] = { done: true, via: "known", at: stamp() };
     return save();
   }
 
@@ -145,7 +161,7 @@ window.LM = window.LM || {};
 
   LM.trailStore = {
     keyOf: keyOf, load: load, data: data, save: save,
-    setStart: setStart, recordQuiz: recordQuiz, skipStop: skipStop, unskipStop: unskipStop, recordReview: recordReview,
+    setStart: setStart, recordQuiz: recordQuiz, skipStop: skipStop, markKnown: markKnown, unskipStop: unskipStop, recordReview: recordReview,
     exportData: exportData, parseImport: parseImport, applyImport: applyImport, removeProfile: removeProfile, clearAll: clearAll
   };
 })(window.LM);
