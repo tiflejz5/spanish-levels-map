@@ -34,6 +34,7 @@ require(path.join(__dirname, "..", "js", "config.js"));
 require(path.join(__dirname, "..", "js", "lang.js"));
 require(path.join(__dirname, "..", "js", "learning.js")); // LM.learn.SKILL_OF: syllabus category → placement skill (E10)
 require(path.join(__dirname, "..", "js", "lab-logic.js")); // LM.labLogic.validate: lab structure (spec 06 E7)
+require(path.join(__dirname, "..", "js", "phrases-logic.js")); // LM.phrasesLogic.fromPage: "Start here" sentences (stage 10)
 const LANG = global.LM.lang;
 const APP = global.LM.APP;
 const FACTS = LANG.content;
@@ -301,6 +302,8 @@ function checkPage(p, topics) {
   const n = (body.replace(/[|*_#>\-]/g, " ").match(/\S+/g) || []).length;
   const lim = WORDS[T.level];
   if (n < lim[0] || n > lim[1]) warn(w, n + " words (expected " + lim[0] + "–" + lim[1] + ")");
+  const starts = global.LM.phrasesLogic.fromPage(body, T.category, APP.language).items.length;
+  if (starts < global.LM.phrasesLogic.WARN_BELOW) warn(w, "Start here: only " + starts + " sentence(s) found (expected at least " + global.LM.phrasesLogic.WARN_BELOW + ")");
   if (!new RegExp("^\\|\\s*" + APP.language + "\\s*\\|\\s*English\\s*\\|", "m").test(body)) err(w, "no table with header | " + APP.language + " | English |");
   const sec = /## Common mistakes\n([\s\S]*?)(?=\n## )/.exec(body);
   if (sec) {

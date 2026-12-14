@@ -1,0 +1,37 @@
+{
+  "about": "Test data of js/phrases-logic.js (stage 09, Start here / Listen & repeat / Add to my cards). Language facts stay here (spec 09 rule 3).",
+  "grammarPage": "---\nid: a1-grammar-demo\ncategory: grammar\n---\n\n# Demo\n\nIntro.\n\n## How it works\n\n| Spanish | English |\n| --- | --- |\n| yo hablo | I speak |\n\n## Examples\n\n| Spanish | English |\n| --- | --- |\n| *Hablo* español. | I speak Spanish. |\n| ¿Vives en Madrid? | Do you live in Madrid? |\n| Lucía no come carne. | Lucía doesn't eat meat. |\n| Trabajamos los lunes. (every Monday) | We work on Mondays. |\n| ¿Hablas inglés? / ¿Habla inglés? | Do you speak English? (informal / formal) |\n| Mis padres viven en Lima. | My parents live in Lima. |\n| hablo español | I speak Spanish |\n\n## Common mistakes\n\n- x\n",
+  "grammarExpected": [
+    { "es": "Hablo español.", "en": "I speak Spanish." },
+    { "es": "¿Vives en Madrid?", "en": "Do you live in Madrid?" },
+    { "es": "Lucía no come carne.", "en": "Lucía doesn't eat meat." },
+    { "es": "Trabajamos los lunes.", "en": "We work on Mondays." },
+    { "es": "¿Hablas inglés?", "en": "Do you speak English?" },
+    { "es": "Mis padres viven en Lima.", "en": "My parents live in Lima." }
+  ],
+  "functionsPage": "## Key phrases\n\n**Asking**\n\n| Spanish | English |\n| --- | --- |\n| ¿Cómo? / ¿Perdón? | Sorry? |\n| Perdón, no entiendo. | Sorry, I don't understand. |\n| ¿Puede repetir, por favor? | Can you repeat that, please? |\n| Más despacio, por favor. (also *más lento*) | Slower, please. |\n| No hablo mucho español. | I don't speak much Spanish. |\n\n**Words**\n\n| Spanish | English |\n| --- | --- |\n| ¿Cómo se dice \"key\"? | How do you say \"key\"? |\n| ¿Qué significa \"llave\"? | What does \"llave\" mean? |\n| ¿Cómo se escribe? | How do you spell it? |\n| ¿Cómo se pronuncia? | How do you pronounce it? |\n| ¿Es correcto? | Is that right? |\n| Ah, vale. (Spain) / Ah, ya entiendo. | Oh, OK. / Oh, I get it now. |\n\n## Dialogue\n\n> **Ana:** Hola. (Hi.)\n",
+  "functionsFirst": "Perdón, no entiendo.",
+  "functionsLast": "Ah, vale.",
+  "functionsLastEn": "Oh, OK.",
+  "vocabularyThin": "## Words\n\n| Spanish | English |\n| --- | --- |\n| el pan | bread |\n| la leche | milk |\n| el agua | water |\n| el queso | cheese |\n\n## Word partners\n\n| Spanish | English |\n| --- | --- |\n| Quiero pan. | I want bread. |\n| No bebo leche. | I don't drink milk. |\n\n## Common mistakes\n",
+  "vocabularyThinExpected": ["Quiero pan.", "No bebo leche.", "el pan", "la leche", "el agua"],
+  "dedupe": {
+    "pairs": [
+      { "es": "Perdón, no entiendo.", "en": "Sorry, I don't understand." },
+      { "es": "¿Puede repetir?", "en": "Can you repeat?" },
+      { "es": "perdon no entiendo", "en": "dup without accents is NOT the same key" },
+      { "es": "¡Perdón,  no entiendo!", "en": "same key as the first" },
+      { "es": "Más despacio.", "en": "Slower." }
+    ],
+    "existing": ["¿Puede repetir?"],
+    "added": ["Perdón, no entiendo.", "perdon no entiendo", "Más despacio."],
+    "skipped": 2
+  },
+  "cards": [
+    { "card": { "type": "typed", "front": "the car", "back": "el coche (m)", "accepted": ["el coche"] }, "es": "el coche", "en": "the car" },
+    { "card": { "type": "cloze", "text": "Ayer {{fui|estuve}} al cine.", "hint": "went", "en": "Yesterday I went to the cinema." }, "es": "Ayer fui al cine.", "en": "Yesterday I went to the cinema." },
+    { "card": { "type": "cloze", "text": "Me {{gusta}} el café.", "hint": "like" }, "es": "Me gusta el café.", "en": "like" },
+    { "card": { "type": "basic", "front": "I agree.", "back": "Estoy de acuerdo." }, "es": "Estoy de acuerdo.", "en": "I agree." },
+    { "card": { "type": "basic", "front": "¿Qué tal estás?", "back": "How are you?" }, "es": "¿Qué tal estás?", "en": "How are you?" }
+  ]
+}

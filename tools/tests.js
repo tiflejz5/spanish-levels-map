@@ -3033,6 +3033,60 @@ console.log("\nTense & Mood Lab: data-driven logic (spec 06 E7, spec 09 rule 2)"
   });
 })();
 
+console.log("\nPhrases first (stage 10): Start here, Listen & repeat, Add to my cards");
+{
+  require(path.join(__dirname, "..", "js", "phrases-logic.js"));
+  const P = global.LM.phrasesLogic;
+  const FXP = JSON.parse(require("fs").readFileSync(path.join(__dirname, "fixtures", "lang", "phrases.json"), "utf8"));
+  const LANGNAME = global.LM.APP.language;
+  test("Start here: the Examples table of a grammar page, cleaned, alternatives and notes dropped, duplicates once", function () {
+    const r = P.fromPage(FXP.grammarPage, "grammar", LANGNAME);
+    assert.strictEqual(r.source, "Examples");
+    assert.deepStrictEqual(r.items, FXP.grammarExpected);
+  });
+  test("Start here: a functions page takes Key phrases from every group, 7 spread evenly (first and last kept), phrases before single words", function () {
+    const r = P.fromPage(FXP.functionsPage, "functions", LANGNAME);
+    assert.strictEqual(r.source, "Key phrases");
+    assert.strictEqual(r.items.length, P.MAX);
+    assert.strictEqual(r.items[0].es, FXP.functionsFirst);
+    assert.strictEqual(r.items[r.items.length - 1].es, FXP.functionsLast);
+    assert.strictEqual(r.items[r.items.length - 1].en, FXP.functionsLastEn, "the matching English alternative");
+    assert.ok(r.items.every(function (x) { return x.es.indexOf("(") === -1 && x.es.indexOf("*") === -1; }));
+  });
+  test("Start here: a thin vocabulary page fills up to 5 from the next section; unknown category → none", function () {
+    const r = P.fromPage(FXP.vocabularyThin, "vocabulary", LANGNAME);
+    assert.strictEqual(r.source, "Word partners");
+    assert.deepStrictEqual(r.items.map(function (x) { return x.es; }), FXP.vocabularyThinExpected);
+    assert.deepStrictEqual(P.fromPage(FXP.grammarPage, "nothing", LANGNAME).items, []);
+    assert.deepStrictEqual(P.fromPage("", "grammar", LANGNAME), { items: [], source: "" });
+  });
+  test("pick: all up to max, else evenly spread with both ends", function () {
+    assert.deepStrictEqual(P.pick([1, 2, 3], 5, 7), [1, 2, 3]);
+    assert.deepStrictEqual(P.pick([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 5, 7), [0, 2, 3, 5, 6, 8, 9]);
+  });
+  test("planAdd: dedupe by the normalized target text (punctuation and case, not accents), against the deck and inside the list", function () {
+    const d = FXP.dedupe;
+    const r = P.planAdd(d.pairs, d.existing.map(P.keyOf));
+    assert.deepStrictEqual(r.add.map(function (x) { return x.es; }), d.added);
+    assert.strictEqual(r.skipped, d.skipped);
+    assert.deepStrictEqual(P.planAdd([], []), { add: [], skipped: 0 });
+  });
+  test("pairOfCard: typed, cloze (first answer; en, else the hint) and basic cards in either direction", function () {
+    FXP.cards.forEach(function (c) { assert.deepStrictEqual(P.pairOfCard(c.card), { es: c.es, en: c.en }, JSON.stringify(c.card)); });
+    assert.strictEqual(P.pairOfCard(null), null);
+    assert.strictEqual(P.pairOfCard({ type: "basic", front: "", back: "" }), null);
+  });
+  test("repeatPause: 1.5 × the spoken length, between 1 and 15 s; estimateMs grows with words and slows with the rate", function () {
+    assert.strictEqual(P.repeatPause(2000), 3000);
+    assert.strictEqual(P.repeatPause(100), 1000);
+    assert.strictEqual(P.repeatPause(60000), 15000);
+    assert.strictEqual(P.repeatPause(NaN), 1000);
+    assert.ok(P.estimateMs("a b c d", 1) > P.estimateMs("a b", 1));
+    assert.ok(P.estimateMs("a b", P.RATE_SLOW) > P.estimateMs("a b", 1));
+    assert.deepStrictEqual(P.STEPS, ["say", "turn", "meaning", "say-again", "gap"]);
+  });
+}
+
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
 
 
