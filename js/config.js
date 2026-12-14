@@ -35,6 +35,8 @@ window.LM = window.LM || {};
     lab: { title: "Tense & Mood Lab" },
     // The goal with a date on Today (stage 9): the default name when the learner leaves the field empty
     goal: { defaultName: "Trip to Spain" },
+    // The profile created silently on the first visit (stage 9: no profile wall; one learner)
+    defaultProfileName: "Me",
     reportUrl: "https://github.com/tiflejz5/spanish-levels-map/issues/new?labels=content&title=",
     reportMail: "",
     sourceUrl: "https://github.com/tiflejz5/spanish-levels-map"

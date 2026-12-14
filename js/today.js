@@ -135,7 +135,7 @@ window.LM = window.LM || {};
     return el("section", { class: "card bento-tile today-hero lvl-" + cur.id, "aria-labelledby": "today-title" }, [
       el("div", { class: "hero-main" }, [
         el("p", { class: "today-date" }, [LM.fmt.weekday(d) + ", " + LM.fmt.dayMonth(d) + " · land ", el("strong", { class: "map-land", text: LM.ui.landLabel(cur.id) })]),
-        el("h1", { class: "hero-title", id: "today-title", text: greetingWord() + (p ? ", " + p.name : "") }),
+        el("h1", { class: "hero-title", id: "today-title", text: greetingWord() + (p && p.name !== LM.APP.defaultProfileName ? ", " + p.name : "") }),
         g && g.date ? el("p", { class: "goal-count" }, g.days > 0
           ? [el("span", { class: "goal-count-n num", text: String(g.days) }), " " + (g.days === 1 ? "day" : "days") + " to ", el("strong", { text: g.name })]
           : [el("strong", { text: LM.goal.countdownText(g) })]) : null,
