@@ -1,14 +1,15 @@
 /*
- * today.js — the "Today" page (#/today) as a dashboard (bento layout, DESIGN.md section 3.2):
- *   the map card (greeting, "Map covered" bar, the trail, one suggestion), reviews,
- *   streak (flame + last 7 days), my nearest exam (when a date is set),
- *   the A1→C2 trail (SVG with station links and a "You are here" marker),
- *   shortcuts.
+ * today.js — the "Today" page (#/today, DESIGN.md section 3.2), stage 9 layout:
+ *   1. hero: date and land, greeting, the goal countdown and the week's trail stops (js/goal.js), ONE primary button
+ *      "Start (about 10 min)" that opens the daily session (#/today/session, js/daily.js); a folded "Set a goal" form
+ *      while there is no date,
+ *   2. the next trail stop with a secondary "Open the stop",
+ *   3. reviews (LM.review.todayCard), 4. streak | my nearest exam or shortcuts,
+ *   5. the map: "Map covered" and the topographic A1→C2 trail; folded behind "Show the map" under 768 px.
  *
- * Animations (js/motion.js, GSAP on demand): tiles one by one, numbers from zero,
- * the trail path "draws itself" (DrawSVG), the marker travels to its station
- * (MotionPath). On later visits only a short refresh. With
- * prefers-reduced-motion — the end state at once.
+ * Animations (js/motion.js, GSAP on demand): tiles one by one, numbers from zero, the trail path "draws itself"
+ * (DrawSVG), the marker travels to its station (MotionPath) — only on the first visit of the day (slm.prefs introDay);
+ * later visits get a short refresh. With prefers-reduced-motion — the end state at once.
  *
  * The streak is computed from the profile's list of activity days (LM.learn.streak).
  */
@@ -23,8 +24,9 @@ window.LM = window.LM || {};
 
   const HASH = "#/today";
 
-  let visitedThisSession = false; // full animation only on the first visit
+  let visitedThisSession = false; // without a profile: the full animation only on the first visit of the tab
   let trailObserver = null;
+  let narrowWatch = null;   // the (max-width: 767px) listener of the folded map
 
   function pd() { return LM.profileData; }
   function learn() { return LM.learn; }
@@ -96,61 +98,102 @@ window.LM = window.LM || {};
     return "Map covered: " + mp.percent + "%. " + mp.segments.map(function (s) { return s.id + " " + Math.round(s.percent) + "%"; }).join(", ") + ".";
   }
 
-  /**
-   * Footer of the map card: "Next stop in A1 · Meadow: gustar · 16 stops left in this land" and a button.
-   * Level done: "Take the B1 final test" (when not passed) or "Start A2".
-   */
-  function mapFooter(stats) {
+  /** What comes next on the trail: { text, unit, href, cta, ready } (the next stop, a final test or the next land). */
+  function nextInfo(stats) {
     const idx = currentIndex(stats);
     const cur = stats[idx];
     const remaining = cur.total - cur.done;
     const sz = LM.trail && LM.trail.ready() ? LM.trail.current() : null;
     const next = sz ? { text: sz.node.stop.title, href: LM.trail.HASH + "/" + sz.node.id } : (cur.percent < 100 ? nextItem(cur.id) : null);
     const ready = LM.final ? LM.final.readyLevel(stats) : null;
-    let text, cta = null, extra = null;
     if (next) {
-      text = ["Next stop in " + LM.ui.landLabel(cur.id) + ": ", el("strong", { text: next.text }), " · " + (sz ? plural(remaining, "stop") : plural(remaining, "topic")) + " left in this land"];
-      cta = { href: next.href, label: "Continue the trail" };
-      if (ready) extra = ready;
-    } else {
-      const passed = pd().passedLevels()[cur.id];
-      const following = LM.LEVEL_IDS[idx + 1];
-      if (!passed && LM.final) {
-        text = ["You know every topic of " + cur.id + ". Time for the level final test."];
-        cta = { href: LM.final.testHash(cur.id), label: "Take the " + cur.id + " final test" };
-      } else if (following) {
-        text = [cur.id + " is done. Next: ", el("strong", { text: LM.ui.landLabel(following) }), "."];
-        cta = { href: LM.app.levelHash(following), label: "Start " + following };
-      } else {
-        text = ["The whole map is covered. Reviews and practice keep you in shape."];
-      }
+      return {
+        text: ["Next stop in " + LM.ui.landLabel(cur.id) + ": ", el("strong", { text: next.text }), " · " + (sz ? plural(remaining, "stop") : plural(remaining, "topic")) + " left in this land"],
+        unit: sz ? "Unit " + sz.unit.index + " · " + sz.unit.title + " · " + sz.unit.done + "/" + sz.unit.total : null,
+        cta: { href: next.href, label: sz ? "Open the stop" : "Open the topic" }, ready: ready, level: cur.id
+      };
     }
-    return el("footer", { class: "map-foot" }, [
-      el("div", { class: "map-foot-text" }, [
-        el("p", { class: "map-next" }, text),
-        sz ? el("p", { class: "map-unit num" }, "Unit " + sz.unit.index + " · " + sz.unit.title + " · " + sz.unit.done + "/" + sz.unit.total) : null,
-        extra ? el("a", { class: "btn-link map-ready", href: LM.final.testHash(extra.id) }, "Ready for the " + extra.id + " final test? Take the test") : null
+    const passed = pd().passedLevels()[cur.id];
+    const following = LM.LEVEL_IDS[idx + 1];
+    if (!passed && LM.final) return { text: ["You know every topic of " + cur.id + ". Time for the level final test."], cta: { href: LM.final.testHash(cur.id), label: "Take the " + cur.id + " final test" }, level: cur.id };
+    if (following && LM.syl.isAvailable(following)) return { text: [cur.id + " is done. Next: ", el("strong", { text: LM.ui.landLabel(following) }), "."], cta: { href: LM.app.levelHash(following), label: "Start " + following }, level: cur.id };
+    return { text: ["The whole trail is done. Reviews and practice keep you in shape."], cta: null, level: cur.id };
+  }
+
+  /**
+   * Hero (stage 9): date and land, the greeting, the goal countdown, the week's trail stops and ONE primary button that
+   * opens the daily session. Without a goal date a small "Set a goal" form folds out under the button.
+   */
+  function heroCard(stats) {
+    const p = LM.app.getActiveProfile();
+    const d = dateOf(learn().today());
+    const cur = stats[currentIndex(stats)];
+    const g = LM.goal ? LM.goal.info() : null;
+    const plan = LM.daily ? LM.daily.planNow() : null;
+    const parts = plan ? plan.steps.map(function (s) { return { review: "reviews", read: "key sentences", quiz: "a quiz", weak: "weak spots" }[s.kind]; }) : [];
+    const pct = g ? Math.min(100, Math.round(100 * g.week / Math.max(1, g.target))) : 0;
+    return el("section", { class: "card bento-tile today-hero lvl-" + cur.id, "aria-labelledby": "today-title" }, [
+      el("div", { class: "hero-main" }, [
+        el("p", { class: "today-date" }, [LM.fmt.weekday(d) + ", " + LM.fmt.dayMonth(d) + " · land ", el("strong", { class: "map-land", text: LM.ui.landLabel(cur.id) })]),
+        el("h1", { class: "hero-title", id: "today-title", text: greetingWord() + (p && p.name !== LM.APP.defaultProfileName ? ", " + p.name : "") }),
+        g && g.date ? el("p", { class: "goal-count" }, g.days > 0
+          ? [el("span", { class: "goal-count-n num", text: String(g.days) }), " " + (g.days === 1 ? "day" : "days") + " to ", el("strong", { text: g.name })]
+          : [el("strong", { text: LM.goal.countdownText(g) })]) : null,
+        g ? el("div", { class: "goal-week" }, [
+          el("p", { class: "goal-week-text num", text: LM.goal.weekText(g) }),
+          el("div", { class: "progress goal-week-bar", "aria-hidden": "true" }, el("div", { class: "progress-fill", style: "transform:scaleX(" + pct / 100 + ")" }))
+        ]) : null
       ]),
-      cta ? el("a", { class: "btn btn-secondary map-cta", href: cta.href }, [cta.label, LM.icon("chevron-right", { size: 18 })]) : null
+      el("div", { class: "hero-action" }, [
+        el("a", { class: "btn btn-primary btn-large hero-start", href: LM.daily ? LM.daily.HASH : "#/today/session" }, LM.ui.withIcon("play", "Start (about 10 min)")),
+        parts.length ? el("p", { class: "hero-plan", text: "Today: " + parts.join(", then ") + "." }) : el("p", { class: "hero-plan", text: "Nothing is due: open Practice from the session." })
+      ]),
+      g && !g.date ? goalSetter() : null
+    ]);
+  }
+
+  /** "Set a goal with a date": a folded form in the hero (it never competes with the Start button). */
+  function goalSetter() {
+    const f = LM.goal.form({ submitLabel: "Set goal", submitVariant: "btn-secondary", onSaved: render }); // the hero keeps ONE primary button
+    return el("details", { class: "goal-set" }, [
+      el("summary", { class: "goal-set-summary" }, [LM.icon("calendar-days", { size: 18 }), " Set a goal with a date"]),
+      el("p", { class: "tool-note", text: "Today counts down to it and shows your trail stops each week." }),
+      f.node
+    ]);
+  }
+
+  /** The next trail stop with a secondary "Open the stop" button. */
+  function nextCard(stats) {
+    const n = nextInfo(stats);
+    return el("section", { class: "card bento-tile next-card lvl-" + n.level, "aria-labelledby": "next-title" }, [
+      el("div", { class: "next-text" }, [
+        el("h2", { class: "tile-title", id: "next-title", text: "Next on the trail" }),
+        el("p", { class: "map-next" }, n.text),
+        n.unit ? el("p", { class: "map-unit num", text: n.unit }) : null,
+        n.ready ? el("a", { class: "btn-link map-ready", href: LM.final.testHash(n.ready.id) }, "Ready for the " + n.ready.id + " final test? Take the test") : null
+      ]),
+      n.cta ? el("a", { class: "btn btn-secondary map-cta", href: n.cta.href }, [n.cta.label, LM.icon("chevron-right", { size: 18 })]) : null
     ]);
   }
 
   /**
-   * Map card (replaces the hero and a separate trail): date and land, greeting, "Map covered" with a bar of the levels,
-   * the topographic trail in the middle, a footer with the next stop. Returns the element; ._stage holds the trail.
+   * The map card: "Map covered" with a bar of the levels and the topographic trail. Under 768 px it is folded behind
+   * "Show the map" (a <details>), and the trail draws when it opens. Returns the element; ._stage holds the trail.
    */
   function mapCard(stats) {
-    const p = LM.app.getActiveProfile();
-    const d = dateOf(learn().today());
-    const cur = stats[currentIndex(stats)];
     const mp = learn().mapProgress(stats.filter(function (s) { return !s.soon; })); // available levels only (spec 06 E1)
     const stage = el("div", { class: "trail-stage" });
-    const card = el("section", { class: "card bento-tile map-card", "aria-labelledby": "today-title" }, [
+    const open = !window.matchMedia || !window.matchMedia("(max-width: 767px)").matches;
+    const details = el("details", { class: "map-fold", open: open || null }, [
+      el("summary", { class: "map-fold-summary" }, [
+        el("span", { class: "map-fold-label", text: "Show the map" }),
+        el("span", { class: "map-fold-caret", "aria-hidden": "true" }, LM.icon("chevron-down", { size: 18 }))
+      ]),
+      stage
+    ]);
+    const card = el("section", { class: "card bento-tile map-card", "aria-labelledby": "map-title" }, [
       el("div", { class: "map-top" }, [
-        el("div", { class: "map-hello" }, [
-          el("p", { class: "today-date" }, [LM.fmt.weekday(d) + ", " + LM.fmt.dayMonth(d) + " · land ", el("strong", { class: "map-land lvl-" + cur.id, text: LM.ui.landLabel(cur.id) })]),
-          el("h1", { class: "hero-title", id: "today-title", text: greetingWord() + (p ? ", " + p.name : "") })
-        ]),
+        el("h2", { class: "tile-title map-title", id: "map-title", text: "Your map" }),
         el("div", { class: "map-progress" }, [
           el("div", { class: "map-progress-row" }, [el("span", { class: "map-progress-label", text: "Map covered" }), el("span", { class: "map-progress-pct num", text: mp.percent + "%" })]),
           el("div", { class: "map-segments", role: "img", "aria-label": mapSummary(mp) }, mp.segments.map(function (seg) {
@@ -158,10 +201,10 @@ window.LM = window.LM || {};
           }))
         ])
       ]),
-      stage,
-      mapFooter(stats)
+      details
     ]);
     card._stage = stage;
+    card._details = details;
     return card;
   }
 
@@ -421,33 +464,64 @@ window.LM = window.LM || {};
 
     view.className = "view tool-view today-view";
     view.dataset.file = HASH;
+    // Stage 9 order: hero (one Start button), next stop, reviews, streak, the map
     view.replaceChildren(el("div", { class: "today-stack" }, [
-      map,
+      heroCard(stats),
+      nextCard(stats),
       LM.review ? LM.review.todayCard() : null, // "Review": state with a number or a low zero card
-      el("div", { class: "today-row" }, [streakTile(), exam || shortcutsTile()])
+      el("div", { class: "today-row" }, [streakTile(), exam || shortcutsTile()]),
+      map
     ]));
     document.title = "Today · " + LM.APP.appTitle;
     U.setScroll(keepScroll);
 
+    const first = introFirst();
     const stage = map._stage;
-    let parts = drawTrail(stage, stats);
-    // Trail horizontal ↔ vertical when the width changes
-    if (trailObserver) trailObserver.disconnect();
-    if (window.ResizeObserver) {
-      let lastVertical = parts.vertical;
-      trailObserver = new ResizeObserver(function () {
-        const v = stage.clientWidth < 480;
-        if (v !== lastVertical) { lastVertical = v; parts = drawTrail(stage, stats); }
-      });
-      trailObserver.observe(stage);
+    const details = map._details;
+    let parts = null;
+    const draw = function () {
+      parts = drawTrail(stage, stats);
+      // Trail horizontal ↔ vertical when the width changes
+      if (trailObserver) trailObserver.disconnect();
+      if (window.ResizeObserver) {
+        let lastVertical = parts.vertical;
+        trailObserver = new ResizeObserver(function () {
+          if (!stage.clientWidth) return;
+          const v = stage.clientWidth < 480;
+          if (v !== lastVertical) { lastVertical = v; parts = drawTrail(stage, stats); }
+        });
+        trailObserver.observe(stage);
+      }
+    };
+    const label = details.querySelector(".map-fold-label");
+    details.addEventListener("toggle", function () {
+      label.textContent = details.open ? "Hide the map" : "Show the map";
+      if (details.open && !parts) draw();
+    });
+    // Back to a wide screen: the map is always open there (its summary is hidden)
+    if (window.matchMedia) {
+      if (narrowWatch) narrowWatch.mq.removeEventListener("change", narrowWatch.fn);
+      const mq = window.matchMedia("(max-width: 767px)");
+      const fn = function (e) { if (!e.matches && document.contains(details)) details.open = true; };
+      mq.addEventListener("change", fn);
+      narrowWatch = { mq: mq, fn: fn };
     }
-    animate(view, parts);
+    if (details.open) draw();
+    animate(view, parts, first);
   }
 
-  /** Entrance animations (GSAP on demand; with reduced motion — nothing). */
-  function animate(view, parts) {
-    const first = !visitedThisSession;
-    visitedThisSession = true;
+  /** The full intro runs on the first visit of the day (per profile, slm.prefs introDay); later visits get a short refresh. */
+  function introFirst() {
+    const today = learn().today();
+    const prefs = pd() && LM.app.getActiveProfile() ? pd().prefs() : null;
+    if (!prefs || !LM.dailyLogic) { const f = !visitedThisSession; visitedThisSession = true; return f; }
+    if (!LM.dailyLogic.introDue(prefs.introDay, today)) return false;
+    pd().setPref("introDay", today);
+    return true;
+  }
+
+  /** Entrance animations (GSAP on demand; with reduced motion — nothing). parts: the drawn trail, or null while the map is folded. */
+  function animate(view, parts, first) {
     LM.motion.run(["DrawSVGPlugin", "MotionPathPlugin"], function (gsap, reduce) {
       if (!gsap || reduce) return;
       const tiles = view.querySelectorAll(".bento-tile");
@@ -459,6 +533,7 @@ window.LM = window.LM || {};
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from(tiles, { autoAlpha: 0, y: 16, duration: 0.45, stagger: 0.06, clearProps: "transform,opacity,visibility" });
       view.querySelectorAll("[data-count]").forEach(function (n) { tl.add(LM.motion.countUp(gsap, n, Number(n.getAttribute("data-count"))), 0.15); });
+      if (!parts) return;
       // The covered path "draws itself", then the marker travels to its station
       parts.done.style.removeProperty("stroke-dasharray");
       tl.fromTo(parts.done, { drawSVG: "0% 0%" }, { drawSVG: "0% " + (parts.frac * 100).toFixed(2) + "%", duration: 1.1, ease: "power2.inOut" }, 0.3);

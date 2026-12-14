@@ -408,9 +408,13 @@ window.LM = window.LM || {};
 
   function kindOfId(id) { return LM.reviewQueue.kindOf(id, /^ex:/.test(id) ? null : deckOfId(id)); }
 
-  function startSession(extraNew) {
+  /** Where "back" leads: the review page, or the host's address (the daily session, js/daily.js). */
+  function backOf() { return session && session.host ? session.host.back : { href: HOME, label: "Flashcards and mistakes" }; }
+  function backLink() { const b = backOf(); return el("a", { class: "c1-back fc-back", href: b.href }, LM.ui.withIcon("chevron-left", b.label)); }
+
+  function startSession(extraNew, given) {
     const t = now();
-    const filter = sessionFilter();
+    const filter = given || sessionFilter();
     const q = sessionQueue(filter, extraNew);
     const learning = [], queue = [], exTopic = {};
     q.forEach(function (it) {
@@ -422,7 +426,7 @@ window.LM = window.LM || {};
       filter: filter, queue: queue, pool: learning, exTopic: exTopic, total: q.length,
       done: 0, current: null, revealed: false, typed: null, undo: [], startedAt: t,
       grades: { again: 0, hard: 0, good: 0, easy: 0 }, againById: {}, kinds: { card: 0, mistake: 0, exercise: 0 }, finished: false, root: null, taskFallback: {},
-      profileId: app().getActiveProfile().id
+      profileId: app().getActiveProfile().id, host: null
     };
     advance();
   }
@@ -491,7 +495,8 @@ window.LM = window.LM || {};
     session.done++;
     const i = session.pool.indexOf(id);
     // An item rated "Again" does not come back in the same session (you saw the explanation); it comes back in the next one when due
-    if ((next.state === "learning" || next.state === "relearning") && !/^ex:/.test(id)) { if (i === -1) session.pool.push(id); }
+    // The daily session (hosted) shows each item once, so it stays about 10 minutes; the learning step is kept by the scheduler
+    if ((next.state === "learning" || next.state === "relearning") && !/^ex:/.test(id) && !session.host) { if (i === -1) session.pool.push(id); }
     else if (i !== -1) session.pool.splice(i, 1);
   }
 
@@ -508,7 +513,7 @@ window.LM = window.LM || {};
     if (res && res.skipped) { session.total = Math.max(session.done, session.total - 1); }
     else applyGrade(id, res && res.correct ? "good" : "again");
     advance();
-    render();
+    if (session.host) session.host.repaint(); else render();
   }
 
   function undoLast() {
@@ -561,6 +566,7 @@ window.LM = window.LM || {};
     const total = Math.max(session.total, session.done + 1);
     const pct = session.total ? Math.min(100, 100 * session.done / total) : 0;
     return el("div", { class: "fc-progress" }, [
+      session.host && session.host.stepper ? session.host.stepper() : null,
       el("p", { class: "fc-progress-text", text: (session.done + 1) + " of " + total + (remainingLearn ? " · learning: " + remainingLearn : "") + (session.filter && session.filter.label ? " · " + session.filter.label : "") }),
       el("div", { class: "fc-progress-bar", role: "progressbar", "aria-label": "Session progress", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(session.done) },
         el("span", { class: "fc-progress-fill", style: "width:" + pct + "%" }))
@@ -571,7 +577,7 @@ window.LM = window.LM || {};
   function paintExercise(root) {
     const id = session.current;
     root.appendChild(el("div", { class: "fc-session-top" }, [
-      el("a", { class: "c1-back fc-back", href: HOME }, LM.ui.withIcon("chevron-left", "Flashcards and mistakes")),
+      backLink(),
       progressBlock()
     ]));
     root.appendChild(el("p", { class: "tool-note", role: "status", text: "Loading the item…" }));
@@ -581,7 +587,7 @@ window.LM = window.LM || {};
       const item = pool.find(function (it) { return it.id === id.slice(3); });
       if (!item) { finishExercise(id, { skipped: true }); return; } // the item is no longer in the bank: no rating
       LM.exercises.startSingle({
-        item: item, back: { href: HOME, label: "Flashcards and mistakes" },
+        item: item, back: backOf(),
         progress: progressBlock,
         onDone: function (res) { finishExercise(id, res); }
       });
@@ -598,7 +604,7 @@ window.LM = window.LM || {};
   function paintMistakeTask(root, card, entry) {
     const id = card.id;
     root.appendChild(el("div", { class: "fc-session-top" }, [
-      el("a", { class: "c1-back fc-back", href: HOME }, LM.ui.withIcon("chevron-left", "Flashcards and mistakes")),
+      backLink(),
       progressBlock()
     ]));
     root.appendChild(el("p", { class: "tool-note", role: "status", text: "Loading the item…" }));
@@ -606,7 +612,7 @@ window.LM = window.LM || {};
       if (!session || session.current !== id) return;
       if (!desc) { session.taskFallback[id] = true; paintSession(); return; } // the item is gone (deleted set): the card with the full context
       const done = function (res) { finishExercise(id, res); };
-      LM.exercises.startSingle({ item: desc.item, back: { href: HOME, label: "Flashcards and mistakes" }, progress: progressBlock, noJournal: true, onDone: done });
+      LM.exercises.startSingle({ item: desc.item, back: backOf(), progress: progressBlock, noJournal: true, onDone: done });
     }, function () { session.taskFallback[id] = true; paintSession(); });
   }
 
@@ -615,6 +621,7 @@ window.LM = window.LM || {};
     if (!root) return;
     root.replaceChildren();
     liveNode = el("p", { class: "visually-hidden", "aria-live": "polite" });
+    if (!session.current && session.host) { session.host.onFinish(hostedSummary()); return; } // the daily session draws its own end
     if (!session.current) { root.appendChild(summaryView()); root.appendChild(liveNode); return; }
     if (/^ex:/.test(session.current)) { paintExercise(root); return; }
     const card = cardById(session.current);
@@ -626,9 +633,9 @@ window.LM = window.LM || {};
     }
     const deck = deckById(card.deck);
     root.appendChild(el("div", { class: "fc-session-top" }, [
-      el("a", { class: "c1-back fc-back", href: HOME }, LM.ui.withIcon("chevron-left", "Flashcards and mistakes")),
+      backLink(),
       progressBlock(),
-      el("button", { type: "button", class: "btn btn-secondary btn-small", onclick: function () { session.current = null; finishSession(); paintSession(); } }, "Finish")
+      el("button", { type: "button", class: "btn btn-secondary btn-small", onclick: function () { session.current = null; finishSession(); paintSession(); } }, session.host ? "End the reviews" : "Finish")
     ]));
 
     const typedMode = cardIsTyped(card);
@@ -845,6 +852,49 @@ window.LM = window.LM || {};
     }
   }
   document.addEventListener("keydown", onKey);
+
+  // =====================================================================
+  // HOSTED SESSION (the daily session, js/daily.js): the same engine, another page draws the frame
+  // =====================================================================
+
+  /**
+   * Starts a review session for a host. cfg: { max, extraNew, back: { href, label }, stepper() → node,
+   * repaint() → the host redraws its view and calls paintHosted(root), onFinish(summary) }. Resolves once the decks are loaded.
+   */
+  function startHosted(cfg) {
+    return loadDecks().then(function () {
+      if (!hasProfile()) return false;
+      startSession(cfg.extraNew || 0, { kind: "all", label: "", max: cfg.max || 0 });
+      session.host = { back: cfg.back, stepper: cfg.stepper || null, repaint: cfg.repaint, onFinish: cfg.onFinish };
+      return true;
+    });
+  }
+
+  /** Paints the hosted session into root (an item from the exercise engine takes over the view and comes back through repaint). */
+  function paintHosted(root) {
+    if (!session || !session.host) return false;
+    session.root = root;
+    paintSession();
+    return true;
+  }
+
+  function hostedSummary() {
+    const done = session ? session.done : 0;
+    return { done: done, kinds: session ? clone(session.kinds) : { card: 0, mistake: 0, exercise: 0 },
+      goodPct: done ? Math.round(100 * (session.grades.good + session.grades.easy) / done) : 0 };
+  }
+
+  /** Ends a hosted session (the user left or finished it): minutes and the study day are saved as in a normal session. */
+  function endHosted() {
+    if (!session || !session.host) return null;
+    const sum = hostedSummary();
+    session.current = null;
+    finishSession();
+    session = null;
+    return sum;
+  }
+
+  function hostedActive() { return !!(session && session.host && session.profileId === (app().getActiveProfile() || {}).id); }
 
   // =====================================================================
   // ROUTES AND DRAWING
@@ -1113,7 +1163,8 @@ window.LM = window.LM || {};
     HASH: HASH, SESSION: SESSION, HOME: HOME, MISTAKES_ID: MISTAKES_ID, WORDS_ID: WORDS_ID, parseRoute: parseRoute, render: render, badgeCount: badgeCount, dueSummary: dueSummary,
     hasJournalCard: hasJournalCard, addFromJournal: addFromJournal, autoAddFromJournal: autoAddFromJournal, mistakeInfo: mistakeInfo,
     journalRemoved: journalRemoved, journalUpdated: journalUpdated, journalWrong: journalWrong, journalCorrect: journalCorrect,
-    todayTile: todayTile, statsTile: statsTile, decksForLevel: decksForLevel, examTile: examTile, openFromSelection: openFromSelection,
+    todayTile: todayTile, statsTile: statsTile, decksForLevel: decksForLevel,
+    hosted: { start: startHosted, paint: paintHosted, end: endHosted, active: hostedActive, summary: function () { return session && session.host ? hostedSummary() : null; } }, examTile: examTile, openFromSelection: openFromSelection,
     // for browsing / editing and integrations
     internal: { hasProfile: hasProfile, st: st, saveState: saveState, allDecks: allDecks, deckById: deckById, cardsOf: cardsOf, cardById: cardById, enabled: enabled,
       toggleDeck: toggleDeck, examChips: examChips, renderFront: renderFront, renderBack: renderBack, head: head, plural: plural, downloadText: downloadText,

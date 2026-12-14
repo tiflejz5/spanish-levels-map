@@ -1830,6 +1830,16 @@ require(path.join(__dirname, "..", "js", "review-queue.js"));
   }
   const ids = function (q) { return q.map(function (x) { return x.id; }); };
 
+  test("unseenFrom: never-seen cards of the enabled decks and My mistakes, beyond the daily new limit (stage 9)", function () {
+    const ctx = makeCtx();
+    assert.strictEqual(R.unseenFrom(ctx), 10);
+    ctx.state.cards["d1-001"] = rev(NOW - DAYMS);
+    ctx.state.cards["u-mb-2"] = rev(NOW - DAYMS);
+    ctx.state.cards["ex:x-1"] = rev(NOW - DAYMS);
+    assert.strictEqual(R.unseenFrom(ctx), 8, "seen cards and weak-spot items do not count");
+    ctx.state.settings.enabledDecks = ["d2"];
+    assert.strictEqual(R.unseenFrom(ctx), 5, "a deck turned off does not count; My mistakes always does");
+  });
   test("queue: empty when there are no cards to do (new limit 0)", function () {
     const ctx = makeCtx();
     ctx.state.settings.newPerDay = 0;
@@ -3032,6 +3042,148 @@ console.log("\nTense & Mood Lab: data-driven logic (spec 06 E7, spec 09 rule 2)"
     assert.ok(edge.x > 0);
   });
 })();
+
+console.log("\nDaily session, weekly goal and focus mode (stage 9)");
+(function () {
+  require(path.join(__dirname, "..", "js", "daily-logic.js"));
+  const D = global.LM.dailyLogic;
+  const stop = { id: "a1-verbs-ser", title: "Ser", level: "A1", hasPage: true, hasQuiz: true };
+
+  test("reviewSize: capped at 15; fewer due → new cards fill up to the cap; nothing → 0", function () {
+    assert.deepStrictEqual(D.reviewSize({ queue: 20, newAvailable: 50 }), { max: 15, extraNew: 0 });
+    assert.deepStrictEqual(D.reviewSize({ queue: 5, newAvailable: 30 }), { max: 15, extraNew: 10 });
+    assert.deepStrictEqual(D.reviewSize({ queue: 5, newAvailable: 3 }), { max: 8, extraNew: 3 });
+    assert.deepStrictEqual(D.reviewSize({ queue: 0, newAvailable: 0 }), { max: 0, extraNew: 0 });
+    assert.deepStrictEqual(D.reviewSize({ queue: 2, newAvailable: 9, cap: 6 }), { max: 6, extraNew: 4 });
+    assert.strictEqual(D.CAP, 15);
+  });
+  test("plan: reviews, then the next stop's key sentences, then its quiz", function () {
+    const p = D.plan({ queue: 7, newAvailable: 40, stop: stop, weakTopics: 2 });
+    assert.deepStrictEqual(p.steps.map(function (s) { return s.kind; }), ["review", "read", "quiz"]);
+    assert.deepStrictEqual([p.steps[0].max, p.steps[0].extraNew], [15, 8]);
+    assert.strictEqual(p.steps[1].stop, stop);
+    assert.strictEqual(p.empty, false);
+  });
+  test("plan: nothing to review → only the stop; a stop without a quiz or page drops that part", function () {
+    assert.deepStrictEqual(D.plan({ queue: 0, newAvailable: 0, stop: stop }).steps.map(function (s) { return s.kind; }), ["read", "quiz"]);
+    const noQuiz = Object.assign({}, stop, { hasQuiz: false });
+    assert.deepStrictEqual(D.plan({ queue: 3, newAvailable: 0, stop: noQuiz }).steps.map(function (s) { return s.kind; }), ["review", "read"]);
+    const noPage = Object.assign({}, stop, { hasPage: false });
+    assert.deepStrictEqual(D.plan({ queue: 0, newAvailable: 0, stop: noPage }).steps.map(function (s) { return s.kind; }), ["quiz"]);
+  });
+  test("plan: trail finished → reviews only; nothing due and trail finished → weak spots; nothing at all → empty", function () {
+    assert.deepStrictEqual(D.plan({ queue: 4, newAvailable: 0, stop: null, weakTopics: 3 }).steps.map(function (s) { return s.kind; }), ["review"]);
+    assert.deepStrictEqual(D.plan({ queue: 0, newAvailable: 0, stop: null, weakTopics: 3 }).steps.map(function (s) { return s.kind; }), ["weak"]);
+    const none = D.plan({ queue: 0, newAvailable: 0, stop: null, weakTopics: 0 });
+    assert.deepStrictEqual([none.steps.length, none.empty], [0, true]);
+  });
+  const blocks = function (list) { return list; };
+  const h = function (level, text) { return { type: "heading", level: level, text: text }; };
+  const t = function (first) { return { type: "table", header: ["Spanish", "English"], rows: [[first, "x"]] }; };
+  test("keySentences: the first table of “Examples” or “Key phrases”, read up to the next section", function () {
+    const ex = D.keySentences(blocks([h(1, "T"), h(2, "How it works"), t("no"), h(2, "Examples"), { type: "paragraph", lines: ["p"] }, h(3, "Sub"), t("yes"), t("second"), h(2, "Practice"), t("late")]));
+    assert.deepStrictEqual([ex.heading, ex.table.rows[0][0]], ["Examples", "yes"]);
+    const kp = D.keySentences(blocks([h(2, "Key phrases"), t("kp"), h(2, "Examples"), t("ex")]));
+    assert.deepStrictEqual([kp.heading, kp.table.rows[0][0]], ["Key phrases", "kp"], "the first of the two sections on the page");
+    assert.strictEqual(D.keySentences(blocks([h(2, "Examples"), { type: "paragraph", lines: ["no table"] }, h(2, "Words"), t("w")])).heading, "Words", "a section without a table falls back to Words");
+    assert.strictEqual(D.keySentences(blocks([h(2, "Words"), t("w")])).table.rows[0][0], "w", "vocabulary pages: Words");
+    assert.strictEqual(D.keySentences(blocks([h(2, "How it works"), t("no")])), null);
+  });
+  test("weekStart: Monday of the local week; Sunday belongs to the week before it", function () {
+    assert.strictEqual(D.weekStart("2026-12-14"), "2026-12-14");
+    assert.strictEqual(D.weekStart("2026-12-20"), "2026-12-14");
+    assert.strictEqual(D.weekStart("2026-12-21"), "2026-12-21");
+    assert.strictEqual(D.weekStart("2027-01-01"), "2026-12-28", "across the new year");
+  });
+  test("weekStops: stops passed Monday–Sunday in local time, only those still passed", function () {
+    const iso = function (y, m, d, hh, mm) { return new Date(y, m - 1, d, hh, mm).toISOString(); };
+    const stops = {
+      a: { done: true, via: "quiz", best: 4, at: iso(2026, 12, 14, 0, 5) },   // Monday just after midnight
+      b: { done: true, via: "known", at: iso(2026, 12, 20, 23, 50) },          // Sunday late evening
+      c: { done: true, via: "quiz", best: 3, at: iso(2026, 12, 13, 23, 55) },  // the Sunday before
+      d: { done: false, via: "quiz", best: 2, at: iso(2026, 12, 15, 10, 0) },  // not passed
+      e: { done: false, via: "skip", at: iso(2026, 12, 15, 10, 0) },           // skipped
+      f: { done: true, via: "known", at: iso(2026, 12, 16, 9, 0) },            // unticked since: no longer passed
+      g: { done: true, via: "quiz", best: 4, at: iso(2026, 12, 21, 0, 1) },    // next Monday
+      h: { done: true, via: "quiz", best: 4, at: "" }                           // no date
+    };
+    const isDone = function (id) { return id !== "f"; };
+    assert.strictEqual(D.weekStops(stops, "2026-12-17", isDone), 2);
+    assert.strictEqual(D.weekStops(stops, "2026-12-20", isDone), 2);
+    assert.strictEqual(D.weekStops(stops, "2026-12-21", isDone), 1);
+    assert.strictEqual(D.weekStops({}, "2026-12-17", isDone), 0);
+  });
+  test("daysUntil, introDue and the goal defaults", function () {
+    assert.strictEqual(D.daysUntil("2027-02-26", "2026-12-14"), 74);
+    assert.strictEqual(D.daysUntil("2026-12-14", "2026-12-14"), 0);
+    assert.strictEqual(D.daysUntil("2026-12-01", "2026-12-14"), -13);
+    assert.strictEqual(D.daysUntil("", "2026-12-14"), null);
+    assert.strictEqual(D.introDue("", "2026-12-14"), true);
+    assert.strictEqual(D.introDue("2026-12-13", "2026-12-14"), true);
+    assert.strictEqual(D.introDue("2026-12-14", "2026-12-14"), false);
+    assert.strictEqual(D.WEEKLY_TARGET, 5);
+  });
+
+  test("prefs: goal, weekly target, focus mode and intro day — defaults, validation, old records", function () {
+    freshPD();
+    const p = PD.prefs();
+    assert.deepStrictEqual([p.goalName, p.goalDate, p.weeklyTarget, p.focusMode, p.introDay], ["", "", 5, true, ""]);
+    PD.setPref("goalName", "  Erasmus in Valencia  ");
+    PD.setPref("goalDate", "2027-02-26");
+    PD.setPref("weeklyTarget", 7);
+    PD.setPref("focusMode", false);
+    PD.setPref("introDay", "2026-12-14");
+    assert.deepStrictEqual(["goalName", "goalDate", "weeklyTarget", "focusMode", "introDay"].map(function (k) { return PD.prefs()[k]; }),
+      ["Erasmus in Valencia", "2027-02-26", 7, false, "2026-12-14"]);
+    PD.setPref("goalDate", "2027-02-30");
+    assert.strictEqual(PD.prefs().goalDate, "", "not a real day");
+    PD.setPref("weeklyTarget", 0);
+    assert.strictEqual(PD.prefs().weeklyTarget, 5, "out of range → the default");
+    PD.setPref("weeklyTarget", 3.7);
+    assert.strictEqual(PD.prefs().weeklyTarget, 3);
+    PD.setPref("goalName", "x".repeat(200));
+    assert.strictEqual(PD.prefs().goalName.length, 60);
+    // An old record (before stage 9) gets focus mode on at runtime, without a migration
+    const parsed = LEARN.parseImport({ prefs: { version: 1, profiles: { p1: { autoJournal: true } } } });
+    LEARN.applyImport(parsed, ["p1"]);
+    const old = PD.prefs();
+    assert.deepStrictEqual([old.focusMode, old.weeklyTarget, old.goalName, old.goalDate], [true, 5, "", ""]);
+    assert.strictEqual(LEARN.exportData().prefs.version, 1, "the schema version stays 1");
+    freshPD();
+  });
+})();
+
+console.log("\nTrail store: dates of passed stops (stage 9)");
+{
+  const SS = global.LM.trailStore;
+  test("recordQuiz keeps the date of the first pass; markKnown dates a stop passed by “I know this”", function () {
+    SS.clearAll();
+    activeProfile = "pa";
+    const d = SS.data();
+    SS.recordQuiz("a1-x", 4);
+    d.stops["a1-x"].at = "2026-12-01T10:00:00.000Z";
+    SS.recordQuiz("a1-x", 2);
+    assert.strictEqual(d.stops["a1-x"].at, "2026-12-01T10:00:00.000Z", "a later attempt keeps the first pass date");
+    assert.strictEqual(d.stops["a1-x"].best, 4);
+    SS.recordQuiz("a1-y", 1);
+    const first = d.stops["a1-y"].at;
+    assert.ok(first);
+    assert.strictEqual(SS.markKnown("a1-z"), true);
+    assert.deepStrictEqual([d.stops["a1-z"].via, d.stops["a1-z"].done], ["known", true]);
+    assert.ok(/^\d{4}-\d{2}-\d{2}T/.test(d.stops["a1-z"].at));
+    assert.strictEqual(SS.markKnown("a1-x"), false, "a passed quiz keeps its date");
+    assert.strictEqual(SS.markKnown("a1-y"), true, "a failed quiz, then “I know this”: passed now");
+    assert.deepStrictEqual([d.stops["a1-y"].via, d.stops["a1-y"].best, d.stops["a1-y"].done], ["quiz", 1, true]);
+    assert.strictEqual(SS.markKnown("a1-z"), false, "already dated");
+    SS.skipStop("a1-s");
+    assert.strictEqual(SS.markKnown("a1-s"), true, "a skipped stop ticked later counts from now");
+    assert.strictEqual(d.stops["a1-s"].via, "known");
+    activeProfile = null;
+    assert.strictEqual(SS.markKnown("a1-q"), false, "no profile");
+    SS.clearAll();
+    activeProfile = "p1";
+  });
+}
 
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
 

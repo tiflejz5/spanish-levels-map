@@ -18,7 +18,9 @@
  *                    — mistake log entries added automatically from items (slm.journal format unchanged;
  *                      the entry is linked by ref = "ex:<itemId>")
  *   slm.prefs { version: 1, profiles: { <id>: { autoJournal: true|false, selectionMenu: true|false, highlightWords: true|false,
- *                    lenientAccents: true|false, voiceVariant: <LM.APP.speech.variants id> | "", autoPlayCards: true|false } } } — learning settings
+ *                    lenientAccents: true|false, voiceVariant: <LM.APP.speech.variants id> | "", autoPlayCards: true|false,
+ *                    goalName: text | "", goalDate: "YYYY-MM-DD" | "", weeklyTarget: 1–50, focusMode: true|false, introDay: "YYYY-MM-DD" | "" } } }
+ *                    — learning settings, the goal with a date and focus mode (stage 9)
  *                    (selectionMenu and highlightWords — "My words", pack v6; lenientAccents, voiceVariant, autoPlayCards — spec 06 E4, E5;
  *                    a missing field = the default value)
  *   slm.notes     { version: 1, profiles: { <id>: { items: { <page key>: { text, updatedAt, title, route } } } } }
@@ -138,7 +140,7 @@ window.LM = window.LM || {};
     if (kind === "exercises") return { sets: {}, lastMix: [], dismissed: {} };
     if (kind === "attempts") return { items: [], aggregates: {} };
     if (kind === "autojournal") return { items: {} };
-    if (kind === "prefs") return { autoJournal: true, selectionMenu: true, highlightWords: false, lenientAccents: false, voiceVariant: "", autoPlayCards: false };
+    if (kind === "prefs") return normalizeRecord("prefs", {});
     if (kind === "notes") return { items: {} };
     if (kind === "exams") return { exams: {} };
     if (kind === "speaking") return { sessions: [] };
@@ -299,7 +301,10 @@ window.LM = window.LM || {};
     }
     if (kind === "prefs") {
       return { autoJournal: raw.autoJournal !== false, selectionMenu: raw.selectionMenu !== false, highlightWords: raw.highlightWords === true,
-        lenientAccents: raw.lenientAccents === true, voiceVariant: voiceVariantOf(raw.voiceVariant), autoPlayCards: raw.autoPlayCards === true };
+        lenientAccents: raw.lenientAccents === true, voiceVariant: voiceVariantOf(raw.voiceVariant), autoPlayCards: raw.autoPlayCards === true,
+        // stage 9: the goal with a date, the weekly target, focus mode (a missing field = on, read at runtime: no migration), the intro day
+        goalName: goalNameOf(raw.goalName), goalDate: dayOrEmpty(raw.goalDate), weeklyTarget: weeklyTargetOf(raw.weeklyTarget),
+        focusMode: raw.focusMode !== false, introDay: dayOrEmpty(raw.introDay) };
     }
     if (kind === "speaking") {
       const out = { sessions: (Array.isArray(raw.sessions) ? raw.sessions : []).slice(-SPEAKING_MAX).map(normalizeSpeakingSession).filter(Boolean) };
@@ -404,6 +409,13 @@ window.LM = window.LM || {};
   }
 
   /** A voice variant id from LM.APP.speech.variants, or "" (the default: the first variant). */
+  /** Goal name: plain text, at most 60 characters; "" = the default from LM.APP.goal.defaultName. */
+  function goalNameOf(v) { return typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, 60) : ""; }
+  /** A real calendar day "YYYY-MM-DD", else "". */
+  function dayOrEmpty(v) { return typeof v === "string" && learn().isDay(v) ? v : ""; }
+  /** Weekly target in trail stops: a whole number 1–50, else the default 5. */
+  function weeklyTargetOf(v) { return typeof v === "number" && isFinite(v) && v >= 1 && v <= 50 ? Math.floor(v) : 5; }
+
   function voiceVariantOf(v) {
     const list = (LM.APP && LM.APP.speech && LM.APP.speech.variants) || [];
     return typeof v === "string" && list.some(function (x) { return x.id === v; }) ? v : "";
@@ -737,6 +749,11 @@ window.LM = window.LM || {};
     if (key === "lenientAccents") rec.lenientAccents = value === true;  // accents-only answers count (spec 06 E4), off by default
     if (key === "voiceVariant") rec.voiceVariant = voiceVariantOf(value); // speech voice variant (spec 06 E5), "" = the first one
     if (key === "autoPlayCards") rec.autoPlayCards = value === true;    // play the target side of a flashcard (spec 06 E5), off by default
+    if (key === "goalName") rec.goalName = goalNameOf(value);           // stage 9: "N days to <goal name>"
+    if (key === "goalDate") rec.goalDate = dayOrEmpty(value);
+    if (key === "weeklyTarget") rec.weeklyTarget = weeklyTargetOf(value);
+    if (key === "focusMode") rec.focusMode = value !== false;          // stage 9: a shorter sidebar, on by default
+    if (key === "introDay") rec.introDay = dayOrEmpty(value);           // the day of the last full Today intro animation
     save("prefs");
   }
 

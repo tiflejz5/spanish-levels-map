@@ -13,7 +13,8 @@
  * focus returns to the button. Arrow keys ↑/↓ move between items.
  *
  * The user creates the profiles — the code has no built-in profiles.
- * Without any profile the page content is the welcome screen (renderWelcome).
+ * There is always a profile (stage 9): the first visit and deleting the last profile create "Me" silently (LM.app.ensureProfile);
+ * the welcome screen (renderWelcome) and the "Create a profile" dialog stay as fallbacks only.
  * Profiles and progress are saved only in this browser (localStorage).
  */
 window.LM = window.LM || {};
@@ -193,7 +194,7 @@ window.LM = window.LM || {};
       parts.push(nameForm({
         value: "",
         label: "Name of the new profile",
-        placeholder: "e.g. a first name or a class name",
+        placeholder: "e.g. your first name",
         submitLabel: "Add",
         onSubmit: function (raw) {
           const v = validateName(raw, null);
@@ -223,7 +224,8 @@ window.LM = window.LM || {};
         ["selectionMenu", "Show a menu when you select text (My words, flashcards)"],
         ["highlightWords", "Underline my words in texts"],
         ["lenientAccents", "Accept answers without accents – you still see the correct spelling"],
-        ["autoPlayCards", "Play the " + LM.APP.language + " side of a flashcard automatically"]
+        ["autoPlayCards", "Play the " + LM.APP.language + " side of a flashcard automatically"],
+        ["focusMode", "Focus mode – a short sidebar, the rest under “More”"]
       ].forEach(function (sw) {
         const on = !!prefs[sw[0]];
         parts.push(el("button", {
@@ -236,6 +238,7 @@ window.LM = window.LM || {};
           onclick: function () {
             LM.profileData.setPref(sw[0], !on);
             if (LM.words) LM.words.prefsChanged();
+            if (sw[0] === "focusMode") LM.render.renderSidebar();
             renderMenu();
             focusInMenu('[data-switch="' + sw[0] + '"]');
           }
@@ -244,6 +247,14 @@ window.LM = window.LM || {};
           el("span", { class: "switch-track", "aria-hidden": "true" }, el("span", { class: "switch-thumb" }))
         ]));
       });
+    }
+
+    // The goal with a date and the weekly target (stage 9)
+    if (activeId && LM.goal) {
+      parts.push(el("button", {
+        type: "button", class: "menu-action", "data-menu-item": "", "data-goal": "",
+        onclick: function () { close(false); LM.goal.editDialog(); }
+      }, LM.ui.withIcon("calendar-days", "Goal and weekly target…")));
     }
 
     // Voice variant (spec 06 E5): radio buttons from LM.APP.speech.variants; a note when the browser has no voice
@@ -473,9 +484,9 @@ window.LM = window.LM || {};
         list.splice(index, 1);
         LM.storage.deleteProfile(profileId); // every per-profile key of the registry (js/profile-data.js)
         if (data().activeId === profileId) {
-          // After deleting the last profile: no active profile → welcome screen
           data().activeId = list.length ? list[Math.min(index, list.length - 1)].id : null;
         }
+        app().ensureProfile(); // after deleting the last profile: a fresh "Me" (no profile wall, stage 9)
         app().profilesChanged();
       }
       if (button) button.focus();
@@ -499,7 +510,7 @@ window.LM = window.LM || {};
     if (pending) return pending;
     const input = el("input", {
       type: "text", class: "field", id: "guest-name", maxlength: String(MAX_NAME + 10), autocomplete: "off",
-      "aria-describedby": "guest-error", placeholder: "e.g. a first name, a class name or “My progress”"
+      "aria-describedby": "guest-error", placeholder: "e.g. your first name or “My progress”"
     });
     const error = el("p", { class: "dialog-error", id: "guest-error", "aria-live": "polite" });
     function submit() {
@@ -546,7 +557,7 @@ window.LM = window.LM || {};
       maxlength: String(MAX_NAME + 10),
       autocomplete: "off",
       "aria-describedby": "welcome-error",
-      placeholder: "e.g. a first name, a class name or “My progress”"
+      placeholder: "e.g. your first name or “My progress”"
     });
     const error = el("p", { class: "menu-error", id: "welcome-error", "aria-live": "polite" });
     // "Add profile and take the placement test" — a nudge for a new profile (no progress yet)
@@ -581,7 +592,7 @@ window.LM = window.LM || {};
         "with explanations, examples and practice." }),
       el("ul", { class: "welcome-list" }, [
         el("li", { text: "Mark “I know this” on the topics you know and follow your progress at each level." }),
-        el("li", { text: "A profile is a person or a group whose progress you follow. You can add more than one." }),
+        el("li", { text: "A profile keeps your progress. You can add another one from the profile menu." }),
         el("li", { text: "Profiles and progress are saved only in this browser – nothing is sent anywhere." })
       ]),
       welcomeForm
