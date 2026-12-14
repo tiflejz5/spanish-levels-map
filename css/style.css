@@ -4042,3 +4042,11 @@ html[data-voice="none"] .md td.md-target-cell { padding-right: 14px; }
   .goal-week { max-width: none; }
 }
 @media (max-width: 640px) { .goal-fields { grid-template-columns: minmax(0, 1fr); } }
+
+/* Focus mode (stage 9): Search and "More" in the sidebar (js/render.js; DESIGN.md 3.1) */
+.sb-more-caret { display: inline-flex; margin-left: auto; color: var(--ink-muted); transition: transform var(--dur-fast) var(--ease-out); }
+.sb-more[aria-expanded="true"] .sb-more-caret { transform: rotate(180deg); }
+@media (min-width: 768px) { .sidebar:not(.is-expanded) .sb-more-caret { opacity: 0; } }
+.sb-more-list { margin-top: 4px; }
+.sb-more-list .sb-item.is-soon .sb-ring-wrap { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--ink-muted); }
+.sb-more-exams { list-style: none; }

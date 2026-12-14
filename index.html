@@ -67,7 +67,7 @@
         <p class="sb-tagline" id="sidebar-category-name">Your map of Spanish, A1–C2</p>
 
         <div class="sb-scroll">
-          <!-- Learning tools (Trail, Today, Review, Practice, Lab, Writing) are drawn by js/render.js -->
+          <!-- Learning tools are drawn by js/render.js: focus mode Today, Trail, Review, Practice, Stats, Search; otherwise Trail, Today, Review, Practice, Lab, Writing -->
           <nav class="sb-nav" id="tools-nav" aria-label="Learn"></nav>
 
           <!-- Levels A1–C2 (progress in all categories) are drawn by js/render.js -->
@@ -77,6 +77,9 @@
           <!-- Sidebar group "Exams" from the registry (js/exam-core.js); hidden while the registry is empty (spec 06 E8) -->
           <nav class="sb-nav exams-nav" id="exams-nav" aria-labelledby="sb-exams-caption" hidden></nav>
           <nav class="sb-nav exams-nav exams-soon-nav" id="exams-soon-nav" aria-label="More exams" hidden></nav>
+
+          <!-- Focus mode (stage 9): "More" with the lab, Writing, My notes, "soon" levels and exams (js/render.js) -->
+          <nav class="sb-nav more-nav" id="more-nav" aria-label="More" hidden></nav>
         </div>
 
         <div class="sb-foot">

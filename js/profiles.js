@@ -223,7 +223,8 @@ window.LM = window.LM || {};
         ["selectionMenu", "Show a menu when you select text (My words, flashcards)"],
         ["highlightWords", "Underline my words in texts"],
         ["lenientAccents", "Accept answers without accents – you still see the correct spelling"],
-        ["autoPlayCards", "Play the " + LM.APP.language + " side of a flashcard automatically"]
+        ["autoPlayCards", "Play the " + LM.APP.language + " side of a flashcard automatically"],
+        ["focusMode", "Focus mode – a short sidebar, the rest under “More”"]
       ].forEach(function (sw) {
         const on = !!prefs[sw[0]];
         parts.push(el("button", {
@@ -236,6 +237,7 @@ window.LM = window.LM || {};
           onclick: function () {
             LM.profileData.setPref(sw[0], !on);
             if (LM.words) LM.words.prefsChanged();
+            if (sw[0] === "focusMode") LM.render.renderSidebar();
             renderMenu();
             focusInMenu('[data-switch="' + sw[0] + '"]');
           }
