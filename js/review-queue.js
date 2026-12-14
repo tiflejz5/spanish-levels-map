@@ -190,6 +190,20 @@ window.LM = window.LM || {};
     return out;
   }
 
+  /** Cards never seen in the enabled decks and "My mistakes" (all of them, beyond today's new limit): the daily session fills up with them. */
+  function unseenFrom(ctx) {
+    const decks = eligibleDecks(ctx);
+    const ids = {};
+    decks.forEach(function (d) { ids[d.id] = true; });
+    const touched = {};
+    Object.keys(ctx.state.cards).forEach(function (id) {
+      if (isEx(id)) return;
+      const deck = ctx.deckOf(id);
+      if (deck && ids[deck]) touched[deck] = (touched[deck] || 0) + 1;
+    });
+    return decks.reduce(function (n, d) { return n + Math.max(0, (d.count || 0) - (touched[d.id] || 0)); }, 0);
+  }
+
   function estimateMinutes(b) {
     const total = (b.card || 0) * MINUTES.card + (b.mistake || 0) * MINUTES.mistake + (b.exercise || 0) * MINUTES.exercise;
     return total > 0 ? Math.max(1, Math.round(total)) : 0;
@@ -240,6 +254,9 @@ window.LM = window.LM || {};
   /** New cards and items for today (within the new limit). */
   function freshCount() { return breakdown().fresh.total; }
 
+  /** Unseen cards of the enabled decks (stage 9, the daily session). */
+  function unseen() { return active() ? unseenFrom(ctxNow()) : 0; }
+
   /** The full queue (built-in decks must be loaded: LM.cards.internal.loadDecks()). */
   function queue(at) {
     if (!active()) return [];
@@ -275,7 +292,7 @@ window.LM = window.LM || {};
 
   LM.reviewQueue = {
     EX_NEW_PER_DAY: EX_NEW_PER_DAY, MINUTES: MINUTES, exKey: exKey, isEx: isEx, kindOf: kindOf,
-    weakTasks: weakTasks, interleave: interleave, queueFrom: queueFrom, summaryFrom: summaryFrom, upcomingFrom: upcomingFrom, upcoming: upcoming,
+    weakTasks: weakTasks, interleave: interleave, queueFrom: queueFrom, summaryFrom: summaryFrom, unseenFrom: unseenFrom, unseen: unseen, upcomingFrom: upcomingFrom, upcoming: upcoming,
     estimateMinutes: estimateMinutes, dueCount: dueCount, freshCount: freshCount,
     queue: queue, count: count, breakdown: breakdown, nextDue: nextDue,
     ctx: ctxNow

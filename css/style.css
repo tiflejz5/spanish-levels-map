@@ -3976,3 +3976,32 @@ html[data-voice="none"] .md td.md-target-cell { padding-right: 14px; }
 /* Listen buttons on flashcards and in the mistake log (spec 06 E5) */
 .fc-backside > .listen-btn { float: right; margin: -6px -6px 0 var(--space-2); }
 .journal-row.has-listen dd .listen-btn { margin: -10px 0 -10px var(--space-1); vertical-align: middle; }
+
+/* =====================================================================
+   DAILY SESSION (#/today/session, js/daily.js, stage 9; DESIGN.md 3.16)
+   ===================================================================== */
+.daily-view { max-width: 760px; }
+.daily-steps { margin: 0 0 var(--space-3); }
+.daily-steps-text { margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
+.daily-steps-text strong { color: var(--ink); }
+.daily-steps-bar { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.daily-seg { flex: 1 1 0; height: 6px; border-radius: var(--radius-pill); background: var(--surface-3); }
+.daily-seg.is-done { background: var(--success-fill); }
+.daily-seg.is-current { background: var(--accent-bg); }
+.fc-progress .daily-steps { margin-bottom: var(--space-2); }
+.daily-read, .daily-end { padding: var(--space-5); }
+.daily-kicker { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
+.daily-read .daily-kicker { color: var(--lvl-ink); }
+.daily-title { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1.15; }
+.daily-summary { margin: 0 0 var(--space-4); max-width: var(--measure); }
+.daily-sub { margin: var(--space-4) 0 var(--space-1); font-family: var(--font-display); font-size: var(--fs-lg); }
+.daily-table { margin: var(--space-3) 0 0; }
+.daily-actions { margin-top: var(--space-5); }
+.daily-did { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-3) 0 var(--space-4); padding: 0; list-style: none; }
+.daily-did li { display: flex; align-items: center; gap: var(--space-3); }
+.daily-did-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent); }
+.daily-facts { display: flex; flex-wrap: wrap; gap: var(--space-5); margin: 0 0 var(--space-5); padding: var(--space-3) 0 0; border-top: 1px solid var(--line); list-style: none; }
+.daily-facts li { display: flex; flex-direction: column; }
+.daily-facts strong { font-family: var(--font-display); font-size: var(--fs-xl); }
+.daily-facts span { font-size: var(--fs-sm); color: var(--ink-muted); }
+@media (max-width: 640px) { .daily-read, .daily-end { padding: var(--space-4); } }

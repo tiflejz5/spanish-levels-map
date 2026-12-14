@@ -93,7 +93,7 @@ window.LM = window.LM || {};
     const reviews = hasProfile && LM.reviewQueue ? LM.reviewQueue.dueCount() : 0; // one number: DUE (flashcards + My mistakes + weak spots); new cards apart (spec v7 14, P3)
     const items = [
       { href: "#/trail", label: "Trail", icon: "route", active: st.view === "trail" },
-      { href: "#/today", label: "Today", icon: "sunrise", active: st.view === "today" },
+      { href: "#/today", label: "Today", icon: "sunrise", active: st.view === "today" || st.view === "daily" },
       { href: "#/review", label: "Review", icon: "layers", active: st.view === "review" || st.view === "cards" || st.view === "mistakes",
         badge: reviews ? String(reviews) : null, badgeLabel: reviews ? reviews + " due" : null },
       { href: "#/practice", label: "Practice", icon: "dumbbell", active: st.view === "exercises" && !finalTestLevel() },
@@ -191,7 +191,7 @@ window.LM = window.LM || {};
   // =====================================================================
 
   /** Views that show profile data: without a profile they show a welcome card instead. */
-  const PERSONAL_VIEWS = ["today", "review", "mistakes", "cards", "stats", "notes", "placement", "trail"];
+  const PERSONAL_VIEWS = ["today", "daily", "review", "mistakes", "cards", "stats", "notes", "placement", "trail"];
 
   function renderMain(opts) {
     opts = opts || {};
@@ -205,6 +205,7 @@ window.LM = window.LM || {};
     if (LM.state.view === "review") return LM.review.render();
     if (LM.state.view === "mistakes") return LM.mistakes.render(LM.state.toolRoute);
     if (LM.state.view === "today") return LM.today.render();
+    if (LM.state.view === "daily") return LM.daily.render();
     if (LM.state.view === "placement") return LM.placement.render();
     if (LM.state.view === "exercises") return LM.exercises.render(LM.state.toolRoute);
     if (LM.state.view === "lab") return LM.lab.render(LM.state.toolRoute);

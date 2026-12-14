@@ -160,6 +160,40 @@ window.LM = window.LM || {};
     });
   }
 
+  /** The stop's quiz for a host (the daily session, js/daily.js): Promise<{ title, intro, items } | null>. */
+  function quizSession(stopId) {
+    if (!ready()) return Promise.resolve(null);
+    const n = nodeById(trail(), stopId);
+    if (!n || !n.stop.quiz) return Promise.resolve(null);
+    return loadQuizzes(n.level).then(function () {
+      const quiz = quizById(n.stop.quiz);
+      return quiz ? { title: quiz.title, intro: quiz.intro, items: quizItems(quiz) } : null;
+    });
+  }
+
+  /** The node of a stop with its status now, or null (the daily session's end screen). */
+  function stopInfo(stopId) { return ready() ? nodeById(trail(), stopId) : null; }
+
+  /**
+   * After "I know this" was ticked (js/app.js setProgress): every stop with this topic that is now passed by "I know this"
+   * gets a date in slm.trail (the weekly goal counts stops passed this week, stage 9).
+   */
+  function noteKnown(topicId) {
+    if (!ready()) return;
+    trail().nodes.forEach(function (n) {
+      if (n.type === "lesson" && n.status === "done" && n.via === "known" && (n.stop.items || []).indexOf(topicId) !== -1) ST().markKnown(n.id);
+    });
+  }
+
+  /** Trail stops passed this week (Monday–Sunday, local time) for the weekly goal on Today. */
+  function weekCount(today) {
+    if (!ready() || !LM.dailyLogic) return 0;
+    const tr = trail();
+    const done = {};
+    tr.nodes.forEach(function (n) { if (n.type === "lesson" && n.status === "done") done[n.id] = true; });
+    return LM.dailyLogic.weekStops(ST().data().stops, today, function (id) { return !!done[id]; });
+  }
+
   /** A session in the exercise engine (js/exercise-engine.js, startCustom) with its own result saving and result screen. */
   function runSession(cfg) {
     const n = cfg.node;
@@ -608,6 +642,6 @@ window.LM = window.LM || {};
   LM.trail = {
     levelLink: levelLink, statsTile: statsTile,
     HASH: HASH, parseRoute: parseRoute, render: render, loaded: loaded, ready: ready,
-    current: current, levelInfo: levelInfo, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
+    current: current, levelInfo: levelInfo, quizSession: quizSession, stopInfo: stopInfo, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
   };
 })(window.LM);

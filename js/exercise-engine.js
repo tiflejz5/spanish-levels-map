@@ -1258,6 +1258,7 @@ window.LM = window.LM || {};
   function renderItem(view) {
     const p = run.items[run.i];
     const done = !!p.res;
+    if (run.hooks && run.hooks.lead) view.appendChild(run.hooks.lead()); // the daily session: its step indicator above the item
     view.appendChild(el("header", { class: "tool-head ex-head" }, [
       el("p", { class: "tool-eyebrow" }, el("a", { href: backLink().href }, run.title)),
       run.hooks && run.hooks.progress ? run.hooks.progress() : progressDots() // reviews (js/cards.js): one progress bar for the whole session
@@ -1605,6 +1606,43 @@ window.LM = window.LM || {};
   }
 
   /**
+   * A session hosted by another page (the daily session, js/daily.js, stage 9): it runs at the host's address (fixedRoute),
+   * starts at the first item, and the host draws the end through hooks.renderDone. cfg: { title, intro, items, back, hooks }
+   * (hooks.lead() → a node above each item; hooks.finish(run, score) → saving, e.g. a trail quiz).
+   */
+  function startHosted(cfg) {
+    newRun({ key: "custom:", isMix: true, title: cfg.title, intro: cfg.intro, items: cfg.items, mode: "learn", back: cfg.back, hooks: cfg.hooks });
+    run.phase = "item";
+    run.hosted = true;
+    run.fixedRoute = { kind: "custom" };
+    render(run.fixedRoute);
+    U.setScroll(0);
+    focusLater("[data-fk='first']");
+  }
+
+  /** Redraws a hosted session (the host's view was redrawn, e.g. after a profile menu change); false when there is none. */
+  function renderHosted() {
+    const profile = LM.app.getActiveProfile();
+    if (!run || !run.hosted || run.phase === "done" || run.profileId !== (profile && profile.id)) return false;
+    render(run.fixedRoute);
+    return true;
+  }
+
+  function dropHosted() { if (run && run.hosted) run = null; }
+
+  /** Items of the weak-spot practice (all weak topics, 12 items) for a host: Promise<{ title, intro, items } | null>. */
+  function weakSet() {
+    const topics = LM.stats.weakTopics(pd().attempts()).map(function (x) { return x.key; });
+    if (!topics.length) return Promise.resolve(null);
+    return loadTopicItems(topics).then(function (pool) {
+      const res = X().pickMix(playablePool(pool), { count: 12, weight: LM.stats.weakWeight(pd().attempts(), LM.learn.today()) });
+      if (!res.items.length) return null;
+      const names = topics.map(function (t) { const i = topicInfo(t); return i ? i.title : t; });
+      return { title: "Weak-spot practice", intro: "Topics: " + names.join(", ") + ".", items: res.items };
+    });
+  }
+
+  /**
    * Level final test: a session in Exam mode at #/<level>/test. cfg: { level, title, items, hooks, back }
    * hooks: finish(run, { score, total }) → result saved in slm.finals, renderDone(view, run, api),
    * afterFinish(run). No "Retry mistakes only" and no set result in slm.exercises.
@@ -1808,6 +1846,10 @@ window.LM = window.LM || {};
     startCustom: startCustom,
     startFinal: startFinal,
     startSingle: startSingle,
+    startHosted: startHosted,
+    renderHosted: renderHosted,
+    dropHosted: dropHosted,
+    weakSet: weakSet,
     currentItem: currentItem,
     textSelectable: textSelectable,
     topicSection: topicSection,

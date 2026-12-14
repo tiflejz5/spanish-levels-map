@@ -1830,6 +1830,16 @@ require(path.join(__dirname, "..", "js", "review-queue.js"));
   }
   const ids = function (q) { return q.map(function (x) { return x.id; }); };
 
+  test("unseenFrom: never-seen cards of the enabled decks and My mistakes, beyond the daily new limit (stage 9)", function () {
+    const ctx = makeCtx();
+    assert.strictEqual(R.unseenFrom(ctx), 10);
+    ctx.state.cards["d1-001"] = rev(NOW - DAYMS);
+    ctx.state.cards["u-mb-2"] = rev(NOW - DAYMS);
+    ctx.state.cards["ex:x-1"] = rev(NOW - DAYMS);
+    assert.strictEqual(R.unseenFrom(ctx), 8, "seen cards and weak-spot items do not count");
+    ctx.state.settings.enabledDecks = ["d2"];
+    assert.strictEqual(R.unseenFrom(ctx), 5, "a deck turned off does not count; My mistakes always does");
+  });
   test("queue: empty when there are no cards to do (new limit 0)", function () {
     const ctx = makeCtx();
     ctx.state.settings.newPerDay = 0;

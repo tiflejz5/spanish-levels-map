@@ -136,6 +136,7 @@ window.LM = window.LM || {};
   const ROUTES = [
     ["placement", function () { return LM.placement; }],   // #/placement
     ["today", function () { return LM.today; }],           // #/today
+    ["daily", function () { return LM.daily; }],           // #/today/session (js/daily.js, stage 9)
     ["review", function () { return LM.review; }],         // #/review
     ["mistakes", function () { return LM.mistakes; }],     // #/review/mistakes
     ["cards", function () { return LM.cards; }],           // #/review/decks[/…], #/review/words, #/review/session

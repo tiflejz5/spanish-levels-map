@@ -218,5 +218,15 @@ window.LM = window.LM || {};
     if (pd().celebrated() === null) pd().addCelebrated(fromState());
   }
 
-  LM.celebrate = { check: check, hide: hide, baseline: baseline };
+  /**
+   * A one-off card that is not a milestone (stage 9: the end of the daily session): { icon, title, text }.
+   * Same card, queue and timing as milestones; nothing is stored.
+   */
+  function moment(c) {
+    if (!c || !c.title) return;
+    queue.push({ id: "moment", c: { icon: c.icon || "sparkles", title: c.title, text: c.text || "" } });
+    next();
+  }
+
+  LM.celebrate = { check: check, hide: hide, baseline: baseline, moment: moment };
 })(window.LM);
