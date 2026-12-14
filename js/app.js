@@ -137,6 +137,7 @@ window.LM = window.LM || {};
     ["placement", function () { return LM.placement; }],   // #/placement
     ["today", function () { return LM.today; }],           // #/today
     ["review", function () { return LM.review; }],         // #/review
+    ["listen", function () { return LM.listen; }],         // #/review/listen[?topic=…|deck=…|due=1] (js/listen.js)
     ["mistakes", function () { return LM.mistakes; }],     // #/review/mistakes
     ["cards", function () { return LM.cards; }],           // #/review/decks[/…], #/review/words, #/review/session
     ["exercises", function () { return LM.exercises; }],   // #/practice[/…], #/a1/test

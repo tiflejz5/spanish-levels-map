@@ -94,7 +94,7 @@ window.LM = window.LM || {};
     const items = [
       { href: "#/trail", label: "Trail", icon: "route", active: st.view === "trail" },
       { href: "#/today", label: "Today", icon: "sunrise", active: st.view === "today" },
-      { href: "#/review", label: "Review", icon: "layers", active: st.view === "review" || st.view === "cards" || st.view === "mistakes",
+      { href: "#/review", label: "Review", icon: "layers", active: st.view === "review" || st.view === "cards" || st.view === "mistakes" || st.view === "listen",
         badge: reviews ? String(reviews) : null, badgeLabel: reviews ? reviews + " due" : null },
       { href: "#/practice", label: "Practice", icon: "dumbbell", active: st.view === "exercises" && !finalTestLevel() },
       { href: "#/lab", label: LM.APP.lab.title, icon: "flask-conical", active: st.view === "lab" },
@@ -203,6 +203,7 @@ window.LM = window.LM || {};
     if (LM.state.view === "notfound") return renderNotFound();
     if (LM.state.view === "exam") return LM.exams.render(LM.state.toolRoute);
     if (LM.state.view === "review") return LM.review.render();
+    if (LM.state.view === "listen") return LM.listen.render(LM.state.toolRoute);
     if (LM.state.view === "mistakes") return LM.mistakes.render(LM.state.toolRoute);
     if (LM.state.view === "today") return LM.today.render();
     if (LM.state.view === "placement") return LM.placement.render();
