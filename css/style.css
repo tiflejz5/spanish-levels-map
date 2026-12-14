@@ -3978,6 +3978,88 @@ html[data-voice="none"] .md td.md-target-cell { padding-right: 14px; }
 .journal-row.has-listen dd .listen-btn { margin: -10px 0 -10px var(--space-1); vertical-align: middle; }
 
 /* =====================================================================
+   DAILY SESSION (#/today/session, js/daily.js, stage 9; DESIGN.md 3.16)
+   ===================================================================== */
+.daily-view { max-width: 760px; }
+.daily-steps { margin: 0 0 var(--space-3); }
+.daily-steps-text { margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
+.daily-steps-text strong { color: var(--ink); }
+.daily-steps-bar { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.daily-seg { flex: 1 1 0; height: 6px; border-radius: var(--radius-pill); background: var(--surface-3); }
+.daily-seg.is-done { background: var(--success-fill); }
+.daily-seg.is-current { background: var(--accent-bg); }
+.fc-progress .daily-steps { margin-bottom: var(--space-2); }
+.daily-read, .daily-end { padding: var(--space-5); }
+.daily-kicker { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
+.daily-read .daily-kicker { color: var(--lvl-ink); }
+.daily-title { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1.15; }
+.daily-summary { margin: 0 0 var(--space-4); max-width: var(--measure); }
+.daily-sub { margin: var(--space-4) 0 var(--space-1); font-family: var(--font-display); font-size: var(--fs-lg); }
+.daily-table { margin: var(--space-3) 0 0; }
+.daily-actions { margin-top: var(--space-5); }
+.daily-did { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-3) 0 var(--space-4); padding: 0; list-style: none; }
+.daily-did li { display: flex; align-items: center; gap: var(--space-3); }
+.daily-did-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent); }
+.daily-facts { display: flex; flex-wrap: wrap; gap: var(--space-5); margin: 0 0 var(--space-5); padding: var(--space-3) 0 0; border-top: 1px solid var(--line); list-style: none; }
+.daily-facts li { display: flex; flex-direction: column; }
+.daily-facts strong { font-family: var(--font-display); font-size: var(--fs-xl); }
+.daily-facts span { font-size: var(--fs-sm); color: var(--ink-muted); }
+@media (max-width: 640px) { .daily-read, .daily-end { padding: var(--space-4); } }
+
+/* Today, stage 9: hero with ONE Start button, the goal and the week (js/today.js, js/goal.js; DESIGN.md 3.2) */
+.today-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-4) var(--space-6); padding: 28px; background: linear-gradient(135deg, var(--lvl-soft, var(--surface-2)), var(--surface) 70%); }
+.hero-main { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.hero-action { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); }
+.hero-start { min-width: 240px; font-size: var(--fs-lg); font-weight: 650; }
+.hero-plan { margin: 0; max-width: 32ch; font-size: var(--fs-sm); color: var(--ink-muted); }
+.goal-count { margin: var(--space-1) 0 0; font-size: var(--fs-md); }
+.goal-count-n { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 640; line-height: 1; color: var(--accent); }
+.goal-week { max-width: 300px; }
+.goal-week-text { margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
+.goal-week-bar .progress-fill { background: var(--accent-bg); }
+.goal-set { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: var(--space-2); }
+.goal-set-summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer; font-weight: 600; color: var(--accent); }
+.goal-set-summary:hover { text-decoration: underline; }
+.goal-set[open] .goal-set-summary { margin-bottom: var(--space-1); }
+.goal-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.goal-field .field { width: 100%; }
+.goal-form .btn { margin-top: var(--space-1); }
+.daily-goal strong { font-size: var(--fs-md); font-family: var(--font); }
+.next-card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+.next-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.next-card .map-next { margin: 0; }
+.map-title { flex: 1 1 auto; }
+.map-fold-summary { display: none; list-style: none; }
+.map-fold-summary::-webkit-details-marker { display: none; }
+@media (max-width: 767px) {
+  .map-fold-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; margin: var(--space-2) 0 var(--space-3); cursor: pointer; font-weight: 600; color: var(--accent); }
+  .map-fold-caret { display: inline-flex; transition: transform var(--dur-fast) var(--ease-out); }
+  .map-fold[open] .map-fold-caret { transform: rotate(180deg); }
+  .map-card { padding-bottom: var(--space-2); }
+}
+@media (max-width: 799px) {
+  .today-hero { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+  .hero-start { width: 100%; min-width: 0; }
+  .hero-plan { max-width: none; }
+  .goal-week { max-width: none; }
+}
+@media (max-width: 640px) { .goal-fields { grid-template-columns: minmax(0, 1fr); } }
+
+/* Focus mode (stage 9): Search and "More" in the sidebar (js/render.js; DESIGN.md 3.1) */
+.sb-more-caret { display: inline-flex; margin-left: auto; color: var(--ink-muted); transition: transform var(--dur-fast) var(--ease-out); }
+.sb-more[aria-expanded="true"] .sb-more-caret { transform: rotate(180deg); }
+@media (min-width: 768px) { .sidebar:not(.is-expanded) .sb-more-caret { opacity: 0; } }
+.sb-more-list { margin-top: 4px; }
+.sb-more-list .sb-item.is-soon .sb-ring-wrap { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--ink-muted); }
+.sb-more-exams { list-style: none; }
+.sb-more-list[hidden] { display: none; }
+/* The "back" link of a review session is the link itself (a.c1-back): accent, 44 px target (was the browser's visited color) */
+a.c1-back { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
+a.c1-back:hover, a.c1-back:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+/* The daily session's key sentences (two columns) wrap on a phone instead of scrolling sideways */
+.daily-table table { min-width: 0; }
+
+/* =====================================================================
    PHRASES FIRST (stage 10): Start here, Repeat, dialogue playback, Listen & repeat (js/phrases.js, js/listen.js)
    ===================================================================== */
 

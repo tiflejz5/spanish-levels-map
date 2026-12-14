@@ -4,7 +4,7 @@
  * (stage 5: first run → placement → trail stop → quiz; set → mistake log → review session; export → reset → import; a
  * foreign backup refused; E12 report links) with the owner's other app's data (elm_* keys) in the same origin.
  *
- *   node tools/e2e.js            (or: npm run e2e)
+ *   node tools/e2e.js            (or: npm run e2e; E2E_ONLY=<regex> runs only the tests whose name matches)
  *
  * Needs the playwright-core package (e.g. `npm i --no-save playwright-core`, or NODE_PATH pointing at a copy) and a
  * Chromium / Chrome / Edge browser (CHROME_PATH may name it). Without either the script says so and exits with 0.
@@ -70,7 +70,9 @@ const server = http.createServer(function (req, res) {
 
 let passed = 0;
 const failures = [];
+const ONLY = process.env.E2E_ONLY ? new RegExp(process.env.E2E_ONLY, "i") : null; // run only the tests whose name matches
 async function test(name, fn) {
+  if (ONLY && !ONLY.test(name)) return;
   try { await fn(); passed++; console.log("  ok  " + name); } catch (e) { failures.push(name); console.log("  FAIL " + name + "\n       " + e.message); }
 }
 function ok(cond, msg) { if (!cond) throw new Error(msg); }
@@ -136,7 +138,7 @@ async function main() {
   console.log("\nRoutes (spec 02 §6)");
   await test("every route of spec 02 §6 renders something, without JS errors", async function () {
     const s = await session(1280, 800, true);
-    const routes = ["#/", "#/today", "#/trail", "#/a1", "#/a2", "#/c2", TOPIC_ROUTE, NOPAGE_ROUTE, "#/a1/test", "#/a1/cheatsheet",
+    const routes = ["#/", "#/today", "#/today/session", "#/trail", "#/a1", "#/a2", "#/c2", TOPIC_ROUTE, NOPAGE_ROUTE, "#/a1/test", "#/a1/cheatsheet",
       "#/placement", "#/review", "#/review/decks", "#/review/mistakes", "#/review/words", "#/review/session", "#/practice",
       "#/practice/set/" + FX.sets[0], "#/practice/session", "#/practice/weak", "#/lab", "#/writing", "#/writing/phrases", "#/stats", "#/notes"];
     for (const r of routes) {
@@ -195,8 +197,10 @@ async function main() {
     ok(await s.page.locator("#view input[type=checkbox]").count() === 0, "checkboxes on a soon level");
     ok(await s.page.locator("#view .ess-list a").count() === 0, "links on a soon level");
     ok(await s.page.locator(".lf-level-card").count() === 0, "final-test or cheat-sheet card");
-    const sb = await s.page.locator(".sb-item.is-level.lvl-" + soon.id + " .sb-label-sub").innerText();
+    const sb = await s.page.locator("#level-list .sb-item.is-level.lvl-" + soon.id + " .sb-label-sub").textContent();
     ok(/soon/.test(sb), "sidebar label: " + sb);
+    // Focus mode (stage 9, on by default): the "soon" level sits under "More", labelled "soon" there too
+    ok(/soon/.test(await s.page.locator("#sb-more-list .sb-item.lvl-" + soon.id + " .sb-label-sub").textContent()), "no soon level under More");
     await visit(s.page, "#/" + soon.id.toLowerCase() + "/test");
     ok(/comes with it/.test(await viewText(s.page)), "final test of a soon level");
     await s.ctx.close();
@@ -590,12 +594,9 @@ async function main() {
     await withVoices(s.ctx, true);
     const p = s.page;
     await visit(p, "#/today", 800);
-    ok(/This page needs a profile/.test(await viewText(p)), "no welcome card on Today");
+    ok(!/This page needs a profile/.test(await viewText(p)), "a profile wall on Today (stage 9: none)");
     ok(!/English profile/.test(await p.innerText("body")), "the English app's profile is shown");
-    await p.fill("#welcome-name", "Learner");
-    await p.click(".welcome-form button.btn-primary");
-    await p.waitForTimeout(800);
-    ok(/#\/trail$/.test(await p.evaluate(function () { return location.hash; })), "the first visit does not go to the trail");
+    await visit(p, "#/trail", 800);
     ok(await p.locator(".sz-first").count() === 1, "no first-run card (placement test or start at A1)");
     ok(await p.locator(".sz-first button:has-text('Start at A1')").count() === 1, "no Start at A1");
     await p.click(".sz-first a.btn-primary");
@@ -795,8 +796,7 @@ async function main() {
     p.on("pageerror", function (e) { errs.push(e.message); });
     await p.goto(URL + "#/today"); await p.waitForTimeout(800);
     ok(/storage \(localStorage\) is not available/.test(await p.innerText("body")), "no storage warning");
-    await p.fill("#welcome-name", "Private");
-    await p.click(".welcome-form button.btn-primary");
+    ok(await p.locator(".hero-start").count() === 1, "no Today with a profile in memory (stage 9: no profile wall)");
     await p.goto(URL + "#/a1"); await p.waitForTimeout(600);
     await p.locator('li[data-topic="' + FX.topic + '"] input').check({ force: true });
     ok(await p.evaluate(function (id) { return LM.state.progress[id] === true; }, FX.topic), "the tick is not kept in memory");
@@ -804,12 +804,176 @@ async function main() {
     await ctx.close();
   });
 
+  console.log("\nDaily start (stage 9): no profile wall, the daily session, the goal, focus mode");
+  /** Plays the daily session on screen to its end: flashcards "Good", the key sentences, items with right answers. */
+  async function playDaily(p) {
+    const seen = { card: 0, read: 0, items: 0, parts: [] };
+    for (let i = 0; i < 160; i++) {
+      if (await p.locator(".daily-end").count()) return seen;
+      const part = await p.evaluate(function () { const n = document.querySelector(".daily-steps-text"); return n ? n.textContent.replace(/\s+/g, " ").trim() : ""; });
+      if (part && seen.parts.indexOf(part) === -1) seen.parts.push(part);
+      if (await p.locator(".fc-grades button").count()) {
+        await p.click(".fc-grades button:has-text('Good')");
+        seen.card++;
+      } else if (await p.locator(".fc-card").count()) {
+        await p.evaluate(function () {
+          const b = [].slice.call(document.querySelectorAll("#view button")).find(function (x) { return /I don.t know|^Show/.test(x.textContent.trim()); });
+          if (b) b.click();
+        });
+      } else if (await p.locator(".ex-next").count()) {
+        await p.click(".ex-next");
+      } else if (await p.locator(".ex-check").count()) {
+        const it = await p.evaluate(function () { return LM.exercises.currentItem(); });
+        if (it.type === "multiple-choice") {
+          const idx = await p.evaluate(function (x) { return [].slice.call(document.querySelectorAll(".ex-option .ex-option-text")).map(function (b) { return b.innerText.trim(); }).indexOf(x.options[x.correct].trim()); }, it);
+          await p.locator(".ex-option").nth(idx).click();
+        } else await answerItem(p, it, true);
+        await p.click(".ex-check");
+        seen.items++;
+      } else if (await p.locator(".daily-read").count()) {
+        seen.read++;
+        await p.click(".daily-actions .btn-primary");
+      }
+      await p.waitForTimeout(120);
+    }
+    throw new Error("the session did not end: " + JSON.stringify(seen));
+  }
+  const futureDay = function (n) { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+
+  await test("first visit: no profile wall → Today → Start → reviews, key sentences, quiz → end screen; progress kept", async function () {
+    const s = await session(1280, 860, false, { elm: true });
+    const p = s.page;
+    await visit(p, "#/today", 1200);
+    const prof = await p.evaluate(function (k) { return JSON.parse(localStorage.getItem(k)); }, PROFILE_KEY);
+    ok(prof && prof.profiles.length === 1 && prof.profiles[0].name === APP.defaultProfileName && prof.activeId === prof.profiles[0].id, "profile: " + JSON.stringify(prof));
+    const t = await viewText(p);
+    ok(!/needs a profile|Create a profile/.test(t), "a profile wall");
+    ok(await p.locator(".today-hero .btn-primary").count() === 1, "the hero has not exactly one primary button");
+    ok(/Start \(about 10 min\)/.test(await p.innerText(".hero-start")), "Start button text");
+    const order = await p.evaluate(function () { return [].slice.call(document.querySelectorAll(".today-stack > *")).map(function (n) { return n.className.split(" ").filter(function (c) { return /^(today-hero|next-card|pw-card|today-row|map-card)$/.test(c); })[0] || n.className; }); });
+    ok(JSON.stringify(order) === JSON.stringify(["today-hero", "next-card", "pw-card", "today-row", "map-card"]), "Today order: " + order.join(", "));
+    await p.click(".hero-start");
+    await p.waitForSelector(".daily-steps");
+    ok(/^Part 1 of 3/.test((await p.innerText(".daily-steps-text")).trim()), "step indicator: " + await p.innerText(".daily-steps-text"));
+    const seen = await playDaily(p);
+    ok(seen.parts.some(function (x) { return /Reviews/.test(x); }) && seen.parts.some(function (x) { return /Key sentences/.test(x); }) && seen.parts.some(function (x) { return /Quiz/.test(x); }), "parts: " + seen.parts.join(" | "));
+    ok(seen.card > 0 && seen.card <= 15 && seen.read === 1 && seen.items === 4, "played: " + JSON.stringify(seen));
+    const end = await viewText(p);
+    ok(/Session done/.test(end) && /stop passed/.test(end) && /1 day streak/.test(end), "end screen: " + end);
+    ok(await p.getAttribute(".daily-end a.btn-primary", "href") === "#/today", "Back to Today");
+    const store = await p.evaluate(function () {
+      const pid = LM.app.getActiveProfile().id;
+      const first = LM.TRAIL.levels[0].units[0].stops[0].id;
+      const cards = JSON.parse(localStorage.getItem("slm.cards." + pid));
+      return { stop: JSON.parse(localStorage.getItem("slm.trail." + pid)).stops[first], graded: Object.keys(cards.cards).length, days: LM.profileData.activityDays(), today: LM.learn.today() };
+    });
+    ok(store.stop && store.stop.best === 4 && store.stop.done === true, "trail stop: " + JSON.stringify(store.stop));
+    ok(store.graded === seen.card, "graded cards " + store.graded + " vs " + seen.card);
+    ok(store.days.indexOf(store.today) !== -1, "no study day");
+    await p.click(".daily-end a.btn-primary");
+    await p.waitForTimeout(900);
+    ok(/This week: 1 of 5 stops/.test(await p.innerText(".today-hero")), "week count: " + await p.innerText(".today-hero"));
+    ok(!(await elmUntouched(p)).length, "elm_* keys changed");
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+  await test("daily session: leaving half-way keeps the grades; coming back builds a new plan; the review page still works", async function () {
+    const s = await session(1280, 860, true);
+    const p = s.page;
+    await visit(p, "#/today/session", 1500);
+    for (let i = 0; i < 3; i++) {
+      await p.evaluate(function () { const b = [].slice.call(document.querySelectorAll("#view button")).find(function (x) { return /I don.t know|^Show/.test(x.textContent.trim()); }); if (b) b.click(); });
+      await p.click(".fc-grades button:has-text('Good')");
+      await p.waitForTimeout(100);
+    }
+    await p.click(".fc-back");
+    await p.waitForTimeout(600);
+    const st = await p.evaluate(function () { return { hash: location.hash, graded: Object.keys(JSON.parse(localStorage.getItem("slm.cards.p_e2e")).cards).length, active: LM.cards.hosted.active() }; });
+    ok(st.hash === "#/today" && st.graded === 3 && st.active === false, JSON.stringify(st));
+    await visit(p, "#/today/session", 1500);
+    ok(/^Part 1 of/.test((await p.innerText(".daily-steps-text")).trim()), "a new plan");
+    await visit(p, "#/review/session", 1200);
+    ok(await p.locator(".daily-steps").count() === 0 && await p.locator(".fc-card, .fc-summary").count() === 1, "the review session outside the daily session");
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+  await test("goal: Set a goal on Today; the countdown and the weekly target; edited from the profile menu", async function () {
+    const s = await session(1280, 860, true);
+    const p = s.page;
+    await visit(p, "#/today", 1200);
+    ok(await p.locator(".goal-count").count() === 0, "a countdown without a date");
+    await p.click(".goal-set summary");
+    await p.click(".goal-set button:has-text('Set goal')");
+    ok(/date/.test(await p.innerText(".goal-set .dialog-error")), "no error without a date");
+    await p.fill(".goal-set input[type=date]", futureDay(74));
+    await p.click(".goal-set button:has-text('Set goal')");
+    await p.waitForTimeout(900);
+    ok(new RegExp("74 days to " + APP.goal.defaultName).test(await p.innerText(".today-hero")), "countdown: " + await p.innerText(".today-hero"));
+    ok(/This week: 0 of 5 stops/.test(await p.innerText(".today-hero")), "week");
+    await p.click(".profile-btn");
+    await p.click("[data-goal]");
+    await p.fill("dialog[open] input[type=text]", "E2E goal");
+    await p.fill("dialog[open] input[type=number]", "3");
+    await p.click("dialog[open] button:has-text('Save')");
+    await p.waitForTimeout(900);
+    const hero = await p.innerText(".today-hero");
+    ok(/74 days to E2E goal/.test(hero) && /of 3 stops/.test(hero), "after editing: " + hero);
+    const prefs = await p.evaluate(function () { return JSON.parse(localStorage.getItem("slm.prefs")); });
+    ok(prefs.version === 1 && prefs.profiles.p_e2e.goalName === "E2E goal" && prefs.profiles.p_e2e.weeklyTarget === 3, "prefs: " + JSON.stringify(prefs));
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+  await test("focus mode: on by default (Today, Trail, Review, Practice, Stats, Search; the rest under More); off from the profile menu; every route works", async function () {
+    const s = await session(1280, 860, true);
+    const p = s.page;
+    await visit(p, "#/a1", 900);
+    const tools = function () { return p.$$eval("#tools-nav .sb-label-title", function (n) { return n.map(function (x) { return x.textContent; }); }); };
+    ok(JSON.stringify(await tools()) === JSON.stringify(["Today", "Trail", "Review", "Practice", "Stats", "Search"]), "focus tools: " + (await tools()).join(", "));
+    const available = syllabus.levels.filter(function (l) { return status[l.id] === "available"; }).length;
+    ok(await p.locator("#level-list li:not([hidden])").count() === available, "levels shown in focus mode");
+    ok(await p.getAttribute("#more-nav .sb-more", "aria-expanded") === "false", "More open at start");
+    await p.click("#more-nav .sb-more");
+    const more = await p.$$eval("#sb-more-list .sb-label-title", function (n) { return n.map(function (x) { return x.textContent; }); });
+    ok(more.indexOf(APP.lab.title) !== -1 && more.indexOf("Writing") !== -1 && more.indexOf("My notes") !== -1, "More: " + more.join(", "));
+    await visit(p, "#/writing", 900);
+    ok(await p.getAttribute("#more-nav .sb-more", "aria-expanded") === "true", "More does not open on its page");
+    ok(await p.locator('#sb-more-list a[href="#/writing"][aria-current="page"]').count() === 1, "Writing not current");
+    await p.click("#tools-nav .sb-search");
+    await p.waitForTimeout(200);
+    ok(await p.locator("#search-panel").isVisible(), "Search does not open the panel");
+    await p.keyboard.press("Escape");
+    await p.click(".profile-btn");
+    await p.click('[data-switch="focusMode"]');
+    await p.waitForTimeout(300);
+    ok((await tools()).indexOf(APP.lab.title) !== -1 && (await tools()).indexOf("Writing") !== -1, "focus off: " + (await tools()).join(", "));
+    ok(await p.locator("#more-nav").isHidden(), "More shown with focus mode off");
+    await visit(p, "#/lab", 900);
+    ok(await p.evaluate(function () { return LM.profileData.prefs().focusMode; }) === false, "not saved");
+    ok(await p.locator("#level-list li:not([hidden])").count() === syllabus.levels.length, "all levels with focus mode off");
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+  await test("Today on a phone (390 px): the map folds behind Show the map and draws when opened; no horizontal scroll", async function () {
+    const s = await session(390, 844, true);
+    const p = s.page;
+    await visit(p, "#/today", 1200);
+    ok(await p.evaluate(function () { return document.querySelector(".map-fold").open; }) === false, "the map is open on a phone");
+    await p.click(".map-fold-summary");
+    await p.waitForTimeout(300);
+    ok(await p.locator(".map-fold .trail-station").count() === 6, "no trail after opening");
+    ok(/Hide the map/.test(await p.innerText(".map-fold-summary")), "summary label");
+    const d = await p.evaluate(function () { return [document.documentElement.scrollWidth, document.documentElement.clientWidth]; });
+    ok(d[0] <= d[1], "horizontal scroll " + d.join(">"));
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+
   console.log("\nLayout");
   await test("no horizontal scroll at 320 px on the main routes", async function () {
 
     const s = await session(320, 740, true);
     const bad = [];
-    for (const r of ["#/", "#/today", "#/a1", "#/a2", TOPIC_ROUTE, NOPAGE_ROUTE, "#/trail", "#/placement", "#/review", "#/review/mistakes",
+    for (const r of ["#/", "#/today", "#/today/session", "#/a1", "#/a2", TOPIC_ROUTE, NOPAGE_ROUTE, "#/trail", "#/placement", "#/review", "#/review/mistakes",
       "#/review/words", "#/review/decks", "#/review/decks/topics/a1", "#/a1/test", "#/practice/weak", "#/stats", "#/notes", "#/nope"]) {
       await s.page.goto(URL + r); await s.page.waitForTimeout(500);
       const d = await s.page.evaluate(function () { return [document.documentElement.scrollWidth, document.documentElement.clientWidth]; });

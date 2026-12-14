@@ -80,6 +80,7 @@ docs/plan/            specs, syllabus, gold-standard examples, prompts
 |---|---|
 | `#/` | home |
 | `#/today` | Today |
+| `#/today/session` | the daily session: reviews, the next stop's key sentences, its quiz (or a weak-spots set) |
 | `#/trail` | the trail across the six lands |
 | `#/a1` … `#/c2` | level page |
 | `#/a1/<category>-<slug>` | topic page (the topic id without the level prefix) |
@@ -104,10 +105,10 @@ Every key starts with `slm.` (`LM.APP.storagePrefix`); every access is wrapped i
 | `slm.ui` | device | the selected level (reset clears it) |
 | `slm.search-recent` | device | recent searches |
 | `slm.profiles` | app | profiles, active profile, "I know this" progress per topic id |
-| `slm.journal`, `slm.activity`, `slm.placement`, `slm.celebrated`, `slm.exercises`, `slm.attempts`, `slm.autojournal`, `slm.prefs`, `slm.notes`, `slm.exams`, `slm.speaking`, `slm.finals`, `slm.phrases` | all profiles | `{ version, profiles: { <id>: … } }`: mistake log, study days, placement result, milestones, set scores, answer log, automatic log entries, learning settings (including `slowSpeech`, the "Slower" choice), notes, exam dates and pins, speaking attempts, final tests, favorite phrases |
-| `slm.cards.<profile id>`, `slm.trail.<profile id>` | one profile | flashcard state and decks; trail stops |
+| `slm.journal`, `slm.activity`, `slm.placement`, `slm.celebrated`, `slm.exercises`, `slm.attempts`, `slm.autojournal`, `slm.prefs`, `slm.notes`, `slm.exams`, `slm.speaking`, `slm.finals`, `slm.phrases` | all profiles | `{ version, profiles: { <id>: … } }`: mistake log, study days, placement result, milestones, set scores, answer log, automatic log entries, learning settings (also `slowSpeech`, the "Slower" choice, the goal name and date, the weekly target, focus mode and the day of the last full Today intro), notes, exam dates and pins, speaking attempts, final tests, favorite phrases |
+| `slm.cards.<profile id>`, `slm.trail.<profile id>` | one profile | flashcard state and decks; trail stops (`at` = when a stop was first passed, used by the weekly target) |
 
-The backup file is `spanish-levels-map-YYYY-MM-DD.json`; a file from another app is refused with a message. Schemas start at version 1 (no migrations). Without storage (private mode) a banner warns and the app works until the tab closes.
+The first visit creates a profile named "Me" silently (no profile wall); more profiles can be added from the profile menu. New preference fields are read with defaults at runtime (focus mode on, 5 stops a week), so the schemas stay at version 1. The backup file is `spanish-levels-map-YYYY-MM-DD.json`; a file from another app is refused with a message. Schemas start at version 1 (no migrations). Without storage (private mode) a banner warns and the app works until the tab closes.
 
 ## Content and data formats
 

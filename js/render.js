@@ -84,22 +84,44 @@ window.LM = window.LM || {};
     return m ? m[1].toUpperCase() : null;
   }
 
-  /** Top of the left panel: Trail, Today, Review (one badge), Practice, the lab, Writing. */
+  /** Focus mode (stage 9): a per-profile preference, on by default (also without a profile). */
+  function focusMode() {
+    const p = app().hasProfiles() && LM.profileData ? LM.profileData.prefs() : null;
+    return p ? p.focusMode !== false : true;
+  }
+
+  /** A sidebar item that is a button (Search, More): the same look as the links. */
+  function sbButton(o) {
+    return el("button", { type: "button", class: "sb-item is-tool" + (o.cls ? " " + o.cls : ""), onclick: o.onclick, "aria-expanded": o.expanded === undefined ? null : String(o.expanded), "aria-controls": o.controls || null }, [
+      el("span", { class: "sb-icon", "aria-hidden": "true" }, o.icon),
+      el("span", { class: "sb-label" }, el("span", { class: "sb-label-title", text: o.label })),
+      o.after || null
+    ]);
+  }
+
+  /**
+   * Top of the left panel. Focus mode (stage 9): Today, Trail, Review (one badge), Practice, Stats, Search; the lab, Writing,
+   * Notes, exams and "soon" levels go under "More" (renderMoreNav). Without focus mode: Trail, Today, Review, Practice, the lab, Writing.
+   */
   function renderToolsNav() {
     const box = document.getElementById("tools-nav");
     if (!box) return;
     const st = LM.state;
     const hasProfile = app().hasProfiles();
+    const focus = focusMode();
+    document.documentElement.setAttribute("data-focus", focus ? "on" : "off");
     const reviews = hasProfile && LM.reviewQueue ? LM.reviewQueue.dueCount() : 0; // one number: DUE (flashcards + My mistakes + weak spots); new cards apart (spec v7 14, P3)
-    const items = [
-      { href: "#/trail", label: "Trail", icon: "route", active: st.view === "trail" },
-      { href: "#/today", label: "Today", icon: "sunrise", active: st.view === "today" },
-      { href: "#/review", label: "Review", icon: "layers", active: st.view === "review" || st.view === "cards" || st.view === "mistakes" || st.view === "listen",
-        badge: reviews ? String(reviews) : null, badgeLabel: reviews ? reviews + " due" : null },
-      { href: "#/practice", label: "Practice", icon: "dumbbell", active: st.view === "exercises" && !finalTestLevel() },
-      { href: "#/lab", label: LM.APP.lab.title, icon: "flask-conical", active: st.view === "lab" },
-      { href: "#/writing", label: "Writing", icon: "pencil", active: st.view === "writing" }
-    ];
+    const trail = { href: "#/trail", label: "Trail", icon: "route", active: st.view === "trail" };
+    const today = { href: "#/today", label: "Today", icon: "sunrise", active: st.view === "today" || st.view === "daily" };
+    const review = { href: "#/review", label: "Review", icon: "layers", active: st.view === "review" || st.view === "cards" || st.view === "mistakes" || st.view === "listen",
+      badge: reviews ? String(reviews) : null, badgeLabel: reviews ? reviews + " due" : null };
+    const practice = { href: "#/practice", label: "Practice", icon: "dumbbell", active: st.view === "exercises" && !finalTestLevel() };
+    const items = focus
+      ? [today, trail, review, practice, { href: "#/stats", label: "Stats", icon: "chart-column", active: st.view === "stats" }]
+      : [trail, today, review, practice,
+        { href: "#/lab", label: LM.APP.lab.title, icon: "flask-conical", active: st.view === "lab" },
+        { href: "#/writing", label: "Writing", icon: "pencil", active: st.view === "writing" }];
+    const search = focus && LM.search ? el("li", null, sbButton({ label: "Search", icon: LM.icon("search", { size: 22 }), cls: "sb-search", onclick: function () { LM.search.open("button"); } })) : null;
     box.replaceChildren(el("ul", { class: "sb-list" }, items.map(function (it) {
       return el("li", null, sbItem({
         href: it.href,
@@ -110,7 +132,55 @@ window.LM = window.LM || {};
         badge: it.badge,
         ariaLabel: it.badgeLabel ? it.label + ", " + it.badgeLabel : null
       }));
+    }).concat(search ? [search] : [])));
+  }
+
+  let moreOpen = false; // the "More" group in focus mode (in memory; it opens by itself when its page is on screen)
+
+  /**
+   * "More" in focus mode: the lab, Writing, My notes, the "soon" levels and the exam groups, behind one expandable item.
+   * Nothing is removed: every route still works by its address. Without focus mode the group is hidden and the exam
+   * groups go back under the levels.
+   */
+  function renderMoreNav() {
+    const box = document.getElementById("more-nav");
+    if (!box) return;
+    const exams = [document.getElementById("exams-nav"), document.getElementById("exams-soon-nav")].filter(Boolean);
+    if (!focusMode()) {
+      box.hidden = true;
+      box.replaceChildren();
+      exams.forEach(function (n) { box.parentNode.insertBefore(n, box); });
+      return;
+    }
+    const st = LM.state;
+    const soon = LM.syl.levels().filter(function (l) { return !LM.syl.isAvailable(l.id); });
+    const items = [
+      { href: "#/lab", label: LM.APP.lab.title, icon: "flask-conical", active: st.view === "lab" },
+      { href: "#/writing", label: "Writing", icon: "pencil", active: st.view === "writing" },
+      { href: "#/notes", label: "My notes", icon: "notebook", active: st.view === "notes" }
+    ];
+    const soonActive = soon.some(function (l) { return (st.view === "level" || st.view === "page") && st.ui.levelId === l.id; });
+    if (items.some(function (i) { return i.active; }) || soonActive || st.view === "exam") moreOpen = true;
+    const list = el("ul", { class: "sb-list sb-more-list", id: "sb-more-list", hidden: !moreOpen }, items.map(function (it) {
+      return el("li", null, sbItem({ href: it.href, active: it.active, cls: "is-tool", icon: LM.icon(it.icon, { size: 22 }), label: el("span", { class: "sb-label-title", text: it.label }) }));
+    }).concat(soon.map(function (l) {
+      const active = (st.view === "level" || st.view === "page") && st.ui.levelId === l.id;
+      const name = l.id + " · " + levelName(l.id);
+      return el("li", null, sbItem({
+        href: app().levelHash(l.id), active: active, cls: "is-level is-soon lvl-" + l.id,
+        icon: el("span", { class: "sb-ring-wrap" }, LM.ui.landIcon(l.id, { size: 20 })),
+        label: [el("span", { class: "sb-label-title", text: name }), el("span", { class: "sb-label-sub", text: "soon" })],
+        ariaLabel: name + " soon: this level is coming soon"
+      }));
     })));
+    const toggle = sbButton({
+      label: "More", icon: LM.icon("layout-grid", { size: 22 }), cls: "sb-more", expanded: moreOpen, controls: "sb-more-list",
+      after: el("span", { class: "sb-more-caret", "aria-hidden": "true" }, LM.icon("chevron-down", { size: 16 })),
+      onclick: function () { moreOpen = !moreOpen; renderMoreNav(); const b = document.querySelector("#more-nav .sb-more"); if (b) b.focus(); }
+    });
+    box.hidden = false;
+    box.replaceChildren(el("ul", { class: "sb-list" }, el("li", null, toggle)), list);
+    exams.forEach(function (n) { list.appendChild(el("li", { class: "sb-more-exams" }, n)); });
   }
 
   /** Level name shown next to the code: the land of the level ("Meadow"). */
@@ -164,6 +234,7 @@ window.LM = window.LM || {};
       n.title.textContent = level.id + (name ? " · " + name : "");
       n.count.textContent = soon ? "soon" : s.done + " / " + s.total + " known";
       n.a.classList.toggle("is-soon", soon);
+      n.a.parentNode.hidden = soon && focusMode(); // focus mode: "soon" levels live under "More"
       n.fill.style.transform = "scaleX(" + s.percent / 100 + ")";
       LM.ui.setRing(n.ring, s.percent);
       n.ring.removeAttribute("role"); // the link announces name and value (aria-label); the ring is decoration
@@ -182,8 +253,9 @@ window.LM = window.LM || {};
         (passedText ? ". " + passedText : "") + (level.id === currentId ? ". Current land" : ""));
     });
 
-    // Below the levels: the "Exams" group from the registry (hidden while it is empty)
+    // Below the levels: the "Exams" group from the registry (hidden while it is empty), then "More" in focus mode
     if (LM.exams) LM.exams.renderNav();
+    renderMoreNav();
   }
 
   // =====================================================================
@@ -191,7 +263,7 @@ window.LM = window.LM || {};
   // =====================================================================
 
   /** Views that show profile data: without a profile they show a welcome card instead. */
-  const PERSONAL_VIEWS = ["today", "review", "mistakes", "cards", "stats", "notes", "placement", "trail"];
+  const PERSONAL_VIEWS = ["today", "daily", "review", "mistakes", "cards", "stats", "notes", "placement", "trail"];
 
   function renderMain(opts) {
     opts = opts || {};
@@ -206,6 +278,7 @@ window.LM = window.LM || {};
     if (LM.state.view === "listen") return LM.listen.render(LM.state.toolRoute);
     if (LM.state.view === "mistakes") return LM.mistakes.render(LM.state.toolRoute);
     if (LM.state.view === "today") return LM.today.render();
+    if (LM.state.view === "daily") return LM.daily.render();
     if (LM.state.view === "placement") return LM.placement.render();
     if (LM.state.view === "exercises") return LM.exercises.render(LM.state.toolRoute);
     if (LM.state.view === "lab") return LM.lab.render(LM.state.toolRoute);

@@ -149,6 +149,7 @@ Each level has four tokens per theme:
 Files: `index.html` (markup), `js/sidebar.js` (behavior), `js/render.js` (tools and levels); "SIDEBAR" section of `css/style.css`.
 
 - **Order:** logo, expand button, tagline ("Your map of Spanish, A1–C2" from `LM.APP.tagline`), tools — Trail, Today, Review (one badge = `LM.reviewQueue.count()`), Practice, Tense & Mood Lab, Writing — then the six levels, then "My exams" (hidden while the exam registry is empty), the pin.
+- **Focus mode** (stage 9; per profile, `focusMode` in `slm.prefs`, **on by default** — a missing value reads as on, so existing profiles get it without a migration; switch "Focus mode" in the profile menu, Learning settings): tools — Today, Trail, Review, Practice, Stats, Search (a button that opens the search panel) — then the **available** levels, then **More** (`layout-grid`, a button with `aria-expanded` and a turning chevron) that folds out Tense & Mood Lab, Writing, My notes, the "soon" levels (land symbol on `--surface-3`, "soon" as text) and the exam groups. More opens by itself when one of its pages is on screen. Nothing is removed: every route works by its address. Without focus mode the sidebar is as described above. `html[data-focus="on|off"]` mirrors the state.
 - **Level items:** a 36 px circle with the land symbol and a progress ring in the land color; expanded: "A1 · Meadow" and "N / M known" with a bar. A "soon" level shows the text label "soon" under its name (never color alone). Passed final test: `--lvl-soft` fill and the ✓ stamp (`LM.ui.stamp`). Current land: 2 px ring in the land color and "Current land" in `aria-label`.
 - **States:**
 
@@ -164,17 +165,24 @@ Files: `index.html` (markup), `js/sidebar.js` (behavior), `js/render.js` (tools 
 
 ### 3.2 Today (`#/today`, `js/today.js`)
 
-- **Order** (`.today-stack`, `--w-wide`): the map card, the "Flashcards and mistakes" card, a row with Streak | my nearest exam (mini cover) or, without exams, Shortcuts (placement test, stats). One column under 800 px.
-- **Map card:** date and "land **A1 · Meadow**" (`--lvl-ink`) above the greeting h1; at the right "Map travelled" with a percentage (Fraunces) and a bar of six segments, one per land, filled proportionally, `role="img"` with a text summary. The percentage is `LM.learn.mapProgress` over **available** levels only (E1). Below, the topographic trail (`LM.today.compactTrail`): each land a `--lvl-x-soft` blob with `--lvl-x` contours, stations with the land symbol, "A1 · Meadow" and a percentage; travelled part solid, the rest dotted; vertical under 480 px; a "soon" land is dimmed with "soon". Footer: "Next stop in Meadow: …" and "Continue on the trail ›".
+Stage 9 goal: opening the app leads to learning within one tap.
+
+- **Order** (`.today-stack`, `--w-wide`): the hero, "Next on the trail", the "Flashcards and mistakes" card, a row with Streak | my nearest exam (mini cover) or Shortcuts, then the map card. One column under 800 px.
+- **Hero** (`.today-hero`, background `--lvl-soft` → `--surface` of the current land): date and "land **A1 · Meadow**", the greeting h1 (no name while the profile is the default "Me"), the goal countdown "**74** days to *Trip to Spain*" (number in Fraunces, `--accent`), "This week: 2 of 5 stops" with a thin accent bar, and **one** primary button "Start (about 10 min)" (`.btn-large`, ≥ 52 px, full width under 800 px) that opens `#/today/session`. Under it a quiet line with the plan ("Today: reviews, then key sentences, then a quiz."). Without a goal date a folded `<details>` "Set a goal with a date" (`calendar-days`, accent text, ≥ 44 px) holds the goal form; it never competes with Start.
+- **Goal form** (`js/goal.js`, also in the profile menu as "Goal and weekly target…" in a dialog): Goal (text, empty = `LM.APP.goal.defaultName`), Date (required, a real day), Trail stops a week (1–50, default 5). Errors in `.dialog-error` with `aria-invalid` on the field.
+- **Next on the trail** (`.next-card`): h2, "Next stop in A1 · Meadow: **…** · 16 stops left in this land", the unit line, the final-test hint when a level is ready, and a secondary "Open the stop ›" (`#/trail/<stop>`). Level done: "Take the B1 final test" or "Start A2".
 - **Review card** (`LM.review.todayCard`): the count, three rows (flashcards, mistakes, weak spots; each row marker has its own shape, not only color), "Review now", links Decks · My mistakes · + Add mistake. At zero: one line "Done for today. Next: tomorrow (6)."
 - **Streak:** "Streak · 6 days", seven dots for the last days (18 px, today ringed, text for screen readers).
-- **Motion:** cards enter with GSAP (`LM.motion`), skipped with reduced motion.
+- **Map card:** "Your map", "Map covered" with a percentage (Fraunces) and a bar of six segments (`role="img"` with a text summary; available levels only, E1), then the topographic trail (`LM.today.compactTrail` geometry): each land a `--lvl-x-soft` blob with `--lvl-x` contours, stations with the land symbol, "A1 · Meadow" and a percentage; travelled part solid, the rest dotted; vertical under 480 px; a "soon" land dimmed with "soon". **Under 768 px** the trail is folded behind "Show the map" / "Hide the map" (a `<details>` summary with a turning chevron); it draws when opened, and opens by itself when the screen becomes wide again.
+- **Motion:** the full GSAP intro (tiles, numbers, the path drawing itself, the marker travelling) runs **only on the first visit of the day** (per profile, `introDay` in `slm.prefs`); later visits get a short 250 ms refresh. Nothing with reduced motion.
 
 ### 3.3 Celebrations (`js/celebrate.js`)
 
 - Milestones: first "I know this", 10 / 25 / 50 / 100 ticks; a level at 25 / 50 / 75 / 100 %; streak 3 / 7 / 14 / 30 days; first review session; placement test done; final test passed.
 - Shown once per profile (`slm.celebrated`, in the backup). A profile with existing progress gets its reached milestones recorded silently at start.
 - Form: a toast card at the bottom with the land circle and its ring animated from the previous step to the new one (CSS ≤ 600 ms), the stamp for a passed final test; title in Fraunces and one sentence; 2.8 s, paused on hover, Esc closes; `role="status"`; at most two at once. No confetti. Reduced motion: the final state at once.
+
+- **One-off cards** (stage 9): `LM.celebrate.moment({ icon, title, text })` uses the same card and queue for an event that is not a milestone (the end of the daily session); nothing is stored.
 
 ### 3.4 Level pages and "soon" states (spec 06 E1)
 
@@ -308,6 +316,15 @@ Nothing about the grid is fixed in code: `content/lab/` → `LM.LAB = { axes, ca
 - **Compare:** selects list every card ("name (English name, level)"); compact timelines; Differences table with `data-label` cells and listen buttons.
 - **Loading:** three skeleton bars until `data/lab.js` arrives; the data is prefetched on idle and on hovering a Lab link. The map renders about 50 ms after navigation (e2e checks < 500 ms).
 
+### 3.16 Daily session (`#/today/session`, `js/daily.js`, `js/daily-logic.js`)
+
+- **Plan** (pure, `LM.dailyLogic.plan`): (1) reviews — due flashcards and mistakes from the review queue, capped at 15; with fewer due, new cards fill up to the cap; (2) the next trail stop's **key sentences** — the topic's front-matter summary and the first table of its "Examples" or "Key phrases" section ("Words" on vocabulary pages), read-only, with listen buttons; (3) that stop's 4-question quiz. Nothing to review and the trail done → a weak-spots set (12 items). Nothing at all → an empty state with "Open Practice".
+- **Engines are reused:** the review part is the review session of `js/cards.js` hosted in this view (`LM.cards.hosted`: same cards, grades, undo and shortcuts; "back" goes to Today; each item is shown once so the part stays about 10 minutes — its learning step stays in the schedule); the quiz and the weak-spots set run in the exercise engine (`LM.exercises.startHosted`, quiz results saved in `slm.trail` like on the trail).
+- **Step indicator** (`.daily-steps`): "**Part 1 of 3** · Reviews" and one 6 px segment per part (`--success-fill` done, `--accent-bg` current, `--surface-3` next; the state is also text for screen readers). It sits above every part, also inside the flashcard progress block and above exercise items.
+- **Key sentences** (`.daily-read`): kicker with the land symbol "Next stop · Stop 7 of 26 · A1 · Meadow", the topic title (h1, Fraunces), the summary, the section heading, "Listen to each line, then say it aloud.", the table (`.md`, listen buttons per row), then "Next: the quiz (4 questions)" (primary) and "Read the whole topic" (secondary, leaves the session).
+- **End screen** (`.daily-end`): "Session done" (h1), "What you did" rows with icons in `--accent-soft` circles (reviews with % Good or Easy, the key sentences, the quiz score with "stop passed" or "not yet", weak spots), facts in Fraunces (streak, minutes, "Trip to Spain in 74 days" with "This week: 3 of 5 stops"), one primary "Back to Today". A celebration card "Session done" (`LM.celebrate.moment`) plus any milestone reached; reduced motion shows them without animation.
+- **Leaving** at any point keeps what was done: grades and quiz results are saved as they happen; a review part left half-way is closed like a normal session (minutes, a study day from 5 items). Coming back builds a new plan.
+
 ## 4. Motion
 
 - **Simple things in CSS** (hover, focus, appear, color): animate `opacity` and `transform`. Exception: a short color transition when the theme changes (`html.theme-anim`).
@@ -356,6 +373,8 @@ Nothing about the grid is fixed in code: `content/lab/` → `LM.LAB = { axes, ca
 5. Print: topic pages and cheat sheets on A4 and US Letter (`@page { size: auto; margin: 12mm }`, `css/print.css`).
 
 ## 9. Changelog
+
+- **Stage 9 (daily start).** The daily session `#/today/session` (3.16) on the existing review and exercise engines; Today with a hero and one Start button, the goal with a date and the weekly target, the map folded on phones, the full intro once a day (3.2); focus mode with "More" in the sidebar (3.1); no profile wall: a profile "Me" is created silently.
 
 - **Stage 7 (brand, docs, QA).** Terracotta accent and two-tone wordmark, mark in the level gradient, favicon refresh; home page; this file and `README.md` in English; dead-code sweep; portability audit (spec 09).
 - **Stage 6 (Tense & Mood Lab).** Data-driven grid, free formation rows, reusable timeline, contrast cards with a mini quiz, decision trees, search entries (3.15).

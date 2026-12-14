@@ -127,7 +127,8 @@ window.LM = window.LM || {};
         el("span", { class: "pw-row-n num", text: String(b[r.kind]) })
       ]);
     })));
-    const actions = [el("a", { class: "btn btn-primary pw-start", href: "#/review/session" }, due.total ? "Review now (" + due.total + ")" : "Learn new ones")];
+    // On Today the hero's Start is the one primary button (stage 9), so here the button is secondary
+    const actions = [el("a", { class: "btn " + (opts.today ? "btn-secondary" : "btn-primary") + " pw-start", href: "#/review/session" }, due.total ? "Review now (" + due.total + ")" : "Learn new ones")];
     if (b.total > 10 && !opts.today) actions.push(el("a", { class: "btn btn-secondary", href: "#/review/session?max=10" }, "Short session (10)"));
     section.appendChild(el("div", { class: "pw-card-actions" }, [el("div", { class: "pw-card-buttons" }, actions), links()]));
     return section;

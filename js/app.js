@@ -41,6 +41,7 @@ window.LM = window.LM || {};
       if (!state.storageOk) {
         // Without localStorage the app works, but only until the tab closes
         state.profiles = LM.store.emptyProfiles();
+        ensureProfile(); // no profile wall (stage 9): a profile in memory, until the tab closes
         syncProgress();
         addBanner("error", "Browser storage (localStorage) is not available, so changes will NOT be saved. " +
           "Check your browser settings (e.g. private mode, blocked cookies). You can import a backup and use the app until you close the tab.",
@@ -59,7 +60,8 @@ window.LM = window.LM || {};
         showCorruptScreen();
         return;
       }
-      if (prof.status === "new") LM.store.saveProfiles(state.profiles);
+      // No profile wall (stage 9): with no profile at all, one named "Me" is created silently; existing data is not touched
+      if (ensureProfile() || prof.status === "new") LM.store.saveProfiles(state.profiles);
 
       fixUi();
       if (LM.celebrate) LM.celebrate.baseline();
@@ -136,6 +138,7 @@ window.LM = window.LM || {};
   const ROUTES = [
     ["placement", function () { return LM.placement; }],   // #/placement
     ["today", function () { return LM.today; }],           // #/today
+    ["daily", function () { return LM.daily; }],           // #/today/session (js/daily.js, stage 9)
     ["review", function () { return LM.review; }],         // #/review
     ["listen", function () { return LM.listen; }],         // #/review/listen[?topic=…|deck=…|due=1] (js/listen.js)
     ["mistakes", function () { return LM.mistakes; }],     // #/review/mistakes
@@ -294,6 +297,7 @@ window.LM = window.LM || {};
     if (checked) state.progress[essentialId] = true;
     else delete state.progress[essentialId];
     saveProgressNow();
+    if (checked && LM.trail && LM.trail.noteKnown) LM.trail.noteKnown(essentialId); // dates the trail stop (weekly goal, stage 9)
     LM.markActivity(); // a change of "I know this" = a study day
     if (LM.celebrate) LM.celebrate.check(); // milestones of "I know this" and of levels
     refreshProgress();
@@ -339,7 +343,23 @@ window.LM = window.LM || {};
    */
   function withProfile(reason, fn) {
     if (getActiveProfile()) { fn(); return; }
+    // No profile wall (stage 9): the default profile is created silently; the "Add profile" form lives in the profile menu
+    if (ensureProfile()) { profilesChanged(); fn(); return; }
     LM.profiles.requireProfile({ reason: reason }).then(function (ok) { if (ok) fn(); });
+  }
+
+  /**
+   * Stage 9: when the list has no profile, adds one named LM.APP.defaultProfileName ("Me") and makes it active, without
+   * saving or drawing (the caller does). Returns true when a profile was added. Profiles that exist are never changed.
+   */
+  function ensureProfile() {
+    const p = state.profiles;
+    if (!p || p.profiles.length) return false;
+    const profile = { id: U.uid("p"), name: LM.APP.defaultProfileName || "Me", progress: {} };
+    p.profiles.push(profile);
+    p.activeId = profile.id;
+    state.progress = profile.progress;
+    return true;
   }
 
   /** Sets state.progress to the active profile's progress (empty without a profile). */
@@ -483,6 +503,7 @@ window.LM = window.LM || {};
     withProfile: withProfile,
     renderAll: renderAll,
     addProfile: addProfile,
+    ensureProfile: ensureProfile,
     selectProfile: selectProfile,
     profilesChanged: profilesChanged,
     countDone: countDone
