@@ -154,7 +154,7 @@ window.LM = window.LM || {};
 
   /** "Set a goal with a date": a folded form in the hero (it never competes with the Start button). */
   function goalSetter() {
-    const f = LM.goal.form({ submitLabel: "Set goal", onSaved: render });
+    const f = LM.goal.form({ submitLabel: "Set goal", submitVariant: "btn-secondary", onSaved: render }); // the hero keeps ONE primary button
     return el("details", { class: "goal-set" }, [
       el("summary", { class: "goal-set-summary" }, [LM.icon("calendar-days", { size: 18 }), " Set a goal with a date"]),
       el("p", { class: "tool-note", text: "Today counts down to it and shows your trail stops each week." }),
@@ -187,7 +187,7 @@ window.LM = window.LM || {};
     const details = el("details", { class: "map-fold", open: open || null }, [
       el("summary", { class: "map-fold-summary" }, [
         el("span", { class: "map-fold-label", text: "Show the map" }),
-        el("span", { class: "map-fold-pct num", text: mp.percent + "% covered" })
+        el("span", { class: "map-fold-caret", "aria-hidden": "true" }, LM.icon("chevron-down", { size: 18 }))
       ]),
       stage
     ]);

@@ -50,7 +50,7 @@ window.LM = window.LM || {};
   function weekText(i) { return i ? "This week: " + i.week + " of " + plural(i.target, "stop") : ""; }
 
   /**
-   * The form: goal name (empty = the default), date (required), stops a week (1–50). opts: { onSaved, submitLabel, compact }.
+   * The form: goal name (empty = the default), date (required), stops a week (1–50). opts: { onSaved, submitLabel, submitVariant }.
    * Returns { node, submit() → true when saved }.
    */
   function form(opts) {
@@ -95,7 +95,7 @@ window.LM = window.LM || {};
         field(target, "Trail stops a week")
       ]),
       error,
-      opts.submitLabel ? el("button", { type: "submit", class: "btn btn-primary" }, opts.submitLabel) : null
+      opts.submitLabel ? el("button", { type: "submit", class: "btn " + (opts.submitVariant || "btn-primary") }, opts.submitLabel) : null
     ]);
     return { node: node, submit: submit };
   }

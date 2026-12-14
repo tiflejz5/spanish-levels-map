@@ -4029,10 +4029,12 @@ html[data-voice="none"] .md td.md-target-cell { padding-right: 14px; }
 .next-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
 .next-card .map-next { margin: 0; }
 .map-title { flex: 1 1 auto; }
-.map-fold-summary { display: none; }
+.map-fold-summary { display: none; list-style: none; }
+.map-fold-summary::-webkit-details-marker { display: none; }
 @media (max-width: 767px) {
   .map-fold-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; margin: var(--space-2) 0 var(--space-3); cursor: pointer; font-weight: 600; color: var(--accent); }
-  .map-fold-pct { font-size: var(--fs-sm); font-weight: 400; color: var(--ink-muted); }
+  .map-fold-caret { display: inline-flex; transition: transform var(--dur-fast) var(--ease-out); }
+  .map-fold[open] .map-fold-caret { transform: rotate(180deg); }
   .map-card { padding-bottom: var(--space-2); }
 }
 @media (max-width: 799px) {
@@ -4050,3 +4052,9 @@ html[data-voice="none"] .md td.md-target-cell { padding-right: 14px; }
 .sb-more-list { margin-top: 4px; }
 .sb-more-list .sb-item.is-soon .sb-ring-wrap { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--ink-muted); }
 .sb-more-exams { list-style: none; }
+.sb-more-list[hidden] { display: none; }
+/* The "back" link of a review session is the link itself (a.c1-back): accent, 44 px target (was the browser's visited color) */
+a.c1-back { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
+a.c1-back:hover, a.c1-back:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+/* The daily session's key sentences (two columns) wrap on a phone instead of scrolling sideways */
+.daily-table table { min-width: 0; }
