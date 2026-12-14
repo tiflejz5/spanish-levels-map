@@ -18,7 +18,8 @@
  *                    — mistake log entries added automatically from items (slm.journal format unchanged;
  *                      the entry is linked by ref = "ex:<itemId>")
  *   slm.prefs { version: 1, profiles: { <id>: { autoJournal: true|false, selectionMenu: true|false, highlightWords: true|false,
- *                    lenientAccents: true|false, voiceVariant: <LM.APP.speech.variants id> | "", autoPlayCards: true|false } } } — learning settings
+ *                    lenientAccents: true|false, voiceVariant: <LM.APP.speech.variants id> | "", autoPlayCards: true|false,
+ *                    slowSpeech: true|false } } } — learning settings (slowSpeech: "Slower" in dialogues and Listen & repeat, stage 10)
  *                    (selectionMenu and highlightWords — "My words", pack v6; lenientAccents, voiceVariant, autoPlayCards — spec 06 E4, E5;
  *                    a missing field = the default value)
  *   slm.notes     { version: 1, profiles: { <id>: { items: { <page key>: { text, updatedAt, title, route } } } } }
@@ -138,7 +139,7 @@ window.LM = window.LM || {};
     if (kind === "exercises") return { sets: {}, lastMix: [], dismissed: {} };
     if (kind === "attempts") return { items: [], aggregates: {} };
     if (kind === "autojournal") return { items: {} };
-    if (kind === "prefs") return { autoJournal: true, selectionMenu: true, highlightWords: false, lenientAccents: false, voiceVariant: "", autoPlayCards: false };
+    if (kind === "prefs") return { autoJournal: true, selectionMenu: true, highlightWords: false, lenientAccents: false, voiceVariant: "", autoPlayCards: false, slowSpeech: false };
     if (kind === "notes") return { items: {} };
     if (kind === "exams") return { exams: {} };
     if (kind === "speaking") return { sessions: [] };
@@ -299,7 +300,8 @@ window.LM = window.LM || {};
     }
     if (kind === "prefs") {
       return { autoJournal: raw.autoJournal !== false, selectionMenu: raw.selectionMenu !== false, highlightWords: raw.highlightWords === true,
-        lenientAccents: raw.lenientAccents === true, voiceVariant: voiceVariantOf(raw.voiceVariant), autoPlayCards: raw.autoPlayCards === true };
+        lenientAccents: raw.lenientAccents === true, voiceVariant: voiceVariantOf(raw.voiceVariant), autoPlayCards: raw.autoPlayCards === true,
+        slowSpeech: raw.slowSpeech === true };
     }
     if (kind === "speaking") {
       const out = { sessions: (Array.isArray(raw.sessions) ? raw.sessions : []).slice(-SPEAKING_MAX).map(normalizeSpeakingSession).filter(Boolean) };
@@ -737,6 +739,7 @@ window.LM = window.LM || {};
     if (key === "lenientAccents") rec.lenientAccents = value === true;  // accents-only answers count (spec 06 E4), off by default
     if (key === "voiceVariant") rec.voiceVariant = voiceVariantOf(value); // speech voice variant (spec 06 E5), "" = the first one
     if (key === "autoPlayCards") rec.autoPlayCards = value === true;    // play the target side of a flashcard (spec 06 E5), off by default
+    if (key === "slowSpeech") rec.slowSpeech = value === true;          // "Slower" (rate 0.7) in dialogues and Listen & repeat (stage 10), off by default
     save("prefs");
   }
 

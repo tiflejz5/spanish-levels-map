@@ -3085,6 +3085,24 @@ console.log("\nPhrases first (stage 10): Start here, Listen & repeat, Add to my 
     assert.ok(P.estimateMs("a b", P.RATE_SLOW) > P.estimateMs("a b", 1));
     assert.deepStrictEqual(P.STEPS, ["say", "turn", "meaning", "say-again", "gap"]);
   });
+  test("prefs: slowSpeech is off by default, set per profile, kept by export → import, anything but true is off", function () {
+    freshPD();
+    assert.strictEqual(PD.prefs().slowSpeech, false);
+    PD.setPref("slowSpeech", true);
+    assert.strictEqual(PD.prefs().slowSpeech, true);
+    const dump = LEARN.exportData();
+    assert.strictEqual(dump.prefs.profiles.p1.slowSpeech, true);
+    LEARN.clearAll();
+    assert.strictEqual(PD.prefs().slowSpeech, false, "reset");
+    LEARN.applyImport(LEARN.parseImport(JSON.parse(JSON.stringify(dump))), ["p1"]);
+    assert.strictEqual(PD.prefs().slowSpeech, true, "import");
+    LEARN.applyImport(LEARN.parseImport({ prefs: { version: 1, profiles: { p1: { slowSpeech: "yes" } } } }), ["p1"]);
+    assert.strictEqual(PD.prefs().slowSpeech, false, "not a boolean");
+    PD.setPref("slowSpeech", true);
+    LEARN.removeProfile("p1");
+    assert.strictEqual(PD.prefs().slowSpeech, false, "profile deleted");
+    freshPD();
+  });
 }
 
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
