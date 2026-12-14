@@ -3033,6 +3033,89 @@ console.log("\nTense & Mood Lab: data-driven logic (spec 06 E7, spec 09 rule 2)"
   });
 })();
 
+console.log("\nDaily session, weekly goal and focus mode (stage 9)");
+(function () {
+  require(path.join(__dirname, "..", "js", "daily-logic.js"));
+  const D = global.LM.dailyLogic;
+  const stop = { id: "a1-verbs-ser", title: "Ser", level: "A1", hasPage: true, hasQuiz: true };
+
+  test("reviewSize: capped at 15; fewer due → new cards fill up to the cap; nothing → 0", function () {
+    assert.deepStrictEqual(D.reviewSize({ queue: 20, newAvailable: 50 }), { max: 15, extraNew: 0 });
+    assert.deepStrictEqual(D.reviewSize({ queue: 5, newAvailable: 30 }), { max: 15, extraNew: 10 });
+    assert.deepStrictEqual(D.reviewSize({ queue: 5, newAvailable: 3 }), { max: 8, extraNew: 3 });
+    assert.deepStrictEqual(D.reviewSize({ queue: 0, newAvailable: 0 }), { max: 0, extraNew: 0 });
+    assert.deepStrictEqual(D.reviewSize({ queue: 2, newAvailable: 9, cap: 6 }), { max: 6, extraNew: 4 });
+    assert.strictEqual(D.CAP, 15);
+  });
+  test("plan: reviews, then the next stop's key sentences, then its quiz", function () {
+    const p = D.plan({ queue: 7, newAvailable: 40, stop: stop, weakTopics: 2 });
+    assert.deepStrictEqual(p.steps.map(function (s) { return s.kind; }), ["review", "read", "quiz"]);
+    assert.deepStrictEqual([p.steps[0].max, p.steps[0].extraNew], [15, 8]);
+    assert.strictEqual(p.steps[1].stop, stop);
+    assert.strictEqual(p.empty, false);
+  });
+  test("plan: nothing to review → only the stop; a stop without a quiz or page drops that part", function () {
+    assert.deepStrictEqual(D.plan({ queue: 0, newAvailable: 0, stop: stop }).steps.map(function (s) { return s.kind; }), ["read", "quiz"]);
+    const noQuiz = Object.assign({}, stop, { hasQuiz: false });
+    assert.deepStrictEqual(D.plan({ queue: 3, newAvailable: 0, stop: noQuiz }).steps.map(function (s) { return s.kind; }), ["review", "read"]);
+    const noPage = Object.assign({}, stop, { hasPage: false });
+    assert.deepStrictEqual(D.plan({ queue: 0, newAvailable: 0, stop: noPage }).steps.map(function (s) { return s.kind; }), ["quiz"]);
+  });
+  test("plan: trail finished → reviews only; nothing due and trail finished → weak spots; nothing at all → empty", function () {
+    assert.deepStrictEqual(D.plan({ queue: 4, newAvailable: 0, stop: null, weakTopics: 3 }).steps.map(function (s) { return s.kind; }), ["review"]);
+    assert.deepStrictEqual(D.plan({ queue: 0, newAvailable: 0, stop: null, weakTopics: 3 }).steps.map(function (s) { return s.kind; }), ["weak"]);
+    const none = D.plan({ queue: 0, newAvailable: 0, stop: null, weakTopics: 0 });
+    assert.deepStrictEqual([none.steps.length, none.empty], [0, true]);
+  });
+  const blocks = function (list) { return list; };
+  const h = function (level, text) { return { type: "heading", level: level, text: text }; };
+  const t = function (first) { return { type: "table", header: ["Spanish", "English"], rows: [[first, "x"]] }; };
+  test("keySentences: the first table of “Examples” or “Key phrases”, read up to the next section", function () {
+    const ex = D.keySentences(blocks([h(1, "T"), h(2, "How it works"), t("no"), h(2, "Examples"), { type: "paragraph", lines: ["p"] }, h(3, "Sub"), t("yes"), t("second"), h(2, "Practice"), t("late")]));
+    assert.deepStrictEqual([ex.heading, ex.table.rows[0][0]], ["Examples", "yes"]);
+    const kp = D.keySentences(blocks([h(2, "Key phrases"), t("kp"), h(2, "Examples"), t("ex")]));
+    assert.deepStrictEqual([kp.heading, kp.table.rows[0][0]], ["Key phrases", "kp"], "the first of the two sections on the page");
+    assert.strictEqual(D.keySentences(blocks([h(2, "Examples"), { type: "paragraph", lines: ["no table"] }, h(2, "Words"), t("w")])).heading, "Words", "a section without a table falls back to Words");
+    assert.strictEqual(D.keySentences(blocks([h(2, "Words"), t("w")])).table.rows[0][0], "w", "vocabulary pages: Words");
+    assert.strictEqual(D.keySentences(blocks([h(2, "How it works"), t("no")])), null);
+  });
+  test("weekStart: Monday of the local week; Sunday belongs to the week before it", function () {
+    assert.strictEqual(D.weekStart("2026-12-14"), "2026-12-14");
+    assert.strictEqual(D.weekStart("2026-12-20"), "2026-12-14");
+    assert.strictEqual(D.weekStart("2026-12-21"), "2026-12-21");
+    assert.strictEqual(D.weekStart("2027-01-01"), "2026-12-28", "across the new year");
+  });
+  test("weekStops: stops passed Monday–Sunday in local time, only those still passed", function () {
+    const iso = function (y, m, d, hh, mm) { return new Date(y, m - 1, d, hh, mm).toISOString(); };
+    const stops = {
+      a: { done: true, via: "quiz", best: 4, at: iso(2026, 12, 14, 0, 5) },   // Monday just after midnight
+      b: { done: true, via: "known", at: iso(2026, 12, 20, 23, 50) },          // Sunday late evening
+      c: { done: true, via: "quiz", best: 3, at: iso(2026, 12, 13, 23, 55) },  // the Sunday before
+      d: { done: false, via: "quiz", best: 2, at: iso(2026, 12, 15, 10, 0) },  // not passed
+      e: { done: false, via: "skip", at: iso(2026, 12, 15, 10, 0) },           // skipped
+      f: { done: true, via: "known", at: iso(2026, 12, 16, 9, 0) },            // unticked since: no longer passed
+      g: { done: true, via: "quiz", best: 4, at: iso(2026, 12, 21, 0, 1) },    // next Monday
+      h: { done: true, via: "quiz", best: 4, at: "" }                           // no date
+    };
+    const isDone = function (id) { return id !== "f"; };
+    assert.strictEqual(D.weekStops(stops, "2026-12-17", isDone), 2);
+    assert.strictEqual(D.weekStops(stops, "2026-12-20", isDone), 2);
+    assert.strictEqual(D.weekStops(stops, "2026-12-21", isDone), 1);
+    assert.strictEqual(D.weekStops({}, "2026-12-17", isDone), 0);
+  });
+  test("daysUntil, introDue and the goal defaults", function () {
+    assert.strictEqual(D.daysUntil("2027-02-26", "2026-12-14"), 74);
+    assert.strictEqual(D.daysUntil("2026-12-14", "2026-12-14"), 0);
+    assert.strictEqual(D.daysUntil("2026-12-01", "2026-12-14"), -13);
+    assert.strictEqual(D.daysUntil("", "2026-12-14"), null);
+    assert.strictEqual(D.introDue("", "2026-12-14"), true);
+    assert.strictEqual(D.introDue("2026-12-13", "2026-12-14"), true);
+    assert.strictEqual(D.introDue("2026-12-14", "2026-12-14"), false);
+    assert.strictEqual(D.WEEKLY_TARGET, 5);
+  });
+
+})();
+
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
 
 
