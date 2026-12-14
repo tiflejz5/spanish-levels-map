@@ -1136,12 +1136,15 @@ async function main() {
     const n2 = await count();
     const toast = await s.page.evaluate(function () { const t = document.querySelectorAll(".toast-region > *"); return t[t.length - 1].innerText; });
     ok(plan.dup > 0 && n2 - n1 === plan.rows - plan.dup && toast.indexOf("Added " + (plan.rows - plan.dup) + ", " + plan.dup + " were already there") === 0, JSON.stringify({ plan: plan, added: n2 - n1, toast: toast }));
+    await s.page.evaluate(function () { const t = document.querySelectorAll(".toast-region > *"); Array.prototype.find.call(t[t.length - 1].querySelectorAll("button"), function (b) { return b.textContent === "Undo"; }).click(); });
+    await s.page.waitForTimeout(200);
+    ok(await count() === n1, "Undo of the table add");
+    await s.page.click(".table-add .add-phrases >> nth=0");
+    await s.page.waitForTimeout(300);
+    ok(await count() === n2, "added again after Undo");
     await s.page.click(".table-add .add-phrases >> nth=0");
     await s.page.waitForTimeout(300);
     ok(await count() === n2, "a second click adds nothing");
-    await s.page.evaluate(function () { const t = document.querySelectorAll(".toast-region > *"); const prev = t[t.length - 2]; Array.prototype.find.call(prev.querySelectorAll("button"), function (b) { return b.textContent === "Undo"; }).click(); });
-    await s.page.waitForTimeout(200);
-    ok(await count() === n1, "Undo of the table add");
     ok(!s.page.errs.length, "JS errors: " + s.page.errs[0]);
     await s.ctx.close();
   });
