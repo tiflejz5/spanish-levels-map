@@ -4006,16 +4006,39 @@ html[data-voice="none"] .md td.md-target-cell { padding-right: 14px; }
 .daily-facts span { font-size: var(--fs-sm); color: var(--ink-muted); }
 @media (max-width: 640px) { .daily-read, .daily-end { padding: var(--space-4); } }
 
-/* Goal with a date and the weekly target (stage 9, js/goal.js; DESIGN.md 3.2) */
+/* Today, stage 9: hero with ONE Start button, the goal and the week (js/today.js, js/goal.js; DESIGN.md 3.2) */
+.today-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-4) var(--space-6); padding: 28px; background: linear-gradient(135deg, var(--lvl-soft, var(--surface-2)), var(--surface) 70%); }
+.hero-main { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.hero-action { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); }
+.hero-start { min-width: 240px; font-size: var(--fs-lg); font-weight: 650; }
+.hero-plan { margin: 0; max-width: 32ch; font-size: var(--fs-sm); color: var(--ink-muted); }
+.goal-count { margin: var(--space-1) 0 0; font-size: var(--fs-md); }
+.goal-count-n { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 640; line-height: 1; color: var(--accent); }
+.goal-week { max-width: 300px; }
+.goal-week-text { margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
+.goal-week-bar .progress-fill { background: var(--accent-bg); }
+.goal-set { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: var(--space-2); }
+.goal-set-summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer; font-weight: 600; color: var(--accent); }
+.goal-set-summary:hover { text-decoration: underline; }
+.goal-set[open] .goal-set-summary { margin-bottom: var(--space-1); }
 .goal-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
 .goal-field .field { width: 100%; }
 .goal-form .btn { margin-top: var(--space-1); }
-.goal-set-title { margin: 0 0 var(--space-3); }
-.goal-now { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-5); }
-.goal-count { margin: 0; font-size: var(--fs-md); }
-.goal-count-n { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 600; color: var(--accent); }
-.goal-week { flex: 0 1 260px; min-width: 180px; }
-.goal-week-text { margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
-.goal-week-bar .progress-fill { background: var(--accent-bg); }
 .daily-goal strong { font-size: var(--fs-md); font-family: var(--font); }
+.next-card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+.next-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.next-card .map-next { margin: 0; }
+.map-title { flex: 1 1 auto; }
+.map-fold-summary { display: none; }
+@media (max-width: 767px) {
+  .map-fold-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; margin: var(--space-2) 0 var(--space-3); cursor: pointer; font-weight: 600; color: var(--accent); }
+  .map-fold-pct { font-size: var(--fs-sm); font-weight: 400; color: var(--ink-muted); }
+  .map-card { padding-bottom: var(--space-2); }
+}
+@media (max-width: 799px) {
+  .today-hero { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+  .hero-start { width: 100%; min-width: 0; }
+  .hero-plan { max-width: none; }
+  .goal-week { max-width: none; }
+}
 @media (max-width: 640px) { .goal-fields { grid-template-columns: minmax(0, 1fr); } }
