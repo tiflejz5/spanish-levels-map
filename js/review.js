@@ -181,6 +181,9 @@ window.LM = window.LM || {};
     }
     view.appendChild(header("today", "Flashcards from decks, mistakes from the log and weak spots from exercises in one queue – overdue first."));
     view.appendChild(card());
+    // Stage 10: the same cards hands-free (js/listen.js)
+    if (LM.listen) view.appendChild(el("p", { class: "tool-note lr-entry needs-voice" }, [LM.icon("play", { size: 16 }), " Hands free: ",
+      el("a", { href: LM.listen.HASH + "?due=1" }, "Listen & repeat today's cards"), " · ", el("a", { href: LM.listen.HASH }, "other sources")]));
   }
 
   LM.review = { HOME: HOME, parseRoute: parseRoute, render: render, header: header, tabs: tabs, card: card, todayCard: todayCard };

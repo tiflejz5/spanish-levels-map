@@ -5,8 +5,10 @@
  *   LM.speech.supported()                  the browser has the Web Speech API
  *   LM.speech.available()                  a voice in the target language exists (true while the list is still loading)
  *   LM.speech.voices()                     matching voices, best first (preference voiceVariant, then LM.APP.speech.voices; local first)
- *   LM.speech.speak(text, opts)            opts { rate, onend, owner }; a second call while speaking stops (→ false)
- *   LM.speech.speakScript(lines, opts)     a dialogue "A: … / B: …" in two voices when there are two; labels are not read
+ *   LM.speech.speak(text, opts)            opts { rate, onend, onstop, owner, force }; a second call while speaking stops (→ false)
+ *   LM.speech.speakScript(lines, opts)     a dialogue "A: … / B: …" in two voices when there are two; labels are not read;
+ *                                          opts { rate (a number, or a function read before each line), onLine(i), onend, onstop, owner }
+ *                                          onstop: the reading was cut short (stop(), or another reading took over)
  *   LM.speech.stop()
  *   LM.speech.speaking(owner?)             whether something (of this owner) is being read
  *   LM.speech.onChange(fn)                 called when the voice list or the voice variant changes
@@ -84,7 +86,9 @@ window.LM = window.LM || {};
 
   function stop() {
     const s = synth();
+    const was = current;
     if (current) { current.cancelled = true; current = null; }
+    if (was && typeof was.onstop === "function") { try { was.onstop(); } catch (e) { console.error(e); } }
     if (s) { try { s.cancel(); } catch (e) { /* ignore */ } }
   }
 
@@ -94,7 +98,7 @@ window.LM = window.LM || {};
     const u = new window.SpeechSynthesisUtterance(text);
     if (voice) { try { u.voice = voice; } catch (e) { /* not a SpeechSynthesisVoice: the lang below still picks one */ } }
     u.lang = voice ? voice.lang : ((variant() && variant().voices && variant().voices[0]) || (cfg().voices || [])[0] || LM.APP.targetLang);
-    u.rate = rate || cfg().rate || 1;
+    u.rate = (typeof rate === "function" ? rate() : rate) || cfg().rate || 1;
     return u;
   }
 
@@ -109,7 +113,7 @@ window.LM = window.LM || {};
     if (!s || !t || !available()) return false;
     if (current && !opts.force) { stop(); return false; }
     stop();
-    const token = { owner: opts.owner === undefined ? null : opts.owner, cancelled: false };
+    const token = { owner: opts.owner === undefined ? null : opts.owner, cancelled: false, onstop: opts.onstop };
     current = token;
     const u = utterance(t, voices()[0] || null, opts.rate);
     u.onend = u.onerror = function () {
@@ -132,7 +136,7 @@ window.LM = window.LM || {};
     if (!s || !list.length || !available()) return false;
     stop();
     const vs = voices();
-    const token = { owner: opts.owner === undefined ? null : opts.owner, cancelled: false };
+    const token = { owner: opts.owner === undefined ? null : opts.owner, cancelled: false, onstop: opts.onstop };
     current = token;
     const order = [];
     function voiceIndex(label) {
@@ -149,6 +153,7 @@ window.LM = window.LM || {};
         if (typeof opts.onend === "function") opts.onend();
         return;
       }
+      if (typeof opts.onLine === "function") { try { opts.onLine(i); } catch (e) { console.error(e); } }
       const m = SPEAKER.exec(list[i]);
       const k = voiceIndex(m && m[1]);
       const u = utterance(m ? m[2] : list[i], vs.length ? vs[k && vs.length > 1 ? 1 : 0] : null, opts.rate);

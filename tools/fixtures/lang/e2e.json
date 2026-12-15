@@ -3,5 +3,8 @@
   "topic": "a1-verbs-gustar",
   "topicWithoutPage": "c2-vocabulary-pan-hispanic-variation",
   "sets": ["a1-verbs-gustar-1", "a1-verbs-gustar-2"],
-  "deck": "vocab-a1-numbers-days-months"
+  "deck": "vocab-a1-numbers-days-months",
+  "functionsTopic": "a1-functions-asking-to-repeat",
+  "vocabularyTopic": "a1-vocabulary-food-shopping",
+  "grammarTopic": "a1-grammar-articles"
 }

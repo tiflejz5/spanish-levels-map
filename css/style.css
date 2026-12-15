@@ -4058,3 +4058,86 @@ a.c1-back { display: inline-flex; align-items: center; gap: var(--space-1); min-
 a.c1-back:hover, a.c1-back:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 /* The daily session's key sentences (two columns) wrap on a phone instead of scrolling sideways */
 .daily-table table { min-width: 0; }
+
+/* =====================================================================
+   PHRASES FIRST (stage 10): Start here, Repeat, dialogue playback, Listen & repeat (js/phrases.js, js/listen.js)
+   ===================================================================== */
+
+/* Without a target voice: no audio controls, and a short note says why */
+html[data-voice="none"] .needs-voice { display: none !important; }
+.start-novoice { display: none; }
+html[data-voice="none"] .start-novoice { display: block; color: var(--ink-muted); }
+
+.md .start-here { margin: 8px 0 32px; padding: 22px 24px 18px; box-shadow: inset 4px 0 0 var(--lvl, var(--accent)), var(--shadow-sm); container-type: inline-size; }
+.md .start-here .start-title { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: var(--fs-xl); }
+.start-here .callout-icon { background: var(--lvl-soft, var(--accent-soft)); color: var(--lvl-ink, var(--accent)); }
+.md .start-lead { margin: 0 0 6px; font-size: var(--fs-lg); line-height: 1.5; }
+.md .start-how { margin: 0 0 14px; color: var(--ink-muted); font-size: var(--fs-sm); }
+.md .start-list { list-style: none; margin: 0; padding: 0; }
+.md .start-item {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px;
+  margin: 0; padding: 10px 8px; border-top: 1px solid var(--line);
+}
+.md .start-item:first-child { border-top: 0; }
+/* A narrow block (the reading column next to the table of contents, a phone): the buttons go under the sentence */
+@container (max-width: 560px) {
+  .md .start-item { grid-template-columns: 24px minmax(0, 1fr); }
+  .start-actions { grid-column: 2; margin-left: -10px; }
+}
+.start-num { align-self: start; padding-top: 2px; color: var(--ink-muted); font-size: var(--fs-sm); text-align: right; }
+.md .start-es { margin: 0; font-size: var(--fs-lg); font-weight: 560; color: var(--lvl-ink, var(--ink)); overflow-wrap: anywhere; }
+.md .start-en { margin: 2px 0 0; color: var(--ink-muted); overflow-wrap: anywhere; }
+.start-actions { display: flex; align-items: center; gap: 4px; }
+.start-actions .listen-btn { margin: 0; }
+.repeat-btn { gap: 6px; min-width: 7.5rem; justify-content: center; }
+/* Repeat state: the label text changes (Listen… / Your turn / Once more…), the row gets a tint and a bar */
+.start-item.is-speaking, .start-item.is-turn { background: var(--lvl-soft, var(--accent-soft)); box-shadow: inset 3px 0 0 var(--lvl, var(--accent)); border-radius: var(--radius-sm); }
+.start-item.is-turn .repeat-btn { border-color: var(--lvl, var(--accent)); font-weight: 600; }
+.md .start-status { min-height: 1.4em; margin: 6px 0 0; color: var(--ink-muted); font-size: var(--fs-sm); }
+.start-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.start-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.start-read { gap: 4px; min-height: 44px; font-weight: 600; }
+.start-rec { margin-top: 12px; }
+.start-rec .card { margin: 0; box-shadow: none; }
+.md .page-intro:focus { outline: none; }
+.md .page-intro:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-xs); }
+
+/* "Add these phrases to my cards" under a two-column target table */
+.md .table-add { margin: -6px 0 18px; }
+
+/* Dialogue playback */
+.dlg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 10px; }
+.dlg-status { color: var(--ink-muted); font-size: var(--fs-sm); }
+.slower-toggle { gap: 8px; }
+.slower-box { position: relative; width: 16px; height: 16px; border: 2px solid var(--line-control); border-radius: 4px; background: var(--surface); }
+.slower-toggle[aria-pressed="true"] .slower-box { border-color: var(--accent-bg); background: var(--accent-bg); }
+.slower-toggle[aria-pressed="true"] .slower-box::after { content: ""; position: absolute; left: 3px; top: 0; width: 5px; height: 9px; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.md .md-line { border-radius: var(--radius-xs); transition: background-color var(--dur-fast) var(--ease-out); }
+/* The line being read: a tint, bold text and a ▸ marker (not colour alone) */
+.md blockquote.is-playing .md-line.is-reading { background: var(--surface); box-shadow: 0 0 0 4px var(--surface); font-weight: 600; }
+.md .md-line.is-reading::before { content: "▸ "; color: var(--lvl-ink, var(--accent)); }
+@media (prefers-reduced-motion: reduce) { .md .md-line { transition: none; } }
+
+/* Listen & repeat (#/review/listen) */
+.lr-card { max-width: var(--w-text); }
+.lr-source { margin: 0 0 6px; color: var(--ink-muted); font-size: var(--fs-sm); }
+.lr-step { margin: 0 0 10px; font-size: var(--fs-sm); font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--lvl-ink, var(--accent)); }
+.lr-es { margin: 0 0 10px; font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1.25; overflow-wrap: anywhere; }
+.lr-en { min-height: 1.6em; margin: 0 0 18px; font-size: var(--fs-lg); color: var(--ink-muted); overflow-wrap: anywhere; }
+.lr-en.is-hidden { visibility: hidden; }
+.lr-progress { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; }
+.lr-progress .progress { flex: 1 1 auto; }
+.lr-count { white-space: nowrap; }
+.lr-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.lr-note { margin: 16px 0 0; color: var(--ink-muted); font-size: var(--fs-sm); }
+.lr-choose { display: grid; gap: 12px; max-width: var(--w-text); }
+.lr-choose .card { margin: 0; }
+.lr-choose-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lr-choose select { min-height: 44px; max-width: 100%; }
+
+@media (max-width: 600px) {
+  .md .start-here { padding: 18px 16px 14px; }
+  .start-foot { flex-direction: column; align-items: stretch; }
+  .start-read { justify-content: center; }
+}
+@media print { .start-actions, .start-foot, .start-how, .dlg-bar, .table-add { display: none !important; } }

@@ -111,6 +111,7 @@ window.LM = window.LM || {};
     const article = el("article", { class: "md" }, LM.markdown.render(doc.blocks, { hiddenSections: HIDDEN_SECTIONS }));
     if (LM.exams) LM.exams.insertExamBoxes(article, LM.exams.examBoxesFor(topic.id)); // "In the exam: …" boxes (registry links)
     if (LM.callouts) LM.callouts.apply(article); // highlighted sections and tables (js/callouts.js)
+    if (LM.phrases) LM.phrases.enhancePage(article, topic, md, doc.meta); // "Start here", dialogue playback, add-table buttons (js/phrases.js)
     view.appendChild(LM.toc ? LM.toc.wrap(article) : article); // table of contents with ≥ 4 sections (js/toc.js)
     // "Check yourself": exercise sets of the topic (index loaded on demand)
     if (LM.exercises) view.appendChild(LM.exercises.topicSection(topic.id));

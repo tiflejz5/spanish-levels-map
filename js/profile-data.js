@@ -19,8 +19,9 @@
  *                      the entry is linked by ref = "ex:<itemId>")
  *   slm.prefs { version: 1, profiles: { <id>: { autoJournal: true|false, selectionMenu: true|false, highlightWords: true|false,
  *                    lenientAccents: true|false, voiceVariant: <LM.APP.speech.variants id> | "", autoPlayCards: true|false,
- *                    goalName: text | "", goalDate: "YYYY-MM-DD" | "", weeklyTarget: 1–50, focusMode: true|false, introDay: "YYYY-MM-DD" | "" } } }
- *                    — learning settings, the goal with a date and focus mode (stage 9)
+ *                    goalName: text | "", goalDate: "YYYY-MM-DD" | "", weeklyTarget: 1–50, focusMode: true|false, introDay: "YYYY-MM-DD" | "",
+ *                    slowSpeech: true|false } } }
+ *                    — learning settings, the goal with a date and focus mode (stage 9); slowSpeech: "Slower" in dialogues and Listen & repeat (stage 10)
  *                    (selectionMenu and highlightWords — "My words", pack v6; lenientAccents, voiceVariant, autoPlayCards — spec 06 E4, E5;
  *                    a missing field = the default value)
  *   slm.notes     { version: 1, profiles: { <id>: { items: { <page key>: { text, updatedAt, title, route } } } } }
@@ -304,7 +305,8 @@ window.LM = window.LM || {};
         lenientAccents: raw.lenientAccents === true, voiceVariant: voiceVariantOf(raw.voiceVariant), autoPlayCards: raw.autoPlayCards === true,
         // stage 9: the goal with a date, the weekly target, focus mode (a missing field = on, read at runtime: no migration), the intro day
         goalName: goalNameOf(raw.goalName), goalDate: dayOrEmpty(raw.goalDate), weeklyTarget: weeklyTargetOf(raw.weeklyTarget),
-        focusMode: raw.focusMode !== false, introDay: dayOrEmpty(raw.introDay) };
+        focusMode: raw.focusMode !== false, introDay: dayOrEmpty(raw.introDay),
+        slowSpeech: raw.slowSpeech === true };
     }
     if (kind === "speaking") {
       const out = { sessions: (Array.isArray(raw.sessions) ? raw.sessions : []).slice(-SPEAKING_MAX).map(normalizeSpeakingSession).filter(Boolean) };
@@ -754,6 +756,7 @@ window.LM = window.LM || {};
     if (key === "weeklyTarget") rec.weeklyTarget = weeklyTargetOf(value);
     if (key === "focusMode") rec.focusMode = value !== false;          // stage 9: a shorter sidebar, on by default
     if (key === "introDay") rec.introDay = dayOrEmpty(value);           // the day of the last full Today intro animation
+    if (key === "slowSpeech") rec.slowSpeech = value === true;          // "Slower" (rate 0.7) in dialogues and Listen & repeat (stage 10), off by default
     save("prefs");
   }
 

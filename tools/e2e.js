@@ -1183,6 +1183,136 @@ async function main() {
     await s.ctx.close();
   });
 
+  console.log("\nPhrases first (stage 10: Start here, dialogue playback, Listen & repeat, add to my cards)");
+  const FUNC_ROUTE = topicRoute(FX.functionsTopic);
+  /** Speech that ends on its own (300 ms an utterance) and records what was read with its rate. */
+  async function talkingVoices(ctx) {
+    await ctx.addInitScript(function () {
+      window.__spoken = [];
+      speechSynthesis.getVoices = function () { return [{ lang: LM.APP.speech.voices[0], name: "target", localService: true, voiceURI: "t" }]; };
+      let cur = null;
+      speechSynthesis.speak = function (u) { window.__spoken.push({ text: u.text, rate: u.rate }); cur = u; setTimeout(function () { if (cur === u && u.onend) u.onend(); }, 300); };
+      speechSynthesis.cancel = function () { cur = null; };
+    });
+  }
+  await test("Start here: first block of every category's page, 4–7 target sentences with English, listen and Repeat; Read the explanation focuses the intro", async function () {
+    const s = await session(1280, 800, true);
+    await talkingVoices(s.ctx);
+    const T = APP.targetLang;
+    for (const id of [FX.topic, FX.functionsTopic, FX.vocabularyTopic, FX.grammarTopic]) {
+      await visit(s.page, topicRoute(id), 800);
+      const r = await s.page.evaluate(function (t) {
+        const box = document.querySelector("article.md .start-here");
+        const items = box ? box.querySelectorAll(".start-item") : [];
+        return { first: box && box.previousElementSibling && box.previousElementSibling.tagName, n: items.length,
+          lang: Array.prototype.every.call(items, function (li) { return li.querySelector(".start-es").getAttribute("lang") === t && li.querySelector(".start-en").textContent.trim(); }),
+          buttons: Array.prototype.every.call(items, function (li) { return li.querySelector(".listen-btn") && li.querySelector(".repeat-btn"); }),
+          lead: !!box.querySelector(".start-lead"), toc: (document.querySelector(".toc-list a") || {}).textContent };
+      }, T);
+      ok(r.first === "H1" && r.n >= 4 && r.n <= 7 && r.lang && r.buttons && r.lead, id + ": " + JSON.stringify(r));
+    }
+    await s.page.click(".start-read");
+    await s.page.waitForTimeout(300);
+    ok(await s.page.evaluate(function () { return document.activeElement.classList.contains("page-intro"); }), "Read the explanation: focus");
+    await s.page.click(".start-item .repeat-btn");
+    const seen = [];
+    for (let k = 0; k < 12; k++) { seen.push(await s.page.textContent(".start-item .repeat-label")); await s.page.waitForTimeout(250); }
+    const order = seen.filter(function (x, i) { return x !== seen[i - 1]; });
+    ok(order.slice(0, 4).join(" > ") === "Listen… > Your turn > Once more… > Repeat", "Repeat states: " + order.join(" > "));
+    ok(await s.page.evaluate(function () { return window.__spoken.length === 2 && window.__spoken[0].text === window.__spoken[1].text; }), "Repeat reads the sentence twice");
+    ok(!s.page.errs.length, "JS errors: " + s.page.errs[0]);
+    await s.ctx.close();
+  });
+  await test("dialogue: Play reads the lines in turn with the current one highlighted; Stop ends it; Slower is saved in the profile and read at 0.7", async function () {
+    const s = await session(1280, 800, true);
+    await talkingVoices(s.ctx);
+    await visit(s.page, FUNC_ROUTE, 800);
+    ok(await s.page.evaluate(function () { return document.querySelectorAll(".dlg-bar .dlg-play").length === 1 && !document.querySelector("blockquote.is-dialogue > .listen-btn"); }), "one Play button, no second listen button");
+    await s.page.click(".dlg-play");
+    await s.page.waitForTimeout(150);
+    const a = await s.page.evaluate(function () { return { i: Array.prototype.indexOf.call(document.querySelectorAll(".is-dialogue .md-line"), document.querySelector(".md-line.is-reading")), label: document.querySelector(".dlg-play").textContent }; });
+    await s.page.waitForTimeout(800);
+    const b = await s.page.evaluate(function () { return Array.prototype.indexOf.call(document.querySelectorAll(".is-dialogue .md-line"), document.querySelector(".md-line.is-reading")); });
+    ok(a.i === 0 && b > 0 && a.label === "Stop", "highlight moves: " + JSON.stringify([a, b]));
+    await s.page.click(".dlg-play");
+    await s.page.waitForTimeout(500);
+    const c = await s.page.evaluate(function () { return { n: document.querySelectorAll(".md-line.is-reading").length, label: document.querySelector(".dlg-play").textContent, spoken: window.__spoken.length }; });
+    await s.page.waitForTimeout(800);
+    ok(c.n === 0 && c.label === "Play the dialogue" && await s.page.evaluate(function () { return window.__spoken.length; }) === c.spoken, "Stop: " + JSON.stringify(c));
+    ok(!(await s.page.evaluate(function () { return window.__spoken.some(function (x) { return /\(/.test(x.text) || /^\w+:/.test(x.text); }); })), "a gloss or a speaker label was read");
+    await s.page.click(".slower-toggle");
+    await s.page.click(".dlg-play");
+    await s.page.waitForTimeout(150);
+    const slow = await s.page.evaluate(function () { return { rate: window.__spoken[window.__spoken.length - 1].rate, pref: JSON.parse(localStorage.getItem("slm.prefs")).profiles.p_e2e.slowSpeech, pressed: document.querySelector(".slower-toggle").getAttribute("aria-pressed") }; });
+    ok(Math.abs(slow.rate - 0.7) < 0.01 && slow.pref === true && slow.pressed === "true", JSON.stringify(slow));
+    ok(!s.page.errs.length, "JS errors: " + s.page.errs[0]);
+    await s.ctx.close();
+  });
+  await test("Listen & repeat: Start runs Listen → your turn → meaning → once more → next; Pause, Stop; deck and due sources; a note about the locked screen", async function () {
+    const s = await session(390, 800, true);
+    await talkingVoices(s.ctx);
+    await visit(s.page, FUNC_ROUTE, 800);
+    await s.page.click(".start-here a[href^='#/review/listen']");
+    await s.page.waitForTimeout(700);
+    ok(/Ready/.test(await s.page.textContent(".lr-step")) && /locks/.test(await s.page.textContent(".lr-note")), "ready + note");
+    await s.page.click(".lr-start");
+    const seen = [];
+    for (let k = 0; k < 16; k++) { seen.push(await s.page.evaluate(function () { return document.querySelector(".lr-step").textContent + "|" + document.querySelector(".lr-count").textContent + "|" + !document.querySelector(".lr-en").classList.contains("is-hidden"); })); await s.page.waitForTimeout(300); }
+    const order = seen.filter(function (x, i) { return x !== seen[i - 1]; });
+    ok(/^Listen\|1 \/ \d+\|false$/.test(order[0]) && /^Your turn.*\|1 \/.*\|false$/.test(order[1]) && /^Meaning\|1 \/.*\|true$/.test(order[2]) && /^Once more/.test(order[3]) && order.some(function (x) { return /^Listen\|2 \//.test(x); }), "steps: " + order.join(" > "));
+    await s.page.click(".lr-pause");
+    await s.page.waitForTimeout(200);
+    const n = await s.page.evaluate(function () { return window.__spoken.length; });
+    await s.page.waitForTimeout(900);
+    ok(await s.page.textContent(".lr-step") === "Paused" && await s.page.evaluate(function () { return window.__spoken.length; }) === n, "pause keeps quiet");
+    await s.page.click(".lr-stop");
+    ok(/^Stopped at/.test(await s.page.textContent(".lr-step")) && await s.page.$(".lr-again"), "stop");
+    for (const h of ["#/review/listen?deck=" + FX.deck, "#/review/listen?due=1"]) {
+      await visit(s.page, h, 1000);
+      ok(await s.page.$(".lr-start") && /\d+ sentences/.test(await s.page.textContent(".lr-source")), h + ": " + await viewText(s.page));
+    }
+    await visit(s.page, "#/review/listen", 800);
+    ok(/A topic/.test(await viewText(s.page)) && await s.page.$("#lr-deck"), "chooser");
+    const d = await s.page.evaluate(function () { return [document.documentElement.scrollWidth, document.documentElement.clientWidth]; });
+    ok(d[0] <= d[1], "horizontal scroll at 390 px");
+    ok(!s.page.errs.length, "JS errors: " + s.page.errs[0]);
+    await s.ctx.close();
+  });
+  await test("add to my cards: Start here adds all, a table adds only the new rows (dedupe by normalized target text), Undo removes them", async function () {
+    const s = await session(1280, 800, true);
+    await talkingVoices(s.ctx);
+    await visit(s.page, FUNC_ROUTE, 800);
+    const count = function () { return s.page.evaluate(function () { return LM.words.cards().length; }); };
+    const n0 = await count();
+    await s.page.click(".start-here .add-phrases");
+    await s.page.waitForTimeout(300);
+    const n1 = await count();
+    const start = await s.page.evaluate(function () { return document.querySelectorAll(".start-item").length; });
+    ok(n1 - n0 === start && /^Added \d+ to My words/.test(await s.page.innerText(".toast-region")), "first add: " + (n1 - n0));
+    const plan = await s.page.evaluate(function () {
+      const table = document.querySelector("table.md-examples");
+      const pairs = LM.phrases.tablePairs(table);
+      const have = LM.words.cards().map(function (c) { return LM.phrasesLogic.keyOf(LM.words.wordOf(c)); });
+      return { rows: pairs.length, dup: pairs.filter(function (p) { return have.indexOf(LM.phrasesLogic.keyOf(p.es)) !== -1; }).length };
+    });
+    await s.page.click(".table-add .add-phrases >> nth=0");
+    await s.page.waitForTimeout(300);
+    const n2 = await count();
+    const toast = await s.page.evaluate(function () { const t = document.querySelectorAll(".toast-region > *"); return t[t.length - 1].innerText; });
+    ok(plan.dup > 0 && n2 - n1 === plan.rows - plan.dup && toast.indexOf("Added " + (plan.rows - plan.dup) + ", " + plan.dup + " were already there") === 0, JSON.stringify({ plan: plan, added: n2 - n1, toast: toast }));
+    await s.page.evaluate(function () { const t = document.querySelectorAll(".toast-region > *"); Array.prototype.find.call(t[t.length - 1].querySelectorAll("button"), function (b) { return b.textContent === "Undo"; }).click(); });
+    await s.page.waitForTimeout(200);
+    ok(await count() === n1, "Undo of the table add");
+    await s.page.click(".table-add .add-phrases >> nth=0");
+    await s.page.waitForTimeout(300);
+    ok(await count() === n2, "added again after Undo");
+    await s.page.click(".table-add .add-phrases >> nth=0");
+    await s.page.waitForTimeout(300);
+    ok(await count() === n2, "a second click adds nothing");
+    ok(!s.page.errs.length, "JS errors: " + s.page.errs[0]);
+    await s.ctx.close();
+  });
+
   await browser.close();
   server.close();
   console.log("\nE2E: " + passed + " ok, " + failures.length + " failed");

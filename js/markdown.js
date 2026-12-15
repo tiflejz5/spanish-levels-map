@@ -415,10 +415,13 @@ window.LM = window.LM || {};
         return el("p", null, inlineLines(b.lines));
       case "quote": {
         // Convention 3: a quote is target-language text or dialogue, one line per line; a final "(gloss)" stays English
+        // Each line in its own .md-line span (a dialogue highlights the line being read, js/phrases.js)
         const p = el("p");
         b.lines.forEach(function (line, i) {
           if (i > 0) p.appendChild(el("br"));
-          targetLine(line).forEach(function (n) { p.appendChild(typeof n === "string" ? document.createTextNode(n) : n); });
+          const span = el("span", { class: "md-line" });
+          targetLine(line).forEach(function (n) { span.appendChild(typeof n === "string" ? document.createTextNode(n) : n); });
+          p.appendChild(span);
         });
         const quote = el("blockquote", { class: "md-quote" }, p);
         const btn = listenButton(quote, function () { return targetText(quote, "\n"); }, "Listen to the quote");
@@ -527,6 +530,8 @@ window.LM = window.LM || {};
     parseFrontmatter: parseFrontmatter,
     render: render,
     inline: inline,
-    listenButton: listenButton // also used by flashcards and the mistake log (spec 06 E5)
+    listenButton: listenButton, // also used by flashcards and the mistake log (spec 06 E5)
+    targetText: targetText,     // the target-language text of a node (js/phrases.js)
+    isTargetHeader: isTargetHeader
   };
 })(window.LM);

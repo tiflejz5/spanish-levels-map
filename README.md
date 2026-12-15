@@ -2,7 +2,7 @@
 
 **Your map of Spanish, A1–C2, explained in English.**
 
-A static web app for learning Spanish from A1 to C2 with every explanation in English. For each level it lists what you need to know (the syllabus), explains each topic with examples, and lets you practice: four-question quizzes on a trail, exercise sets, flashcards with spaced repetition, a mistake log that brings errors back, a placement test, final tests per level and a Tense & Mood Lab. You tick off what you know and see your way to the top.
+A static web app for learning Spanish from A1 to C2 with every explanation in English. For each level it lists what you need to know (the syllabus), explains each topic with examples, and lets you practice. Every topic page starts with something to do: "Start here" gives 5–7 of the page's sentences to listen to and repeat aloud (with an optional recording to compare), dialogues play in two voices with the current line highlighted, "Listen & repeat" reads a topic, a deck or today's cards hands-free, and one button adds a table's phrases to your flashcards. Then: four-question quizzes on a trail, exercise sets, flashcards with spaced repetition, a mistake log that brings errors back, a placement test, final tests per level and a Tense & Mood Lab. You tick off what you know and see your way to the top.
 
 No accounts, no tracking, no server: progress is stored only in your browser (export / import as a JSON file).
 
@@ -87,6 +87,7 @@ docs/plan/            specs, syllabus, gold-standard examples, prompts
 | `#/a1/test`, `#/a1/cheatsheet` | final test and cheat sheet of a level |
 | `#/placement` | placement test |
 | `#/review`, `#/review/decks[/…]`, `#/review/mistakes`, `#/review/words`, `#/review/session` | flashcards, mistake log, My words, review session |
+| `#/review/listen[?topic=<id>\|deck=<id>\|due=1]` | Listen & repeat: a hands-free queue of sentences |
 | `#/practice`, `#/practice/set/<id>`, `#/practice/mix/<id>`, `#/practice/session`, `#/practice/weak[/<topic>]` | practice |
 | `#/lab`, `#/lab/<card>`, `#/lab/contrasts`, `#/lab/contrast/<id>`, `#/lab/pick[/<tree>]`, `#/lab/compare[/<a>/<b>]` | Tense & Mood Lab |
 | `#/writing`, `#/writing/models/<exam>/<id>`, `#/writing/phrases[/<group>]` | writing |
@@ -104,7 +105,7 @@ Every key starts with `slm.` (`LM.APP.storagePrefix`); every access is wrapped i
 | `slm.ui` | device | the selected level (reset clears it) |
 | `slm.search-recent` | device | recent searches |
 | `slm.profiles` | app | profiles, active profile, "I know this" progress per topic id |
-| `slm.journal`, `slm.activity`, `slm.placement`, `slm.celebrated`, `slm.exercises`, `slm.attempts`, `slm.autojournal`, `slm.prefs`, `slm.notes`, `slm.exams`, `slm.speaking`, `slm.finals`, `slm.phrases` | all profiles | `{ version, profiles: { <id>: … } }`: mistake log, study days, placement result, milestones, set scores, answer log, automatic log entries, learning settings (also the goal name and date, the weekly target, focus mode and the day of the last full Today intro), notes, exam dates and pins, speaking attempts, final tests, favorite phrases |
+| `slm.journal`, `slm.activity`, `slm.placement`, `slm.celebrated`, `slm.exercises`, `slm.attempts`, `slm.autojournal`, `slm.prefs`, `slm.notes`, `slm.exams`, `slm.speaking`, `slm.finals`, `slm.phrases` | all profiles | `{ version, profiles: { <id>: … } }`: mistake log, study days, placement result, milestones, set scores, answer log, automatic log entries, learning settings (also `slowSpeech`, the "Slower" choice, the goal name and date, the weekly target, focus mode and the day of the last full Today intro), notes, exam dates and pins, speaking attempts, final tests, favorite phrases |
 | `slm.cards.<profile id>`, `slm.trail.<profile id>` | one profile | flashcard state and decks; trail stops (`at` = when a stop was first passed, used by the weekly target) |
 
 The first visit creates a profile named "Me" silently (no profile wall); more profiles can be added from the profile menu. New preference fields are read with defaults at runtime (focus mode on, 5 stops a week), so the schemas stay at version 1. The backup file is `spanish-levels-map-YYYY-MM-DD.json`; a file from another app is refused with a message. Schemas start at version 1 (no migrations). Without storage (private mode) a banner warns and the app works until the tab closes.

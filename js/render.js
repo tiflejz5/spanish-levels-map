@@ -113,7 +113,7 @@ window.LM = window.LM || {};
     const reviews = hasProfile && LM.reviewQueue ? LM.reviewQueue.dueCount() : 0; // one number: DUE (flashcards + My mistakes + weak spots); new cards apart (spec v7 14, P3)
     const trail = { href: "#/trail", label: "Trail", icon: "route", active: st.view === "trail" };
     const today = { href: "#/today", label: "Today", icon: "sunrise", active: st.view === "today" || st.view === "daily" };
-    const review = { href: "#/review", label: "Review", icon: "layers", active: st.view === "review" || st.view === "cards" || st.view === "mistakes",
+    const review = { href: "#/review", label: "Review", icon: "layers", active: st.view === "review" || st.view === "cards" || st.view === "mistakes" || st.view === "listen",
       badge: reviews ? String(reviews) : null, badgeLabel: reviews ? reviews + " due" : null };
     const practice = { href: "#/practice", label: "Practice", icon: "dumbbell", active: st.view === "exercises" && !finalTestLevel() };
     const items = focus
@@ -275,6 +275,7 @@ window.LM = window.LM || {};
     if (LM.state.view === "notfound") return renderNotFound();
     if (LM.state.view === "exam") return LM.exams.render(LM.state.toolRoute);
     if (LM.state.view === "review") return LM.review.render();
+    if (LM.state.view === "listen") return LM.listen.render(LM.state.toolRoute);
     if (LM.state.view === "mistakes") return LM.mistakes.render(LM.state.toolRoute);
     if (LM.state.view === "today") return LM.today.render();
     if (LM.state.view === "daily") return LM.daily.render();

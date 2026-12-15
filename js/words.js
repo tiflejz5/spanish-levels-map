@@ -214,6 +214,35 @@ window.LM = window.LM || {};
     return added;
   }
 
+  /**
+   * "Add these phrases to my cards" (stage 10): every { es, en } pair not yet in My words becomes a plain card
+   * (meaning → phrase, as addPhrase). Dedup by LM.phrasesLogic.keyOf (LM.lang.normalizeSentence) against the deck and the list.
+   * One toast: "Added 6, 2 were already there" with Undo. Returns { added, skipped } (null without a profile: it asks for one first).
+   */
+  function addPhrases(pairs, source) {
+    if (!hasProfile()) { LM.app.withProfile("Words are saved in your profile.", function () { addPhrases(pairs, source); }); return null; }
+    const PL = LM.phrasesLogic;
+    const plan = PL.planAdd(pairs, cards().map(function (c) { return PL.keyOf(wordOf(c)); }));
+    const added = [];
+    if (plan.add.length) LM.cardsBrowse.ensureDeck(WORDS_ID, WORDS_TITLE, "words");
+    plan.add.forEach(function (p) {
+      const res = L().makeCard({ type: "basic", front: p.en || p.es, back: p.es, hint: "", example: "" });
+      if (res.error) return;
+      Object.assign(res.card, L().sanitizeWordFields({ word: p.es, source: source || {}, addedAt: LM.learn.today() }));
+      added.push(LM.cardsBrowse.addCard(WORDS_ID, res.card));
+    });
+    const skipped = plan.skipped + (plan.add.length - added.length);
+    const text = !added.length ? (skipped ? "All " + skipped + " were already in My words." : "Nothing to add.")
+      : "Added " + added.length + (skipped ? ", " + skipped + (skipped === 1 ? " was" : " were") + " already there." : " to My words.");
+    say(text, { actions: (added.length ? [{ label: "Undo", onClick: function () {
+      added.forEach(function (c) { LM.cardsBrowse.removeCard(c.id); });
+      refreshOpenView(); refreshHighlights();
+    } }] : []).concat([{ label: "Show", onClick: function () { location.hash = WORDS_HASH; } }]) });
+    refreshOpenView();
+    refreshHighlights();
+    return { added: added.length, skipped: skipped };
+  }
+
   // =====================================================================
   // SELECTION MENU
   // =====================================================================
@@ -543,7 +572,7 @@ window.LM = window.LM || {};
   }
 
   LM.words = {
-    WORDS_ID: WORDS_ID, WORDS_HASH: WORDS_HASH, info: info, addWord: addWord, addPhrase: addPhrase, addMeaning: addMeaning, addExample: addExample,
+    WORDS_ID: WORDS_ID, WORDS_HASH: WORDS_HASH, info: info, addWord: addWord, addPhrase: addPhrase, addPhrases: addPhrases, addMeaning: addMeaning, addExample: addExample,
     cards: cards, wordOf: wordOf, sentenceOf: sentenceOf, findByWord: findByWord, hideMenu: hideMenu, prefsChanged: prefsChanged,
     refreshHighlights: refreshHighlights, renderView: renderView, focusWord: focusWord, counts: counts
   };
