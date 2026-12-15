@@ -4155,3 +4155,27 @@ html[data-voice="none"] .start-novoice { display: block; color: var(--ink-muted)
 .cando-actions .btn { min-height: 44px; }
 .daily-can { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--success-soft); display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
 .daily-can .daily-sub { margin: 0; }
+.cando-st-sum { margin: 0; font-size: var(--fs-md); }
+.cando-groups { display: flex; flex-direction: column; gap: var(--space-4); }
+.cando-group { padding: 20px 22px; }
+.cando-land { display: inline-flex; color: var(--lvl-ink, var(--ink)); align-self: center; }
+.cando-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; }
+.cando-row { padding: var(--space-3) 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--space-2); }
+.cando-row:first-child { border-top: 0; }
+.cando-row-main { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-2); }
+.cando-box { width: 22px; height: 22px; margin: 11px; accent-color: var(--lvl, var(--success-fill)); cursor: pointer; }
+.cando-text { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 500; overflow-wrap: anywhere; }
+.cando-row.is-reached .cando-text { font-weight: 600; }
+.cando-state { font-size: var(--fs-xs); color: var(--ink-muted); white-space: nowrap; }
+.cando-links { list-style: none; margin: 0 0 0 52px; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+.cando-link a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--ink-muted); font-size: var(--fs-xs); text-decoration: none; overflow-wrap: anywhere; }
+.cando-link a:hover { color: var(--ink); text-decoration: underline; }
+.cando-link-mark { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; }
+.cando-link.is-passed a { color: var(--ink); }
+.cando-link.is-passed .cando-link-mark { background: var(--success-fill); border-color: var(--success-fill); color: var(--on-accent); }
+@media (max-width: 560px) {
+  .cando-row-main { grid-template-columns: 44px minmax(0, 1fr); }
+  .cando-state { grid-column: 2; white-space: normal; }
+  .cando-links { margin-left: 0; }
+  .cando-group { padding: 16px 14px; }
+}

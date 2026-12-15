@@ -140,7 +140,7 @@ async function main() {
     const s = await session(1280, 800, true);
     const routes = ["#/", "#/today", "#/today/session", "#/trail", "#/a1", "#/a2", "#/c2", TOPIC_ROUTE, NOPAGE_ROUTE, "#/a1/test", "#/a1/cheatsheet",
       "#/placement", "#/review", "#/review/decks", "#/review/mistakes", "#/review/words", "#/review/session", "#/practice",
-      "#/practice/set/" + FX.sets[0], "#/practice/session", "#/practice/weak", "#/lab", "#/writing", "#/writing/phrases", "#/stats", "#/notes"];
+      "#/practice/set/" + FX.sets[0], "#/practice/session", "#/practice/weak", "#/lab", "#/writing", "#/writing/phrases", "#/stats", "#/stats/can-do", "#/notes"];
     for (const r of routes) {
       await visit(s.page, r, 700);
       const t = await viewText(s.page);
@@ -999,6 +999,47 @@ async function main() {
     ok(!p.errs.length, "JS errors: " + p.errs[0]);
     await s.ctx.close();
   });
+  await test("full list (#/stats/can-do): grouped by level, reached first; untick and tick by hand, saved per profile and in the backup", async function () {
+    const s = await session(1280, 860, true);
+    const p = s.page;
+    await visit(p, "#/a1", 900);
+    await p.evaluate(function (ids) { ids.forEach(function (id) { LM.app.setProgress(id, true); }); }, canFirst.links);
+    await visit(p, "#/stats", 900);
+    ok(/What you can do/.test(await viewText(p)) && await p.locator(".cando-st a[href='#/stats/can-do']").count() === 1, "Stats tile");
+    await p.click(".cando-st a[href='#/stats/can-do']");
+    await p.waitForTimeout(700);
+    const heads = await p.$$eval(".cando-group .tile-title", function (n) { return n.map(function (x) { return x.textContent; }); });
+    ok(heads.length === canDo.groups.length && heads[0].indexOf(canDo.groups[0].id) === 0, "groups: " + heads.join(" | "));
+    const first = await p.$eval(".cando-group .cando-row .cando-text", function (n) { return n.textContent; });
+    ok(first === canFirst.text, "reached first: " + first);
+    const box = "#cando-" + canFirst.id;
+    ok(await p.isChecked(box), "not checked");
+    await p.uncheck(box);
+    await p.waitForTimeout(300);
+    ok(!(await p.isChecked(box)) && /unticked by hand/.test(await p.innerText(".cando-group")), "untick");
+    const other = canDo.groups[1].statements[0];
+    await p.check("#cando-" + other.id);
+    await p.waitForTimeout(300);
+    const st = await p.evaluate(function () { const pid = LM.app.getActiveProfile().id; return JSON.parse(localStorage.getItem("slm.cando")).profiles[pid]; });
+    ok(st.manual[canFirst.id] === false && st.manual[other.id] === true && !st.seen[canFirst.id] && st.seen[other.id], "stored: " + JSON.stringify(st));
+    const backup = await p.evaluate(function () { return LM.storage.exportBackup(); });
+    ok(backup.data.cando && JSON.stringify(backup.data.cando).indexOf(other.id) !== -1, "not in the backup");
+    await visit(p, "#/today", 900);
+    const card = await p.innerText(".cando-card");
+    ok(card.indexOf(other.text.replace(/^I can /, "")) !== -1 && card.indexOf(canFirst.text.replace(/^I can /, "")) === -1, "Today after the ticks: " + card);
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+  await test("can-do list on a phone (390 px) and at 320 px: no horizontal scroll, targets of 44 px", async function () {
+    const s = await session(320, 740, true);
+    const p = s.page;
+    await visit(p, "#/stats/can-do", 900);
+    const d = await p.evaluate(function () { return [document.documentElement.scrollWidth, document.documentElement.clientWidth]; });
+    ok(d[0] <= d[1], "horizontal scroll " + d.join(">"));
+    const small = await p.$$eval(".cando-text", function (n) { return n.filter(function (x) { return x.getBoundingClientRect().height < 44; }).length; });
+    ok(small === 0, small + " labels under 44 px");
+    await s.ctx.close();
+  });
 
   console.log("\nLayout");
   await test("no horizontal scroll at 320 px on the main routes", async function () {
@@ -1006,7 +1047,7 @@ async function main() {
     const s = await session(320, 740, true);
     const bad = [];
     for (const r of ["#/", "#/today", "#/today/session", "#/a1", "#/a2", TOPIC_ROUTE, NOPAGE_ROUTE, "#/trail", "#/placement", "#/review", "#/review/mistakes",
-      "#/review/words", "#/review/decks", "#/review/decks/topics/a1", "#/a1/test", "#/practice/weak", "#/stats", "#/notes", "#/nope"]) {
+      "#/review/words", "#/review/decks", "#/review/decks/topics/a1", "#/a1/test", "#/practice/weak", "#/stats", "#/stats/can-do", "#/notes", "#/nope"]) {
       await s.page.goto(URL + r); await s.page.waitForTimeout(500);
       const d = await s.page.evaluate(function () { return [document.documentElement.scrollWidth, document.documentElement.clientWidth]; });
       if (d[0] > d[1]) bad.push(r + " (" + d[0] + ">" + d[1] + ")");
