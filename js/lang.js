@@ -113,6 +113,8 @@
       return m ? m[1] + (m[2] === "o" ? "a" : "o") + m[3] : null;
     },
     youPluralNames: { informal: "vosotros", formal: "ustedes" },
+    // Units that make a number look like a fact on a procedural track page (spec 14 §5.3: prices, durations, deadlines)
+    factUnits: ["euros?", "días?", "semanas?", "mes(?:es)?", "horas?", "minutos?"],
     youPlural: function (answer) {
       const t = " " + normalizeSentence(answer) + " ";
       // vosotros / vosotras, os, vuestro…, or a vosotros verb ending (-áis, -éis, -ís after a consonant: vivís, not país)

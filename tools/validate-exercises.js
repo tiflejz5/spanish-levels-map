@@ -46,6 +46,10 @@ const topicLevel = {}, topicCategory = {};
   (l.units || []).forEach(function (u) { (u.topics || []).forEach(function (t) { topics.add(t.id); topicLevel[t.id] = l.id; topicCategory[t.id] = t.category; }); });
 });
 if (!topics.size) err("content/syllabus.json: no topics");
+// Scenarios of the tracks (spec 14): valid topics of sets, mixes and items; never of a level (final tests stay CEFR)
+((readJson("tracks.json") || {}).tracks || []).forEach(function (t) {
+  (t.units || []).forEach(function (u) { (u.topics || []).forEach(function (sc) { topics.add(sc.id); }); });
+});
 
 /** Words of a sentence as the engine compares them (LM.lang.normalizeSentence: case, punctuation and opening marks dropped). */
 function words(sentence) {
@@ -68,7 +72,7 @@ function checkItem(it, where, set) {
   itemCount++;
   if (TYPES.indexOf(it.type) === -1) { err(at + ": unknown type " + it.type); return; }
   if (!nonEmpty(it.explanation)) err(at + ": missing explanation");
-  if (it.topic != null && !topics.has(it.topic)) err(at + ": topic " + it.topic + " does not exist in the syllabus");
+  if (it.topic != null && !topics.has(it.topic)) err(at + ": topic " + it.topic + " does not exist in the syllabus or a track");
   if (it.level != null && LEVELS.indexOf(it.level) === -1) err(at + ": unknown level " + it.level);
   if (it.tags != null && !(Array.isArray(it.tags) && it.tags.every(nonEmpty))) err(at + ": tags must be an array of strings");
 
@@ -207,7 +211,7 @@ setFiles.forEach(function (f) {
   setIds.add(id);
   if (set.id !== id) err(rel + ": set id (" + set.id + ") ≠ file name");
   if (set.version !== 1) err(rel + ": version must be 1");
-  if (set.topic != null && !topics.has(set.topic)) err(rel + ": topic " + set.topic + " does not exist in the syllabus");
+  if (set.topic != null && !topics.has(set.topic)) err(rel + ": topic " + set.topic + " does not exist in the syllabus or a track");
   if (set.level != null && LEVELS.indexOf(set.level) === -1) err(rel + ": unknown level " + set.level);
   if (!nonEmpty(set.title)) err(rel + ": missing title");
   if (!Array.isArray(set.items) || !set.items.length) { err(rel + ": missing items"); return; }

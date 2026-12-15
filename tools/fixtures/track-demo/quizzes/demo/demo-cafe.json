@@ -1,0 +1,67 @@
+{
+  "id": "demo-cafe",
+  "topic": "demo-cafe",
+  "track": "demo",
+  "level": "A1",
+  "title": "Quiz: Order at the café",
+  "intro": "Four questions.",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "demo-cafe-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "question": "Question 1: what do you say to pay?",
+      "options": [
+        "¿Me cobras?",
+        "Hola.",
+        "Adiós.",
+        "Buenos días."
+      ],
+      "correct": 0,
+      "explanation": "You ask to pay."
+    },
+    {
+      "id": "demo-cafe-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "question": "Question 2: what do you say to pay?",
+      "options": [
+        "¿Me cobras?",
+        "Hola.",
+        "Adiós.",
+        "Buenos días."
+      ],
+      "correct": 0,
+      "explanation": "You ask to pay."
+    },
+    {
+      "id": "demo-cafe-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "question": "Question 3: what do you say to pay?",
+      "options": [
+        "¿Me cobras?",
+        "Hola.",
+        "Adiós.",
+        "Buenos días."
+      ],
+      "correct": 0,
+      "explanation": "You ask to pay."
+    },
+    {
+      "id": "demo-cafe-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "question": "Question 4: what do you say to pay?",
+      "options": [
+        "¿Me cobras?",
+        "Hola.",
+        "Adiós.",
+        "Buenos días."
+      ],
+      "correct": 0,
+      "explanation": "You ask to pay."
+    }
+  ]
+}

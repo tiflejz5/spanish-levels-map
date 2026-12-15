@@ -150,7 +150,8 @@ window.LM = window.LM || {};
     ["notes", function () { return LM.notes; }],           // #/notes
     ["trail", function () { return LM.trail; }],           // #/trail
     ["writing", function () { return LM.writing; }],       // #/writing[/…]
-    ["exam", function () { return LM.exams; }]             // #/exams/<exam id>[/…]
+    ["exam", function () { return LM.exams; }],            // #/exams/<exam id>[/…]
+    ["track", function () { return LM.track; }]            // #/<track id> from LM.TRACKS (js/track.js, spec 14)
   ];
 
   /** Reads the hash and sets state.view, state.route, state.toolRoute and the selected level. */
@@ -178,7 +179,7 @@ window.LM = window.LM || {};
     if (page) {
       state.view = "page";
       state.route = page;
-      state.ui.levelId = page.level;
+      if (!page.track) state.ui.levelId = page.level; // a scenario page belongs to its track, not to a level
       return;
     }
     state.view = "notfound";

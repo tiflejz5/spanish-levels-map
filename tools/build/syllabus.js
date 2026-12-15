@@ -2,6 +2,7 @@
  * syllabus.js — content/syllabus.json + content/levels.json → data/syllabus.js
  *   LM.SYLLABUS     = the syllabus as written (levels → units → topics), plus `status` per level
  *   LM.LEVEL_STATUS = { A1: "available" | "soon", … }   (spec 06 E1)
+ *   LM.TRACKS       = [ track ] from content/tracks.json (spec 14; read and checked by tools/build/tracks.js)
  * Also builds ctx.topics (id → { level, unit, category, title, order }) for the other modules.
  */
 "use strict";
@@ -39,10 +40,13 @@ function load(ctx) {
 }
 
 function build(ctx) {
-  C.writeData("syllabus.js", "content/syllabus.json, content/levels.json",
-    C.assign("SYLLABUS", ctx.syllabus) + "\n" + C.assign("LEVEL_STATUS", ctx.status));
+  C.writeData("syllabus.js", "content/syllabus.json, content/levels.json, content/tracks.json",
+    C.assign("SYLLABUS", ctx.syllabus) + "\n" + C.assign("LEVEL_STATUS", ctx.status) + "\n" + C.assign("TRACKS", ctx.tracks || []));
   ctx.log("Syllabus: " + Object.keys(ctx.topics).length + " topics, " +
     Object.keys(ctx.status).map(function (l) { return l + " " + ctx.status[l]; }).join(", "));
+  (ctx.tracks || []).forEach(function (t) {
+    ctx.log("Track " + t.id + ": " + t.units.reduce(function (n, u) { return n + u.topics.length; }, 0) + " scenarios in " + t.units.length + " units, " + t.status);
+  });
 }
 
 /**

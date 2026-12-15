@@ -100,6 +100,9 @@ function examFixture() {
   return files;
 }
 
+// The fixture track of stage 14 (tools/fixtures/track-demo/build.js): data files served in place of the real ones
+function trackFixture() { return require(path.join(ROOT, "tools", "fixtures", "track-demo", "build.js"))(); }
+
 async function main() {
   await new Promise(function (r) { server.listen(0, "127.0.0.1", r); });
   const URL = "http://127.0.0.1:" + server.address().port + "/";
@@ -118,6 +121,14 @@ async function main() {
       if (args.profile) localStorage.setItem(args.key, JSON.stringify(args.profile));
       Object.keys(args.extra).forEach(function (k) { localStorage.setItem(k, args.extra[k]); });
     }, { key: PROFILE_KEY, profile: withProfile ? PROFILE : null, extra: opts.elm ? ELM_DATA : {} });
+    if (opts.track) {
+      const tfiles = trackFixture();
+      await ctx.route("**/data/**", function (route) {
+        const rel = new globalThis.URL(route.request().url()).pathname.replace(/^\/+/, "");
+        if (tfiles[rel]) return route.fulfill({ status: 200, contentType: "text/javascript", body: tfiles[rel] });
+        return route.fallback();
+      });
+    }
     if (opts.exams) {
       const files = examFixture();
       await ctx.route("**/data/**", function (route) {
@@ -419,10 +430,10 @@ async function main() {
     await visit(s.page, "#/review", 700);
     await s.page.click("#profile-btn");
     await s.page.waitForTimeout(300);
-    const radios = await s.page.locator(".menu-radio").count();
+    const radios = await s.page.locator(".menu-radio[data-voice-variant]").count();
     ok(radios >= 2, "voice radios: " + radios);
-    await s.page.locator(".menu-radio").nth(1).click();
-    const pref = await s.page.evaluate(function () { return { v: LM.profileData.prefs().voiceVariant, want: LM.APP.speech.variants[1].id, checked: document.querySelectorAll(".menu-radio[aria-checked='true']").length }; });
+    await s.page.locator(".menu-radio[data-voice-variant]").nth(1).click();
+    const pref = await s.page.evaluate(function () { return { v: LM.profileData.prefs().voiceVariant, want: LM.APP.speech.variants[1].id, checked: document.querySelectorAll(".menu-radio[data-voice-variant][aria-checked='true']").length }; });
     ok(pref.v === pref.want && pref.checked === 1, JSON.stringify(pref));
     ok(!s.page.errs.length, "JS errors: " + s.page.errs[0]);
     await s.ctx.close();
@@ -1041,13 +1052,106 @@ async function main() {
     await s.ctx.close();
   });
 
+  console.log("\nTracks (stage 14, spec 14): the fixture track tools/fixtures/track-demo, the real track while it is being written");
+  const FXT = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "fixtures", "track-demo", "tracks.json"), "utf8")).tracks[0];
+  async function quizRight(p) {
+    for (let i = 0; i < 4; i++) {
+      await p.waitForSelector(".ex-option");
+      const idx = await p.evaluate(function () {
+        const it = LM.exercises.currentItem();
+        return [].slice.call(document.querySelectorAll(".ex-option .ex-option-text")).map(function (b) { return b.innerText.trim(); }).indexOf(it.options[it.correct].trim());
+      });
+      await p.locator(".ex-option").nth(idx).click();
+      await p.click(".ex-check");
+      await p.click(".ex-next");
+      await p.waitForTimeout(150);
+    }
+  }
+  await test("track page: units, states in words, Continue → the stop sheet → quiz → passed; back to the track; sidebar, Home and Stats", async function () {
+    const s = await session(1280, 900, true, { track: true });
+    const p = s.page;
+    await visit(p, "#/" + FXT.id, 1000);
+    const t = await viewText(p);
+    ok(t.indexOf(FXT.title) !== -1 && /0 of 3 scenarios passed/.test(t), "head: " + t.slice(0, 200));
+    ok(await p.locator(".trk-unit").count() === FXT.units.length, "units");
+    ok(/next/.test(await p.innerText('.trk-row[data-stop="demo-cafe"]')) && /being written/.test(await p.innerText('.trk-row[data-stop="demo-office"]')), "states in words");
+    ok(await p.locator('.trk-row[data-stop="demo-office"] .trk-open').count() === 0, "a stop without content has no Open");
+    ok(await p.locator('.sb-track a[href="#/' + FXT.id + '"], a.is-track[href="#/' + FXT.id + '"]').count() === 1, "no sidebar entry for an available track");
+    await p.click(".trk-continue");
+    await p.waitForSelector("dialog[open]");
+    ok(/Scenario 1 of 3/.test(await p.innerText("dialog[open]")), "sheet position: " + await p.innerText("dialog[open]"));
+    await p.click("dialog[open] button:has-text('Quiz')");
+    await quizRight(p);
+    await p.waitForSelector(".sz-result.is-passed");
+    ok(await p.getAttribute(".sz-result .tool-actions a.btn-secondary:last-child", "href") === "#/" + FXT.id, "back link to the track");
+    const pid = await p.evaluate(function () { return LM.app.getActiveProfile().id; });
+    const st = await p.evaluate(function (k) { return JSON.parse(localStorage.getItem(k)); }, "slm.trail." + pid);
+    ok(st.stops["demo-cafe"] && st.stops["demo-cafe"].best === 4, "slm.trail: " + JSON.stringify(st.stops));
+    await visit(p, "#/" + FXT.id, 900);
+    ok(/1 of 3 scenarios passed/.test(await viewText(p)) && /next/.test(await p.innerText('.trk-row[data-stop="demo-bus"]')), "progress after the quiz");
+    await visit(p, "#/", 900);
+    ok(await p.locator(".trk-home").count() === 1 && /1 of 3 scenarios passed/.test(await p.innerText(".trk-home")), "Home card");
+    await visit(p, "#/stats", 900);
+    ok(/1\/3/.test(await p.innerText(".sz-st-row.is-track")), "Stats row");
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+  await test("scenario page: track breadcrumbs, Grammar behind this, the trail bar names the scenario; the level stays unselected", async function () {
+    const s = await session(1280, 900, true, { track: true });
+    const p = s.page;
+    await visit(p, "#/" + FXT.id + "/cafe", 1000);
+    ok(/Demo track/.test(await p.innerText(".breadcrumbs")), "breadcrumbs");
+    ok(await p.locator(".needs-box a").count() === 1, "Grammar behind this");
+    ok(/Scenario 1 of 3 · Demo track/.test(await p.innerText(".sz-bar")), "trail bar");
+    ok(await p.locator(".sb-list a.is-level.is-active:not(.is-track)").count() === 0, "a level is highlighted on a scenario page");
+    ok(await p.locator(".sb-list a.is-track.is-active").count() === 1, "the track is not highlighted");
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+  await test("daily session with dailySource track:<id>: the key sentences and quiz of the next scenario; the profile menu offers the choice", async function () {
+    const s = await session(1280, 860, true, { track: true });
+    const p = s.page;
+    await visit(p, "#/today", 900);
+    await p.click(".profile-btn");
+    ok(await p.locator('[data-daily-source="alternate"][aria-checked="true"]').count() === 1, "the default is not alternate");
+    await p.click('[data-daily-source="track:demo"]');
+    await p.waitForTimeout(200);
+    ok(await p.evaluate(function () { return LM.profileData.prefs().dailySource; }) === "track:demo", "the menu choice is not saved");
+    await p.keyboard.press("Escape");
+    await visit(p, "#/today", 900);
+    await p.click(".hero-start");
+    await p.waitForSelector(".daily-steps");
+    const seen = await playDaily(p);
+    ok(seen.read === 1 && seen.items === 4, "played: " + JSON.stringify(seen));
+    const pid = await p.evaluate(function () { return LM.app.getActiveProfile().id; });
+    const st = await p.evaluate(function (k) { return JSON.parse(localStorage.getItem(k)); }, "slm.trail." + pid);
+    ok(st.stops["demo-cafe"] && st.stops["demo-cafe"].best === 4, "the scenario was not the session's stop: " + JSON.stringify(st.stops));
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+  await test("the real track while \"soon\": its page and scenario pages open by link, no sidebar entry, the daily session stays on the course", async function () {
+    const real = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "tracks.json"), "utf8")).tracks[0];
+    const s = await session(1280, 860, true);
+    const p = s.page;
+    await visit(p, "#/" + real.id, 900);
+    ok((await viewText(p)).indexOf(real.title) !== -1 && /Being written/.test(await viewText(p)), "track page");
+    ok(await p.locator(".sb-track").count() === 0, "a soon track in the sidebar");
+    const first = real.units[0].topics[0];
+    await visit(p, "#/" + real.id + "/" + first.id.slice(real.id.length + 1), 900);
+    ok(/is being written/.test(await viewText(p)) && (await viewText(p)).indexOf(first.title) !== -1, "scenario page");
+    const plan = await p.evaluate(function () { return LM.daily.planNow().steps.filter(function (x) { return x.stop; }).map(function (x) { return x.stop.id; }); });
+    ok(plan.every(function (id) { return id.indexOf(real.id + "-") !== 0; }), "the session took a scenario without content: " + plan.join());
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+
   console.log("\nLayout");
   await test("no horizontal scroll at 320 px on the main routes", async function () {
 
     const s = await session(320, 740, true);
     const bad = [];
     for (const r of ["#/", "#/today", "#/today/session", "#/a1", "#/a2", TOPIC_ROUTE, NOPAGE_ROUTE, "#/trail", "#/placement", "#/review", "#/review/mistakes",
-      "#/review/words", "#/review/decks", "#/review/decks/topics/a1", "#/a1/test", "#/practice/weak", "#/stats", "#/stats/can-do", "#/notes", "#/nope"]) {
+      "#/review/words", "#/review/decks", "#/review/decks/topics/a1", "#/a1/test", "#/practice/weak", "#/stats", "#/stats/can-do", "#/notes", "#/" + JSON.parse(fs.readFileSync(path.join(ROOT, "content", "tracks.json"), "utf8")).tracks[0].id, "#/nope"]) {
       await s.page.goto(URL + r); await s.page.waitForTimeout(500);
       const d = await s.page.evaluate(function () { return [document.documentElement.scrollWidth, document.documentElement.clientWidth]; });
       if (d[0] > d[1]) bad.push(r + " (" + d[0] + ">" + d[1] + ")");
