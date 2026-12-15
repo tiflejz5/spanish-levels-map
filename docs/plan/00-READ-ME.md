@@ -22,6 +22,7 @@ spec/10-content-production.md  writing pipeline, batches, reviewers, definition 
 spec/11-design-and-branding.md name, accent, lands, home page
 spec/12-exams.md               exams: research-first stage
 spec/13-qa-and-launch.md       QA matrix, release checklist
+spec/14-life-in-spain.md       Life in Spain track: placement in the app, scenario list, format, accuracy rules, batches
 syllabus.json                  FULL syllabus A1–C2: 130 topics in levels → units (source of truth for ids)
 examples/                      gold-standard samples of every content type (they pass the validator)
 scripts/validate_plan.py       reference validator (port the rules to tools/validate-*.js)
@@ -53,6 +54,7 @@ The hard rules are in `/CLAUDE.md`. They apply to every stage. In addition:
 | X | **Level extras** (repeat per level) | X | 07, 08, 10 |
 | L | Publish | L | 13 |
 | E | Exams (research → proposal → build) | E1, E2 | 12 |
+| M3 | Life in Spain track: plan (M3a), engine + content batches (M3b) | M3a, M3b | 14, 07, 08, 10 |
 
 Levels without content are shown as "coming soon" (E1), so the app is usable from the first finished level.
 
