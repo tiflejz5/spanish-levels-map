@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-phone-shop",
+  "topic": "spain-phone-shop",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: a SIM card",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-phone-shop-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want a SIM card without a contract. You say:",
+      "options": [
+        "Quería una tarjeta SIM de prepago.",
+        "Quería una tarjeta SIM de permanencia.",
+        "Quería una tarjeta de crédito.",
+        "Quería un móvil nuevo."
+      ],
+      "correct": 0,
+      "explanation": "A prepaid SIM is una tarjeta SIM de prepago.",
+      "optionNotes": [
+        null,
+        "Permanencia is the minimum contract period.",
+        "That is a credit card.",
+        "That is a new phone."
+      ]
+    },
+    {
+      "id": "spain-phone-shop-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your phone has no signal. You say:",
+      "options": [
+        "El móvil no tiene cobertura.",
+        "El móvil no tiene saldo.",
+        "El móvil no tiene permanencia.",
+        "El móvil no tiene gigas."
+      ],
+      "correct": 0,
+      "explanation": "No signal is no tiene cobertura.",
+      "optionNotes": [
+        null,
+        "Saldo is credit (money on the card).",
+        "Permanencia is the minimum contract period.",
+        "Gigas is the data in your plan."
+      ]
+    },
+    {
+      "id": "spain-phone-shop-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Esta tarifa es ___ que la otra: tiene más datos y cuesta lo mismo.",
+      "options": [
+        "más buena",
+        "mejor",
+        "más bien",
+        "buena"
+      ],
+      "correct": 1,
+      "explanation": "The comparative of bueno is mejor.",
+      "optionNotes": [
+        "The comparative of bueno is mejor.",
+        null,
+        "Bien is an adverb.",
+        "A comparison needs mejor."
+      ]
+    },
+    {
+      "id": "spain-phone-shop-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The assistant says: «No hay permanencia». What does it mean?",
+      "options": [
+        "There is no minimum contract period.",
+        "There is no signal here.",
+        "There is no stock left.",
+        "There is no credit on the card."
+      ],
+      "correct": 0,
+      "explanation": "Permanencia is the time you must stay with a contract.",
+      "optionNotes": [
+        null,
+        "No signal is no hay cobertura.",
+        "Out of stock is no queda(n) or está agotado.",
+        "No credit is no hay saldo."
+      ]
+    }
+  ]
+}

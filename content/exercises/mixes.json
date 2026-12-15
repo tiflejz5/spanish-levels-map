@@ -413,6 +413,19 @@
         "c1-vocabulary-idioms-colloquial",
         "c1-vocabulary-academic-professional"
       ]
+    },
+    {
+      "id": "mix-spain-u1",
+      "title": "Unit review: The first days",
+      "description": "Transport card, SIM card and food shopping, mixed.",
+      "level": "A1",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "spain-transport-card",
+        "spain-phone-shop",
+        "spain-supermarket-market"
+      ]
     }
   ]
 }

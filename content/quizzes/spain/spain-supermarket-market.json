@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-supermarket-market",
+  "topic": "spain-supermarket-market",
+  "track": "spain",
+  "level": "A1",
+  "title": "Scenario: shopping for food",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-supermarket-market-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You arrive at a market stall with several people waiting. You ask:",
+      "options": [
+        "¿Quién es el último?",
+        "¿Quién es último?",
+        "¿Dónde es la cola?",
+        "¿Quién es el primero?"
+      ],
+      "correct": 0,
+      "explanation": "¿Quién es el último? tells you who you follow.",
+      "optionNotes": [
+        null,
+        "This question needs el.",
+        "Where something is takes estar; and here you ask who is last.",
+        "You want the last person, not the first."
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want half a kilo of tomatoes. You say:",
+      "options": [
+        "Póngame media kilo de tomates.",
+        "Póngame medio kilo tomates.",
+        "Póngame medio kilo de tomates.",
+        "Póngame mitad kilo de tomates."
+      ],
+      "correct": 2,
+      "explanation": "Kilo is masculine (medio kilo) and the food follows de.",
+      "optionNotes": [
+        "Kilo is masculine: medio.",
+        "A quantity takes de before the food.",
+        null,
+        "Half a kilo is medio kilo."
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The seller asks: «¿Algo más?» You have everything. You say:",
+      "options": [
+        "No, nada más, gracias.",
+        "No, algo más, gracias.",
+        "Sí, nada.",
+        "No, nunca más."
+      ],
+      "correct": 0,
+      "explanation": "Nada más, gracias means nothing else, thanks.",
+      "optionNotes": [
+        null,
+        "Algo más means something else.",
+        "This mixes yes and nothing.",
+        "Nunca más means never again."
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know the total price. You ask:",
+      "options": [
+        "¿Cuánto es todo?",
+        "¿Cuántos son todos?",
+        "¿Qué es todo?",
+        "¿Cuánto todo?"
+      ],
+      "correct": 0,
+      "explanation": "¿Cuánto es todo? asks for the total.",
+      "optionNotes": [
+        null,
+        "This asks how many people or things there are.",
+        "This asks what everything is.",
+        "The verb es is missing."
+      ]
+    }
+  ]
+}

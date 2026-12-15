@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-airport-arrival",
+  "topic": "spain-airport-arrival",
+  "track": "spain",
+  "level": "A1",
+  "title": "Scenario: arriving at the airport",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-airport-arrival-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to find the exit. You ask:",
+      "options": [
+        "Perdone, ¿dónde es la salida?",
+        "Perdone, ¿dónde está la salida?",
+        "Perdone, ¿qué es la salida?",
+        "Perdone, ¿hay salida?"
+      ],
+      "correct": 1,
+      "explanation": "Where a thing is takes estar: ¿Dónde está…?",
+      "optionNotes": [
+        "Location takes estar, not ser.",
+        null,
+        "This asks what the exit is.",
+        "This asks if there is an exit at all."
+      ]
+    },
+    {
+      "id": "spain-airport-arrival-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know how long the bus ride is. You ask:",
+      "options": [
+        "¿Cuánto tiempo es?",
+        "¿Cuánto cuesta?",
+        "¿Cuánto tarda?",
+        "¿Cuántos son?"
+      ],
+      "correct": 2,
+      "explanation": "“How long does it take?” is ¿Cuánto tarda?",
+      "optionNotes": [
+        "Time taken is asked with tardar: ¿Cuánto tarda?",
+        "This asks the price.",
+        null,
+        "This asks how many there are."
+      ]
+    },
+    {
+      "id": "spain-airport-arrival-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "At the desk they say: «Fuera, a la derecha». Where do you go?",
+      "options": [
+        "Inside, on the left",
+        "Outside, on the right",
+        "Upstairs, straight on",
+        "Outside, on the left"
+      ],
+      "correct": 1,
+      "explanation": "Fuera is outside and a la derecha is on the right.",
+      "optionNotes": [
+        "Fuera means outside; derecha is right.",
+        null,
+        "Fuera means outside.",
+        "Derecha is right, izquierda is left."
+      ]
+    },
+    {
+      "id": "spain-airport-arrival-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want a ticket for one way only. You say:",
+      "options": [
+        "Un billete de ida y vuelta, por favor.",
+        "Un billete de ida, por favor.",
+        "Un billete doble, por favor.",
+        "Una vuelta, por favor."
+      ],
+      "correct": 1,
+      "explanation": "A one-way ticket is un billete de ida (on buses and the metro also sencillo).",
+      "optionNotes": [
+        "Ida y vuelta is a round trip.",
+        null,
+        "Doble is not used for tickets.",
+        "Vuelta is the return trip (or a walk), not a one-way ticket."
+      ]
+    }
+  ]
+}
