@@ -1,5 +1,5 @@
 /*
- * cando.js — "I can…" statements (stage 12, DESIGN.md 3.13): concrete abilities instead of percentages.
+ * cando.js — "I can…" statements (stage 12, DESIGN.md 3.17): concrete abilities instead of percentages.
  *
  *   todayCard()        "You can already…" under the hero on Today: the last 3 reached statements and
  *                      "Next: <statement> · 2 stops left" with a link to its first open stop, and "See all you can do"
