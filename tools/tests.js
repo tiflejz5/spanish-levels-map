@@ -3616,6 +3616,17 @@ console.log("\nTracks in LM.syl, on the trail data and in trail-logic (spec 14 Â
     tr = SL.buildTrack(data, state, env);
     assert.strictEqual(tr.nodes[3].status, "done");
   });
+  test("a scenario stop and a scenario set result survive the trail state sanitizer and the backup (no new storage key)", function () {
+    const st = SL.sanitizeState({ version: 1, start: null, stops: { "abroad-bank": { done: true, via: "quiz", best: 3, at: "2026-12-15" } }, reviews: { "abroad-u1-checkpoint": { best: 4, of: 4, at: "2026-12-15" } } });
+    assert.deepStrictEqual([st.stops["abroad-bank"].best, st.reviews["abroad-u1-checkpoint"].best], [3, 4]);
+    freshPD();
+    PD.saveSetScore("abroad-bank-1", 9, 10);
+    const dump = JSON.parse(JSON.stringify(LEARN.exportData()));
+    LEARN.clearAll();
+    LEARN.applyImport(LEARN.parseImport(dump), ["p1"]);
+    assert.strictEqual(PD.setScore("abroad-bank-1").best.score, 9);
+    freshPD();
+  });
   test("buildTrack: nothing open â†’ no current; a checkpoint of a unit with only \"soon\" stops is \"soon\"", function () {
     const data = G.generateTracks(TRACKS, { pages: {}, quizzes: {}, sets: {}, titles: {} })[0];
     const tr = SL.buildTrack(data, SL.emptyState(), { isKnown: function () { return false; }, setPercent: function () { return null; } });
