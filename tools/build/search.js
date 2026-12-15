@@ -59,6 +59,16 @@ function build(ctx) {
       text: clean(md.body.replace(/^#\s+.+$/m, "")), level: t.level, category: cats[t.category] || t.category,
       route: "#/" + C.pageFileOf(id).replace(/\.md$/, "") });
   });
+  // Scenario pages of the tracks (spec 14): indexed also while a track is "soon", its pages open by link and search
+  Object.keys(ctx.trackTopics || {}).forEach(function (id) {
+    const t = ctx.trackTopics[id];
+    const file = C.path.join(C.CONTENT, "pages", t.file);
+    if (!C.exists(file)) return;
+    const md = C.splitMd(C.read(file));
+    const track = (ctx.tracks || []).find(function (x) { return x.id === t.track; });
+    add({ id: "page:" + id, group: "pages", title: md.meta.title || t.title, headings: headings(md.body), summary: md.meta.summary || t.goal,
+      text: clean(md.body.replace(/^#\s+.+$/m, "")), level: t.level, category: track ? track.title : t.track, route: "#/" + t.path });
+  });
   // Summaries and cheat sheets
   [["summaries", "summary", "Level summary ", ""], ["cheatsheets", "cheatsheet", "Cheat sheet ", "/cheatsheet"]].forEach(function (k) {
     C.listFiles(C.path.join(C.CONTENT, k[0]), /^[abc][12]\.md$/i).forEach(function (f) {
@@ -79,11 +89,11 @@ function build(ctx) {
   Object.keys(ctx.sets || {}).forEach(function (id) {
     const s = ctx.sets[id];
     if (s.level && !available(s.level)) return;
-    const t = ctx.topics[s.topic];
+    const t = (ctx.allTopics || ctx.topics)[s.topic];
     add({ id: "set:" + id, group: "exercises", title: s.title, summary: s.intro, text: "Topic: " + ((t && (ctx.pageMeta[t.id] || t).title) || s.topic || ""), level: s.level, category: "Exercise set", route: "#/practice/set/" + id });
   });
   (ctx.mixes || []).forEach(function (m) {
-    add({ id: "mix:" + m.id, group: "exercises", title: m.title, summary: m.description || "", text: "Mixed set. Topics: " + (m.topics || []).map(function (t) { return (ctx.topics[t] || {}).title || t; }).join(", "), category: "Mixed set", route: "#/practice/mix/" + m.id });
+    add({ id: "mix:" + m.id, group: "exercises", title: m.title, summary: m.description || "", text: "Mixed set. Topics: " + (m.topics || []).map(function (t) { return ((ctx.allTopics || ctx.topics)[t] || {}).title || t; }).join(", "), category: "Mixed set", route: "#/practice/mix/" + m.id });
   });
   // Lab: cards, contrast cards, decision trees (routes from js/lab-logic.js)
   const LAB = LM_LAB();

@@ -7,6 +7,8 @@
  *                                        data = LM.TRAIL (generated from the syllabus by tools/build/trail.js, spec 06 E9);
  *                                        a level with status "soon" gives nodes with status "soon" that never become current,
  *                                        and the start is moved back to the last available level (spec 06 E1)
+ *   buildTrack(data, state, env)         a track of LM.TRAIL.tracks (spec 14): same statuses, no start and no skipped land; a stop
+ *                                        with no page, quiz or set is "soon" (content not written yet); current = the first open lesson
  *   currentStop(trail)                   the first stop not passed from the start, or null
  *   levelProgress(trail, level)          { done, total, percent } — land progress = passed stops / all
  *   unitProgress(trail, unitId)          { done, total, index, count } of a unit
@@ -121,6 +123,33 @@ window.LM = window.LM || {};
     return { nodes: nodes, startIndex: start, current: current };
   }
 
+  /** A track as a flat list of nodes (spec 14 §1.4): { nodes, startIndex: 0, current, track }. Same state map as the trail. */
+  function buildTrack(data, state, env) {
+    const nodes = [];
+    let lesson = 0;
+    const total = data.units.reduce(function (a, u) { return a + u.stops.filter(function (s) { return s.type === "lesson"; }).length; }, 0);
+    data.units.forEach(function (u, ui) {
+      let inUnit = 0;
+      const lessons = u.stops.filter(function (s) { return s.type === "lesson"; });
+      const unitSoon = lessons.every(function (s) { return !s.page && !s.quiz && !s.set; });
+      u.stops.forEach(function (stop) {
+        let st = statusOf(stop, state, env);
+        const empty = stop.type === "lesson" ? !stop.page && !stop.quiz && !stop.set : unitSoon;
+        if (empty && st.status === "open") st = { status: "soon", via: null };
+        const isLesson = stop.type === "lesson";
+        if (isLesson) { inUnit++; lesson++; }
+        nodes.push({
+          id: stop.id, stop: stop, type: stop.type, status: st.status, via: st.via, track: data.track, level: stop.level || null, levelIndex: 0,
+          land: null, soon: st.status === "soon", unitId: u.id, unitIndex: ui, unitTitle: u.title, unitCount: data.units.length,
+          number: isLesson ? lesson : null, levelTotal: total, inUnit: isLesson ? inUnit : null, unitTotal: lessons.length, global: isLesson ? lesson : null
+        });
+      });
+    });
+    const current = nodes.find(function (n) { return n.type === "lesson" && n.status === "open"; }) || null;
+    nodes.forEach(function (n) { n.current = n === current; });
+    return { nodes: nodes, startIndex: 0, current: current, track: data.track };
+  }
+
   function currentStop(trail) { return trail.current; }
 
   /** Land progress: passed stops / all (checkpoints are not counted). */
@@ -192,7 +221,7 @@ window.LM = window.LM || {};
 
   LM.trailLogic = {
     VERSION: VERSION, LEVELS: LEVELS, PASS_QUIZ: PASS_QUIZ, PASS_SET_PERCENT: PASS_SET_PERCENT,
-    emptyState: emptyState, sanitizeState: sanitizeState, statusOf: statusOf, buildTrail: buildTrail, currentStop: currentStop,
+    emptyState: emptyState, sanitizeState: sanitizeState, statusOf: statusOf, buildTrail: buildTrail, buildTrack: buildTrack, currentStop: currentStop,
     levelProgress: levelProgress, unitProgress: unitProgress, pickReview: pickReview, effectiveStart: effectiveStart, quizAverage: quizAverage
   };
 })(window.LM);

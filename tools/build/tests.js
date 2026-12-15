@@ -61,7 +61,8 @@ function finals(ctx) {
     const set = C.readJson(file);
     set.items = (set.items || []).map(function (it) {
       const t = ctx.topics[it.topic];
-      if (!t) ctx.warn("final " + L + ": item " + it.id + " has unknown topic " + it.topic);
+      if (!t && ctx.trackTopics && ctx.trackTopics[it.topic]) ctx.error("final " + L + ": item " + it.id + " uses the track scenario " + it.topic + " (final tests are CEFR only)");
+      else if (!t) ctx.warn("final " + L + ": item " + it.id + " has unknown topic " + it.topic);
       else if (t.level !== L) ctx.warn("final " + L + ": item " + it.id + " has a topic of level " + t.level);
       return Object.assign({ level: L, tags: [], setId: set.id }, it, { category: t ? t.category : "grammar" });
     });

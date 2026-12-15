@@ -84,7 +84,7 @@ function build(ctx) {
   const file = C.path.join(C.CONTENT, "can-do.json");
   if (!C.exists(file)) { ctx.log("Can-do: none yet (content/can-do.json)"); return; }
   const data = C.readJson(file);
-  const r = check(data, { topics: ctx.topics, syllabus: ctx.syllabus });
+  const r = check(data, { topics: ctx.allTopics || ctx.topics, syllabus: ctx.syllabus });
   r.errors.forEach(ctx.error);
   r.warnings.forEach(ctx.warn);
   if (r.errors.length) return;

@@ -46,7 +46,7 @@ function build(ctx) {
   const topics = {};
   const sets = {};
   Object.keys(map.topics || {}).forEach(function (topic) {
-    if (!ctx.topics[topic]) ctx.warn("exercises/topics.json: unknown topic " + topic);
+    if (!(ctx.allTopics || ctx.topics)[topic]) ctx.warn("exercises/topics.json: unknown topic " + topic);
     (map.topics[topic] || []).forEach(function (setId) {
       const file = C.path.join(dir, setId + ".json");
       if (!C.exists(file)) { ctx.warn("exercises/topics.json: no file for set " + setId + " (skipped)"); return; }

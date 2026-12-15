@@ -3547,6 +3547,83 @@ console.log("\nTracks (spec 14): the source check and the scenario page rules (t
   });
 }
 
+console.log("\nTracks in LM.syl, on the trail data and in trail-logic (spec 14 §1.4)");
+{
+  const root = path.join(__dirname, "..");
+  const S = global.LM.syl;
+  const G = require(path.join(root, "tools", "build", "trail.js"));
+  const SL = global.LM.trailLogic;
+  const TRACKS = [{ id: "abroad", title: "Life abroad", goal: "Live there.", status: "soon", levels: ["A1", "A2"], units: [
+    { id: "abroad-u1", title: "First days", topics: [
+      { id: "abroad-airport", category: "functions", level: "A1", title: "Airport", goal: "You can x.", needs: ["a1-verbs-ser"], procedural: false, set: false },
+      { id: "abroad-bank", category: "functions", level: "A2", title: "Bank", goal: "You can y.", needs: [], procedural: true, set: true }] },
+    { id: "abroad-u2", title: "Friends", topics: [
+      { id: "abroad-bars", category: "functions", level: "A1", title: "Bars", goal: "You can z.", needs: [], procedural: false, set: false }] }] }];
+  const withTracks = function (fn) {
+    const keep = global.LM.TRACKS;
+    global.LM.TRACKS = TRACKS; S.reset();
+    try { fn(); } finally { global.LM.TRACKS = keep; S.reset(); }
+  };
+  test("syl: track topics are found by id and path, with track, level and route; level lists and counts stay CEFR-only", function () {
+    withTracks(function () {
+      const before = S.topics().length;
+      const t = S.topic("abroad-bank");
+      assert.deepStrictEqual([t.track, t.level, t.unit, t.path, t.file, t.goal], ["abroad", "A2", "abroad-u1", "abroad/bank", "abroad/bank.md", "You can y."]);
+      assert.strictEqual(S.routeOf("abroad-bank"), "#/abroad/bank");
+      assert.strictEqual(S.topicFromPath("abroad/bars").id, "abroad-bars");
+      assert.strictEqual(S.topics().length, before);
+      assert.ok(S.topics("A2").every(function (x) { return !x.track; }));
+      assert.strictEqual(S.countDone({ "abroad-bank": true }), 0);
+      assert.strictEqual(S.stats("A2", { "abroad-bank": true }).done, 0);
+    });
+  });
+  test("syl: tracks(), track(id), trackTopics(id), trackStats(id, progress), trackOf(topicId), isTrackAvailable(id)", function () {
+    withTracks(function () {
+      assert.deepStrictEqual(S.tracks().map(function (t) { return t.id; }), ["abroad"]);
+      assert.strictEqual(S.track("abroad").title, "Life abroad");
+      assert.strictEqual(S.track("nope"), null);
+      assert.deepStrictEqual(S.trackTopics("abroad").map(function (t) { return t.id; }), ["abroad-airport", "abroad-bank", "abroad-bars"]);
+      assert.deepStrictEqual(S.trackStats("abroad", { "abroad-bars": true, "a1-verbs-ser": true }), { done: 1, total: 3, percent: 33 });
+      assert.strictEqual(S.trackOf("abroad-bars"), "abroad");
+      assert.strictEqual(S.trackOf("a1-verbs-ser"), null);
+      assert.strictEqual(S.isTrackAvailable("abroad"), false);
+      const w = S.wikiTarget("abroad-airport");
+      assert.deepStrictEqual([w.href, w.track, w.soon], [null, "abroad", true]);
+    });
+  });
+  test("trail data: tracks get the same unit → stops → checkpoint shape; page, quiz and set only when they exist", function () {
+    const tr = G.generateTracks(TRACKS, { pages: { "abroad-airport": true }, quizzes: { "abroad-airport": true }, sets: { "abroad-bank": ["abroad-bank-1"] }, titles: { "abroad-airport": "At the airport" } });
+    assert.strictEqual(tr.length, 1);
+    assert.deepStrictEqual([tr[0].track, tr[0].title, tr[0].status], ["abroad", "Life abroad", "soon"]);
+    const u1 = tr[0].units[0].stops;
+    assert.deepStrictEqual(u1.map(function (s) { return s.id; }), ["abroad-airport", "abroad-bank", "abroad-u1-checkpoint"]);
+    assert.deepStrictEqual([u1[0].page, u1[0].quiz, u1[0].title, u1[0].level, u1[0].track], ["abroad/airport", "abroad-airport", "At the airport", "A1", "abroad"]);
+    assert.deepStrictEqual([u1[1].page, u1[1].quiz, u1[1].set], [undefined, undefined, "abroad-bank-1"]);
+    assert.deepStrictEqual([u1[2].type, u1[2].from, u1[2].size], ["review", ["abroad-airport", "abroad-bank"], 4]);
+  });
+  test("buildTrack: every stop open (no start, no skipped land); a stop without page, quiz and set is \"soon\"; current = the first open lesson", function () {
+    const data = G.generateTracks(TRACKS, { pages: { "abroad-airport": true, "abroad-bars": true }, quizzes: {}, sets: {}, titles: {} })[0];
+    const env = { isKnown: function () { return false; }, setPercent: function () { return null; } };
+    let tr = SL.buildTrack(data, SL.emptyState(), env);
+    const st = function (t) { return t.nodes.map(function (n) { return n.id + ":" + n.status; }); };
+    assert.deepStrictEqual(st(tr), ["abroad-airport:open", "abroad-bank:soon", "abroad-u1-checkpoint:open", "abroad-bars:open", "abroad-u2-checkpoint:open"]);
+    assert.strictEqual(tr.current.id, "abroad-airport");
+    const n = tr.nodes[3];
+    assert.deepStrictEqual([n.track, n.level, n.number, n.levelTotal, n.unitIndex, n.inUnit, n.unitTotal], ["abroad", "A1", 3, 3, 1, 1, 1]);
+    tr = SL.buildTrack(data, SL.emptyState(), { isKnown: function (id) { return id === "abroad-airport"; }, setPercent: function () { return null; } });
+    assert.deepStrictEqual([tr.nodes[0].status, tr.nodes[0].via, tr.current.id], ["done", "known", "abroad-bars"]);
+    const state = SL.emptyState(); state.stops["abroad-bars"] = { done: true, via: "quiz", best: 4, at: "2026-12-15" };
+    tr = SL.buildTrack(data, state, env);
+    assert.strictEqual(tr.nodes[3].status, "done");
+  });
+  test("buildTrack: nothing open → no current; a checkpoint of a unit with only \"soon\" stops is \"soon\"", function () {
+    const data = G.generateTracks(TRACKS, { pages: {}, quizzes: {}, sets: {}, titles: {} })[0];
+    const tr = SL.buildTrack(data, SL.emptyState(), { isKnown: function () { return false; }, setPercent: function () { return null; } });
+    assert.strictEqual(tr.current, null);
+    assert.ok(tr.nodes.every(function (x) { return x.status === "soon"; }));
+  });
+}
+
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
 
 
