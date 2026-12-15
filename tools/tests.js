@@ -3707,7 +3707,7 @@ console.log("\nTrack validators (spec 14 §5.3) on the fixture track");
   test("a scenario page without Culture note, with the procedural line on a non-procedural page, in the wrong file: errors", function () {
     const r = run(function (dir) {
       const f = path.join(dir, "pages", "demo", "cafe.md");
-      fsV.writeFileSync(f, fsV.readFileSync(f, "utf8").replace("## Culture note\n\n- People often pay at the end.\n\n", "").replace("This page uses the demo variety.\n", "This page uses the demo variety.\n\n> Rules change: check the official site.\n"));
+      fsV.writeFileSync(f, fsV.readFileSync(f, "utf8").replace(/\r\n/g, "\n").replace("## Culture note\n\n- People often pay at the end.\n\n", "").replace("This page uses the demo variety.\n", "This page uses the demo variety.\n\n> Rules change: check the official site.\n"));
       fsV.renameSync(path.join(dir, "pages", "demo", "bus.md"), path.join(dir, "pages", "demo", "the-bus.md"));
     });
     assert.match(r.out, /cafe\.md: a track page needs a "## Culture note"/);
