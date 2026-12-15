@@ -426,6 +426,19 @@
         "spain-phone-shop",
         "spain-supermarket-market"
       ]
+    },
+    {
+      "id": "mix-spain-u2",
+      "title": "Unit review: Your flat",
+      "description": "Flat viewing, the landlord and repairs, mixed.",
+      "level": "A2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "spain-flat-viewing",
+        "spain-landlord-bills",
+        "spain-something-broken"
+      ]
     }
   ]
 }

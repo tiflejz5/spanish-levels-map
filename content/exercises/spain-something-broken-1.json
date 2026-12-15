@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "spain-something-broken-1",
+  "topic": "spain-something-broken",
+  "level": "A2",
+  "title": "Something broken: check yourself",
+  "intro": "10 tasks: what is broken, how urgent, since when, the visit.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-something-broken-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "la lavadora",
+          "the washing machine"
+        ],
+        [
+          "la calefacción",
+          "the heating"
+        ],
+        [
+          "una fuga de agua",
+          "a water leak"
+        ],
+        [
+          "la persiana",
+          "the roller shutter"
+        ],
+        [
+          "el técnico",
+          "the repair person"
+        ]
+      ],
+      "explanation": "Things that break in a flat, and who fixes them.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-something-broken-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match each sentence with a good reply.",
+      "pairs": [
+        [
+          "No sale agua caliente.",
+          "Vaya. ¿Y el agua fría sí sale?"
+        ],
+        [
+          "¿Cuándo puede venir el técnico?",
+          "Mañana por la tarde."
+        ],
+        [
+          "¿Le va bien a las cinco?",
+          "Sí, a las cinco estoy en casa."
+        ],
+        [
+          "Es urgente: hay agua en el suelo.",
+          "Lo entiendo. Llamo al técnico ahora mismo."
+        ]
+      ],
+      "explanation": "A problem, a time, a check and an urgent call.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-something-broken-1-03",
+      "type": "gap-fill",
+      "context": "The washing machine has broken.",
+      "text": "Se ha {{1}} la lavadora.",
+      "gaps": [
+        {
+          "accepted": [
+            "roto"
+          ],
+          "hint": "romper"
+        }
+      ],
+      "explanation": "The participle of romper is roto.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-something-broken-1-04",
+      "type": "gap-fill",
+      "context": "It hasn't worked for three days.",
+      "text": "No funciona desde {{1}} tres días.",
+      "gaps": [
+        {
+          "accepted": [
+            "hace"
+          ]
+        }
+      ],
+      "explanation": "A length of time takes desde hace.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-something-broken-1-05",
+      "type": "gap-fill",
+      "context": "You say it is very urgent.",
+      "text": "Es muy {{1}}.",
+      "gaps": [
+        {
+          "accepted": [
+            "urgente"
+          ],
+          "hint": "urgencia"
+        }
+      ],
+      "explanation": "After es muy, use the adjective urgente.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-something-broken-1-06",
+      "type": "translate",
+      "source": "The heating isn't working.",
+      "accepted": [
+        "No funciona la calefacción.",
+        "La calefacción no funciona.",
+        "La calefacción no va.",
+        "No va la calefacción."
+      ],
+      "explanation": "Spanish often puts the subject after funciona.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-something-broken-1-07",
+      "type": "translate",
+      "source": "There's no hot water.",
+      "accepted": [
+        "No sale agua caliente.",
+        "No hay agua caliente.",
+        "No tenemos agua caliente.",
+        "No tengo agua caliente."
+      ],
+      "explanation": "No sale agua caliente: no hot water comes out of the tap.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-something-broken-1-08",
+      "type": "short-answer",
+      "prompt": "The power has gone out in your flat. Complete: Se ha ido la ___.",
+      "accepted": [
+        "luz",
+        "corriente"
+      ],
+      "explanation": "Se ha ido la luz: the power has gone off.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-something-broken-1-09",
+      "type": "short-answer",
+      "prompt": "You ask the landlady (usted) to let you know before the visit: ¿Me ___ antes de venir?",
+      "accepted": [
+        "avisa"
+      ],
+      "explanation": "¿Me avisa? (usted): will you let me know?",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-something-broken-1-10",
+      "type": "dictation",
+      "text": "Estoy en casa a partir de las cinco.",
+      "accepted": [
+        "Estoy en casa a partir de las cinco.",
+        "Estoy en casa a partir de las 5.",
+        "Estoy en casa a partir de las cinco"
+      ],
+      "explanation": "A partir de: from (a time) on.",
+      "tags": [
+        "spain-home"
+      ]
+    }
+  ]
+}

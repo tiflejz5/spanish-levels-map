@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "id": "spain-flat-viewing-1",
+  "topic": "spain-flat-viewing",
+  "level": "A2",
+  "title": "Flat viewing: check yourself",
+  "intro": "10 tasks: the room, the rent, the rules and the dates.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-flat-viewing-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        [
+          "el alquiler",
+          "the rent"
+        ],
+        [
+          "los gastos",
+          "the bills"
+        ],
+        [
+          "la fianza",
+          "the deposit"
+        ],
+        [
+          "amueblada",
+          "furnished"
+        ],
+        [
+          "el piso compartido",
+          "the shared flat"
+        ]
+      ],
+      "explanation": "The basic words of renting a room.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match each question with a good reply.",
+      "pairs": [
+        [
+          "¿Cuántas personas vivís aquí?",
+          "Tres: Marta, Óscar y yo."
+        ],
+        [
+          "¿Desde cuándo está libre?",
+          "Desde el uno de febrero."
+        ],
+        [
+          "¿Es exterior?",
+          "Sí, da a la calle."
+        ],
+        [
+          "¿Se puede fumar en el piso?",
+          "Solo en el balcón."
+        ]
+      ],
+      "explanation": "Questions about people, dates, the room and the rules.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-1-03",
+      "type": "gap-fill",
+      "context": "You ask if the room is furnished.",
+      "text": "¿La habitación {{1}} amueblada?",
+      "gaps": [
+        {
+          "accepted": [
+            "está"
+          ],
+          "hint": "estar"
+        }
+      ],
+      "explanation": "A state like furnished takes estar.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-1-04",
+      "type": "gap-fill",
+      "context": "You ask if the bills are included.",
+      "text": "¿Los gastos {{1}} incluidos?",
+      "gaps": [
+        {
+          "accepted": [
+            "están"
+          ],
+          "hint": "estar"
+        }
+      ],
+      "explanation": "Included takes estar; the verb agrees with los gastos.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-1-05",
+      "type": "gap-fill",
+      "context": "You ask the flatmates how many of them live there.",
+      "text": "¿Cuántas personas {{1}} aquí?",
+      "gaps": [
+        {
+          "accepted": [
+            "vivís",
+            "viven"
+          ],
+          "hint": "vivir"
+        }
+      ],
+      "explanation": "To the flatmates (vosotros): vivís. With ustedes: viven.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-1-06",
+      "type": "translate",
+      "source": "Is there heating?",
+      "accepted": [
+        "¿Hay calefacción?",
+        "¿Tiene calefacción?",
+        "¿Tenéis calefacción?",
+        "¿El piso tiene calefacción?"
+      ],
+      "explanation": "Hay asks if something exists.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-1-07",
+      "type": "translate",
+      "source": "When is the room free from?",
+      "accepted": [
+        "¿Desde cuándo está libre la habitación?",
+        "¿Desde cuándo está la habitación libre?",
+        "¿Desde cuándo está libre?",
+        "¿Desde cuándo está disponible la habitación?",
+        "¿A partir de cuándo está libre la habitación?"
+      ],
+      "explanation": "Free, available takes estar: está libre.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-1-08",
+      "type": "short-answer",
+      "prompt": "You want time to think. You tell the flatmate who showed you the room: Me lo pienso y te ___ algo.",
+      "accepted": [
+        "digo",
+        "diré"
+      ],
+      "explanation": "Te digo algo: I'll let you know.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-1-09",
+      "type": "short-answer",
+      "prompt": "You ask how much the rent is: ¿Cuánto es el ___?",
+      "accepted": [
+        "alquiler"
+      ],
+      "explanation": "The rent is el alquiler.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-1-10",
+      "type": "dictation",
+      "text": "¿Los gastos están incluidos en el alquiler?",
+      "accepted": [
+        "¿Los gastos están incluidos en el alquiler?",
+        "Los gastos están incluidos en el alquiler",
+        "¿Los gastos están incluidos en el alquiler"
+      ],
+      "explanation": "Están has an accent; the question opens with ¿.",
+      "tags": [
+        "spain-home"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-flat-viewing",
+  "topic": "spain-flat-viewing",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: a flat viewing",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-flat-viewing-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know if the room has furniture. You ask:",
+      "options": [
+        "¿La habitación es amueblada?",
+        "¿La habitación está amueblada?",
+        "¿La habitación tiene amueblada?",
+        "¿La habitación hay muebles?"
+      ],
+      "correct": 1,
+      "explanation": "“Furnished” is a state: está amueblada.",
+      "optionNotes": [
+        "A state like furnished takes estar.",
+        null,
+        "Tener does not go with amueblada.",
+        "Hay does not take a subject like la habitación."
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know if water and electricity are in the rent. You ask:",
+      "options": [
+        "¿Los gastos están incluidos?",
+        "¿Los gastos son incluidos?",
+        "¿Los gastos tienen incluidos?",
+        "¿Hay gastos?"
+      ],
+      "correct": 0,
+      "explanation": "Los gastos are the bills; “included” takes estar.",
+      "optionNotes": [
+        null,
+        "Included takes estar, not ser.",
+        "Tener does not fit here.",
+        "This asks if there are bills at all."
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "A flatmate says: «La habitación es interior». What does it mean?",
+      "options": [
+        "The room looks onto an inner courtyard.",
+        "The room is inside the city center.",
+        "The room is very small.",
+        "The room has a private bathroom."
+      ],
+      "correct": 0,
+      "explanation": "An interior room looks onto the inside of the building, not the street.",
+      "optionNotes": [
+        null,
+        "Interior is about the window, not the area.",
+        "Interior says nothing about the size.",
+        "A private bathroom is un baño propio."
+      ]
+    },
+    {
+      "id": "spain-flat-viewing-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You like the room but need time. You say to the flatmates:",
+      "options": [
+        "Me lo pienso y os digo algo.",
+        "Me pienso y os digo algo.",
+        "Lo pienso y me digo algo.",
+        "Os pienso y digo algo."
+      ],
+      "correct": 0,
+      "explanation": "Me lo pienso y os digo algo: I'll think about it and let you know.",
+      "optionNotes": [
+        null,
+        "The phrase needs lo: me lo pienso.",
+        "You tell them (os), not yourself (me).",
+        "You think about the room, not about them."
+      ]
+    }
+  ]
+}
