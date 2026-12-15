@@ -1,6 +1,6 @@
 # Spec 14 — Life in Spain (track design)
 
-Status: **draft for the owner's OK** (stage M3a). No content and no code is written from this spec until the owner approves it and edits the scenario list (§2). Content stages: M3b (§5).
+Status: **approved by the owner on 2026-12-15**, scenario list unchanged (stage M3a). The questions of §6 stay open: Q3 is settled before the engine stage, Q4, Q5 and Q7 before batch 1, Q6 before batch 3. Content stages: M3b (§5).
 
 **Why.** The owner moves to Spain for a five-month student exchange at the end of February 2027. The CEFR syllabus teaches grammar and general functions; it does not cover the situations of living there (a flat, a bank, a *secretaría*, a health centre). This track adds them as practical scenarios at about A1–A2 language level.
 
