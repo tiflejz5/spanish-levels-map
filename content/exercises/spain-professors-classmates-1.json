@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "id": "spain-professors-classmates-1",
+  "topic": "spain-professors-classmates",
+  "level": "A2",
+  "title": "Professors and classmates: check yourself",
+  "intro": "10 tasks: questions to a professor, deadlines, group work.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-professors-classmates-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        [
+          "las tutorías",
+          "office hours"
+        ],
+        [
+          "los apuntes",
+          "class notes"
+        ],
+        [
+          "la fecha de entrega",
+          "the deadline"
+        ],
+        [
+          "el trabajo",
+          "the assignment"
+        ],
+        [
+          "el examen parcial",
+          "the midterm exam"
+        ]
+      ],
+      "explanation": "University words that differ from English.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match each question with a good reply.",
+      "pairs": [
+        [
+          "¿Hacemos el trabajo juntos?",
+          "¡Vale, lo hacemos juntos!"
+        ],
+        [
+          "¿Te viene bien a las cinco?",
+          "Sí, a las cinco, perfecto."
+        ],
+        [
+          "¿El examen es oral o escrito?",
+          "Escrito."
+        ],
+        [
+          "¿Me pasas tus apuntes?",
+          "Claro, te los paso esta noche."
+        ]
+      ],
+      "explanation": "Questions to a classmate and a professor, with replies.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-1-03",
+      "type": "gap-fill",
+      "context": "You ask your professor something.",
+      "text": "Perdone, ¿puedo {{1}} una pregunta?",
+      "gaps": [
+        {
+          "accepted": [
+            "hacerle",
+            "hacer"
+          ]
+        }
+      ],
+      "explanation": "Hacer una pregunta; hacerle = ask you (usted).",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-1-04",
+      "type": "gap-fill",
+      "context": "You suggest a day to a classmate.",
+      "text": "¿Quedamos {{1}} jueves?",
+      "gaps": [
+        {
+          "accepted": [
+            "el"
+          ]
+        }
+      ],
+      "explanation": "Days of the week take el.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-1-05",
+      "type": "gap-fill",
+      "context": "You give the date of the exam.",
+      "text": "El examen es {{1}} quince de mayo.",
+      "gaps": [
+        {
+          "accepted": [
+            "el"
+          ]
+        }
+      ],
+      "explanation": "Dates take el, with no en.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-1-06",
+      "type": "translate",
+      "source": "When is the assignment due?",
+      "accepted": [
+        "¿Cuál es la fecha de entrega del trabajo?",
+        "¿Cuándo hay que entregar el trabajo?",
+        "¿Cuándo es la entrega del trabajo?",
+        "¿Cuándo tenemos que entregar el trabajo?",
+        "¿Cuándo se entrega el trabajo?",
+        "¿Cuándo es la fecha de entrega del trabajo?",
+        "¿Para cuándo es el trabajo?",
+        "¿Cuándo tengo que entregar el trabajo?"
+      ],
+      "explanation": "The due date is la fecha de entrega.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-1-07",
+      "type": "translate",
+      "source": "I didn't understand this part.",
+      "accepted": [
+        "No he entendido esta parte.",
+        "No entendí esta parte.",
+        "No he comprendido esta parte.",
+        "No comprendí esta parte."
+      ],
+      "explanation": "In Spain, just now usually takes the pretérito perfecto: no he entendido.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-1-08",
+      "type": "short-answer",
+      "prompt": "You ask a classmate to share their notes: ¿Me pasas tus ___?",
+      "accepted": [
+        "apuntes"
+      ],
+      "explanation": "Class notes are los apuntes.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-1-09",
+      "type": "short-answer",
+      "prompt": "You split the work: Yo hago la introducción y tú las ___. (conclusions)",
+      "accepted": [
+        "conclusiones"
+      ],
+      "explanation": "Las conclusiones: the conclusions.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-1-10",
+      "type": "dictation",
+      "text": "¿Quedamos el jueves en la biblioteca?",
+      "accepted": [
+        "¿Quedamos el jueves en la biblioteca?",
+        "Quedamos el jueves en la biblioteca",
+        "¿Quedamos el jueves en la biblioteca"
+      ],
+      "explanation": "Days are written in lowercase: el jueves.",
+      "tags": [
+        "spain-university"
+      ]
+    }
+  ]
+}

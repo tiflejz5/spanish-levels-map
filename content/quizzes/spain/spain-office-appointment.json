@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-office-appointment",
+  "topic": "spain-office-appointment",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: an office visit",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-office-appointment-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want an appointment. In Spain you say:",
+      "options": [
+        "Quería tomar una fecha.",
+        "Quería pedir cita.",
+        "Quería pedir una data.",
+        "Quería cita pedir."
+      ],
+      "correct": 1,
+      "explanation": "In Spain you pedir cita.",
+      "optionNotes": [
+        "Una fecha is a date, not an appointment.",
+        null,
+        "Data is not a Spanish word for an appointment.",
+        "The word order is wrong."
+      ]
+    },
+    {
+      "id": "spain-office-appointment-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You have an appointment at ten. You say:",
+      "options": [
+        "Tengo cita en las diez.",
+        "Tengo cita a las diez.",
+        "Tengo cita las diez.",
+        "Tengo cita por las diez."
+      ],
+      "correct": 1,
+      "explanation": "A clock time takes a: a las diez.",
+      "optionNotes": [
+        "A clock time takes a.",
+        null,
+        "The preposition a is missing.",
+        "Por is not used with a clock time here; around ten is sobre las diez."
+      ]
+    },
+    {
+      "id": "spain-office-appointment-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The clerk says: «Rellene este formulario». What do you do?",
+      "options": [
+        "Fill out the form",
+        "Sign the form",
+        "Take the form home",
+        "Give the form back"
+      ],
+      "correct": 0,
+      "explanation": "Rellenar is to fill out.",
+      "optionNotes": [
+        null,
+        "Signing is firmar.",
+        "Taking it home is llevárselo.",
+        "Giving it back is devolverlo."
+      ]
+    },
+    {
+      "id": "spain-office-appointment-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You did not understand the clerk. You say:",
+      "options": [
+        "Perdone, no lo he entendido.",
+        "Perdone, no lo he sabido.",
+        "Perdone, no he escuchado nada.",
+        "Perdone, no comprendo nunca."
+      ],
+      "correct": 0,
+      "explanation": "No lo he entendido: I didn't understand.",
+      "optionNotes": [
+        null,
+        "Saber is to know, not to understand.",
+        "This says you heard nothing at all.",
+        "Nunca means never."
+      ]
+    }
+  ]
+}
