@@ -40,17 +40,31 @@ window.LM = window.LM || {};
   // PLAN
   // =====================================================================
 
-  /** The next trail stop in the plan's format, or null (the trail is done or not loaded). */
-  function nextStop() {
-    const cur = LM.trail && LM.trail.ready() ? LM.trail.current() : null;
-    if (!cur) return null;
-    const n = cur.node;
+  /** A trail or track node in the plan's format. */
+  function stopOf(n) {
     const topicId = (n.stop.items || [])[0] || n.id;
     return {
       id: n.id, title: n.stop.title, level: n.level, topicId: topicId, page: n.stop.page || null,
       hasPage: !!(LM.syl.hasPage(topicId) && keySentencesOf(topicId)), hasQuiz: !!n.stop.quiz,
-      position: LM.trail.positionText(n)
+      position: LM.trail.positionText(n), track: n.track || null
     };
+  }
+
+  /**
+   * The stop of today's session (spec 14 §1.4): the next course stop or the next scenario of a track, by the profile's
+   * dailySource (course · track:<id> · alternate, js/daily-logic.js chooseStop); null when both are done or not loaded.
+   */
+  function nextStop() {
+    if (!LM.trail || !LM.trail.ready()) return null;
+    const cur = LM.trail.current();
+    const src = D().parseSource(pd().prefs().dailySource);
+    let trk = null;
+    if (src.kind !== "course" && LM.trail.trackCurrent) {
+      const ids = src.kind === "track" ? [src.track] : LM.syl.tracks().map(function (t) { return t.id; });
+      for (let i = 0; i < ids.length && !trk; i++) trk = LM.trail.trackCurrent(ids[i]);
+    }
+    const pick = D().chooseStop(pd().prefs().dailySource, cur ? cur.node : null, trk ? trk.node : null, D().daysBefore(pd().activityDays(), LM.learn.today()));
+    return pick.stop ? stopOf(pick.stop) : null;
   }
 
   /** Summary and the key-sentence table of a topic page, or null. */

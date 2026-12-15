@@ -39,6 +39,9 @@ const LANG = global.LM.lang;
 const APP = global.LM.APP;
 const FACTS = LANG.content;
 const LAB = global.LM.labLogic;
+const TRACKS = require(path.join(__dirname, "build", "tracks.js")); // spec 14: tracks.json check and the scenario page rules
+// A number next to a currency or a duration (English and target-language units) or a clock time: a fact on a procedural page
+const FACT_PATTERN = new RegExp("\\d+(?:[.,]\\d+)?\\s*(?:€|(?:days?|weeks?|months?|hours?|" + (FACTS.factUnits || []).join("|") + ")\\b)|\\b\\d{1,2}[:.]\\d{2}\\b", "gi");
 
 const STRICT = true;  // spec 10 §3: true from the first stage X (the whole placement pool exists)
 
@@ -286,12 +289,21 @@ function checkPage(p, topics) {
   const body = m[2];
   const tid = fm.id || "";
   const T = topics[tid];
-  if (!T) { err(w, "id " + JSON.stringify(tid) + " is not in the syllabus"); return; }
-  if (fm.level !== T.level || fm.category !== T.category) err(w, "level/category differ from the syllabus");
+  if (!T) { err(w, "id " + JSON.stringify(tid) + " is not in the syllabus or a track"); return; }
+  if (fm.level !== T.level || fm.category !== T.category) err(w, "level/category differ from the " + (T.track ? "track" : "syllabus"));
+  if (T.track && fm.track !== T.track) err(w, "front matter: track must be " + T.track);
   ["title", "summary"].forEach(function (k) { if (!fm[k]) err(w, "front matter: " + k + " missing"); });
   if (str(fm.summary).length > 140) err(w, "summary longer than 140 characters");
-  const expect = T.category + "-" + tid.split("-").slice(2).join("-") + ".md";
-  if (path.basename(p) !== expect || path.basename(path.dirname(p)) !== T.level.toLowerCase()) err(w, "file should be " + T.level.toLowerCase() + "/" + expect);
+  if (T.track) {
+    if (path.basename(path.dirname(p)) + "/" + path.basename(p) !== T.file) err(w, "file should be " + T.file);
+    const tr = TRACKS_BY_ID[T.track];
+    const r = TRACKS.checkPage(body, T, tr, { factPattern: FACT_PATTERN });
+    r.errors.forEach(function (e) { err(w, e); });
+    r.warnings.forEach(function (e) { warn(w, e); });
+  } else {
+    const expect = T.category + "-" + tid.split("-").slice(2).join("-") + ".md";
+    if (path.basename(p) !== expect || path.basename(path.dirname(p)) !== T.level.toLowerCase()) err(w, "file should be " + T.level.toLowerCase() + "/" + expect);
+  }
   if (!/^# \S/m.test(body)) err(w, "no # title");
   const heads = []; body.replace(/^## (.+?)\s*$/gm, function (x, h) { heads.push(h); return x; });
   const need = SECTIONS[T.category] || [];
@@ -329,6 +341,9 @@ function checkQuiz(p, topics) {
   if (!d) return;
   const w = rel(p);
   if (d.id !== d.topic || !topics[d.topic]) err(w, "quiz id must equal an existing topic id");
+  const QT = topics[d.topic];
+  if (QT && QT.track && (path.basename(path.dirname(p)) !== QT.track || d.track !== QT.track || d.level !== QT.level)) err(w, "a scenario quiz lives in quizzes/" + QT.track + "/ with \"track\": \"" + QT.track + "\" and \"level\": \"" + QT.level + "\"");
+  if (QT && QT.track) (d.items || []).forEach(function (it, i) { plainYou(w + " #" + (i + 1), it); });
   if (path.basename(p) !== d.id + ".json") err(w, "file name must be <topic id>.json");
   if (d.passScore !== 3 || (d.items || []).length !== 4) err(w, "quiz: exactly 4 items, passScore 3");
   const ids = new Set();
@@ -369,6 +384,8 @@ function checkSet(p, topics) {
     if (ids.has(it.id)) err(at, "duplicate id");
     ids.add(it.id);
     if (!(it.tags || []).length) warn(at, "no tags");
+    if (d.kind === "level-test" && TRACK_TOPICS[it.topic]) err(at, "a final test may not use the track scenario " + it.topic);
+    if (TRACK_TOPICS[d.topic]) trackItem(at, it);
     checkItem(at, it, level);
   });
 }
@@ -421,6 +438,7 @@ function checkPlacement(p, topics, full) {
       charset(at, q.passage);
     }
     if (q.topicId != null && !topics[q.topicId]) err(at, "topicId " + JSON.stringify(q.topicId) + " not in syllabus");
+    if (q.topicId != null && TRACK_TOPICS[q.topicId]) err(at, "topicId " + q.topicId + " is a track scenario (the placement test is CEFR only)");
     if (q.topicId && topics[q.topicId] && topics[q.topicId].level !== q.level) warn(at, "topicId is from another level");
     // E10: the skill agrees with the topic's category (verbs and cases count as grammar)
     if (q.topicId && topics[q.topicId] && q.skill !== "reading") {
@@ -529,10 +547,84 @@ function checkPhrases(p) {
   if (total < 140 || total > 180) err(w, total + " phrases in all (140–180)");
 }
 
+// ---------------------------------------------------------------- tracks (spec 14 §5.3)
+let TRACK_TOPICS = {}, TRACKS_BY_ID = {};
+/** tracks.json against the syllabus: errors and warnings of tools/build/tracks.js, then the scenario topics. */
+function checkTracks(root, topics) {
+  const p = path.join(root, "tracks.json");
+  if (!fs.existsSync(p)) return {};
+  const d = load(p);
+  const syl = load(path.join(root, "syllabus.json")) || {};
+  if (!d) return {};
+  const r = TRACKS.check(d, { levels: LEVELS, categories: syl.categories || {}, topics: topics });
+  r.errors.forEach(function (e) { err(rel(p), e); });
+  r.warnings.forEach(function (e) { warn(rel(p), e); });
+  r.tracks.forEach(function (t) { TRACKS_BY_ID[t.id] = t; });
+  TRACK_TOPICS = r.topics;
+  return r.topics;
+}
+
+/** A track item: the informal "you (plural)" model always with the formal form too (spec 14 §3.3); short translate sources and dictations. */
+function plainYou(where, it) {
+  const sentences = fullSentences(it);
+  if (!sentences.length) return;
+  const kinds = new Set(sentences.map(FACTS.youPlural));
+  if (kinds.has("informal") && !kinds.has("formal")) warn(where, "accepts " + FACTS.youPluralNames.informal + " forms only; add the " + FACTS.youPluralNames.formal + " form");
+}
+function trackItem(where, it) {
+  plainYou(where, it);
+  if (it.type === "translate" && words(it.source).length > 9) warn(where, "translate: the source has more than 9 words (A1–A2 track rule)");
+  if (it.type === "dictation") {
+    const n = words(it.text || (it.answers || it.accepted || [])[0]).length;
+    if (n < 4 || n > 15) warn(where, "dictation: 4–15 words in the track (found " + n + ")");
+  }
+}
+
+/**
+ * Scenarios against their content: a written scenario (its page exists) or an available track needs the page, the quiz and,
+ * with set: true, the set; set: false must have none; every unit with written scenarios gets a mix (warning).
+ */
+function checkTrackContent(root) {
+  const mixes = (fs.existsSync(path.join(root, "exercises", "mixes.json")) ? load(path.join(root, "exercises", "mixes.json")) : null) || {};
+  const mixIds = new Set((mixes.mixes || []).map(function (m) { return m.id; }));
+  Object.keys(TRACK_TOPICS).forEach(function (id) {
+    const T = TRACK_TOPICS[id];
+    const tr = TRACKS_BY_ID[T.track];
+    const hasPage = fs.existsSync(path.join(root, "pages", T.file));
+    const written = hasPage || (tr && tr.status === "available");
+    const set = path.join(root, "exercises", id + "-1.json");
+    if (!T.set && fs.existsSync(set)) err(rel(set), "the scenario has set: false in tracks.json");
+    if (!written) return;
+    if (!hasPage) err("content/pages/" + T.file, "missing (the track is available)");
+    if (!fs.existsSync(path.join(root, "quizzes", T.track, id + ".json"))) err("content/quizzes/" + T.track + "/" + id + ".json", "missing for a written scenario");
+    if (T.set && !fs.existsSync(set)) err(rel(set), "missing: the scenario has set: true");
+  });
+  Object.keys(TRACKS_BY_ID).forEach(function (tid) {
+    TRACKS_BY_ID[tid].units.forEach(function (u, i) {
+      const any = u.topics.some(function (t) { return fs.existsSync(path.join(root, "pages", TRACK_TOPICS[t.id] ? TRACK_TOPICS[t.id].file : "")); });
+      if (any && !mixIds.has("mix-" + tid + "-u" + (i + 1))) warn("content/exercises/mixes.json", "no mix mix-" + tid + "-u" + (i + 1) + " for " + u.id);
+    });
+  });
+}
+
+/** Track set rules (spec 14 §3.3): 10 items, at least four types from the track list, multiple choice at most 2. */
+const TRACK_SET_TYPES = ["short-answer", "gap-fill", "match", "translate", "dictation", "multiple-choice"];
+function checkTrackSet(p) {
+  const d = load(p);
+  if (!d || !TRACK_TOPICS[d.topic]) return;
+  const w = rel(p);
+  const items = d.items || [];
+  if (items.length !== 10) err(w, "a track set has 10 items (found " + items.length + ")");
+  const types = new Set(items.map(function (it) { return it.type; }));
+  if (types.size < 4) err(w, "a track set uses at least four types");
+  items.forEach(function (it, i) { if (TRACK_SET_TYPES.indexOf(it.type) === -1) err(w + " #" + (i + 1), "type " + it.type + " is not used in the track"); });
+  if (items.filter(function (it) { return it.type === "multiple-choice"; }).length > 2) err(w, "at most 2 multiple-choice items in a track set");
+}
+
 function checkTree(root, topics, full) {
   subdirs(path.join(root, "pages")).forEach(function (lv) { list(path.join(root, "pages", lv), /\.md$/).forEach(function (p) { checkPage(p, topics); }); });
   subdirs(path.join(root, "quizzes")).forEach(function (lv) { list(path.join(root, "quizzes", lv), /\.json$/).forEach(function (p) { checkQuiz(p, topics); }); });
-  list(path.join(root, "exercises"), /\.json$/).forEach(function (p) { if (["topics.json", "mixes.json"].indexOf(path.basename(p)) === -1) checkSet(p, topics); });
+  list(path.join(root, "exercises"), /\.json$/).forEach(function (p) { if (["topics.json", "mixes.json"].indexOf(path.basename(p)) === -1) { checkSet(p, topics); checkTrackSet(p); } });
   list(path.join(root, "tests"), /^final-.*\.json$/).forEach(function (p) { checkSet(p, topics); });
   list(path.join(root, "decks"), /\.json$/).forEach(function (p) { if (path.basename(p) !== "index.json") checkDeck(p); });
   list(path.join(root, "tests"), /^placement.*\.json$/).forEach(function (p) { checkPlacement(p, topics, full && p.indexOf("sample") === -1); });
@@ -541,8 +633,10 @@ function checkTree(root, topics, full) {
   if (fs.existsSync(path.join(root, "writing", "phrases.json"))) checkPhrases(path.join(root, "writing", "phrases.json"));
 }
 
-const topics = checkSyllabus(path.join(ARG, "syllabus.json"));
+const syllabusTopics = checkSyllabus(path.join(ARG, "syllabus.json"));
+const topics = Object.assign({}, syllabusTopics, EXAMPLES ? {} : checkTracks(ARG, syllabusTopics)); // scenarios (spec 14) next to the topics
 checkTree(TREE, topics, FULL);
+if (!EXAMPLES) checkTrackContent(TREE);
 console.log("Content validation (" + rel(TREE) + "): " + Object.keys(topics).length + " topics");
 warnings.forEach(function (w) { console.warn(w); });
 errors.forEach(function (e) { console.error(e); });

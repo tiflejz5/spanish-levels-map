@@ -21,7 +21,7 @@ window.LM = window.LM || {};
   const ROW = 108;                 // height of a stop row (px)
   // Stop icon per syllabus category
   const CAT_ICON = { verbs: "notebook-text", grammar: "notebook-text", functions: "arrow-left-right", vocabulary: "layers" };
-  const STATUS_TEXT = { done: "done", current: "current", open: "open", skipped: "skipped" };
+  const STATUS_TEXT = { done: "done", current: "current", open: "open", skipped: "skipped", soon: "being written" };
 
   function SL() { return LM.trailLogic; }
   function ST() { return LM.trailStore; }
@@ -55,11 +55,56 @@ window.LM = window.LM || {};
 
   function nodeById(tr, id) { return tr.nodes.find(function (n) { return n.id === id; }) || null; }
 
+  // ---------- Tracks (spec 14 §1.4): the same stops map, built per track by trail-logic buildTrack ----------
+
+  function trackIds() { return (LM.TRAIL && LM.TRAIL.tracks || []).map(function (t) { return t.track; }); }
+  function trackData(id) { return (LM.TRAIL && LM.TRAIL.tracks || []).find(function (t) { return t.track === id; }) || null; }
+  const GUEST_ENV = { isKnown: function () { return false; }, setPercent: function () { return null; } };
+  /** A track with statuses for the active profile (a guest gets the empty state), or null. */
+  function trackTrail(id) {
+    const data = loaded() ? trackData(id) : null;
+    if (!data) return null;
+    return SL().buildTrack(data, ready() ? ST().data() : SL().emptyState(), ready() ? env() : GUEST_ENV);
+  }
+  /** Every built track of the active profile. */
+  function allTracks() { return trackIds().map(trackTrail).filter(Boolean); }
+  /** A stop anywhere: { node, tr } in the CEFR trail or a track, or null. */
+  function findNode(id) {
+    if (!ready()) return null;
+    const tr = trail();
+    const n = nodeById(tr, id);
+    if (n) return { node: n, tr: tr };
+    const tracks = allTracks();
+    for (let i = 0; i < tracks.length; i++) { const m = nodeById(tracks[i], id); if (m) return { node: m, tr: tracks[i] }; }
+    return null;
+  }
+  function trackTitle(id) { const t = LM.syl.track(id); return t ? t.title : id; }
+  /** Where a stop's views lead back to: the trail, or the track page. */
+  function homeOf(n) { return n && n.track ? { href: "#/" + n.track, label: trackTitle(n.track) } : { href: HASH, label: "Trail" }; }
+
+  /** The suggested next scenario of a track: { node, unit: { done, total, index, title }, track }, or null. */
+  function trackCurrent(id) {
+    const tr = ready() ? trackTrail(id) : null;
+    if (!tr || !tr.current) return null;
+    return { node: tr.current, unit: SL().unitProgress(tr, tr.current.unitId), track: id, trail: tr };
+  }
+
+  /** Passed scenarios of a track (lessons): { done, total, open } — "open" counts stops that have content. */
+  function trackInfo(id) {
+    const tr = trackTrail(id);
+    if (!tr) return null;
+    const lessons = tr.nodes.filter(function (n) { return n.type === "lesson"; });
+    return { done: lessons.filter(function (n) { return n.status === "done"; }).length, total: lessons.length, ready: lessons.filter(function (n) { return n.status !== "soon"; }).length };
+  }
+
   function pageHref(stop) { return "#/" + stop.page; }
   function setHref(stop) { return "#/practice/set/" + stop.set; }
 
-  /** Label text: "Stop 7 of 26 · A1 · Meadow". */
-  function positionText(n) { return "Stop " + n.number + " of " + n.levelTotal + " · " + LM.ui.landLabel(n.level); }
+  /** Label text: "Stop 7 of 26 · A1 · Meadow"; a track stop: "Scenario 3 of 22 · <track title>". */
+  function positionText(n) {
+    if (n.track) return "Scenario " + n.number + " of " + n.levelTotal + " · " + trackTitle(n.track);
+    return "Stop " + n.number + " of " + n.levelTotal + " · " + LM.ui.landLabel(n.level);
+  }
 
   // =====================================================================
   // API FOR OTHER VIEWS (Today, topic page, level page, stats)
@@ -85,19 +130,20 @@ window.LM = window.LM || {};
 
   /** "Stop N of M" bar at the end of a topic page (stop id = topic id), or null (no stop, or a "soon" level). */
   function barFor(topicId) {
-    if (!loaded() || !LM.syl.topic(topicId) || !LM.syl.isAvailable(LM.syl.topic(topicId).level)) return null;
+    const topic = loaded() ? LM.syl.topic(topicId) : null;
+    if (!topic || (!topic.track && !LM.syl.isAvailable(topic.level))) return null;
     const found = topicId;
     const guest = !hasProfile();
-    const tr = guest ? SL().buildTrail(LM.TRAIL, SL().emptyState(), { isKnown: function () { return false; }, setPercent: function () { return null; } }, "A1") : trail();
-    const n = nodeById(tr, found);
+    const tr = topic.track ? trackTrail(topic.track) : guest ? SL().buildTrail(LM.TRAIL, SL().emptyState(), GUEST_ENV, "A1") : trail();
+    const n = tr ? nodeById(tr, found) : null;
     if (!n) return null;
     const lessons = tr.nodes.filter(function (x) { return x.type === "lesson"; });
-    const next = lessons.slice(lessons.indexOf(n) + 1).find(function (x) { return x.status !== "done" && x.status !== "skipped"; }) || lessons[lessons.indexOf(n) + 1] || null;
+    const next = lessons.slice(lessons.indexOf(n) + 1).find(function (x) { return x.status !== "done" && x.status !== "skipped" && x.status !== "soon"; }) || (n.track ? null : lessons[lessons.indexOf(n) + 1]) || null;
     const actions = [];
     if (n.stop.quiz) actions.push(el("button", { type: "button", class: "btn btn-primary btn-small", onclick: function () { startQuiz(n); } }, LM.ui.withIcon("play", "Check yourself (4 questions)")));
     else actions.push(el("button", { type: "button", class: "btn btn-secondary btn-small", onclick: function () { openSheet(n.id); } }, "Open the stop on the trail"));
-    if (next) actions.push(el("a", { class: "btn btn-secondary btn-small", href: HASH + "/" + next.id }, LM.ui.withIcon("arrow-right", "Next stop")));
-    return el("aside", { class: "card sz-bar lvl-" + n.level, "aria-label": "Trail: " + positionText(n) }, [
+    if (next) actions.push(el("a", { class: "btn btn-secondary btn-small", href: HASH + "/" + next.id }, LM.ui.withIcon("arrow-right", n.track ? "Next scenario" : "Next stop")));
+    return el("aside", { class: "card sz-bar lvl-" + n.level, "aria-label": (n.track ? "" : "Trail: ") + positionText(n) }, [
       el("p", { class: "sz-bar-text" }, [
         el("span", { class: "sz-bar-land", "aria-hidden": "true" }, LM.ui.landIcon(n.level, { size: 22 })),
         el("span", null, [el("strong", { text: positionText(n) }), n.status === "done" ? el("span", { class: "sz-bar-done", text: " · done" }) : null])
@@ -110,6 +156,7 @@ window.LM = window.LM || {};
   // LOADING QUIZZES AND CHECKPOINTS
   // =====================================================================
 
+  /** Loads data/quizzes-<level or track>.js once. */
   function loadQuizzes(level) {
     const lvl = String(level).toLowerCase();
     if (LM.QUIZZES && Object.keys(LM.QUIZZES).some(function (k) { return k.indexOf(lvl + "-") === 0; })) return Promise.resolve();
@@ -126,7 +173,7 @@ window.LM = window.LM || {};
 
   function startQuiz(n) {
     LM.app.withProfile("The quiz result is saved in your profile.", function () {
-      loadQuizzes(n.level).then(function () {
+      loadQuizzes(n.track || n.level).then(function () {
         const quiz = quizById(n.stop.quiz);
         if (!quiz) { LM.ui.toast({ text: "This stop has no quiz yet.", icon: "info" }); return; }
         closeSheet();
@@ -143,7 +190,7 @@ window.LM = window.LM || {};
       const stops = {};
       LM.TRAIL.levels.forEach(function (lv) { lv.units.forEach(function (u) { u.stops.forEach(function (s) { stops[s.id] = s; }); }); });
       const setIds = (n.stop.from || []).map(function (id) { return stops[id] && stops[id].set; }).filter(Boolean);
-      Promise.all([loadQuizzes(level), setIds.length ? LM.exercises.loadSets(setIds) : Promise.resolve([]), LM.final ? LM.final.load(level) : Promise.resolve(null)]).then(function (res) {
+      Promise.all([loadQuizzes(n.track || level), setIds.length ? LM.exercises.loadSets(setIds) : Promise.resolve([]), LM.final ? LM.final.load(level) : Promise.resolve(null)]).then(function (res) {
         const sets = {};
         res[1].forEach(function (s) { sets[s.id] = s.items || []; });
         const src = {
@@ -162,22 +209,22 @@ window.LM = window.LM || {};
 
   /** The stop's quiz for a host (the daily session, js/daily.js): Promise<{ title, intro, items } | null>. */
   function quizSession(stopId) {
-    if (!ready()) return Promise.resolve(null);
-    const n = nodeById(trail(), stopId);
+    const f = findNode(stopId);
+    const n = f ? f.node : null;
     if (!n || !n.stop.quiz) return Promise.resolve(null);
-    return loadQuizzes(n.level).then(function () {
+    return loadQuizzes(n.track || n.level).then(function () {
       const quiz = quizById(n.stop.quiz);
       return quiz ? { title: quiz.title, intro: quiz.intro, items: quizItems(quiz) } : null;
     });
   }
 
   /** The node of a stop with its status now, or null (the daily session's end screen). */
-  function stopInfo(stopId) { return ready() ? nodeById(trail(), stopId) : null; }
+  function stopInfo(stopId) { const f = findNode(stopId); return f ? f.node : null; }
 
   /** Ids of the passed lesson stops (a Set; empty without a profile) — the "I can…" statements (js/cando.js). */
   function passedIds() {
     const out = new Set();
-    if (ready()) trail().nodes.forEach(function (n) { if (n.type === "lesson" && n.status === "done") out.add(n.id); });
+    if (ready()) trail().nodes.concat.apply(trail().nodes, allTracks().map(function (t) { return t.nodes; })).forEach(function (n) { if (n.type === "lesson" && n.status === "done") out.add(n.id); });
     return out;
   }
 
@@ -187,9 +234,9 @@ window.LM = window.LM || {};
    */
   function noteKnown(topicId) {
     if (!ready()) return;
-    trail().nodes.forEach(function (n) {
+    [trail()].concat(allTracks()).forEach(function (tr) { tr.nodes.forEach(function (n) {
       if (n.type === "lesson" && n.status === "done" && n.via === "known" && (n.stop.items || []).indexOf(topicId) !== -1) ST().markKnown(n.id);
-    });
+    }); });
   }
 
   /** Trail stops passed this week (Monday–Sunday, local time) for the weekly goal on Today. */
@@ -197,7 +244,7 @@ window.LM = window.LM || {};
     if (!ready() || !LM.dailyLogic) return 0;
     const tr = trail();
     const done = {};
-    tr.nodes.forEach(function (n) { if (n.type === "lesson" && n.status === "done") done[n.id] = true; });
+    [tr].concat(allTracks()).forEach(function (t) { t.nodes.forEach(function (n) { if (n.type === "lesson" && n.status === "done") done[n.id] = true; }); });
     return LM.dailyLogic.weekStops(ST().data().stops, today, function (id) { return !!done[id]; });
   }
 
@@ -206,7 +253,7 @@ window.LM = window.LM || {};
     const n = cfg.node;
     LM.exercises.startCustom({
       title: cfg.title, intro: cfg.intro, items: cfg.items, mode: "learn", autostart: true, // key "custom:" — the session at #/practice/session
-      back: { href: HASH, label: "Back to the trail" },
+      back: { href: homeOf(n).href, label: n.track ? "Back to " + homeOf(n).label : "Back to the trail" },
       hooks: {
         finish: function (run, s) {
           if (cfg.kind === "quiz") {
@@ -225,14 +272,16 @@ window.LM = window.LM || {};
   /** Result screen of a quiz / checkpoint: the score, passing, an "I know this" suggestion (never automatic), next steps. */
   function renderResult(view, run, api, cfg) {
     const n = cfg.node, fin = run.final || { passed: false };
-    const tr = trail();
-    const node = nodeById(tr, n.id) || n;
+    const f = findNode(n.id);
+    const tr = f ? f.tr : trail();
+    const node = f ? f.node : n;
     const next = nextLesson(tr, node);
     const isQuiz = cfg.kind === "quiz";
+    const home = homeOf(node);
     view.className = "view tool-view ex-view sz-result-view lvl-" + n.level;
     document.title = (isQuiz ? "Quiz result" : "Checkpoint result") + " · Trail · " + LM.APP.appTitle;
     view.appendChild(el("header", { class: "tool-head" }, [
-      LM.ui.breadcrumbs([{ label: "Trail", href: HASH }, { label: cfg.title }]),
+      LM.ui.breadcrumbs([{ label: home.label, href: home.href }, { label: cfg.title }]),
       el("h1", { class: "tool-title", text: isQuiz ? "Result: " + n.stop.title : cfg.title })
     ]));
     const needed = SL().PASS_QUIZ;
@@ -267,7 +316,7 @@ window.LM = window.LM || {};
         next && (fin.passed || !isQuiz) ? el("a", { class: "btn btn-primary", href: HASH + "/" + next.id }, LM.ui.withIcon("arrow-right", "Next stop")) : null,
         isQuiz && !fin.passed ? el("button", { type: "button", class: "btn btn-primary", onclick: function () { startQuiz(node); } }, LM.ui.withIcon("rotate-ccw", "Try again")) : null,
         isQuiz && !fin.passed ? el("a", { class: "btn btn-secondary", href: pageHref(node.stop) }, "Read the topic again") : null,
-        el("a", { class: "btn btn-secondary", href: HASH }, "Back to the trail")
+        el("a", { class: "btn btn-secondary", href: home.href }, node.track ? "Back to " + home.label : "Back to the trail")
       ]),
       LM.ui.reportLink(isQuiz ? (node.stop.items && node.stop.items[0]) || node.id : node.id) // E12
     ]));
@@ -312,8 +361,9 @@ window.LM = window.LM || {};
   }
 
   function paintSheet(body, id, opts) {
-    const tr = trail();
-    const n = nodeById(tr, id);
+    const f = findNode(id);
+    const tr = f ? f.tr : trail();
+    const n = f ? f.node : null;
     const dlg = body.closest("dialog");
     if (!n) { body.replaceChildren(el("p", { text: "There is no such stop." })); return; }
     const title = dlg && dlg.querySelector(".dialog-title");
@@ -326,7 +376,7 @@ window.LM = window.LM || {};
       n.via === "start" ? " (skipped by the placement test)" : n.via === "skip" ? " (skipped by you)" : n.via === "quiz" ? " (by the quiz)" : n.via === "known" ? " (topic marked “I know this”)" : n.via === "set" ? " (by the exercise set)" : ""
     ]));
 
-    const rec = opts.force ? null : recommendFirst(tr, n);
+    const rec = opts.force || n.track ? null : recommendFirst(tr, n);
     if (rec) {
       parts.push(el("div", { class: "sz-recommend", role: "note" }, [
         el("p", { text: "We suggest finishing " + LM.ui.landLabel(rec) + " first. Later lands are open, but the trail suggests an order." }),
@@ -599,6 +649,11 @@ window.LM = window.LM || {};
       (LM.syl.isAvailable(start.level) ? "" : " " + start.level + " is on its way, so the trail starts at " + LM.syl.startLevelFor(start.level) + ".")));
 
     const curLevel = cur ? cur.level : null;
+    // A stop of a track opened by #/trail/<id> (Today, "I can…"): the track page shows it with its sheet
+    if (route.open && LM.track) {
+      const f = findNode(route.open);
+      if (f && f.node.track) { history.replaceState(null, "", "#/" + f.node.track); LM.track.render({ kind: "track", id: f.node.track, open: route.open }); return; }
+    }
     LM.TRAIL.levels.forEach(function (lv) { view.appendChild(levelSection(tr, lv, curLevel)); });
 
     if (opts.keepScroll) U.setScroll(scroll);
@@ -637,6 +692,17 @@ window.LM = window.LM || {};
         el("span", { class: "sz-st-n num", text: p.done + "/" + p.total })
       ]);
     });
+    // Tracks (spec 14): one row each once available or started, "<track title> 7/22"
+    trackIds().forEach(function (id) {
+      const info = trackInfo(id);
+      if (!info || (!LM.syl.isTrackAvailable(id) && !info.done)) return;
+      const p = info.total ? Math.round(100 * info.done / info.total) : 0;
+      rows.push(el("li", { class: "sz-st-row is-track" }, [
+        el("a", { class: "sz-st-name", href: "#/" + id, text: trackTitle(id) }),
+        el("span", { class: "sz-st-bar", "aria-hidden": "true" }, el("span", { class: "sz-st-fill", style: "width:" + p + "%" })),
+        el("span", { class: "sz-st-n num", text: info.done + "/" + info.total })
+      ]));
+    });
     const quizzes = Object.keys(st.stops).filter(function (id) { return st.stops[id].via === "quiz"; }).length;
     return el("section", { class: "card st-tile st-wide", "aria-labelledby": "st-trail" }, [
       el("h2", { class: "tile-title", id: "st-trail", text: "Trail" }),
@@ -649,6 +715,6 @@ window.LM = window.LM || {};
   LM.trail = {
     levelLink: levelLink, statsTile: statsTile,
     HASH: HASH, parseRoute: parseRoute, render: render, loaded: loaded, ready: ready,
-    current: current, levelInfo: levelInfo, quizSession: quizSession, stopInfo: stopInfo, passedIds: passedIds, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
+    current: current, levelInfo: levelInfo, trackTrail: trackTrail, trackCurrent: trackCurrent, trackInfo: trackInfo, findNode: findNode, quizSession: quizSession, stopInfo: stopInfo, passedIds: passedIds, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
   };
 })(window.LM);

@@ -20,8 +20,9 @@
  *   slm.prefs { version: 1, profiles: { <id>: { autoJournal: true|false, selectionMenu: true|false, highlightWords: true|false,
  *                    lenientAccents: true|false, voiceVariant: <LM.APP.speech.variants id> | "", autoPlayCards: true|false,
  *                    goalName: text | "", goalDate: "YYYY-MM-DD" | "", weeklyTarget: 1–50, focusMode: true|false, introDay: "YYYY-MM-DD" | "",
- *                    slowSpeech: true|false } } }
- *                    — learning settings, the goal with a date and focus mode (stage 9); slowSpeech: "Slower" in dialogues and Listen & repeat (stage 10)
+ *                    slowSpeech: true|false, dailySource: "course" | "alternate" | "track:<id>" } } }
+ *                    — learning settings, the goal with a date and focus mode (stage 9); slowSpeech: "Slower" in dialogues and Listen & repeat (stage 10);
+ *                      dailySource: the daily session's stop — course, a track, or alternate (stage 14, default alternate)
  *                    (selectionMenu and highlightWords — "My words", pack v6; lenientAccents, voiceVariant, autoPlayCards — spec 06 E4, E5;
  *                    a missing field = the default value)
  *   slm.notes     { version: 1, profiles: { <id>: { items: { <page key>: { text, updatedAt, title, route } } } } }
@@ -311,7 +312,7 @@ window.LM = window.LM || {};
         // stage 9: the goal with a date, the weekly target, focus mode (a missing field = on, read at runtime: no migration), the intro day
         goalName: goalNameOf(raw.goalName), goalDate: dayOrEmpty(raw.goalDate), weeklyTarget: weeklyTargetOf(raw.weeklyTarget),
         focusMode: raw.focusMode !== false, introDay: dayOrEmpty(raw.introDay),
-        slowSpeech: raw.slowSpeech === true };
+        slowSpeech: raw.slowSpeech === true, dailySource: dailySourceOf(raw.dailySource) };
     }
     if (kind === "speaking") {
       const out = { sessions: (Array.isArray(raw.sessions) ? raw.sessions : []).slice(-SPEAKING_MAX).map(normalizeSpeakingSession).filter(Boolean) };
@@ -421,6 +422,9 @@ window.LM = window.LM || {};
   /** A real calendar day "YYYY-MM-DD", else "". */
   function dayOrEmpty(v) { return typeof v === "string" && learn().isDay(v) ? v : ""; }
   /** Weekly target in trail stops: a whole number 1–50, else the default 5. */
+  /** stage 14: where the daily session takes its stop: "course", "alternate" (default, a missing field) or "track:<id>". */
+  function dailySourceOf(v) { return typeof v === "string" && (v === "course" || v === "alternate" || /^track:[a-z]{3,12}$/.test(v)) ? v : "alternate"; }
+
   function weeklyTargetOf(v) { return typeof v === "number" && isFinite(v) && v >= 1 && v <= 50 ? Math.floor(v) : 5; }
 
   function voiceVariantOf(v) {
@@ -778,7 +782,8 @@ window.LM = window.LM || {};
     if (key === "weeklyTarget") rec.weeklyTarget = weeklyTargetOf(value);
     if (key === "focusMode") rec.focusMode = value !== false;          // stage 9: a shorter sidebar, on by default
     if (key === "introDay") rec.introDay = dayOrEmpty(value);           // the day of the last full Today intro animation
-    if (key === "slowSpeech") rec.slowSpeech = value === true;          // "Slower" (rate 0.7) in dialogues and Listen & repeat (stage 10), off by default
+    if (key === "slowSpeech") rec.slowSpeech = value === true;
+    if (key === "dailySource") rec.dailySource = dailySourceOf(value);   // stage 14: the daily session's stop: course, a track, or alternate          // "Slower" (rate 0.7) in dialogues and Listen & repeat (stage 10), off by default
     save("prefs");
   }
 

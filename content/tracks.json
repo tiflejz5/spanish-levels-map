@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "about": "Tracks next to the CEFR syllabus (spec 14). Ids are frozen once released (storage keys). Status \"soon\": hidden from Home and the sidebar, pages open by link and search; the daily session uses scenarios that have content.",
+  "tracks": [
+    {
+      "id": "spain",
+      "title": "Life in Spain",
+      "goal": "Handle the everyday situations of living and studying in Spain.",
+      "variety": "es-ES",
+      "varietyNote": "This page uses Spain Spanish.",
+      "proceduralNote": "Rules change: check the official site of your city / university.",
+      "levels": [
+        "A1",
+        "A2"
+      ],
+      "status": "soon",
+      "units": [
+        {
+          "id": "spain-u1",
+          "title": "The first days",
+          "topics": [
+            {
+              "id": "spain-airport-arrival",
+              "category": "functions",
+              "level": "A1",
+              "title": "Arrive at the airport and get to the city",
+              "goal": "You can find the exit and your luggage, buy a ticket and check which bus or train goes to the center.",
+              "needs": [
+                "a1-functions-asking-to-repeat",
+                "a2-vocabulary-travel-transport"
+              ],
+              "procedural": false,
+              "set": false
+            },
+            {
+              "id": "spain-transport-card",
+              "category": "functions",
+              "level": "A1",
+              "title": "Get a transport card and use the bus and metro",
+              "goal": "You can ask for a transport card, top it up, and ask where to get off.",
+              "needs": [
+                "a2-vocabulary-travel-transport",
+                "a2-functions-directions"
+              ],
+              "procedural": true,
+              "set": true
+            },
+            {
+              "id": "spain-phone-shop",
+              "category": "functions",
+              "level": "A2",
+              "title": "Get a SIM card and a mobile plan",
+              "goal": "You can ask for a prepaid SIM, compare plans, and say what is not working.",
+              "needs": [
+                "a2-grammar-comparatives-superlatives",
+                "a2-functions-tickets-bookings-problems"
+              ],
+              "procedural": false,
+              "set": true
+            },
+            {
+              "id": "spain-supermarket-market",
+              "category": "functions",
+              "level": "A1",
+              "title": "Shop at the supermarket and the market",
+              "goal": "You can find products, order at a counter by weight, and pay.",
+              "needs": [
+                "a1-vocabulary-food-shopping",
+                "a1-functions-ordering-shopping",
+                "a1-grammar-possessives-demonstratives"
+              ],
+              "procedural": false,
+              "set": true
+            }
+          ]
+        },
+        {
+          "id": "spain-u2",
+          "title": "Your flat",
+          "topics": [
+            {
+              "id": "spain-flat-viewing",
+              "category": "functions",
+              "level": "A2",
+              "title": "Ask the right questions at a flat viewing",
+              "goal": "You can ask about the room, the rules, what is included and when it is free.",
+              "needs": [
+                "a1-vocabulary-home-city",
+                "a1-verbs-estar-hay",
+                "a1-grammar-questions-negation"
+              ],
+              "procedural": false,
+              "set": true
+            },
+            {
+              "id": "spain-landlord-bills",
+              "category": "functions",
+              "level": "A2",
+              "title": "Talk to the landlord: contract, rent, keys and bills",
+              "goal": "You can ask about the contract and the rent, and sort out who pays which bill.",
+              "needs": [
+                "a2-verbs-obligation-ability",
+                "a2-grammar-por-para-basics"
+              ],
+              "procedural": true,
+              "set": true
+            },
+            {
+              "id": "spain-flatmates",
+              "category": "functions",
+              "level": "A1",
+              "title": "Live with flatmates",
+              "goal": "You can agree on cleaning and shopping, ask to borrow things, and ask for quiet.",
+              "needs": [
+                "a1-verbs-present-irregular",
+                "a1-functions-time-dates"
+              ],
+              "procedural": false,
+              "set": false
+            },
+            {
+              "id": "spain-something-broken",
+              "category": "functions",
+              "level": "A2",
+              "title": "Report something broken in the flat",
+              "goal": "You can say what is broken, how urgent it is, and arrange a visit.",
+              "needs": [
+                "a2-verbs-present-perfect",
+                "a2-functions-tickets-bookings-problems"
+              ],
+              "procedural": false,
+              "set": true
+            }
+          ]
+        },
+        {
+          "id": "spain-u3",
+          "title": "University and offices",
+          "topics": [
+            {
+              "id": "spain-university-office",
+              "category": "functions",
+              "level": "A2",
+              "title": "The international office and the secretaría",
+              "goal": "You can say who you are, ask for a document or a signature, and ask about opening hours.",
+              "needs": [
+                "a1-functions-personal-details",
+                "a2-verbs-obligation-ability"
+              ],
+              "procedural": true,
+              "set": true
+            },
+            {
+              "id": "spain-professors-classmates",
+              "category": "functions",
+              "level": "A2",
+              "title": "Talk to professors and classmates",
+              "goal": "You can ask a professor a question, ask about office hours and deadlines, and organize group work.",
+              "needs": [
+                "a1-functions-time-dates",
+                "a2-functions-invitations-plans"
+              ],
+              "procedural": false,
+              "set": true
+            },
+            {
+              "id": "spain-emails",
+              "category": "functions",
+              "level": "A2",
+              "title": "Write short emails to the university, a professor or the landlord",
+              "goal": "You can open and close an email in the right register, say why you write and attach something.",
+              "needs": [
+                "a1-grammar-subject-pronouns",
+                "a2-grammar-connectors-basic"
+              ],
+              "procedural": false,
+              "set": true
+            },
+            {
+              "id": "spain-bank",
+              "category": "functions",
+              "level": "A2",
+              "title": "Open a bank account and solve card problems",
+              "goal": "You can say you want an account, ask what you need and what it costs, and block a lost card.",
+              "needs": [
+                "a2-verbs-obligation-ability",
+                "a2-verbs-present-perfect"
+              ],
+              "procedural": true,
+              "set": false
+            },
+            {
+              "id": "spain-office-appointment",
+              "category": "functions",
+              "level": "A2",
+              "title": "Ask for an appointment and get through an office visit",
+              "goal": "You can ask for an appointment, say why you are there, and ask what to bring and where to sign.",
+              "needs": [
+                "a1-functions-time-dates",
+                "a1-functions-personal-details",
+                "a1-functions-asking-to-repeat"
+              ],
+              "procedural": true,
+              "set": false
+            }
+          ]
+        },
+        {
+          "id": "spain-u4",
+          "title": "Health and problems",
+          "topics": [
+            {
+              "id": "spain-health-centre",
+              "category": "functions",
+              "level": "A2",
+              "title": "Get an appointment and see a doctor",
+              "goal": "You can ask for an appointment, explain what hurts and since when, and understand simple instructions.",
+              "needs": [
+                "a2-functions-health",
+                "a2-vocabulary-health-body"
+              ],
+              "procedural": true,
+              "set": true
+            },
+            {
+              "id": "spain-pharmacy",
+              "category": "functions",
+              "level": "A1",
+              "title": "Buy medicine at the pharmacy",
+              "goal": "You can describe a small problem, ask for something without a prescription, and ask how to take it.",
+              "needs": [
+                "a1-verbs-tener",
+                "a1-functions-ordering-shopping",
+                "a2-functions-health"
+              ],
+              "procedural": false,
+              "set": true
+            },
+            {
+              "id": "spain-problems-refunds",
+              "category": "functions",
+              "level": "A2",
+              "title": "Lost something, a complaint, a refund",
+              "goal": "You can report something lost, complain politely, and ask to change or return a product.",
+              "needs": [
+                "a2-functions-tickets-bookings-problems",
+                "a2-verbs-preterite-regular",
+                "a2-grammar-direct-object-pronouns"
+              ],
+              "procedural": false,
+              "set": true
+            },
+            {
+              "id": "spain-emergencies",
+              "category": "functions",
+              "level": "A2",
+              "title": "Emergencies: call for help and explain what happened",
+              "goal": "You can call for help, say where you are and what happened, and ask for someone who speaks English.",
+              "needs": [
+                "a2-verbs-preterite-irregular",
+                "a2-functions-directions"
+              ],
+              "procedural": true,
+              "set": false
+            }
+          ]
+        },
+        {
+          "id": "spain-u5",
+          "title": "Friends, going out and weekends",
+          "topics": [
+            {
+              "id": "spain-bars-tapas",
+              "category": "functions",
+              "level": "A1",
+              "title": "Bars and tapas with friends",
+              "goal": "You can order for a group, share raciones, order another round and split the bill.",
+              "needs": [
+                "a1-functions-ordering-shopping",
+                "a1-vocabulary-food-shopping",
+                "a1-verbs-gustar"
+              ],
+              "procedural": false,
+              "set": true
+            },
+            {
+              "id": "spain-making-friends",
+              "category": "functions",
+              "level": "A1",
+              "title": "Meet people and make small talk",
+              "goal": "You can introduce yourself as an exchange student, keep a short conversation going, and swap numbers.",
+              "needs": [
+                "a1-functions-greetings-introductions",
+                "a1-functions-personal-details",
+                "a1-verbs-gustar"
+              ],
+              "procedural": false,
+              "set": false
+            },
+            {
+              "id": "spain-colloquial",
+              "category": "functions",
+              "level": "A2",
+              "title": "Everyday colloquial Spain",
+              "goal": "You can understand and use the words friends use every day, and know when not to use them.",
+              "needs": [
+                "a2-functions-invitations-plans"
+              ],
+              "procedural": false,
+              "set": true
+            },
+            {
+              "id": "spain-phone-voice-messages",
+              "category": "functions",
+              "level": "A2",
+              "title": "Phone calls and voice messages",
+              "goal": "You can make and answer a call, leave a short voice message, and understand one.",
+              "needs": [
+                "a1-functions-asking-to-repeat",
+                "a2-verbs-estar-gerund"
+              ],
+              "procedural": false,
+              "set": false
+            },
+            {
+              "id": "spain-weekend-travel",
+              "category": "functions",
+              "level": "A2",
+              "title": "Weekend trips around Spain",
+              "goal": "You can buy a train or bus ticket, book a hostel bed, and ask what to see.",
+              "needs": [
+                "a2-functions-tickets-bookings-problems",
+                "a2-vocabulary-travel-transport",
+                "a1-verbs-ir-a-infinitive"
+              ],
+              "procedural": false,
+              "set": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

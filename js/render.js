@@ -207,7 +207,7 @@ window.LM = window.LM || {};
     LM.syl.levels().forEach(function (level) {
       const s = app().getLevelStats(level.id);
       // A level is highlighted on its own page and its topic pages
-      const active = ((st.view === "level" || st.view === "page") && level.id === st.ui.levelId) || finalTestLevel() === level.id;
+      const active = ((st.view === "level" || (st.view === "page" && !(st.route && st.route.track))) && level.id === st.ui.levelId) || finalTestLevel() === level.id;
       const name = levelName(level.id);
       let n = levelNodes[level.id];
       if (!n || !ul.contains(n.a)) {
@@ -253,6 +253,17 @@ window.LM = window.LM || {};
         (passedText ? ". " + passedText : "") + (level.id === currentId ? ". Current land" : ""));
     });
 
+    // Under the levels: one entry per available track (spec 14), redrawn every time
+    ul.querySelectorAll(":scope > li.sb-track").forEach(function (li) { li.remove(); });
+    if (LM.track) LM.track.listed().forEach(function (t) {
+      const active = (st.view === "track" && st.toolRoute && st.toolRoute.id === t.id) || (st.view === "page" && st.route && st.route.track === t.id);
+      ul.appendChild(el("li", { class: "sb-track" }, sbItem({
+        href: t.href, active: active, cls: "is-level is-track", icon: LM.icon("map", { size: 22 }),
+        label: [el("span", { class: "sb-label-title", text: t.title }), el("span", { class: "sb-label-sub num", text: t.done + " / " + t.total + " passed" })],
+        ariaLabel: t.title + " " + t.done + " / " + t.total + " passed"
+      })));
+    });
+
     // Below the levels: the "Exams" group from the registry (hidden while it is empty), then "More" in focus mode
     if (LM.exams) LM.exams.renderNav();
     renderMoreNav();
@@ -288,6 +299,7 @@ window.LM = window.LM || {};
     if (LM.state.view === "cards") return LM.cards.render();
     if (LM.state.view === "writing") return LM.writing.render();
     if (LM.state.view === "trail") return LM.trail.render(LM.state.toolRoute);
+    if (LM.state.view === "track") return LM.track.render(LM.state.toolRoute);
     if (LM.state.route) return LM.handbook.renderPage(LM.state.route);
     const view = document.getElementById("view");
     const scroll = opts.resetScroll ? 0 : U.getScroll();

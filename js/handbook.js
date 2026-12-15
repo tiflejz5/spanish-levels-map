@@ -43,6 +43,12 @@ window.LM = window.LM || {};
    * anything else (also an unknown slug) → null, so the router shows "Page not found".
    */
   function parseRoute(hash) {
+    // A scenario page of a track (spec 14): #/<track id>/<slug>, the track id from LM.TRACKS
+    const tm = /^#\/([a-z]{3,12})\/([a-z0-9-]+)\/?$/.exec(hash || "");
+    if (tm && LM.syl.track(tm[1])) {
+      const st = LM.syl.topicFromPath(tm[1] + "/" + tm[2]);
+      return st && st.track === tm[1] ? { kind: "topic", topicId: st.id, level: st.level, track: st.track } : null;
+    }
     const m = /^#\/([abc][12])\/([a-z0-9-]+)\/?$/i.exec(hash || "");
     if (!m) return null;
     const level = m[1].toUpperCase();
@@ -82,18 +88,21 @@ window.LM = window.LM || {};
     view.dataset.file = topic.file;
     view.replaceChildren();
 
-    const levelCrumb = { label: "Level " + levelId, href: LM.app.levelHash(levelId), onclick: function () { goBack(topic); } };
-    const crumbs = [levelCrumb, { label: LM.syl.categoryName(topic.category), href: levelCrumb.href, onclick: levelCrumb.onclick }];
+    const track = topic.track ? LM.syl.track(topic.track) : null;
+    const levelCrumb = track ? { label: track.title, href: "#/" + track.id } : { label: "Level " + levelId, href: LM.app.levelHash(levelId), onclick: function () { goBack(topic); } };
+    const crumbs = track ? [levelCrumb, { label: topic.unitTitle, href: levelCrumb.href }] : [levelCrumb, { label: LM.syl.categoryName(topic.category), href: levelCrumb.href, onclick: levelCrumb.onclick }];
+    const where = track ? track.title : levelId; // labels: notes, last page
     const md = pageText(topic);
 
     if (!md) {
       view.appendChild(el("div", { class: "page-head" }, LM.ui.breadcrumbs(crumbs.concat([{ label: topic.title }]))));
       view.appendChild(el("section", { class: "card page-soon", "aria-labelledby": "page-soon-title" }, [
-        el("p", { class: "page-soon-kicker", text: LM.ui.landLabel(levelId) + " · " + topic.unitTitle }),
+        el("p", { class: "page-soon-kicker", text: (track ? track.title : LM.ui.landLabel(levelId)) + " · " + topic.unitTitle }),
         el("h1", { class: "page-soon-title", id: "page-soon-title", text: topic.title }),
+        topic.goal ? el("p", { class: "page-soon-example", text: topic.goal }) : null,
         topic.example ? el("p", { class: "page-soon-example", lang: LM.APP.targetLang, text: topic.example }) : null,
-        el("p", { class: "page-soon-text", text: "This topic is being written. Its page, examples and practice will appear here." }),
-        el("p", null, el("a", { class: "btn btn-secondary", href: LM.app.levelHash(levelId) }, LM.ui.withIcon("arrow-left", "Back to " + levelId)))
+        el("p", { class: "page-soon-text", text: (track ? "This scenario" : "This topic") + " is being written. Its page, examples and practice will appear here." }),
+        el("p", null, el("a", { class: "btn btn-secondary", href: levelCrumb.href }, LM.ui.withIcon("arrow-left", "Back to " + (track ? track.title : levelId))))
       ]));
       document.title = topic.title + " · " + appTitle();
       U.setScroll(0);
@@ -104,7 +113,7 @@ window.LM = window.LM || {};
     const title = doc.meta.title || topic.title;
     view.appendChild(el("div", { class: "page-head" }, [
       LM.ui.breadcrumbs(crumbs.concat([{ label: title }])),
-      LM.notes ? LM.notes.button(topic.id, { title: levelId + " · " + title, route: location.hash }) : null,
+      LM.notes ? LM.notes.button(topic.id, { title: where + " · " + title, route: location.hash }) : null,
       LM.syl.isAvailable(levelId) ? knowToggle(topic, title) : null
     ]));
 
@@ -112,6 +121,11 @@ window.LM = window.LM || {};
     if (LM.exams) LM.exams.insertExamBoxes(article, LM.exams.examBoxesFor(topic.id)); // "In the exam: …" boxes (registry links)
     if (LM.callouts) LM.callouts.apply(article); // highlighted sections and tables (js/callouts.js)
     if (LM.phrases) LM.phrases.enhancePage(article, topic, md, doc.meta); // "Start here", dialogue playback, add-table buttons (js/phrases.js)
+    if (track && topic.needs.length) { // "Grammar behind this" (spec 14 §3.1): the scenario's needs from tracks.json, before the first section
+      const first = article.querySelector("h2:not(.start-title)");
+      const box = needsBox(topic);
+      if (first) first.parentNode.insertBefore(box, first); else article.appendChild(box);
+    }
     view.appendChild(LM.toc ? LM.toc.wrap(article) : article); // table of contents with ≥ 4 sections (js/toc.js)
     // "Check yourself": exercise sets of the topic (index loaded on demand)
     if (LM.exercises) view.appendChild(LM.exercises.topicSection(topic.id));
@@ -121,7 +135,7 @@ window.LM = window.LM || {};
     const report = LM.ui.reportLink(topic.id); // E12
     if (report) view.appendChild(report);
     document.title = title + " · " + appTitle();
-    if (LM.profileData) LM.profileData.setLastPage(location.hash, levelId + " · " + title);
+    if (LM.profileData) LM.profileData.setLastPage(location.hash, where + " · " + title);
     U.setScroll(keepScroll);
   }
 
@@ -131,16 +145,31 @@ window.LM = window.LM || {};
 
   let topicLinks = null; // { prev, next } of the current page: { href, label } (also for the [ and ] keys)
 
-  /** Navigation at the end of a page: previous and next topic with a page; at the end of a level, the next level. */
+  /** "Grammar behind this": links to the syllabus topics a scenario relies on (a chip without a link while a page is missing). */
+  function needsBox(topic) {
+    return el("aside", { class: "card needs-box", "aria-labelledby": "needs-" + topic.id }, [
+      el("h2", { class: "needs-title", id: "needs-" + topic.id, text: "Grammar behind this" }),
+      el("ul", { class: "needs-list" }, topic.needs.map(function (id) {
+        const w = LM.syl.wikiTarget(id);
+        const t = LM.syl.topic(id);
+        if (!w || !t) return null;
+        const label = [el("span", { class: "chip is-level lvl-" + w.level, text: w.level }), " ", titleOf(t)];
+        return el("li", null, w.href ? el("a", { href: w.href }, label) : el("span", null, label));
+      }))
+    ]);
+  }
+
+  /** Navigation at the end of a page: previous and next topic with a page; at the end of a level, the next level (a track: back to it). */
   function topicNav(topic) {
-    const withPage = LM.syl.topics(topic.level).filter(function (t) { return LM.syl.hasPage(t.id); });
+    const withPage = (topic.track ? LM.syl.trackTopics(topic.track) : LM.syl.topics(topic.level)).filter(function (t) { return LM.syl.hasPage(t.id); });
     const n = LM.learn.topicNeighbors(withPage.map(function (t) { return t.id; }), topic.id);
     const prev = n.prev ? LM.syl.topic(n.prev) : null, next = n.next ? LM.syl.topic(n.next) : null;
-    const nextLevel = LM.LEVEL_IDS[LM.LEVEL_IDS.indexOf(topic.level) + 1] || null;
+    const nextLevel = topic.track ? null : LM.LEVEL_IDS[LM.LEVEL_IDS.indexOf(topic.level) + 1] || null;
+    const trackEnd = topic.track ? { href: "#/" + topic.track, label: "Back to " + LM.syl.track(topic.track).title } : null;
     topicLinks = {
       prev: prev ? { href: routeOf(prev), label: titleOf(prev) } : null,
       next: next ? { href: routeOf(next), label: titleOf(next) }
-        : nextLevel ? { href: LM.app.levelHash(nextLevel), label: "Go to " + LM.ui.landLabel(nextLevel) } : null
+        : nextLevel ? { href: LM.app.levelHash(nextLevel), label: "Go to " + LM.ui.landLabel(nextLevel) } : trackEnd
     };
     const items = [];
     items.push(topicLinks.prev
@@ -148,7 +177,7 @@ window.LM = window.LM || {};
       : el("span", { class: "topic-nav-gap" }));
     if (topicLinks.next) {
       items.push(el("a", { class: "topic-nav-link is-next", href: topicLinks.next.href, rel: "next" }, [
-        el("span", null, [el("span", { class: "topic-nav-kicker", text: next ? "Next topic" : "End of " + topic.level }), el("span", { class: "topic-nav-title", text: topicLinks.next.label })]),
+        el("span", null, [el("span", { class: "topic-nav-kicker", text: next ? (topic.track ? "Next scenario" : "Next topic") : "End of " + (topic.track ? "the track" : topic.level) }), el("span", { class: "topic-nav-title", text: topicLinks.next.label })]),
         LM.icon("chevron-right", { size: 18 })
       ]));
     }
@@ -289,6 +318,7 @@ window.LM = window.LM || {};
       if (levels) article.insertBefore(LM.today.compactTrail(), levels);
     }
     view.appendChild(article);
+    if (LM.track) LM.track.homeCards().forEach(function (c) { view.appendChild(c); }); // available tracks (spec 14)
     view.appendChild(homeFooter());
     U.setScroll(keepScroll);
   }

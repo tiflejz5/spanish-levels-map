@@ -88,6 +88,35 @@ function generate(syllabus, status, facts, overrides) {
   };
 }
 
+/**
+ * Pure: tracks (ctx.tracks) + facts → LM.TRAIL.tracks (spec 14 §1.4), the same unit → stops → checkpoint shape as a level.
+ * A lesson stop carries track and level (the language level); page, quiz and set only when they exist, so a stop without
+ * content shows as "soon" (trail-logic buildTrack).
+ */
+function generateTracks(tracks, facts) {
+  return (tracks || []).map(function (track) {
+    return {
+      track: track.id, title: track.title, status: track.status === "available" ? "available" : "soon",
+      units: track.units.map(function (unit) {
+        const stops = unit.topics.map(function (t) {
+          const slug = t.id.slice(track.id.length + 1);
+          const stop = { id: t.id, type: "lesson", title: (facts.titles && facts.titles[t.id]) || t.title, category: t.category, level: t.level, track: track.id, items: [t.id] };
+          if (facts.pages && facts.pages[t.id]) stop.page = track.id + "/" + slug;
+          if (facts.quizzes && facts.quizzes[t.id]) stop.quiz = t.id;
+          const sets = facts.sets && facts.sets[t.id];
+          if (sets && sets.length) stop.set = sets[0];
+          return stop;
+        });
+        stops.push({
+          id: unit.id + "-checkpoint", type: "review", title: "Checkpoint: " + unit.title,
+          from: unit.topics.map(function (t) { return t.id; }), size: Math.min(MAX_CHECKPOINT, 2 * unit.topics.length)
+        });
+        return { id: unit.id, title: unit.title, stops: stops };
+      })
+    };
+  });
+}
+
 function build(ctx) {
   const overrides = readOverrides(ctx);
   const unitIds = {};
@@ -98,13 +127,15 @@ function build(ctx) {
   const titles = {};
   Object.keys(ctx.pageMeta || {}).forEach(function (id) { titles[id] = ctx.pageMeta[id].title; });
   const trail = generate(ctx.syllabus, ctx.status, { quizzes: ctx.quizzes || {}, sets: sets, titles: titles }, overrides);
+  trail.tracks = generateTracks(ctx.tracks, { pages: ctx.pageMeta || {}, quizzes: ctx.quizzes || {}, sets: sets, titles: titles });
   let lessons = 0, checkpoints = 0, quizzes = 0;
   trail.levels.forEach(function (l) { l.units.forEach(function (u) { u.stops.forEach(function (s) {
     if (s.type === "lesson") { lessons++; if (s.quiz) quizzes++; } else checkpoints++;
   }); }); });
   C.writeData("trail.js", "content/syllabus.json, content/levels.json, content/quizzes, content/exercises/topics.json, content/trail-overrides.json",
     C.assign("TRAIL", trail));
-  ctx.log("Trail: " + lessons + " lesson stops (" + quizzes + " with a quiz), " + checkpoints + " checkpoints");
+  ctx.log("Trail: " + lessons + " lesson stops (" + quizzes + " with a quiz), " + checkpoints + " checkpoints" +
+    trail.tracks.map(function (t) { return "; track " + t.track + ": " + t.units.reduce(function (n, u) { return n + u.stops.filter(function (s) { return s.type === "lesson" && s.page; }).length; }, 0) + " stops with a page"; }).join(""));
 }
 
-module.exports = { build: build, generate: generate, MAX_CHECKPOINT: MAX_CHECKPOINT };
+module.exports = { build: build, generate: generate, generateTracks: generateTracks, MAX_CHECKPOINT: MAX_CHECKPOINT };

@@ -1,6 +1,6 @@
 # Spec 14 — Life in Spain (track design)
 
-Status: **approved by the owner on 2026-12-15**, scenario list unchanged (stage M3a). The questions of §6 stay open: Q3 is settled before the engine stage, Q4, Q5 and Q7 before batch 1, Q6 before batch 3. Content stages: M3b (§5).
+Status: **approved by the owner on 2026-12-15**, scenario list unchanged (stage M3a). Answers of 2026-12-15 are marked in §6 (Q3, Q4, Q5, Q7); Q6 stays open until batch 3. The engine of §1.4 is built in **stage 14** (`stage/14-life-in-spain-engine`; 12 and 13 were taken). Content stages: M3b (§5).
 
 **Why.** The owner moves to Spain for a five-month student exchange at the end of February 2027. The CEFR syllabus teaches grammar and general functions; it does not cover the situations of living there (a flat, a bank, a *secretaría*, a health centre). This track adds them as practical scenarios at about A1–A2 language level.
 
@@ -332,8 +332,8 @@ Unit tests (`tools/tests.js`, tests first): `syl` with a track fixture (topic lo
 
 1. **The list.** Are the 22 scenarios the right ones? Anything to add (gym, hairdresser, laundry, post office / parcels, buying a bike) or drop? Unit 3 has five scenarios; is the office visit (13) useful enough at language level only?
 2. **Which scenarios get a set.** Proposed 14 (marked Set). Swap any?
-3. **Daily session.** Default `dailySource` until departure: `"alternate"` (course one day, Spain the next), `"track:spain"` (Spain first), or `"course"` (Spain only when you open it)?
-4. **112.** Allow the EU emergency number as the one fixed fact on the emergencies page?
-5. **Colloquial page.** Keep it clean (no swear words), with one sentence that stronger words exist and are skipped here? Or add a short "you will hear this, don't use it yet" list?
+3. **Daily session.** Default `dailySource` until departure: `"alternate"` (course one day, Spain the next), `"track:spain"` (Spain first), or `"course"` (Spain only when you open it)? **Answer (2026-12-15): `"alternate"`.**
+4. **112.** Allow the EU emergency number as the one fixed fact on the emergencies page? **Answer (2026-12-15): yes.**
+5. **Colloquial page.** Keep it clean (no swear words), with one sentence that stronger words exist and are skipped here? Or add a short "you will hear this, don't use it yet" list? **Answer (2026-12-15): add the short "you will hear this, don't use it yet" list.**
 6. **Batch order.** Health and problems (batch 3) before Friends and going out (batch 4), or the other way round?
-7. **Names in dialogues.** May the learner in dialogues sometimes be Polish (Kasia, Tomek), like you, or keep all names Spanish / Latin American as spec 07 §9.4 says ("names from the language's world")?
+7. **Names in dialogues.** May the learner in dialogues sometimes be Polish (Kasia, Tomek), like you, or keep all names Spanish / Latin American as spec 07 §9.4 says ("names from the language's world")? **Answer (2026-12-15): the learner may sometimes be Polish (Kasia, Tomek); other characters stay Spanish (noted in spec 07 §9.4).**

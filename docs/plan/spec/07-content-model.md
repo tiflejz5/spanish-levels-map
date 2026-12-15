@@ -107,7 +107,7 @@ Lab data: the lab spec and spec 08. Phrase bank `writing/phrases.json`: referenc
 1. **Correct and natural.** Standard language of educated native speakers. No calques from English. Spanish typography («…» or “…”, ¿…?, ¡…!).
 2. **Level discipline.** A page at level X uses structures from X and below (the syllabus order inside the level matters: a unit-2 page may not rely on unit-4 grammar). Higher-level words only when they are the topic.
 3. **Contrast with English** in every introduction where it helps (English is the language of explanation). The mistakes section lists typical learner errors.
-4. **People and places:** varied names from the language's world (Spain and Latin America), mixed genders, ordinary modern life. No stereotypes, no politics, no brand names.
+4. **People and places:** varied names from the language's world (Spain and Latin America), mixed genders, ordinary modern life. No stereotypes, no politics, no brand names. Exception (spec 14 §6 Q7, owner 2026-12-15): in the Life in Spain track the learner in a dialogue may sometimes be Polish (Kasia, Tomek); every other character keeps a name from the language's world.
 5. **Explanations short.** One idea per sentence. Tables beat paragraphs.
 6. **Original.** Written from scratch. Never copied or closely paraphrased from textbooks, exam papers or websites.
 7. **Consistent terminology** (glossary in spec 08).

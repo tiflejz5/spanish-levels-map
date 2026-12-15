@@ -65,6 +65,7 @@ const MODULES = ["syllabus", "pages", "tests", "quizzes", "trail", "lab", "exams
 // 1. Validate (structural checks run inside the modules; content validators are separate files)
 if (!CHECK) runValidators();
 require("./build/syllabus").load(ctx);
+if (!ctx.errors.length) require("./build/tracks").load(ctx); // spec 14: tracks next to the syllabus (ctx.tracks, ctx.trackTopics, ctx.allTopics)
 if (ctx.errors.length) finish("");
 
 // 2. Generate into tmp/build-data, then replace data/ only when there are no errors

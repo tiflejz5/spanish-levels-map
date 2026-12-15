@@ -336,6 +336,17 @@ Percentages do not motivate; concrete abilities do. The source is `content/can-d
 - **Full list** (`#/stats/can-do`, breadcrumbs back to Stats; the sidebar keeps Stats active): one card per level with the land symbol, "A1 · Meadow" and "5 of 12", then the tracks; reached statements first, each part in source order. A row: a native checkbox (22 px in a 44 px cell, `accent-color` of the land) with the statement as its `<label>` (≥ 44 px high), the state in words ("reached", "2 stops left", "ticked by hand", "unticked by hand") and the linked stops as pills that link to the pages, a ✓ mark when passed plus "(passed)" / "(not passed yet)" for screen readers. Under 560 px the state moves under the text and the pills under the row. Color is never the only carrier: state words and ✓ marks carry it.
 - **Engine note for the Life in Spain code stage:** `LM.trail.passedIds()` covers the CEFR lessons; when the trail learns tracks (spec 14 §1.4) it should add the passed track stops. "I know this" on scenarios already counts.
 
+### 3.18 Tracks (`#/<track id>`, `js/track.js`, stage 14, spec 14)
+
+A track is a list of practical scenarios next to the levels (Life in Spain), not a level: no land, no placement start, no final test. Everything comes from `content/tracks.json`; no track id or title is in code.
+
+- **Track page** (`.trk-view`): eyebrow "Track", the title (h1) and goal; a progress card "**1 of 22** scenarios passed" with a thin accent bar (`role="img"` with the same text), "Next: **…** · Unit 1 · The first days" and one primary "Continue" (opens the stop sheet). While the track is "soon" a quiet note with a clock: "Being written: 4 scenarios of 22 ready."
+- **Units** (`.trk-unit`): "Unit 2 · Your flat" (Fraunces) with "1 of 4" (muted); one row per scenario: a 24 px mark (✓ in `--success-fill` passed, → in `--accent-bg` next, an empty ring open, a **dashed** ring being written; a square flag for the checkpoint), the title (a link when the page exists), the level chip (A1 / A2), the state in words ("passed", "next", "open", "being written") and the "You can…" goal; "Open" (secondary, 44 px) opens the stop sheet. A stop without content has no "Open". Under 560 px "Open" moves under the text.
+- **Scenario page**: breadcrumbs "<track> › <unit> › <title>" (no level is highlighted in the sidebar), "Start here" as on every page, then **"Grammar behind this"** (`.needs-box`: the `needs` topics as links with their level chip) before the first section; the trail bar "Scenario 3 of 22 · <track>"; previous / next within the track, "Back to <track>" at its end. A scenario without a page shows the "being written" card with its goal.
+- **Sheet, quiz, result**: the trail's stop sheet and quiz unchanged; the result screen leads "Back to <track>". Scenarios count for the weekly target and for "I can…".
+- **Where it shows**: once the track is `available`, one sidebar entry under the levels (`map` icon, "7 / 22 passed"), a Home card with "Continue: <next scenario>", and a Stats row in the Trail tile; while it is `soon`, none of these (pages open by link and search).
+- **Daily session** (3.16): the profile menu "Daily session" radios — "Alternate: the course one day, <track> the next" (default), "The course only", "<track> first"; the key-sentences kicker names the scenario ("Next stop · Scenario 1 of 22 · Life in Spain").
+
 ## 4. Motion
 
 - **Simple things in CSS** (hover, focus, appear, color): animate `opacity` and `transform`. Exception: a short color transition when the theme changes (`html.theme-anim`).
@@ -385,6 +396,7 @@ Percentages do not motivate; concrete abilities do. The source is `content/can-d
 
 ## 9. Changelog
 
+- **Stage 14 (tracks engine, spec 14).** `content/tracks.json` (Life in Spain, 22 scenarios, "soon"), scenarios in `LM.syl`, `LM.TRAIL.tracks` and `buildTrack`, the track page and scenario pages (3.18), the daily session source (alternate by default), the validators of spec 14 §5.3.
 - **Stage 12 ("I can…").** `content/can-do.json` (48 statements A1–B2, built and checked by `tools/build/cando.js`), the Today card "You can already…", the announcement at the end of the daily session, the full list `#/stats/can-do` with ticks by hand and a Stats tile (3.17); `slm.cando`.
 - **Stage 10 (phrases first).** Start here on topic pages, dialogue playback with Slower, Listen & repeat, add a table's phrases to my cards (3.6a).
 - **Stage 9 (daily start).** The daily session `#/today/session` (3.16) on the existing review and exercise engines; Today with a hero and one Start button, the goal with a date and the weekly target, the map folded on phones, the full intro once a day (3.2); focus mode with "More" in the sidebar (3.1); no profile wall: a profile "Me" is created silently.

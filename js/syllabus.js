@@ -18,6 +18,14 @@
  *   syl.stats(levelId, progress)   { done, total, percent } over the level's topics
  *   syl.countDone(progress)        ticked topics that exist in the syllabus
  *   syl.landName(levelId)          "Meadow"
+ *
+ * Tracks (spec 14, LM.TRACKS from content/tracks.json): scenarios are topics with ids of their own, so topic(id), routeOf,
+ * topicFromPath, hasPage and wikiTarget find them too ({ …, track, level = the language level, goal, needs, procedural, set,
+ * path "<track>/<slug>" }); topics(level), groups, stats and countDone stay CEFR-only.
+ *   syl.tracks() / track(id)       tracks ({ id, title, goal, varietyNote, proceduralNote, levels, status, units })
+ *   syl.trackTopics(id)            the scenarios of a track in order; trackOf(topicId) → track id or null
+ *   syl.trackStats(id, progress)   { done, total, percent } over the track's scenarios ("I know this")
+ *   syl.isTrackAvailable(id)       status "available" (a "soon" track is hidden from Home and the sidebar; its pages open)
  */
 window.LM = window.LM || {};
 
@@ -50,7 +58,24 @@ window.LM = window.LM || {};
         });
       });
     });
-    return { byId: byId, all: all, byLevel: byLevel };
+    const byTrack = {};
+    (LM.TRACKS || []).forEach(function (track) {
+      byTrack[track.id] = [];
+      (track.units || []).forEach(function (unit) {
+        (unit.topics || []).forEach(function (t) {
+          if (byId[t.id]) return;
+          const slug = t.id.indexOf(track.id + "-") === 0 ? t.id.slice(track.id.length + 1) : t.id;
+          const topic = {
+            id: t.id, track: track.id, level: t.level, unit: unit.id, unitTitle: unit.title, category: t.category, title: t.title,
+            goal: t.goal || "", needs: (t.needs || []).slice(), procedural: t.procedural === true, set: t.set === true,
+            example: "", order: order++, path: track.id + "/" + slug, file: track.id + "/" + slug + ".md"
+          };
+          byId[t.id] = topic;
+          byTrack[track.id].push(topic);
+        });
+      });
+    });
+    return { byId: byId, all: all, byLevel: byLevel, byTrack: byTrack };
   }
 
   function c() { return cache || (cache = build()); }
@@ -94,7 +119,8 @@ window.LM = window.LM || {};
   function routeOf(id) { const t = topic(id); return t ? "#/" + t.path : null; }
   function topicFromPath(path) {
     const p = String(path || "").toLowerCase().replace(/^\/+|\/+$/g, "");
-    return c().all.find(function (t) { return t.path === p; }) || null;
+    const id = Object.keys(c().byId).find(function (k) { return c().byId[k].path === p; });
+    return id ? c().byId[id] : null;
   }
 
   function hasPage(id) {
@@ -113,7 +139,9 @@ window.LM = window.LM || {};
     const t = topic(id);
     if (!t) return null;
     const live = hasPage(id);
-    return { href: live ? "#/" + t.path : null, level: t.level, title: t.title, soon: !live };
+    const out = { href: live ? "#/" + t.path : null, level: t.level, title: t.title, soon: !live };
+    if (t.track) out.track = t.track;
+    return out;
   }
 
   function stats(levelId, progress) {
@@ -127,6 +155,17 @@ window.LM = window.LM || {};
     return c().all.filter(function (t) { return progress[t.id] === true; }).length;
   }
 
+  function tracks() { return LM.TRACKS || []; }
+  function track(id) { return tracks().find(function (t) { return t.id === id; }) || null; }
+  function trackTopics(id) { return c().byTrack[id] || []; }
+  function trackOf(topicId) { const t = topic(topicId); return t && t.track ? t.track : null; }
+  function trackStats(id, progress) {
+    const list = trackTopics(id);
+    const done = list.filter(function (t) { return progress && progress[t.id] === true; }).length;
+    return { done: done, total: list.length, percent: list.length ? Math.round((done / list.length) * 100) : 0 };
+  }
+  function isTrackAvailable(id) { const t = track(id); return !!(t && t.status === "available"); }
+
   function landName(levelId) { const l = level(levelId); return l && l.land ? l.land : ""; }
 
   /** Tests only: forget the derived lists (after swapping LM.SYLLABUS). */
@@ -138,6 +177,7 @@ window.LM = window.LM || {};
     levels: levels, level: level, status: status, isAvailable: isAvailable, availableLevels: availableLevels, startLevelFor: startLevelFor,
     categories: categories, categoryName: categoryName, topics: topics, topic: topic, groups: groups,
     routeOf: routeOf, topicFromPath: topicFromPath, hasPage: hasPage, wikiTarget: wikiTarget, stats: stats, countDone: countDone,
-    landName: landName, reset: reset
+    landName: landName, reset: reset,
+    tracks: tracks, track: track, trackTopics: trackTopics, trackOf: trackOf, trackStats: trackStats, isTrackAvailable: isTrackAvailable
   };
 })(window.LM);
