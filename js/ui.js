@@ -64,7 +64,7 @@ window.LM = window.LM || {};
     return icon(land ? land.key : "", Object.assign({ set: "land", size: 22 }, opts || {}));
   }
 
-  /** "A1 · Meadow" (the code alone when the level has no land name). */
+  /** "A1 · <place>" (the code alone when the level has no place name). */
   function landLabel(levelId) {
     const name = LM.syl ? LM.syl.landName(levelId) : "";
     return name ? levelId + " · " + name : levelId;

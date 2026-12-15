@@ -17,7 +17,7 @@
  *   syl.wikiTarget(id)             target of a [[topic-id]] link: { href, level, title, soon } or null (unknown id)
  *   syl.stats(levelId, progress)   { done, total, percent } over the level's topics
  *   syl.countDone(progress)        ticked topics that exist in the syllabus
- *   syl.landName(levelId)          "Meadow"
+ *   syl.landName(levelId)          the place name of the level (syllabus "land")
  */
 window.LM = window.LM || {};
 

@@ -73,7 +73,7 @@ window.LM = window.LM || {};
     if (id === "first-review") return { title: "Your first review session", text: "Things you review come back and stay longer in memory.", icon: "rotate-ccw" };
     if (id === "level-test") {
       const lvl = info && info.level;
-      return { title: "Placement test finished", text: !lvl ? "Your result is below." : LM.syl.isAvailable(lvl) ? "Approximate result: " + lvl + ". This land is a good place to start."
+      return { title: "Placement test finished", text: !lvl ? "Your result is below." : LM.syl.isAvailable(lvl) ? "Approximate result: " + lvl + ". It is a good place to start."
         : "Approximate result: " + lvl + ". " + lvl + " is on its way, so the trail starts at " + LM.syl.startLevelFor(lvl) + ".", icon: "target", level: lvl };
     }
     return null;

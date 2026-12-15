@@ -108,7 +108,7 @@ window.LM = window.LM || {};
     const ready = LM.final ? LM.final.readyLevel(stats) : null;
     if (next) {
       return {
-        text: ["Next stop in " + LM.ui.landLabel(cur.id) + ": ", el("strong", { text: next.text }), " · " + (sz ? plural(remaining, "stop") : plural(remaining, "topic")) + " left in this land"],
+        text: ["Next stop in " + LM.ui.landLabel(cur.id) + ": ", el("strong", { text: next.text }), " · " + (sz ? plural(remaining, "stop") : plural(remaining, "topic")) + " left in this place"],
         unit: sz ? "Unit " + sz.unit.index + " · " + sz.unit.title + " · " + sz.unit.done + "/" + sz.unit.total : null,
         cta: { href: next.href, label: sz ? "Open the stop" : "Open the topic" }, ready: ready, level: cur.id
       };
@@ -134,7 +134,7 @@ window.LM = window.LM || {};
     const pct = g ? Math.min(100, Math.round(100 * g.week / Math.max(1, g.target))) : 0;
     return el("section", { class: "card bento-tile today-hero lvl-" + cur.id, "aria-labelledby": "today-title" }, [
       el("div", { class: "hero-main" }, [
-        el("p", { class: "today-date" }, [LM.fmt.weekday(d) + ", " + LM.fmt.dayMonth(d) + " · land ", el("strong", { class: "map-land", text: LM.ui.landLabel(cur.id) })]),
+        el("p", { class: "today-date" }, [LM.fmt.weekday(d) + ", " + LM.fmt.dayMonth(d) + " · ", el("strong", { class: "map-land", text: LM.ui.landLabel(cur.id) })]),
         el("h1", { class: "hero-title", id: "today-title", text: greetingWord() + (p && p.name !== LM.APP.defaultProfileName ? ", " + p.name : "") }),
         g && g.date ? el("p", { class: "goal-count" }, g.days > 0
           ? [el("span", { class: "goal-count-n num", text: String(g.days) }), " " + (g.days === 1 ? "day" : "days") + " to ", el("strong", { text: g.name })]
@@ -364,7 +364,7 @@ window.LM = window.LM || {};
   function compactTrail() {
     const stats = levelStats();
     const stage = el("div", { class: "trail-stage" });
-    const wrap = el("section", { class: "trail-compact", "aria-label": "Trail A1 → C2: progress in the lands" }, stage);
+    const wrap = el("section", { class: "trail-compact", "aria-label": "Trail A1 → C2: progress in the six places" }, stage);
     let last = null;
     function draw() {
       if (!stage.clientWidth) return;

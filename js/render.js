@@ -183,7 +183,7 @@ window.LM = window.LM || {};
     exams.forEach(function (n) { list.appendChild(el("li", { class: "sb-more-exams" }, n)); });
   }
 
-  /** Level name shown next to the code: the land of the level ("Meadow"). */
+  /** Level name shown next to the code: the place of the level (from the syllabus). */
   function levelName(levelId) {
     return LM.syl.landName(levelId);
   }
@@ -250,7 +250,7 @@ window.LM = window.LM || {};
       n.a.classList.toggle("is-current", level.id === currentId);
       // The name starts with the visible text (WCAG 2.5.3 label in name), then the context a screen reader needs
       n.a.setAttribute("aria-label", n.title.textContent + " " + n.count.textContent + (soon ? ": this level is coming soon" : ": " + s.percent + "% of the level's topics") +
-        (passedText ? ". " + passedText : "") + (level.id === currentId ? ". Current land" : ""));
+        (passedText ? ". " + passedText : "") + (level.id === currentId ? ". Current place" : ""));
     });
 
     // Below the levels: the "Exams" group from the registry (hidden while it is empty), then "More" in focus mode
