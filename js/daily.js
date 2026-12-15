@@ -6,7 +6,8 @@
  *     2. key sentences — the next trail stop: its summary and the first table of "Examples" / "Key phrases", with listen buttons
  *     3. quiz          — that stop's 4 questions (the exercise engine, hosted here; saved in slm.trail like on the trail)
  *   Nothing to review and the trail done → a weak-spots set instead. A step indicator ("Part 1 of 3") above every part,
- *   a short end screen (what you did, streak, the goal countdown, "Back to Today") with a celebration card (js/celebrate.js).
+ *   a short end screen (what you did, streak, the goal countdown, "Back to Today") with a celebration card (js/celebrate.js);
+ *   "I can…" statements reached during the session are announced there (stage 12, js/cando.js).
  *
  * The session can be left at any point: each engine saves as it goes (card grades, quiz result, answers), and a review
  * part left half-way is closed like a normal session (minutes, a study day from 5 items). Coming back starts a new plan.
@@ -70,7 +71,8 @@ window.LM = window.LM || {};
   }
 
   function start() {
-    ds = { profileId: profileId(), plan: buildPlan(), i: 0, parts: {}, startedAt: Date.now(), loading: false };
+    // canBefore: the "I can…" statements reached at the start; the end screen announces the new ones (stage 12)
+    ds = { profileId: profileId(), plan: buildPlan(), i: 0, parts: {}, startedAt: Date.now(), loading: false, canBefore: LM.cando ? LM.cando.reachedIds() : [] };
   }
 
   /** Leaving the session: a hosted review part is closed like a normal session; nothing else needs saving. */
@@ -249,6 +251,8 @@ window.LM = window.LM || {};
     const streak = LM.learn.streak(pd().activityDays(), today);
     const minutes = Math.max(1, Math.round((Date.now() - ds.startedAt) / 60000));
     const lines = doneLines();
+    if (!ds.canNew) ds.canNew = LM.cando ? LM.cando.newlySince(ds.canBefore) : [];
+    const can = ds.canNew;
     view.appendChild(el("section", { class: "card daily-end", "aria-labelledby": "daily-end-title" }, [
       el("p", { class: "daily-kicker", text: "Today’s session" }),
       el("h1", { class: "daily-title", id: "daily-end-title", text: "Session done" }),
@@ -260,6 +264,13 @@ window.LM = window.LM || {};
         el("li", null, [el("strong", { class: "num", text: minutes + " min" }), el("span", { text: "of study" })]),
         goalFact()
       ]),
+      can.length ? el("div", { class: "daily-can", role: "status" }, [
+        el("h2", { class: "daily-sub", text: can.length === 1 ? "New: you can now…" : "New: you can now… (" + can.length + ")" }),
+        el("ul", { class: "daily-can-list" }, can.map(function (x) {
+          return el("li", null, [el("span", { class: "cando-tick", "aria-hidden": "true" }, LM.icon("check", { size: 14 })), el("strong", { text: x.text })]);
+        })),
+        el("a", { class: "btn btn-link btn-small", href: LM.cando.HASH }, LM.ui.withIcon("list-checks", "See all you can do"))
+      ]) : null,
       el("div", { class: "tool-actions" }, [el("a", { class: "btn btn-primary", href: TODAY }, LM.ui.withIcon("arrow-left", "Back to Today"))])
     ]));
     if (!ds.celebrated) {
@@ -267,6 +278,8 @@ window.LM = window.LM || {};
       if (LM.celebrate) {
         LM.celebrate.check();
         LM.celebrate.moment({ icon: "sparkles", title: "Session done", text: plural(lines.length, "part") + " in " + minutes + " min. See you tomorrow." });
+        // Stage 12: a new "I can…" statement gets its own card (the queue shows one at a time; reduced motion: no movement)
+        if (can.length) LM.celebrate.moment({ icon: "award", title: can.length === 1 ? "New: you can now…" : "New: " + plural(can.length, "thing") + " you can do", text: can[0].text + (can.length > 1 ? " · and " + (can.length - 1) + " more" : "") });
       }
     }
   }

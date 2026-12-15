@@ -27,6 +27,7 @@ Content: 130 topics in `content/syllabus.json`.
 - Flashcards: 25 decks, 809 cards: 4 A1, 4 A2, 3 B1 and 3 B2 vocabulary decks (30 cards each) and the form decks verbs-core-100 (100), verbs-preterite-irregular (40), ser-estar (40), verbs-stem-changing (30), por-para (30), verbs-like-gustar (24), subjunctive-triggers (40), false-friends (30), connectors (20 of 30, B1–B2 part), verbs-with-prepositions (20 of 30, B1–B2 part) and idioms (15 of 30, B2 part).
 - Placement test: 60 questions (10 per level). Lab: 16 cards, 6 contrast cards, 4 decision trees.
 - Writing: a phrase bank of 157 phrases in 15 groups (B1–C1).
+- "I can…" statements: 48 (12 per level A1–B2), each linked to the topics that teach it.
 
 ## Run it
 
@@ -92,6 +93,7 @@ docs/plan/            specs, syllabus, gold-standard examples, prompts
 | `#/lab`, `#/lab/<card>`, `#/lab/contrasts`, `#/lab/contrast/<id>`, `#/lab/pick[/<tree>]`, `#/lab/compare[/<a>/<b>]` | Tense & Mood Lab |
 | `#/writing`, `#/writing/models/<exam>/<id>`, `#/writing/phrases[/<group>]` | writing |
 | `#/stats`, `#/notes` | stats, my notes |
+| `#/stats/can-do` | "What you can do": every "I can…" statement by level, reached ones first, ticks by hand |
 | `#/exams/<exam id>[/…]` | exams from the registry (empty until the exams stage) |
 
 ## Storage
@@ -105,7 +107,7 @@ Every key starts with `slm.` (`LM.APP.storagePrefix`); every access is wrapped i
 | `slm.ui` | device | the selected level (reset clears it) |
 | `slm.search-recent` | device | recent searches |
 | `slm.profiles` | app | profiles, active profile, "I know this" progress per topic id |
-| `slm.journal`, `slm.activity`, `slm.placement`, `slm.celebrated`, `slm.exercises`, `slm.attempts`, `slm.autojournal`, `slm.prefs`, `slm.notes`, `slm.exams`, `slm.speaking`, `slm.finals`, `slm.phrases` | all profiles | `{ version, profiles: { <id>: … } }`: mistake log, study days, placement result, milestones, set scores, answer log, automatic log entries, learning settings (also `slowSpeech`, the "Slower" choice, the goal name and date, the weekly target, focus mode and the day of the last full Today intro), notes, exam dates and pins, speaking attempts, final tests, favorite phrases |
+| `slm.journal`, `slm.activity`, `slm.placement`, `slm.celebrated`, `slm.exercises`, `slm.attempts`, `slm.autojournal`, `slm.prefs`, `slm.notes`, `slm.exams`, `slm.speaking`, `slm.finals`, `slm.phrases`, `slm.cando` | all profiles | `{ version, profiles: { <id>: … } }`: mistake log, study days, placement result, milestones, set scores, answer log, automatic log entries, learning settings (also `slowSpeech`, the "Slower" choice, the goal name and date, the weekly target, focus mode and the day of the last full Today intro), notes, exam dates and pins, speaking attempts, final tests, favorite phrases, "I can…" statements ticked or unticked by hand and the day each was first reached |
 | `slm.cards.<profile id>`, `slm.trail.<profile id>` | one profile | flashcard state and decks; trail stops (`at` = when a stop was first passed, used by the weekly target) |
 
 The first visit creates a profile named "Me" silently (no profile wall); more profiles can be added from the profile menu. New preference fields are read with defaults at runtime (focus mode on, 5 stops a week), so the schemas stay at version 1. The backup file is `spanish-levels-map-YYYY-MM-DD.json`; a file from another app is refused with a message. Schemas start at version 1 (no migrations). Without storage (private mode) a banner warns and the app works until the tab closes.
@@ -127,6 +129,7 @@ The full model is in [`docs/plan/spec/07-content-model.md`](docs/plan/spec/07-co
 | `decks/index.json`, `decks/<deck id>.json` | `typed` and `cloze` cards | `data/decks-index.js`, `data/decks/*.js` |
 | `lab/cards.json`, `lab/contrasts.json`, `lab/trees.json` | grid axes and cards (formation rows, uses, timeline scenes, traps, contrasts); contrast cards (two sides of rules, 4-item quiz); decision trees (nodes, options, results) | `data/lab.js` |
 | `writing/phrases.json`, `exams/registry.json` | phrase bank; exam registry | `data/…` |
+| `can-do.json` | "I can…" statements: groups per level (and tracks with `track: true`), 8–12 statements each, `id` (frozen: a storage key), `text` (starts with "I can "), `links` (1–4 topic or scenario ids); every unit of a level with a group must be covered | `data/can-do.js` |
 
 All validators run in `npm run build`; `npm run validate` adds the content rules of spec 06 E11 (answers, accents, gender and region notes, one correct option, charset).
 
