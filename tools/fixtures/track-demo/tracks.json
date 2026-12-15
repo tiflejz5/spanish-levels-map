@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "about": "E2E fixture (stage 14): a small track served in place of content/tracks.json by tools/e2e.js. Not shipped.",
+  "tracks": [
+    { "id": "demo", "title": "Demo track", "goal": "Handle a few everyday situations.", "varietyNote": "This page uses the demo variety.",
+      "proceduralNote": "Rules change: check the official site.", "levels": ["A1", "A2"], "status": "available",
+      "units": [
+        { "id": "demo-u1", "title": "First steps", "topics": [
+          { "id": "demo-cafe", "category": "functions", "level": "A1", "title": "Order at the café", "goal": "You can order a coffee and pay.", "needs": ["a1-functions-ordering-shopping"], "procedural": false, "set": false },
+          { "id": "demo-bus", "category": "functions", "level": "A2", "title": "Take the bus", "goal": "You can ask which bus goes to the centre.", "needs": [], "procedural": false, "set": false }
+        ] },
+        { "id": "demo-u2", "title": "Later", "topics": [
+          { "id": "demo-office", "category": "functions", "level": "A2", "title": "At the office", "goal": "You can ask for an appointment.", "needs": [], "procedural": true, "set": false }
+        ] }
+      ] }
+  ]
+}

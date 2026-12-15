@@ -100,6 +100,9 @@ function examFixture() {
   return files;
 }
 
+// The fixture track of stage 14 (tools/fixtures/track-demo/build.js): data files served in place of the real ones
+function trackFixture() { return require(path.join(ROOT, "tools", "fixtures", "track-demo", "build.js"))(); }
+
 async function main() {
   await new Promise(function (r) { server.listen(0, "127.0.0.1", r); });
   const URL = "http://127.0.0.1:" + server.address().port + "/";
@@ -118,6 +121,14 @@ async function main() {
       if (args.profile) localStorage.setItem(args.key, JSON.stringify(args.profile));
       Object.keys(args.extra).forEach(function (k) { localStorage.setItem(k, args.extra[k]); });
     }, { key: PROFILE_KEY, profile: withProfile ? PROFILE : null, extra: opts.elm ? ELM_DATA : {} });
+    if (opts.track) {
+      const tfiles = trackFixture();
+      await ctx.route("**/data/**", function (route) {
+        const rel = new globalThis.URL(route.request().url()).pathname.replace(/^\/+/, "");
+        if (tfiles[rel]) return route.fulfill({ status: 200, contentType: "text/javascript", body: tfiles[rel] });
+        return route.fallback();
+      });
+    }
     if (opts.exams) {
       const files = examFixture();
       await ctx.route("**/data/**", function (route) {

@@ -14,7 +14,6 @@
  *                       → { errors, warnings, tracks, topics: { <scenario id>: { id, track, level, unit, unitTitle, category,
  *                       title, goal, needs, procedural, set, order, path, file } } }
  *   load(ctx)           reads content/tracks.json (optional) → ctx.tracks, ctx.trackTopics, ctx.allTopics (syllabus + tracks)
- *   page(track, slug)   "spain/flat-viewing" style path of a scenario page (pages/<track>/<slug>.md)
  *   checkPage(...)      the track rules of a scenario page (spec 14 §5.3), used by tools/validate-content.js
  */
 "use strict";
