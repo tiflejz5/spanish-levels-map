@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "id": "spain-landlord-bills-1",
+  "topic": "spain-landlord-bills",
+  "level": "A2",
+  "title": "Landlord and bills: check yourself",
+  "intro": "10 tasks: the contract, the rent, the keys and the bills.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-landlord-bills-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        [
+          "el casero",
+          "the landlord"
+        ],
+        [
+          "el portal",
+          "the street door"
+        ],
+        [
+          "el buzón",
+          "the mailbox"
+        ],
+        [
+          "la factura",
+          "the bill"
+        ],
+        [
+          "la fianza",
+          "the deposit"
+        ]
+      ],
+      "explanation": "Words you need when you rent from a landlord.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match each question with a good reply.",
+      "pairs": [
+        [
+          "¿Para cuánto tiempo es el contrato?",
+          "Hasta junio."
+        ],
+        [
+          "¿Quién paga la luz?",
+          "La pagáis entre todos."
+        ],
+        [
+          "¿Me puede dar una copia?",
+          "Claro, aquí tiene."
+        ],
+        [
+          "¿Cuántas llaves me da?",
+          "Dos: la del portal y la del piso."
+        ]
+      ],
+      "explanation": "Questions about the contract, bills, a copy and the keys.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-1-03",
+      "type": "gap-fill",
+      "context": "You ask who pays the electricity.",
+      "text": "¿Quién {{1}} la luz?",
+      "gaps": [
+        {
+          "accepted": [
+            "paga"
+          ],
+          "hint": "pagar"
+        }
+      ],
+      "explanation": "Pagar takes the bill directly: paga la luz.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-1-04",
+      "type": "gap-fill",
+      "context": "You want to read the contract first.",
+      "text": "¿Puedo leer el contrato antes de {{1}}?",
+      "gaps": [
+        {
+          "accepted": [
+            "firmar",
+            "firmarlo"
+          ],
+          "hint": "firmar"
+        }
+      ],
+      "explanation": "After antes de, use the infinitive.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-1-05",
+      "type": "gap-fill",
+      "context": "A bill is too high.",
+      "text": "Me ha llegado una factura muy {{1}}.",
+      "gaps": [
+        {
+          "accepted": [
+            "alta"
+          ],
+          "hint": "alto"
+        }
+      ],
+      "explanation": "Alta agrees with factura (feminine).",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-1-06",
+      "type": "translate",
+      "source": "When do I have to pay the rent?",
+      "accepted": [
+        "¿Cuándo hay que pagar el alquiler?",
+        "¿Cuándo tengo que pagar el alquiler?",
+        "¿Cuándo se paga el alquiler?",
+        "¿Cuándo pago el alquiler?",
+        "¿Cuándo debo pagar el alquiler?"
+      ],
+      "explanation": "Hay que / tengo que + infinitive: what you have to do.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-1-07",
+      "type": "translate",
+      "source": "Can you send me the bill?",
+      "accepted": [
+        "¿Me puede enviar la factura?",
+        "¿Me puedes enviar la factura?",
+        "¿Puede enviarme la factura?",
+        "¿Puedes enviarme la factura?",
+        "¿Me puede mandar la factura?",
+        "¿Me puedes mandar la factura?",
+        "¿Puede mandarme la factura?",
+        "¿Puedes mandarme la factura?"
+      ],
+      "explanation": "Me goes before puede or at the end of enviar: ¿Me puede enviar…? / ¿Puede enviarme…?",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-1-08",
+      "type": "short-answer",
+      "prompt": "You ask how long the contract is for: ¿Para cuánto ___ es el contrato?",
+      "accepted": [
+        "tiempo"
+      ],
+      "explanation": "¿Para cuánto tiempo…? asks how long.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-1-09",
+      "type": "short-answer",
+      "prompt": "You want a copy of the contract: ¿Me puede dar una ___?",
+      "accepted": [
+        "copia"
+      ],
+      "explanation": "Una copia is a copy.",
+      "tags": [
+        "spain-home"
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-1-10",
+      "type": "dictation",
+      "text": "Las facturas se dividen entre todos.",
+      "accepted": [
+        "Las facturas se dividen entre todos.",
+        "Las facturas se dividen entre todos"
+      ],
+      "explanation": "Se dividen agrees with las facturas.",
+      "tags": [
+        "spain-home"
+      ]
+    }
+  ]
+}

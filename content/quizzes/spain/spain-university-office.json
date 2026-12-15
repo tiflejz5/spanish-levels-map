@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-university-office",
+  "topic": "spain-university-office",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: the international office",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-university-office-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want the clerk to sign your form. You say:",
+      "options": [
+        "¿Me puede signar este documento?",
+        "¿Me puede firmar este documento?",
+        "¿Me puede escribir este documento?",
+        "¿Me puede sellar mi nombre?"
+      ],
+      "correct": 1,
+      "explanation": "“To sign” is firmar.",
+      "optionNotes": [
+        "Signar is not used for signing a form.",
+        null,
+        "Escribir is to write.",
+        "Sellar is to stamp, and you stamp a document, not a name."
+      ]
+    },
+    {
+      "id": "spain-university-office-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You explain that you are on an exchange. You say:",
+      "options": [
+        "Soy en el programa de intercambio.",
+        "Estoy en el programa de intercambio.",
+        "Tengo en el programa de intercambio.",
+        "Hay en el programa de intercambio."
+      ],
+      "correct": 1,
+      "explanation": "Being in a place or program takes estar.",
+      "optionNotes": [
+        "Being in a program takes estar.",
+        null,
+        "Tener does not fit here.",
+        "Hay does not take a subject like yo."
+      ]
+    },
+    {
+      "id": "spain-university-office-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The clerk asks: «¿Me dice su apellido?» What does the clerk want?",
+      "options": [
+        "Your surname",
+        "Your first name",
+        "Your address",
+        "Your phone number"
+      ],
+      "correct": 0,
+      "explanation": "El apellido is the surname.",
+      "optionNotes": [
+        null,
+        "The first name is el nombre.",
+        "The address is la dirección.",
+        "The phone number is el número de teléfono."
+      ]
+    },
+    {
+      "id": "spain-university-office-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know when the office is open. You ask:",
+      "options": [
+        "¿Cuál es el horario de abrir?",
+        "¿Cuál es el horario de atención?",
+        "¿Cuándo es el horario?",
+        "¿Qué hora es la oficina?"
+      ],
+      "correct": 1,
+      "explanation": "Opening hours are el horario de atención (or ¿A qué hora abren?).",
+      "optionNotes": [
+        "Use the noun atención, or ask ¿A qué hora abren?",
+        null,
+        "This does not say which hours you mean.",
+        "This asks what time the office is."
+      ]
+    }
+  ]
+}

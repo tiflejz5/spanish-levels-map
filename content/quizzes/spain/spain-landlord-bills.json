@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-landlord-bills",
+  "topic": "spain-landlord-bills",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: talking to the landlord",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-landlord-bills-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know who pays the electricity. You ask:",
+      "options": [
+        "¿Quién paga de la luz?",
+        "¿Quién paga la luz?",
+        "¿Quién paga a la luz?",
+        "¿Quién paga con la luz?"
+      ],
+      "correct": 1,
+      "explanation": "Pagar takes the thing directly: pagar la luz.",
+      "optionNotes": [
+        "Pagar takes the bill with no preposition.",
+        null,
+        "There is no a before the bill.",
+        "Con la luz means with the light."
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to read the contract first. You say:",
+      "options": [
+        "¿Puedo leer el contrato antes de firmar?",
+        "¿Puedo leer el contrato antes de firmo?",
+        "¿Puedo leer el contrato antes firmar?",
+        "¿Puedo leer el contrato antes que firmo?"
+      ],
+      "correct": 0,
+      "explanation": "After antes de, use the infinitive: antes de firmar.",
+      "optionNotes": [
+        null,
+        "After a preposition, use the infinitive.",
+        "Antes needs de before an infinitive.",
+        "Antes que is not used like this."
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The landlord gives you «la llave del portal». Which door does it open?",
+      "options": [
+        "The street door of the building",
+        "Your bedroom",
+        "The mailbox",
+        "The garage"
+      ],
+      "correct": 0,
+      "explanation": "El portal is the building's street door.",
+      "optionNotes": [
+        null,
+        "Your bedroom is tu habitación.",
+        "The mailbox is el buzón.",
+        "The garage is el garaje."
+      ]
+    },
+    {
+      "id": "spain-landlord-bills-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "How do you ask for the monthly rent?",
+      "options": [
+        "¿Cuánto es el alquiler al mes?",
+        "¿Cuánto es el alquilar al mes?",
+        "¿Cuánto es el alquilado al mes?",
+        "¿Cuánto es el aluguel al mes?"
+      ],
+      "correct": 0,
+      "explanation": "The rent is el alquiler; alquilar is the verb.",
+      "optionNotes": [
+        null,
+        "Alquilar is the verb; the rent is el alquiler.",
+        "Alquilado is a participle (rented).",
+        "Aluguel is Portuguese."
+      ]
+    }
+  ]
+}

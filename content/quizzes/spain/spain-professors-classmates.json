@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-professors-classmates",
+  "topic": "spain-professors-classmates",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: professors and classmates",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-professors-classmates-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to ask your professor something after class. You say:",
+      "options": [
+        "Perdone, ¿puedo preguntarle una pregunta?",
+        "Perdone, ¿puedo hacerle una pregunta?",
+        "Perdone, ¿puedo pedirle una pregunta?",
+        "Perdone, ¿puedo darle una pregunta?"
+      ],
+      "correct": 1,
+      "explanation": "You hacer una pregunta (or just preguntar algo).",
+      "optionNotes": [
+        "Preguntar una pregunta repeats the idea; say hacer una pregunta.",
+        null,
+        "Pedir is to ask for something.",
+        "Dar is to give."
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know the deadline for the assignment. You ask:",
+      "options": [
+        "¿Cuál es la fecha de entrega del trabajo?",
+        "¿Cuál es la línea muerta del trabajo?",
+        "¿Cuándo es el trabajo de entrega?",
+        "¿Cuál es el día de trabajo?"
+      ],
+      "correct": 0,
+      "explanation": "The deadline is la fecha de entrega.",
+      "optionNotes": [
+        null,
+        "Línea muerta is a word-for-word translation of deadline.",
+        "Trabajo de entrega is not a phrase; say la fecha de entrega.",
+        "Día de trabajo is a working day."
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The professor says: «Ven a las tutorías». Where should you go?",
+      "options": [
+        "To the professor's office hours",
+        "To a tutoring company",
+        "To the library",
+        "To the exam room"
+      ],
+      "correct": 0,
+      "explanation": "Las tutorías are the professor's office hours.",
+      "optionNotes": [
+        null,
+        "Tutorías at a university are office hours.",
+        "The library is la biblioteca.",
+        "The exam room is el aula de examen."
+      ]
+    },
+    {
+      "id": "spain-professors-classmates-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You suggest meeting a classmate on Thursday. You say:",
+      "options": [
+        "¿Quedamos a jueves?",
+        "¿Quedamos el jueves?",
+        "¿Quedamos en jueves?",
+        "¿Quedamos jueves en?"
+      ],
+      "correct": 1,
+      "explanation": "Days of the week take el: el jueves.",
+      "optionNotes": [
+        "Days take el, not a.",
+        null,
+        "Days take el, not en.",
+        "The word order is wrong."
+      ]
+    }
+  ]
+}

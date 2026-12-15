@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-bank",
+  "topic": "spain-bank",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: at the bank",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-bank-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want a bank account. You say:",
+      "options": [
+        "Quería abrir un conto.",
+        "Quería abrir una cuenta.",
+        "Quería abrir una cuente.",
+        "Quería abrir un banco."
+      ],
+      "correct": 1,
+      "explanation": "An account is una cuenta.",
+      "optionNotes": [
+        "Conto is not a Spanish word.",
+        null,
+        "The word is cuenta.",
+        "You open an account, not a bank."
+      ]
+    },
+    {
+      "id": "spain-bank-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know if the account costs money. You ask:",
+      "options": [
+        "¿Hay comisiones?",
+        "¿Hay misiones?",
+        "¿Hay comidas?",
+        "¿Hay cuentas?"
+      ],
+      "correct": 0,
+      "explanation": "Bank fees are comisiones.",
+      "optionNotes": [
+        null,
+        "Misiones are missions.",
+        "Comidas are meals.",
+        "This asks if there are accounts."
+      ]
+    },
+    {
+      "id": "spain-bank-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The ATM has kept your card. You say:",
+      "options": [
+        "El cajero se ha tragado la tarjeta.",
+        "El cajero se ha comido la cuenta.",
+        "El cajero ha perdido mi tarjeta.",
+        "La tarjeta ha tragado el cajero."
+      ],
+      "correct": 0,
+      "explanation": "Tragarse la tarjeta: the ATM swallowed the card.",
+      "optionNotes": [
+        null,
+        "Cuenta is the account, not the card.",
+        "The machine didn't lose it; it kept it.",
+        "The subject and object are swapped."
+      ]
+    },
+    {
+      "id": "spain-bank-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You lost your card yesterday. In Spain you say:",
+      "options": [
+        "Ayer he perdido la tarjeta.",
+        "Ayer perdí la tarjeta.",
+        "Ayer perdo la tarjeta.",
+        "Ayer perdiendo la tarjeta."
+      ],
+      "correct": 1,
+      "explanation": "In Spain, ayer takes the pretérito indefinido: perdí.",
+      "optionNotes": [
+        "With ayer, use perdí.",
+        null,
+        "Perdo is not a form of perder.",
+        "Perdiendo is a gerund."
+      ]
+    }
+  ]
+}
