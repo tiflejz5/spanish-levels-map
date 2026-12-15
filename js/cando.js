@@ -2,7 +2,7 @@
  * cando.js — "I can…" statements (stage 12, DESIGN.md 3.17): concrete abilities instead of percentages.
  *
  *   todayCard()        "You can already…" under the hero on Today: the last 3 reached statements and
- *                      "Next: <statement> · 2 stops left" with a link to its first open stop, and "See all you can do"
+ *                      "Next: <statement> · 2 stops left" (the one the trail completes first) with a link to its first open stop, and "See all you can do"
  *   reachedIds()       ids reached now (the daily session takes a snapshot when it starts)
  *   newlySince(ids)    statements reached since that snapshot (the end screen of the session announces them)
  *   statsTile()        a short tile on Stats: "12 of 48" and a link to the full list
@@ -51,6 +51,14 @@ window.LM = window.LM || {};
     return K().evaluate(LM.CANDO, r.state, passedFn());
   }
 
+  /** A stop's place on the trail (CEFR lessons in order; unknown ids → undefined, i.e. last). */
+  function trailOrder() {
+    const rank = {};
+    let n = 0;
+    ((LM.TRAIL && LM.TRAIL.levels) || []).forEach(function (lv) { lv.units.forEach(function (u) { u.stops.forEach(function (s) { if (s.type === "lesson") rank[s.id] = n++; }); }); });
+    return function (id) { return rank[id]; };
+  }
+
   function reachedIds() { return items().filter(function (x) { return x.reached; }).map(function (x) { return x.id; }); }
 
   function newlySince(before) {
@@ -65,10 +73,11 @@ window.LM = window.LM || {};
     return g.id + " · " + LM.ui.landLabel(g.id);
   }
 
-  /** The first linked stop that is not passed yet: { title, href } (the trail sheet, or the topic page). */
+  /** The open linked stop that comes first on the trail: { title, href } (the trail sheet, or the topic page). */
   function firstOpen(x) {
-    const passed = passedFn();
-    const id = x.links.find(function (l) { return !passed(l); });
+    const order = trailOrder();
+    const rank = function (l) { const n = order(l); return typeof n === "number" ? n : Infinity; };
+    const id = x.open.slice().sort(function (a, b) { return rank(a) - rank(b); })[0];
     if (!id) return null;
     const t = LM.syl.topic(id);
     const onTrail = LM.trail && LM.trail.ready() && LM.trail.stopInfo(id);
@@ -83,7 +92,7 @@ window.LM = window.LM || {};
     if (!ready()) return null;
     const list = items();
     const last = K().recent(list, 3);
-    const next = K().nextUp(list);
+    const next = K().nextUp(list, trailOrder());
     const reached = list.filter(function (x) { return x.reached; }).length;
     const open = next ? firstOpen(next) : null;
     return el("section", { class: "card bento-tile cando-card", "aria-labelledby": "cando-title" }, [

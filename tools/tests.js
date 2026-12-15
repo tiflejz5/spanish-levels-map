@@ -3400,6 +3400,17 @@ console.log("\n\"I can…\" statements: reached, by hand, recent and next (js/ca
     it = K.evaluate(DATA, st, passedOf(["t1", "t2", "t3", "t4", "t5", "t6"]));
     assert.strictEqual(K.nextUp(it), null);
   });
+  test("nextUp with the trail order: the statement the trail completes first (its last open stop comes earliest), then fewer stops left", function () {
+    const rank = { t1: 1, t2: 2, t3: 3, t4: 4, t5: 5, t6: 6 };
+    const order = function (id) { return rank[id]; };
+    let it = K.evaluate(DATA, K.emptyState(), passedOf([]));
+    assert.strictEqual(K.nextUp(it, order).id, "a1-hello");
+    it = K.evaluate(DATA, K.emptyState(), passedOf(["t1"]));
+    assert.deepStrictEqual([K.nextUp(it, order).id, K.nextUp(it, order).left], ["es-bar", 1], "t2 comes before a1-order's t3");
+    it = K.evaluate(DATA, K.emptyState(), passedOf(["t1", "t2", "t4"]));
+    assert.strictEqual(K.nextUp(it, order).id, "a1-order", "t3 comes before a1-time's t5 (both 1 left)");
+    assert.deepStrictEqual(it.find(function (x) { return x.id === "a1-order"; }).open, ["t3"]);
+  });
   test("grouped: groups in source order, reached ones first, each part in list order", function () {
     const st = { manual: {}, seen: { "a1-time": "2026-12-10" } };
     const g = K.grouped(K.evaluate(DATA, st, passedOf(["t4", "t5", "t2"])));

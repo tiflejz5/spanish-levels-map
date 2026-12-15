@@ -6,12 +6,13 @@
  *     manual — ticked (true) or unticked (false) by hand; only where it differs from the automatic value
  *     seen   — the day a statement was first found reached (for "the last 3" and the session announcement)
  *
- *   evaluate(data, state, isPassed)   every statement: { id, text, links, group, track, groupTitle, order, done, total, left, auto, manual, reached, at }
+ *   evaluate(data, state, isPassed)   every statement: { id, text, links, group, track, groupTitle, order, done, total, left, open, auto, manual, reached, at }
  *                                     auto = every linked stop passed (isPassed(id): the trail stop is passed or the topic is ticked "I know this")
  *   setManual(state, id, value, auto) a new state; setting the automatic value drops the override
  *   sync(items, state, today)         { state, newly: [id], changed } — dates for newly reached statements, none for un-reached ones
  *   recent(items, n)                  the last n reached (newest day first; later in the list first on the same day)
- *   nextUp(items)                     the open statement with the fewest stops left (the earlier one on a tie), or null
+ *   nextUp(items, order?)             the open statement the trail completes first (order(id) = place on the trail), then the
+ *                                     one with the fewest stops left, then the earlier one; or null
  *   grouped(items)                    [ { id, track, title, reached, total, items } ] in source order, reached ones first
  *   tail(text)                        "I can order…" → "order…" (for "You can already…")
  *   sanitize(raw)                     stored or imported state → a valid state (junk dropped)
@@ -51,13 +52,14 @@ window.LM = window.LM || {};
     ((data && data.groups) || []).forEach(function (g) {
       (g.statements || []).forEach(function (s) {
         const links = s.links || [];
-        const done = links.filter(function (id) { return isPassed(id); }).length;
+        const open = links.filter(function (id) { return !isPassed(id); });
+        const done = links.length - open.length;
         const auto = links.length > 0 && done === links.length;
         const manual = Object.prototype.hasOwnProperty.call(st.manual, s.id) ? st.manual[s.id] : null;
         const reached = manual === null ? auto : manual;
         out.push({
           id: s.id, text: s.text, links: links.slice(), group: g.id, track: g.track === true, groupTitle: g.title || null, order: order++,
-          done: done, total: links.length, left: links.length - done, auto: auto, manual: manual, reached: reached,
+          done: done, total: links.length, left: open.length, open: open, auto: auto, manual: manual, reached: reached,
           at: reached ? (st.seen[s.id] || "") : ""
         });
       });
@@ -91,11 +93,17 @@ window.LM = window.LM || {};
     }).slice(0, n);
   }
 
-  function nextUp(items) {
-    let best = null;
+  /**
+   * order(id) → the stop's place on the trail (optional): the trail completes a statement at its last open stop, so the
+   * statement whose last open stop comes first is next; then fewer stops left; then the earlier one in the list.
+   */
+  function nextUp(items, order) {
+    const at = function (x) { return order ? Math.max.apply(null, x.open.map(function (id) { const n = order(id); return typeof n === "number" ? n : Infinity; })) : 0; };
+    let best = null, bestAt = 0;
     items.forEach(function (x) {
       if (x.reached || x.left <= 0) return;
-      if (!best || x.left < best.left) best = x;
+      const a = at(x);
+      if (!best || a < bestAt || (a === bestAt && x.left < best.left)) { best = x; bestAt = a; }
     });
     return best;
   }
