@@ -41,6 +41,9 @@
  *                      this is NOT slm.placement (the placement test)
  *   slm.phrases   { version: 1, profiles: { <id>: { starred: [ "opinion-05", … ] } } }
  *                    — favorite phrases from the writing phrase bank (js/writing-phrases.js, pack v6); phrase id from content/writing/phrases.json
+ *   slm.cando     { version: 1, profiles: { <id>: { manual: { <statement id>: true | false }, seen: { <statement id>: "YYYY-MM-DD" } } } }
+ *                    — "I can…" statements (stage 12, js/cando-logic.js): manual = ticked / unticked by hand where it differs from
+ *                      the trail; seen = the day a statement was first found reached; statement ids from content/can-do.json
  *
  * Mistake log entry:
  *   { id, createdAt: "YYYY-MM-DD", context, myAnswer, correct, rule, source,
@@ -70,7 +73,7 @@ window.LM = window.LM || {};
   // Per-profile learning data kept by this file: kind → key id (key = PREFIX + id)
   const KIND_IDS = { journal: "journal", activity: "activity", levelTest: "placement", celebrated: "celebrated", exercises: "exercises",
     attempts: "attempts", autojournal: "autojournal", prefs: "prefs", notes: "notes",
-    exams: "exams", speaking: "speaking", levelTests: "finals", phrases: "phrases" };
+    exams: "exams", speaking: "speaking", levelTests: "finals", phrases: "phrases", cando: "cando" };
   const KEYS = {};
   Object.keys(KIND_IDS).forEach(function (kind) { KEYS[kind] = PREFIX + KIND_IDS[kind]; });
   const VERSION = 1;
@@ -147,6 +150,7 @@ window.LM = window.LM || {};
     if (kind === "speaking") return { sessions: [] };
     if (kind === "levelTests") return { levels: {} };
     if (kind === "phrases") return { starred: [] };
+    if (kind === "cando") return { manual: {}, seen: {} };
     return { last: null };
   }
 
@@ -290,6 +294,7 @@ window.LM = window.LM || {};
       });
       return { levels: levels };
     }
+    if (kind === "cando") return LM.candoLogic.sanitize(raw); // stage 12: "I can…" ticks by hand and first-reached days
     if (kind === "phrases") {
       const seen = {};
       const starred = [];
@@ -698,6 +703,23 @@ window.LM = window.LM || {};
     rec.starred.push(id);
     save("phrases");
     return true;
+  }
+
+  // ---------- "I can…" statements (slm.cando, stage 12) ----------
+
+  /** The active profile's can-do state (a copy; empty without a profile). */
+  function candoState() {
+    const pid = activeId();
+    const rec = pid ? load("cando").profiles[pid] : null;
+    return LM.candoLogic.sanitize(rec);
+  }
+
+  /** Saves a new can-do state for the active profile (nothing without a profile). */
+  function saveCandoState(state) {
+    const pid = activeId();
+    if (!pid) return;
+    load("cando").profiles[pid] = LM.candoLogic.sanitize(state);
+    save("cando");
   }
 
   /** Day the "I know this" suggestion was refused for a set (or null), and saving a refusal. */
@@ -1149,6 +1171,8 @@ window.LM = window.LM || {};
     finalResult: finalResult,
     starredPhrases: starredPhrases,
     togglePhraseStar: togglePhraseStar,
+    candoState: candoState,
+    saveCandoState: saveCandoState,
     passedLevels: passedLevels,
     saveFinalResult: saveFinalResult,
     setScore: setScore,

@@ -24,6 +24,7 @@ require(path.join(__dirname, "..", "js", "final-logic.js"));
 require(path.join(__dirname, "..", "js", "cards-logic.js"));
 require(path.join(__dirname, "..", "js", "cards-schedule.js"));
 require(path.join(__dirname, "..", "js", "trail-logic.js"));
+require(path.join(__dirname, "..", "js", "cando-logic.js"));
 const L = global.LM.learn;
 const X = global.LM.exLogic;
 
@@ -3327,6 +3328,124 @@ console.log("\n\"I can…\" statements: the source check (tools/build/cando.js)"
     const r = CD.check(C.readJson(path.join(C.CONTENT, "can-do.json")), { topics: ctx.topics, syllabus: ctx.syllabus });
     assert.deepStrictEqual(r.errors, []);
     assert.deepStrictEqual(r.warnings, []);
+  });
+}
+
+console.log("\n\"I can…\" statements: reached, by hand, recent and next (js/cando-logic.js)");
+{
+  const K = global.LM.candoLogic;
+  const DATA = { groups: [
+    { id: "A1", statements: [
+      { id: "a1-hello", text: "I can say hello", links: ["t1"] },
+      { id: "a1-order", text: "I can order in a café", links: ["t1", "t2", "t3"] },
+      { id: "a1-time", text: "I can tell the time", links: ["t4", "t5"] }
+    ] },
+    { id: "A2", statements: [{ id: "a2-past", text: "I can say what I did", links: ["t6"] }] },
+    { id: "spain", track: true, title: "Life in Spain", statements: [{ id: "es-bar", text: "I can pay in a bar", links: ["t2"] }] }
+  ] };
+  const passedOf = function (ids) { return function (id) { return ids.indexOf(id) !== -1; }; };
+  test("reached = every linked stop passed; done / total / left are counted per statement", function () {
+    const it = K.evaluate(DATA, K.emptyState(), passedOf(["t1", "t2"]));
+    const by = {}; it.forEach(function (x) { by[x.id] = x; });
+    assert.deepStrictEqual([by["a1-hello"].reached, by["a1-hello"].auto], [true, true]);
+    assert.deepStrictEqual([by["a1-order"].reached, by["a1-order"].done, by["a1-order"].total, by["a1-order"].left], [false, 2, 3, 1]);
+    assert.strictEqual(by["es-bar"].reached, true);
+    assert.deepStrictEqual(it.map(function (x) { return x.group; }), ["A1", "A1", "A1", "A2", "spain"]);
+  });
+  test("by hand: ticking reaches an open statement, unticking un-reaches an automatic one", function () {
+    let st = K.emptyState();
+    st = K.setManual(st, "a1-time", true, false);
+    st = K.setManual(st, "a1-hello", false, true);
+    const by = {}; K.evaluate(DATA, st, passedOf(["t1"])).forEach(function (x) { by[x.id] = x; });
+    assert.deepStrictEqual([by["a1-time"].reached, by["a1-time"].manual], [true, true]);
+    assert.deepStrictEqual([by["a1-hello"].reached, by["a1-hello"].auto, by["a1-hello"].manual], [false, true, false]);
+  });
+  test("by hand: setting the automatic value again drops the override, so later progress counts", function () {
+    let st = K.setManual(K.emptyState(), "a1-hello", false, true);
+    st = K.setManual(st, "a1-hello", true, true);
+    assert.deepStrictEqual(st.manual, {});
+    st = K.setManual(st, "a1-time", true, false);
+    st = K.setManual(st, "a1-time", false, false);
+    assert.deepStrictEqual(st.manual, {});
+    assert.strictEqual(K.setManual(st, "a1-hello", "yes", true), st, "not a boolean: no change");
+  });
+  test("sync: a newly reached statement gets today's date and is returned once; one no longer reached loses it", function () {
+    const st = K.emptyState();
+    let r = K.sync(K.evaluate(DATA, st, passedOf(["t1"])), st, "2026-12-15");
+    assert.deepStrictEqual(r.newly, ["a1-hello"]);
+    assert.deepStrictEqual(r.state.seen, { "a1-hello": "2026-12-15" });
+    assert.strictEqual(r.changed, true);
+    r = K.sync(K.evaluate(DATA, r.state, passedOf(["t1"])), r.state, "2026-12-16");
+    assert.deepStrictEqual([r.newly, r.changed, r.state.seen["a1-hello"]], [[], false, "2026-12-15"]);
+    r = K.sync(K.evaluate(DATA, r.state, passedOf([])), r.state, "2026-12-17");
+    assert.deepStrictEqual([r.state.seen, r.changed], [{}, true]);
+  });
+  test("sync does not change the state it is given", function () {
+    const st = K.emptyState();
+    K.sync(K.evaluate(DATA, st, passedOf(["t1"])), st, "2026-12-15");
+    assert.deepStrictEqual(st, K.emptyState());
+  });
+  test("recent: the last reached, newest day first, later in the list first on the same day", function () {
+    const st = { manual: {}, seen: { "a1-hello": "2026-12-01", "a1-time": "2026-12-10", "a2-past": "2026-12-10", "es-bar": "2026-12-05" } };
+    const it = K.evaluate(DATA, st, passedOf(["t1", "t2", "t4", "t5", "t6"]));
+    assert.deepStrictEqual(K.recent(it, 3).map(function (x) { return x.id; }), ["a2-past", "a1-time", "es-bar"]);
+    assert.deepStrictEqual(K.recent(it, 10).length, 4);
+  });
+  test("nextUp: the open statement with the fewest stops left, the earlier one on a tie; unticked-by-hand ones are skipped", function () {
+    let it = K.evaluate(DATA, K.emptyState(), passedOf(["t1", "t2"]));
+    assert.deepStrictEqual([K.nextUp(it).id, K.nextUp(it).left], ["a1-order", 1]);
+    it = K.evaluate(DATA, K.emptyState(), passedOf([]));
+    assert.strictEqual(K.nextUp(it).id, "a1-hello");
+    const st = K.setManual(K.emptyState(), "es-bar", false, true);
+    it = K.evaluate(DATA, st, passedOf(["t1", "t2", "t3", "t4", "t5", "t6"]));
+    assert.strictEqual(K.nextUp(it), null);
+  });
+  test("grouped: groups in source order, reached ones first, each part in list order", function () {
+    const st = { manual: {}, seen: { "a1-time": "2026-12-10" } };
+    const g = K.grouped(K.evaluate(DATA, st, passedOf(["t4", "t5", "t2"])));
+    assert.deepStrictEqual(g.map(function (x) { return [x.id, x.track, x.reached]; }), [["A1", false, 1], ["A2", false, 0], ["spain", true, 1]]);
+    assert.deepStrictEqual(g[0].items.map(function (x) { return x.id; }), ["a1-time", "a1-hello", "a1-order"]);
+    assert.strictEqual(g[2].title, "Life in Spain");
+  });
+  test("tail: the words after \"I can \" for \"You can already…\"; other texts unchanged", function () {
+    assert.strictEqual(K.tail("I can order in a café"), "order in a café");
+    assert.strictEqual(K.tail("Order in a café"), "Order in a café");
+  });
+  test("sanitize: junk in the stored state is dropped (bad ids, non-boolean ticks, bad days); a missing state is empty", function () {
+    const s = K.sanitize({ manual: { "a1-hello": true, "a1-time": false, "Bad Id": true, "a2-past": "yes" }, seen: { "a1-hello": "2026-12-01", "a1-time": "yesterday", "x": "2026-12-01" } });
+    assert.deepStrictEqual(s, { manual: { "a1-hello": true, "a1-time": false }, seen: { "a1-hello": "2026-12-01" } });
+    assert.deepStrictEqual(K.sanitize(null), K.emptyState());
+    assert.deepStrictEqual(K.sanitize([1, 2]), K.emptyState());
+  });
+  test("slm.cando: per profile, kept by export → import, cleared by reset and profile deletion, junk filtered on import", function () {
+    freshPD();
+    assert.strictEqual(PD.KEYS.cando, "slm.cando");
+    assert.deepStrictEqual(PD.candoState(), K.emptyState());
+    PD.saveCandoState({ manual: { "a1-hello": true }, seen: { "a1-hello": "2026-12-15" } });
+    assert.deepStrictEqual(PD.candoState().manual, { "a1-hello": true });
+    activeProfile = "p2";
+    assert.deepStrictEqual(PD.candoState(), K.emptyState(), "another profile");
+    activeProfile = null;
+    PD.saveCandoState({ manual: { "a1-time": true }, seen: {} });
+    assert.deepStrictEqual(PD.candoState(), K.emptyState(), "no profile");
+    activeProfile = "p1";
+    const dump = JSON.parse(JSON.stringify(LEARN.exportData()));
+    assert.deepStrictEqual(dump.cando.profiles.p1.seen, { "a1-hello": "2026-12-15" });
+    LEARN.clearAll();
+    assert.deepStrictEqual(PD.candoState(), K.emptyState(), "reset");
+    LEARN.applyImport(LEARN.parseImport(dump), ["p1"]);
+    assert.deepStrictEqual(PD.candoState().manual, { "a1-hello": true }, "import");
+    LEARN.applyImport(LEARN.parseImport({ cando: { version: 1, profiles: { p1: { manual: { "a1-hello": "yes" }, seen: { "a1-hello": "soon" } } } } }), ["p1"]);
+    assert.deepStrictEqual(PD.candoState(), K.emptyState(), "junk");
+    PD.saveCandoState({ manual: { "a1-hello": false }, seen: {} });
+    LEARN.removeProfile("p1");
+    assert.deepStrictEqual(PD.candoState(), K.emptyState(), "profile deleted");
+    freshPD();
+  });
+  test("an empty or missing source gives no statements, no recent and no next", function () {
+    assert.deepStrictEqual(K.evaluate(null, K.emptyState(), passedOf([])), []);
+    assert.deepStrictEqual(K.recent([], 3), []);
+    assert.strictEqual(K.nextUp([]), null);
   });
 }
 
