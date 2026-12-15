@@ -1129,18 +1129,24 @@ async function main() {
     ok(!p.errs.length, "JS errors: " + p.errs[0]);
     await s.ctx.close();
   });
-  await test("the real track while \"soon\": its page and scenario pages open by link, no sidebar entry, the daily session stays on the course", async function () {
+  // A scenario of the real track has content when its page exists (the session may take only those)
+  const fs_has = function (id) { const t = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "tracks.json"), "utf8")).tracks[0]; return fs.existsSync(path.join(ROOT, "content", "pages", t.id, id.slice(t.id.length + 1) + ".md")); };
+  await test("the real track while \"soon\": its page and scenario pages open by link, no sidebar entry, the daily session takes only written scenarios", async function () {
     const real = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "tracks.json"), "utf8")).tracks[0];
     const s = await session(1280, 860, true);
     const p = s.page;
     await visit(p, "#/" + real.id, 900);
     ok((await viewText(p)).indexOf(real.title) !== -1 && /Being written/.test(await viewText(p)), "track page");
     ok(await p.locator(".sb-track").count() === 0, "a soon track in the sidebar");
-    const first = real.units[0].topics[0];
-    await visit(p, "#/" + real.id + "/" + first.id.slice(real.id.length + 1), 900);
-    ok(/is being written/.test(await viewText(p)) && (await viewText(p)).indexOf(first.title) !== -1, "scenario page");
+    const slugOf = function (t) { return t.id.slice(real.id.length + 1); };
+    const all = [].concat.apply([], real.units.map(function (u) { return u.topics; }));
+    const unwritten = all.find(function (t) { return !fs.existsSync(path.join(ROOT, "content", "pages", real.id, slugOf(t) + ".md")); });
+    if (unwritten) {
+      await visit(p, "#/" + real.id + "/" + slugOf(unwritten), 900);
+      ok(/is being written/.test(await viewText(p)) && (await viewText(p)).indexOf(unwritten.title) !== -1, "scenario page without content");
+    }
     const plan = await p.evaluate(function () { return LM.daily.planNow().steps.filter(function (x) { return x.stop; }).map(function (x) { return x.stop.id; }); });
-    ok(plan.every(function (id) { return id.indexOf(real.id + "-") !== 0; }), "the session took a scenario without content: " + plan.join());
+    ok(plan.every(function (id) { return id.indexOf(real.id + "-") !== 0 || fs_has(id); }), "the session took a scenario without content: " + plan.join());
     ok(!p.errs.length, "JS errors: " + p.errs[0]);
     await s.ctx.close();
   });
