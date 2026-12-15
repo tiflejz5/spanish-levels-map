@@ -430,10 +430,10 @@ async function main() {
     await visit(s.page, "#/review", 700);
     await s.page.click("#profile-btn");
     await s.page.waitForTimeout(300);
-    const radios = await s.page.locator(".menu-radio").count();
+    const radios = await s.page.locator(".menu-radio[data-voice-variant]").count();
     ok(radios >= 2, "voice radios: " + radios);
-    await s.page.locator(".menu-radio").nth(1).click();
-    const pref = await s.page.evaluate(function () { return { v: LM.profileData.prefs().voiceVariant, want: LM.APP.speech.variants[1].id, checked: document.querySelectorAll(".menu-radio[aria-checked='true']").length }; });
+    await s.page.locator(".menu-radio[data-voice-variant]").nth(1).click();
+    const pref = await s.page.evaluate(function () { return { v: LM.profileData.prefs().voiceVariant, want: LM.APP.speech.variants[1].id, checked: document.querySelectorAll(".menu-radio[data-voice-variant][aria-checked='true']").length }; });
     ok(pref.v === pref.want && pref.checked === 1, JSON.stringify(pref));
     ok(!s.page.errs.length, "JS errors: " + s.page.errs[0]);
     await s.ctx.close();
