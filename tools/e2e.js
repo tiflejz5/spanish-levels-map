@@ -850,8 +850,8 @@ async function main() {
     ok(!/needs a profile|Create a profile/.test(t), "a profile wall");
     ok(await p.locator(".today-hero .btn-primary").count() === 1, "the hero has not exactly one primary button");
     ok(/Start \(about 10 min\)/.test(await p.innerText(".hero-start")), "Start button text");
-    const order = await p.evaluate(function () { return [].slice.call(document.querySelectorAll(".today-stack > *")).map(function (n) { return n.className.split(" ").filter(function (c) { return /^(today-hero|next-card|pw-card|today-row|map-card)$/.test(c); })[0] || n.className; }); });
-    ok(JSON.stringify(order) === JSON.stringify(["today-hero", "next-card", "pw-card", "today-row", "map-card"]), "Today order: " + order.join(", "));
+    const order = await p.evaluate(function () { return [].slice.call(document.querySelectorAll(".today-stack > *")).map(function (n) { return n.className.split(" ").filter(function (c) { return /^(today-hero|cando-card|next-card|pw-card|today-row|map-card)$/.test(c); })[0] || n.className; }); });
+    ok(JSON.stringify(order) === JSON.stringify(["today-hero", "cando-card", "next-card", "pw-card", "today-row", "map-card"]), "Today order: " + order.join(", "));
     await p.click(".hero-start");
     await p.waitForSelector(".daily-steps");
     ok(/^Part 1 of 3/.test((await p.innerText(".daily-steps-text")).trim()), "step indicator: " + await p.innerText(".daily-steps-text"));
@@ -964,6 +964,38 @@ async function main() {
     ok(/Hide the map/.test(await p.innerText(".map-fold-summary")), "summary label");
     const d = await p.evaluate(function () { return [document.documentElement.scrollWidth, document.documentElement.clientWidth]; });
     ok(d[0] <= d[1], "horizontal scroll " + d.join(">"));
+    ok(!p.errs.length, "JS errors: " + p.errs[0]);
+    await s.ctx.close();
+  });
+
+
+  console.log("\n\"I can…\" statements (stage 12): the Today card, the session announcement, the full list, ticks by hand");
+  const canDo = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "can-do.json"), "utf8"));
+  const firstStopId = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "trail.js"), "utf8").replace(/^[\s\S]*?LM\.TRAIL = /, "").replace(/;\s*$/, "")).levels[0].units[0].stops[0].id;
+  // A statement of the first level that the first trail stop completes once its other links are ticked "I know this"
+  const canFirst = canDo.groups[0].statements.filter(function (x) { return x.links.indexOf(firstStopId) !== -1 && x.links.length > 1; })[0];
+  await test("a statement reached in the daily session is announced on the end screen and listed on Today", async function () {
+    ok(canFirst, "no statement of the first level links the first stop " + firstStopId + " with other stops");
+    const others = canFirst.links.filter(function (id) { return id !== firstStopId; });
+    const s = await session(1280, 860, true);
+    const p = s.page;
+    await visit(p, "#/a1", 900);
+    await p.evaluate(function (ids) { ids.forEach(function (id) { LM.app.setProgress(id, true); }); }, others);
+    await visit(p, "#/today", 1100);
+    const card = (await p.innerText(".cando-card")).replace(/\s+/g, " ");
+    ok(/You can already/.test(card) && card.indexOf(canFirst.text) !== -1 && /\(1 stop left\)/.test(card), "Today card before: " + card);
+    await p.click(".hero-start");
+    await p.waitForSelector(".daily-steps");
+    await playDaily(p);
+    const end = await p.innerText(".daily-can");
+    ok(/New: you can now/.test(end) && end.indexOf(canFirst.text) !== -1, "end screen: " + end);
+    ok(/New: you can now/.test(await p.innerText("body")), "no celebration card");
+    await p.click(".daily-end a.btn-primary");
+    await p.waitForTimeout(900);
+    const after = (await p.innerText(".cando-recent")).replace(/\s+/g, " ");
+    ok(after.indexOf(canFirst.text.replace(/^I can /, "")) !== -1, "Today card after: " + after);
+    const seen = await p.evaluate(function () { const pid = LM.app.getActiveProfile().id; return JSON.parse(localStorage.getItem("slm.cando")).profiles[pid].seen; });
+    ok(seen[canFirst.id] && Object.keys(seen).length === 1, "slm.cando seen: " + JSON.stringify(seen));
     ok(!p.errs.length, "JS errors: " + p.errs[0]);
     await s.ctx.close();
   });

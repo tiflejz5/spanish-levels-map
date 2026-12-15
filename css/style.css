@@ -4141,3 +4141,17 @@ html[data-voice="none"] .start-novoice { display: block; color: var(--ink-muted)
   .start-read { justify-content: center; }
 }
 @media print { .start-actions, .start-foot, .start-how, .dlg-bar, .table-add { display: none !important; } }
+
+/* "I can…" statements (stage 12, js/cando.js; DESIGN.md 3.13): the Today card, the session announcement, #/stats/can-do */
+.cando-head, .cando-group-head { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+.cando-head .tile-title, .cando-group-head .tile-title { flex: 1 1 auto; min-width: 0; }
+.cando-count { font-size: var(--fs-sm); color: var(--ink-muted); font-weight: 600; }
+.cando-recent, .daily-can-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.cando-recent-item, .daily-can-list li { display: flex; align-items: flex-start; gap: var(--space-2); overflow-wrap: anywhere; }
+.cando-tick { flex-shrink: 0; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--success-fill); color: var(--on-accent); }
+.cando-next { margin: 0; color: var(--ink-muted); overflow-wrap: anywhere; }
+.cando-next strong { color: var(--ink); font-weight: 600; }
+.cando-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.cando-actions .btn { min-height: 44px; }
+.daily-can { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--success-soft); display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+.daily-can .daily-sub { margin: 0; }

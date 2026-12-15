@@ -3,6 +3,7 @@
  *   1. hero: date and land, greeting, the goal countdown and the week's trail stops (js/goal.js), ONE primary button
  *      "Start (about 10 min)" that opens the daily session (#/today/session, js/daily.js); a folded "Set a goal" form
  *      while there is no date,
+ *   1b. "You can already…" (stage 12, js/cando.js): the last 3 "I can…" statements reached and the next one,
  *   2. the next trail stop with a secondary "Open the stop",
  *   3. reviews (LM.review.todayCard), 4. streak | my nearest exam or shortcuts,
  *   5. the map: "Map covered" and the topographic A1→C2 trail; folded behind "Show the map" under 768 px.
@@ -464,9 +465,10 @@ window.LM = window.LM || {};
 
     view.className = "view tool-view today-view";
     view.dataset.file = HASH;
-    // Stage 9 order: hero (one Start button), next stop, reviews, streak, the map
+    // Stage 9 order: hero (one Start button), next stop, reviews, streak, the map; stage 12: "You can already…" under the hero
     view.replaceChildren(el("div", { class: "today-stack" }, [
       heroCard(stats),
+      LM.cando ? LM.cando.todayCard() : null, // stage 12: "You can already…"
       nextCard(stats),
       LM.review ? LM.review.todayCard() : null, // "Review": state with a number or a low zero card
       el("div", { class: "today-row" }, [streakTile(), exam || shortcutsTile()]),
