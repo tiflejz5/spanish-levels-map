@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "id": "spain-supermarket-market-1",
+  "topic": "spain-supermarket-market",
+  "level": "A1",
+  "title": "Supermarket and market: check yourself",
+  "intro": "10 tasks: finding things, waiting your turn, ordering by weight, paying.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-supermarket-market-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "medio kilo",
+          "half a kilo"
+        ],
+        [
+          "cien gramos",
+          "a hundred grams"
+        ],
+        [
+          "¿Quién es el último?",
+          "Who's last in line?"
+        ],
+        [
+          "nada más",
+          "nothing else"
+        ],
+        [
+          "la bolsa",
+          "the bag"
+        ]
+      ],
+      "explanation": "Quantities and the phrases of a market stall.",
+      "tags": [
+        "spain-shopping"
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match each question with a good reply.",
+      "pairs": [
+        [
+          "¿Quién es el último?",
+          "Yo."
+        ],
+        [
+          "¿Algo más?",
+          "No, nada más, gracias."
+        ],
+        [
+          "¿Quiere bolsa?",
+          "Sí, por favor."
+        ],
+        [
+          "¿Dónde está la leche?",
+          "Al fondo, a la derecha."
+        ]
+      ],
+      "explanation": "Short questions at a stall and in a supermarket, with short answers.",
+      "tags": [
+        "spain-shopping"
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-1-03",
+      "type": "gap-fill",
+      "context": "You order at a counter.",
+      "text": "Póngame medio kilo {{1}} tomates, por favor.",
+      "gaps": [
+        {
+          "accepted": [
+            "de"
+          ]
+        }
+      ],
+      "explanation": "A quantity takes de before the food.",
+      "tags": [
+        "spain-shopping"
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-1-04",
+      "type": "gap-fill",
+      "context": "You ask where the eggs are.",
+      "text": "¿Dónde {{1}} los huevos?",
+      "gaps": [
+        {
+          "accepted": [
+            "están"
+          ],
+          "hint": "estar"
+        }
+      ],
+      "explanation": "Plural things take están.",
+      "tags": [
+        "spain-shopping"
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-1-05",
+      "type": "gap-fill",
+      "context": "You arrive at a stall and ask who you follow.",
+      "text": "¿Quién es {{1}} último?",
+      "gaps": [
+        {
+          "accepted": [
+            "el"
+          ]
+        }
+      ],
+      "explanation": "This fixed question needs el.",
+      "tags": [
+        "spain-shopping"
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-1-06",
+      "type": "translate",
+      "source": "A kilo of oranges, please.",
+      "accepted": [
+        "Un kilo de naranjas, por favor.",
+        "Póngame un kilo de naranjas, por favor.",
+        "¿Me pone un kilo de naranjas, por favor?",
+        "Un kilo de naranjas."
+      ],
+      "explanation": "Kilo is masculine: un kilo; the food follows de.",
+      "tags": [
+        "spain-shopping"
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-1-07",
+      "type": "translate",
+      "source": "How much is it all?",
+      "accepted": [
+        "¿Cuánto es todo?",
+        "¿Cuánto es en total?",
+        "¿Cuánto cuesta todo?",
+        "¿Cuánto es todo junto?"
+      ],
+      "explanation": "¿Cuánto es todo? asks for the total.",
+      "tags": [
+        "spain-shopping"
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-1-08",
+      "type": "short-answer",
+      "prompt": "You can't find something in the supermarket. Complete: No lo ___.",
+      "accepted": [
+        "encuentro",
+        "veo"
+      ],
+      "explanation": "No lo encuentro (encontrar: o → ue) or no lo veo.",
+      "tags": [
+        "spain-shopping"
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-1-09",
+      "type": "short-answer",
+      "prompt": "The seller asks who's last. You are last, and you are a woman: Yo soy la ___.",
+      "accepted": [
+        "última"
+      ],
+      "explanation": "A woman says la última; a man says el último.",
+      "tags": [
+        "spain-shopping"
+      ]
+    },
+    {
+      "id": "spain-supermarket-market-1-10",
+      "type": "dictation",
+      "text": "Cien gramos de jamón, por favor.",
+      "accepted": [
+        "Cien gramos de jamón, por favor.",
+        "Cien gramos de jamón por favor.",
+        "100 gramos de jamón, por favor."
+      ],
+      "explanation": "Jamón has an accent on the ó.",
+      "tags": [
+        "spain-shopping"
+      ]
+    }
+  ]
+}
