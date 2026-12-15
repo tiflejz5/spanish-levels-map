@@ -3309,7 +3309,7 @@ console.log("\n\"I can…\" statements: the source check (tools/build/cando.js)"
     d.groups.push({ id: "Z9", statements: [] });
     assert.match(CD.check(d, env).errors.join("\n"), /Z9/);
     const t = good();
-    t.groups.push({ id: "spain", track: true, title: "Life in Spain", statements: [st("es-one", "I can one", ["a1-x1"]), st("es-two", "I can two", ["a2-z1"])] });
+    t.groups.push({ id: "trip", track: true, title: "A track", statements: [st("es-one", "I can one", ["a1-x1"]), st("es-two", "I can two", ["a2-z1"])] });
     assert.deepStrictEqual(CD.check(t, env).errors, []);
     const w = good();
     w.groups[0].statements[1].links = ["a1-y1", "a2-z1"];
@@ -3337,11 +3337,11 @@ console.log("\n\"I can…\" statements: reached, by hand, recent and next (js/ca
   const DATA = { groups: [
     { id: "A1", statements: [
       { id: "a1-hello", text: "I can say hello", links: ["t1"] },
-      { id: "a1-order", text: "I can order in a café", links: ["t1", "t2", "t3"] },
+      { id: "a1-order", text: "I can order in a bar", links: ["t1", "t2", "t3"] },
       { id: "a1-time", text: "I can tell the time", links: ["t4", "t5"] }
     ] },
     { id: "A2", statements: [{ id: "a2-past", text: "I can say what I did", links: ["t6"] }] },
-    { id: "spain", track: true, title: "Life in Spain", statements: [{ id: "es-bar", text: "I can pay in a bar", links: ["t2"] }] }
+    { id: "trip", track: true, title: "A track", statements: [{ id: "es-bar", text: "I can pay in a bar", links: ["t2"] }] }
   ] };
   const passedOf = function (ids) { return function (id) { return ids.indexOf(id) !== -1; }; };
   test("reached = every linked stop passed; done / total / left are counted per statement", function () {
@@ -3350,7 +3350,7 @@ console.log("\n\"I can…\" statements: reached, by hand, recent and next (js/ca
     assert.deepStrictEqual([by["a1-hello"].reached, by["a1-hello"].auto], [true, true]);
     assert.deepStrictEqual([by["a1-order"].reached, by["a1-order"].done, by["a1-order"].total, by["a1-order"].left], [false, 2, 3, 1]);
     assert.strictEqual(by["es-bar"].reached, true);
-    assert.deepStrictEqual(it.map(function (x) { return x.group; }), ["A1", "A1", "A1", "A2", "spain"]);
+    assert.deepStrictEqual(it.map(function (x) { return x.group; }), ["A1", "A1", "A1", "A2", "trip"]);
   });
   test("by hand: ticking reaches an open statement, unticking un-reaches an automatic one", function () {
     let st = K.emptyState();
@@ -3403,13 +3403,13 @@ console.log("\n\"I can…\" statements: reached, by hand, recent and next (js/ca
   test("grouped: groups in source order, reached ones first, each part in list order", function () {
     const st = { manual: {}, seen: { "a1-time": "2026-12-10" } };
     const g = K.grouped(K.evaluate(DATA, st, passedOf(["t4", "t5", "t2"])));
-    assert.deepStrictEqual(g.map(function (x) { return [x.id, x.track, x.reached]; }), [["A1", false, 1], ["A2", false, 0], ["spain", true, 1]]);
+    assert.deepStrictEqual(g.map(function (x) { return [x.id, x.track, x.reached]; }), [["A1", false, 1], ["A2", false, 0], ["trip", true, 1]]);
     assert.deepStrictEqual(g[0].items.map(function (x) { return x.id; }), ["a1-time", "a1-hello", "a1-order"]);
-    assert.strictEqual(g[2].title, "Life in Spain");
+    assert.strictEqual(g[2].title, "A track");
   });
   test("tail: the words after \"I can \" for \"You can already…\"; other texts unchanged", function () {
-    assert.strictEqual(K.tail("I can order in a café"), "order in a café");
-    assert.strictEqual(K.tail("Order in a café"), "Order in a café");
+    assert.strictEqual(K.tail("I can order in a bar"), "order in a bar");
+    assert.strictEqual(K.tail("Order in a bar"), "Order in a bar");
   });
   test("sanitize: junk in the stored state is dropped (bad ids, non-boolean ticks, bad days); a missing state is empty", function () {
     const s = K.sanitize({ manual: { "a1-hello": true, "a1-time": false, "Bad Id": true, "a2-past": "yes" }, seen: { "a1-hello": "2026-12-01", "a1-time": "yesterday", "x": "2026-12-01" } });

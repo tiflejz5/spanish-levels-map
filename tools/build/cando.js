@@ -2,7 +2,7 @@
  * cando.js — "I can…" statements (stage 12): content/can-do.json → data/can-do.js   LM.CANDO = { groups }  (small, at start)
  *
  * Source: { version: 1, groups: [ { id: <level id> | <track id>, track?: true, title?, statements: [ { id, text, links } ] } ] }
- *   - a group is a syllabus level (A1…) or a track (track: true, e.g. "spain" for Life in Spain, with a title);
+ *   - a group is a syllabus level (A1…) or a track (track: true, with a title, e.g. the scenario track of spec 14);
  *   - 8–12 statements per group; a statement id is a storage key (slm.cando), so it is frozen once released;
  *   - text starts with "I can ", has no final full stop, at most 90 characters; ids and texts are unique;
  *   - links: 1–4 different ids of syllabus topics (= trail stops); a link of another level than its group is a warning;
