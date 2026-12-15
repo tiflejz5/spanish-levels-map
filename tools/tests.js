@@ -3460,6 +3460,93 @@ console.log("\n\"I can…\" statements: reached, by hand, recent and next (js/ca
   });
 }
 
+console.log("\nTracks (spec 14): the source check and the scenario page rules (tools/build/tracks.js)");
+{
+  const TR = require(path.join(__dirname, "build", "tracks.js"));
+  const env = { levels: ["A1", "A2", "B1"], categories: { functions: "Functions", grammar: "Grammar" }, topics: { "a1-x": {}, "a2-y": {} } };
+  const scen = function (id, extra) { return Object.assign({ id: id, category: "functions", level: "A1", title: "T " + id, goal: "You can do " + id + ".", needs: [], procedural: false, set: false }, extra || {}); };
+  const good = function () {
+    return { version: 1, tracks: [{ id: "abroad", title: "Life abroad", goal: "Live there.", varietyNote: "This page uses the local variety.", proceduralNote: "Rules change: check.",
+      levels: ["A1", "A2"], status: "soon", units: [
+        { id: "abroad-u1", title: "First days", topics: [scen("abroad-airport", { needs: ["a1-x"] }), scen("abroad-bank", { level: "A2", procedural: true, set: true })] },
+        { id: "abroad-u2", title: "Friends", topics: [scen("abroad-bars")] }] }] };
+  };
+  test("a valid track: topics with track, level, unit, path and order; no errors", function () {
+    const r = TR.check(good(), env);
+    assert.deepStrictEqual(r.errors, []);
+    assert.deepStrictEqual(Object.keys(r.topics), ["abroad-airport", "abroad-bank", "abroad-bars"]);
+    const b = r.topics["abroad-bank"];
+    assert.deepStrictEqual([b.track, b.level, b.unit, b.path, b.file, b.order, b.procedural, b.set], ["abroad", "A2", "abroad-u1", "abroad/bank", "abroad/bank.md", 1, true, true]);
+    assert.strictEqual(r.tracks[0].units[1].topics[0].id, "abroad-bars");
+  });
+  test("track ids: letters only, not a level id, not a reserved route, not twice", function () {
+    ["a1", "trail", "AB", "x", "ab-c"].forEach(function (id) {
+      const d = good(); d.tracks[0].id = id;
+      assert.ok(TR.check(d, env).errors.length, id);
+    });
+    const d = good(); d.tracks.push(good().tracks[0]);
+    assert.match(TR.check(d, env).errors.join("\n"), /duplicate track/);
+  });
+  test("unit ids follow <track>-u<n>; scenario ids <track>-<slug>, unique across syllabus and tracks", function () {
+    let d = good(); d.tracks[0].units[1].id = "abroad-u3";
+    assert.match(TR.check(d, env).errors.join("\n"), /abroad-u2/);
+    d = good(); d.tracks[0].units[0].topics[0].id = "other-airport";
+    assert.match(TR.check(d, env).errors.join("\n"), /abroad-<slug>/);
+    d = good(); d.tracks[0].units[1].topics[0].id = "abroad-airport";
+    assert.match(TR.check(d, env).errors.join("\n"), /duplicate id/);
+    const e = Object.assign({}, env, { topics: { "a1-x": {}, "abroad-bars": {} } });
+    assert.match(TR.check(good(), e).errors.join("\n"), /duplicate id/);
+  });
+  test("scenario fields: level in the track's levels, known category, goal \"You can …\" ≤ 140, needs ≤ 3 syllabus ids, booleans", function () {
+    const bad = [{ level: "B1" }, { category: "nope" }, { goal: "Order food." }, { goal: "You can " + "x".repeat(140) }, { needs: ["a1-x", "a1-x", "a2-y", "a2-y"] }, { needs: ["zz-none"] }, { set: "yes" }];
+    bad.forEach(function (b) {
+      const d = good(); Object.assign(d.tracks[0].units[1].topics[0], b);
+      assert.ok(TR.check(d, env).errors.length, JSON.stringify(b));
+    });
+  });
+  test("a procedural scenario needs the track's proceduralNote; status available or soon; a unit needs scenarios", function () {
+    let d = good(); d.tracks[0].proceduralNote = "";
+    assert.match(TR.check(d, env).errors.join("\n"), /proceduralNote/);
+    d = good(); d.tracks[0].status = "live";
+    assert.match(TR.check(d, env).errors.join("\n"), /status/);
+    d = good(); d.tracks[0].units[1].topics = [];
+    assert.match(TR.check(d, env).errors.join("\n"), /no scenarios/);
+    assert.match(TR.check({ version: 2, tracks: [] }, env).errors.join("\n"), /version/);
+  });
+  const track = good().tracks[0];
+  const PAGE = function (opts) {
+    opts = opts || {};
+    return "# Title\n\nIntro sentence. " + (opts.variety === false ? "" : "This page uses the local variety.") + "\n" + (opts.note ? "\n> Rules change: check.\n" : "") +
+      "\n## Key phrases\n\n| A | English |\n\n## Dialogue\n\nIt costs 300 euros a month.\n" + (opts.culture === false ? "" : "\n## Culture note\n\n- habit\n") +
+      "\n## Common mistakes\n\n" + (opts.extra || "") + "\n## Practice\n\n## Answers\n";
+  };
+  test("scenario page: a Culture note is required; the variety note in the introduction is a warning", function () {
+    const t = TR.check(good(), env).topics["abroad-airport"];
+    assert.deepStrictEqual(TR.checkPage(PAGE(), t, track), { errors: [], warnings: [] });
+    assert.match(TR.checkPage(PAGE({ culture: false }), t, track).errors.join(), /Culture note/);
+    assert.match(TR.checkPage(PAGE({ variety: false }), t, track).warnings.join(), /local variety/);
+  });
+  test("scenario page: the procedural line exactly once, closing the introduction; never on other pages; numbers outside the dialogue warn", function () {
+    const topics = TR.check(good(), env).topics;
+    const bank = topics["abroad-bank"], bars = topics["abroad-bars"];
+    assert.deepStrictEqual(TR.checkPage(PAGE({ note: true }), bank, track).errors, []);
+    assert.deepStrictEqual(TR.checkPage(PAGE({ note: true }), bank, track).warnings, [], "300 euros inside the dialogue is fine");
+    assert.match(TR.checkPage(PAGE(), bank, track).errors.join(), /exactly one line/);
+    assert.match(TR.checkPage(PAGE({ note: true }), bars, track).errors.join(), /only on procedural pages/);
+    assert.match(TR.checkPage(PAGE({ note: true, extra: "- The office opens at 9:30 and takes 3 weeks.\n" }), bank, track).warnings.join(), /9:30.*3 weeks|3 weeks.*9:30/);
+    assert.match(TR.checkPage(PAGE({ note: true, extra: "- Wait 3 semanas.\n" }), bank, track, { factPattern: /\d+\s*semanas/gi }).warnings.join(), /3 semanas/);
+  });
+  test("the real content/tracks.json passes against the real syllabus", function () {
+    const C = require(path.join(__dirname, "build", "common.js"));
+    const ctx = { errors: [], warnings: [], log: function () {}, warn: function (m) { ctx.warnings.push(m); }, error: function (m) { ctx.errors.push(m); } };
+    require(path.join(__dirname, "build", "syllabus.js")).load(ctx);
+    TR.load(ctx);
+    assert.deepStrictEqual(ctx.errors, []);
+    assert.ok(ctx.tracks.length >= 1);
+    assert.ok(Object.keys(ctx.allTopics).length === Object.keys(ctx.topics).length + Object.keys(ctx.trackTopics).length);
+  });
+}
+
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
 
 
