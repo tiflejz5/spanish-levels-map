@@ -3624,6 +3624,51 @@ console.log("\nTracks in LM.syl, on the trail data and in trail-logic (spec 14 �
   });
 }
 
+console.log("\nDaily session source (spec 14 §1.4, stage 14): course, a track, or alternate");
+{
+  const D = global.LM.dailyLogic;
+  const course = { id: "a1-x" }, trk = { id: "abroad-y" };
+  test("parseSource: course, alternate, track:<id>; anything else is the default (alternate)", function () {
+    assert.deepStrictEqual(D.parseSource("course"), { kind: "course", track: null });
+    assert.deepStrictEqual(D.parseSource("alternate"), { kind: "alternate", track: null });
+    assert.deepStrictEqual(D.parseSource("track:abroad"), { kind: "track", track: "abroad" });
+    ["", "track:", "track:A1", "nope", null, 3].forEach(function (v) { assert.deepStrictEqual(D.parseSource(v), { kind: "alternate", track: null }, String(v)); });
+    assert.strictEqual(D.DEFAULT_SOURCE, "alternate");
+  });
+  test("chooseStop: course → the course stop; a track → its scenario; an empty side falls back to the other", function () {
+    assert.deepStrictEqual(D.chooseStop("course", course, trk, 0), { stop: course, from: "course" });
+    assert.deepStrictEqual(D.chooseStop("track:abroad", course, trk, 0), { stop: trk, from: "track" });
+    assert.deepStrictEqual(D.chooseStop("track:abroad", course, null, 0), { stop: course, from: "course" });
+    assert.deepStrictEqual(D.chooseStop("course", null, trk, 0), { stop: trk, from: "track" });
+    assert.deepStrictEqual(D.chooseStop("course", null, null, 0), { stop: null, from: null });
+  });
+  test("chooseStop alternate: even study days before today → course, odd → track; one side empty → the other", function () {
+    assert.strictEqual(D.chooseStop("alternate", course, trk, 0).from, "course");
+    assert.strictEqual(D.chooseStop("alternate", course, trk, 1).from, "track");
+    assert.strictEqual(D.chooseStop("alternate", course, trk, 4).from, "course");
+    assert.strictEqual(D.chooseStop("alternate", course, null, 1).from, "course");
+    assert.strictEqual(D.chooseStop("alternate", null, trk, 0).from, "track");
+  });
+  test("daysBefore: study days strictly before today (the choice stays the same all day)", function () {
+    assert.strictEqual(D.daysBefore(["2026-12-10", "2026-12-12", "2026-12-15"], "2026-12-15"), 2);
+    assert.strictEqual(D.daysBefore([], "2026-12-15"), 0);
+  });
+  test("prefs: dailySource defaults to alternate, is kept per profile and in the backup, junk falls back", function () {
+    freshPD();
+    assert.strictEqual(PD.prefs().dailySource, "alternate");
+    PD.setPref("dailySource", "track:abroad");
+    assert.strictEqual(PD.prefs().dailySource, "track:abroad");
+    const dump = JSON.parse(JSON.stringify(LEARN.exportData()));
+    LEARN.clearAll();
+    assert.strictEqual(PD.prefs().dailySource, "alternate");
+    LEARN.applyImport(LEARN.parseImport(dump), ["p1"]);
+    assert.strictEqual(PD.prefs().dailySource, "track:abroad");
+    PD.setPref("dailySource", "everything");
+    assert.strictEqual(PD.prefs().dailySource, "alternate");
+    freshPD();
+  });
+}
+
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
 
 

@@ -257,6 +257,26 @@ window.LM = window.LM || {};
       }, LM.ui.withIcon("calendar-days", "Goal and weekly target…")));
     }
 
+    // The daily session's stop (stage 14, spec 14 §1.4): the course, a track, or one after the other; only with tracks
+    if (activeId && LM.profileData && LM.syl.tracks().length) {
+      const cur = LM.profileData.prefs().dailySource;
+      const opts = [["alternate", "Alternate: the course one day, " + LM.syl.tracks().map(function (t) { return t.title; }).join(" / ") + " the next"], ["course", "The course only"]]
+        .concat(LM.syl.tracks().map(function (t) { return ["track:" + t.id, t.title + " first"]; }));
+      parts.push(el("p", { class: "menu-title", id: "menu-daily-title", text: "Daily session" }));
+      parts.push(el("div", { class: "menu-radios", role: "radiogroup", "aria-labelledby": "menu-daily-title" }, opts.map(function (o) {
+        return el("button", {
+          type: "button", class: "menu-action menu-radio", role: "radio", "aria-checked": cur === o[0] ? "true" : "false",
+          "data-menu-item": "", "data-daily-source": o[0],
+          onclick: function () {
+            LM.profileData.setPref("dailySource", o[0]);
+            renderMenu();
+            focusInMenu('[data-daily-source="' + o[0] + '"]');
+            if (LM.state.view === "today" && LM.today) LM.today.render();
+          }
+        }, [el("span", { class: "menu-radio-dot", "aria-hidden": "true" }), el("span", { class: "menu-switch-text" }, o[1])]);
+      })));
+    }
+
     // Voice variant (spec 06 E5): radio buttons from LM.APP.speech.variants; a note when the browser has no voice
     if (activeId && LM.profileData && LM.speech) {
       const variants = LM.speech.variants();

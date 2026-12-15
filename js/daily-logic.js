@@ -17,6 +17,11 @@
  *                                               stops = slm.trail stops map, isDone(id) = the stop is still passed now
  *   daysUntil(day, today)                     → whole days to the goal date, or null without a date
  *   introDue(lastDay, today)                  → the full Today intro animation runs once a day
+ *   parseSource(value)                        → { kind: "course" | "track" | "alternate", track } (prefs dailySource, spec 14)
+ *   chooseStop(source, course, track, days)   → { stop, from: "course" | "track" | null }: which stop the session takes;
+ *                                               alternate = course on an even number of study days before today, else the
+ *                                               track; an empty side falls back to the other
+ *   daysBefore(days, today)                   → study days strictly before today
  */
 window.LM = window.LM || {};
 
@@ -107,8 +112,28 @@ window.LM = window.LM || {};
 
   function introDue(lastDay, today) { return lastDay !== today; }
 
+  const DEFAULT_SOURCE = "alternate";
+
+  function parseSource(v) {
+    if (v === "course" || v === "alternate") return { kind: v, track: null };
+    const m = /^track:([a-z]{3,12})$/.exec(typeof v === "string" ? v : "");
+    return m ? { kind: "track", track: m[1] } : { kind: DEFAULT_SOURCE, track: null };
+  }
+
+  function chooseStop(source, course, track, days) {
+    const s = parseSource(source);
+    let pick;
+    if (s.kind === "course") pick = course ? "course" : track ? "track" : null;
+    else if (s.kind === "track") pick = track ? "track" : course ? "course" : null;
+    else if (course && track) pick = (days || 0) % 2 === 0 ? "course" : "track";
+    else pick = course ? "course" : track ? "track" : null;
+    return { stop: pick === "course" ? course : pick === "track" ? track : null, from: pick };
+  }
+
+  function daysBefore(days, today) { return (days || []).filter(function (d) { return d < today; }).length; }
+
   LM.dailyLogic = {
-    CAP: CAP, WEEKLY_TARGET: WEEKLY_TARGET,
+    CAP: CAP, WEEKLY_TARGET: WEEKLY_TARGET, DEFAULT_SOURCE: DEFAULT_SOURCE, parseSource: parseSource, chooseStop: chooseStop, daysBefore: daysBefore,
     reviewSize: reviewSize, plan: plan, keySentences: keySentences,
     weekStart: weekStart, weekStops: weekStops, daysUntil: daysUntil, introDue: introDue
   };
