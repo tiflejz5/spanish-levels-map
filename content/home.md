@@ -16,20 +16,20 @@ A map of Spanish from A1 to C2, with every explanation in English. For each leve
 
 ## Levels at a glance
 
-| Level | Land | Goal | Status |
+| Level | Place | Goal | Status |
 |---|---|---|---|
-| A1 | Meadow | Introduce yourself and handle simple everyday situations when people speak slowly. | available |
-| A2 | Forest | Get by in everyday situations: travel, shopping, plans and simple stories about the past. | coming soon |
-| B1 | Hills | Talk in connected sentences about experiences, plans and opinions; cope with most travel situations. | coming soon |
-| B2 | Lake | Talk in detail with native speakers, argue a point and follow the main ideas of complex texts. | coming soon |
-| C1 | Mountains | Express yourself flexibly and precisely in social, academic and work settings. | coming soon |
-| C2 | Summit | Understand almost everything and express fine shades of meaning with ease. | coming soon |
+| A1 | Madrid | Introduce yourself and handle simple everyday situations when people speak slowly. | available |
+| A2 | Toledo | Get by in everyday situations: travel, shopping, plans and simple stories about the past. | available |
+| B1 | Valencia | Talk in connected sentences about experiences, plans and opinions; cope with most travel situations. | available |
+| B2 | Sevilla | Talk in detail with native speakers, argue a point and follow the main ideas of complex texts. | available |
+| C1 | Granada | Express yourself flexibly and precisely in social, academic and work settings. | coming soon |
+| C2 | Picos de Europa | Understand almost everything and express fine shades of meaning with ease. | coming soon |
 
 Levels marked "coming soon" are being written. You can already see their topics.
 
 ## How it works
 
-- **The trail.** Each level is a land with stops, one per topic, and a checkpoint at the end of each unit. Read the page, take the four-question quiz and move on. You can skip what you already know.
+- **The trail.** Each level is a place in Spain, from Madrid up to the Picos de Europa, with stops, one per topic, and a checkpoint at the end of each unit. Read the page, take the four-question quiz and move on. You can skip what you already know.
 - **I know this.** Tick a topic when you are sure of it. Quizzes never tick it for you: the list shows what *you* think you know.
 - **Review.** Mistakes from quizzes and sets go to your mistake log and come back later, together with your flashcards. **Today** shows what is due and where you are on the trail.
 - **Tense & Mood Lab.** Every tense and mood on a timeline, tricky pairs side by side, and a few questions that tell you which form fits.
