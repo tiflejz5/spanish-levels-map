@@ -3669,6 +3669,54 @@ console.log("\nDaily session source (spec 14 §1.4, stage 14): course, a track, 
   });
 }
 
+console.log("\nTrack validators (spec 14 §5.3) on the fixture track");
+{
+  const fsV = require("fs"), osV = require("os"), cpV = require("child_process");
+  const root = path.join(__dirname, "..");
+  const fx = path.join(root, "tools", "fixtures", "track-demo");
+  const run = function (edit) {
+    const dir = fsV.mkdtempSync(path.join(osV.tmpdir(), "slm-track-"));
+    const copy = function (from, to) { fsV.mkdirSync(path.dirname(to), { recursive: true }); fsV.copyFileSync(from, to); };
+    copy(path.join(root, "content", "syllabus.json"), path.join(dir, "syllabus.json"));
+    copy(path.join(root, "content", "levels.json"), path.join(dir, "levels.json"));
+    copy(path.join(fx, "tracks.json"), path.join(dir, "tracks.json"));
+    ["cafe.md", "bus.md"].forEach(function (f) { copy(path.join(fx, "pages", "demo", f), path.join(dir, "pages", "demo", f)); });
+    copy(path.join(fx, "quizzes", "demo", "demo-cafe.json"), path.join(dir, "quizzes", "demo", "demo-cafe.json"));
+    if (edit) edit(dir);
+    const r = cpV.spawnSync(process.execPath, [path.join(root, "tools", "validate-content.js"), dir], { encoding: "utf8" });
+    fsV.rmSync(dir, { recursive: true, force: true });
+    return { code: r.status, out: (r.stdout || "") + (r.stderr || "") };
+  };
+  test("a written scenario without its quiz is an error; the written one with page and quiz passes", function () {
+    const r = run();
+    assert.strictEqual(r.code, 1);
+    assert.match(r.out, /quizzes\/demo\/demo-bus\.json: missing/);
+    assert.doesNotMatch(r.out, /ERROR {2}\S*cafe/);
+  });
+  test("a scenario page without Culture note, with the procedural line on a non-procedural page, in the wrong file: errors", function () {
+    const r = run(function (dir) {
+      const f = path.join(dir, "pages", "demo", "cafe.md");
+      fsV.writeFileSync(f, fsV.readFileSync(f, "utf8").replace("## Culture note\n\n- People often pay at the end.\n\n", "").replace("This page uses the demo variety.\n", "This page uses the demo variety.\n\n> Rules change: check the official site.\n"));
+      fsV.renameSync(path.join(dir, "pages", "demo", "bus.md"), path.join(dir, "pages", "demo", "the-bus.md"));
+    });
+    assert.match(r.out, /cafe\.md: a track page needs a "## Culture note"/);
+    assert.match(r.out, /cafe\.md: the line .* belongs only on procedural pages/);
+    assert.match(r.out, /the-bus\.md: file should be demo\/bus\.md/);
+  });
+  test("a set for a scenario with set: false, a final test with a scenario, a quiz outside its track folder: errors", function () {
+    const r = run(function (dir) {
+      fsV.mkdirSync(path.join(dir, "exercises"), { recursive: true });
+      fsV.writeFileSync(path.join(dir, "exercises", "demo-cafe-1.json"), JSON.stringify({ id: "demo-cafe-1", topic: "demo-cafe", level: "A1", title: "x", items: [] }));
+      const q = JSON.parse(fsV.readFileSync(path.join(dir, "quizzes", "demo", "demo-cafe.json"), "utf8"));
+      q.track = "other";
+      fsV.writeFileSync(path.join(dir, "quizzes", "demo", "demo-cafe.json"), JSON.stringify(q));
+    });
+    assert.match(r.out, /demo-cafe-1\.json: the scenario has set: false/);
+    assert.match(r.out, /demo-cafe-1\.json: a track set has 10 items/);
+    assert.match(r.out, /demo-cafe\.json: a scenario quiz lives in quizzes\/demo\//);
+  });
+}
+
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
 
 
