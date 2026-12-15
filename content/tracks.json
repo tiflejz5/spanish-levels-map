@@ -24,7 +24,7 @@
               "category": "functions",
               "level": "A1",
               "title": "Arrive at the airport and get to the city",
-              "goal": "You can find the exit and your luggage, buy a ticket and check which bus or train goes to the centre.",
+              "goal": "You can find the exit and your luggage, buy a ticket and check which bus or train goes to the center.",
               "needs": [
                 "a1-functions-asking-to-repeat",
                 "a2-vocabulary-travel-transport"
