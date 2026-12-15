@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-something-broken",
+  "topic": "spain-something-broken",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: something is broken",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-something-broken-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The washing machine has stopped working for good. You say:",
+      "options": [
+        "Se ha rompido la lavadora.",
+        "Se ha roto la lavadora.",
+        "La lavadora ha rota.",
+        "La lavadora se rompió ayer mañana."
+      ],
+      "correct": 1,
+      "explanation": "The participle of romper is roto: se ha roto.",
+      "optionNotes": [
+        "Romper has an irregular participle: roto.",
+        null,
+        "Romperse needs se and the participle roto.",
+        "Ayer mañana is not used; say ayer por la mañana."
+      ]
+    },
+    {
+      "id": "spain-something-broken-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The heating hasn't worked for three days. You say:",
+      "options": [
+        "No funciona desde hace tres días.",
+        "No funciona desde tres días.",
+        "No funciona por tres días.",
+        "No funciona hace desde tres días."
+      ],
+      "correct": 0,
+      "explanation": "A length of time takes desde hace.",
+      "optionNotes": [
+        null,
+        "With a length of time, use desde hace.",
+        "Por tres días sounds like English “for three days”.",
+        "The order is desde hace."
+      ]
+    },
+    {
+      "id": "spain-something-broken-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The landlady asks: «¿Le va bien mañana por la mañana?» What does she want to know?",
+      "options": [
+        "Does tomorrow morning suit you?",
+        "Did it go well this morning?",
+        "Are you going out tomorrow morning?",
+        "Is it going well tomorrow?"
+      ],
+      "correct": 0,
+      "explanation": "¿Le va bien…? asks if a time suits you.",
+      "optionNotes": [
+        null,
+        "That would be a question in the past.",
+        "Going out is salir.",
+        "It asks about a time for the visit."
+      ]
+    },
+    {
+      "id": "spain-something-broken-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "There is water on the bathroom floor. You say:",
+      "options": [
+        "Hay una fuga de agua en el baño.",
+        "Hay una fuga de luz en el baño.",
+        "Se ha ido el agua en el baño.",
+        "No sale agua del baño."
+      ],
+      "correct": 0,
+      "explanation": "Una fuga de agua is a water leak.",
+      "optionNotes": [
+        null,
+        "Luz is electricity, not water.",
+        "Se ha ido el agua means the water has been cut off.",
+        "This means no water comes out."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-flatmates",
+  "topic": "spain-flatmates",
+  "track": "spain",
+  "level": "A1",
+  "title": "Scenario: living with flatmates",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-flatmates-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to borrow your flatmate's frying pan. You say:",
+      "options": [
+        "¿Puedo prestar tu sartén?",
+        "¿Me dejas tu sartén?",
+        "¿Te dejo tu sartén?",
+        "¿Me prestas mi sartén?"
+      ],
+      "correct": 1,
+      "explanation": "You ask the other person to lend it: ¿Me dejas…?",
+      "optionNotes": [
+        "Prestar is to lend, not to borrow.",
+        null,
+        "This offers to lend your pan to them.",
+        "Mi sartén is your own pan."
+      ]
+    },
+    {
+      "id": "spain-flatmates-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "It's your turn to clean this week. You say:",
+      "options": [
+        "Esta semana me toca a mí.",
+        "Esta semana me toca yo.",
+        "Esta semana toco yo.",
+        "Esta semana es mi toca."
+      ],
+      "correct": 0,
+      "explanation": "Me toca a mí: it's my turn.",
+      "optionNotes": [
+        null,
+        "After a, use mí.",
+        "Tocar here needs me: me toca.",
+        "Toca is a verb, not a noun."
+      ]
+    },
+    {
+      "id": "spain-flatmates-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your flatmate's music is too loud. You say:",
+      "options": [
+        "¿Puedes bajar la música, por favor?",
+        "¿Puedes subir la música, por favor?",
+        "¿Puedes cerrar la música, por favor?",
+        "¿Puedes salir la música, por favor?"
+      ],
+      "correct": 0,
+      "explanation": "Bajar la música is to turn it down.",
+      "optionNotes": [
+        null,
+        "Subir la música is to turn it up.",
+        "You turn music down, you don't close it.",
+        "Salir means to go out."
+      ]
+    },
+    {
+      "id": "spain-flatmates-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your flatmate says: «Perdona, no lo sabía». What does it mean?",
+      "options": [
+        "Sorry, I didn't know.",
+        "Sorry, I don't know it.",
+        "Sorry, I can't.",
+        "Sorry, it isn't mine."
+      ],
+      "correct": 0,
+      "explanation": "No lo sabía is “I didn't know”.",
+      "optionNotes": [
+        null,
+        "No lo sé is “I don't know (it)”.",
+        "I can't is no puedo.",
+        "It isn't mine is no es mío."
+      ]
+    }
+  ]
+}

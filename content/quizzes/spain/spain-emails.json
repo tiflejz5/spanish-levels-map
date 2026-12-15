@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-emails",
+  "topic": "spain-emails",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: short emails",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-emails-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You write formally to a professor called García (a woman). You start:",
+      "options": [
+        "Querida profesora García:",
+        "Estimada profesora García:",
+        "Hola, García,",
+        "Estimada García,"
+      ],
+      "correct": 1,
+      "explanation": "A formal email starts with Estimada / Estimado and ends the greeting with a colon.",
+      "optionNotes": [
+        "Querida is for friends and family.",
+        null,
+        "Too informal, and the surname alone sounds cold.",
+        "Use the title (profesora) and a colon."
+      ]
+    },
+    {
+      "id": "spain-emails-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Which sentence keeps one register (formal)?",
+      "options": [
+        "Te escribo para preguntarle por el examen.",
+        "Le escribo para preguntarle por el examen.",
+        "Le escribo para preguntarte por el examen.",
+        "Te escribo para preguntarte por el examen, usted."
+      ],
+      "correct": 1,
+      "explanation": "Formal: le … le. Informal: te … te. Don't mix them.",
+      "optionNotes": [
+        "Te is informal, preguntarle is formal.",
+        null,
+        "Le is formal, preguntarte is informal.",
+        "Te and usted do not go together."
+      ]
+    },
+    {
+      "id": "spain-emails-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You send a signed form with your email (formal). You write:",
+      "options": [
+        "Le adjunto el formulario firmado.",
+        "Le adjunto el formulario adjuntado.",
+        "Te adjunto el formulario firmado, usted.",
+        "Adjunto le el formulario firmado."
+      ],
+      "correct": 0,
+      "explanation": "Le adjunto… = please find … attached.",
+      "optionNotes": [
+        null,
+        "Adjunto already says it is attached.",
+        "Te and usted do not go together.",
+        "Le goes before adjunto."
+      ]
+    },
+    {
+      "id": "spain-emails-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "What is the safe closing for almost every email?",
+      "options": [
+        "Un abrazo,",
+        "Un saludo,",
+        "Besos,",
+        "Hasta luego,"
+      ],
+      "correct": 1,
+      "explanation": "Un saludo works with professors, offices and landlords.",
+      "optionNotes": [
+        "Un abrazo is for friends.",
+        null,
+        "Besos is for close friends and family.",
+        "Hasta luego is spoken, not an email closing."
+      ]
+    }
+  ]
+}

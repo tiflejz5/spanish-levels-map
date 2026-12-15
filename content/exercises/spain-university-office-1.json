@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "id": "spain-university-office-1",
+  "topic": "spain-university-office",
+  "level": "A2",
+  "title": "International office: check yourself",
+  "intro": "10 tasks: who you are, documents and signatures, opening hours.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-university-office-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        [
+          "firmar",
+          "to sign"
+        ],
+        [
+          "sellar",
+          "to stamp"
+        ],
+        [
+          "entregar",
+          "to hand in"
+        ],
+        [
+          "el apellido",
+          "the surname"
+        ],
+        [
+          "el horario de atención",
+          "the opening hours"
+        ]
+      ],
+      "explanation": "Words of the university offices.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-university-office-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match each question with a good reply.",
+      "pairs": [
+        [
+          "¿En qué le puedo ayudar?",
+          "Necesito un certificado de llegada."
+        ],
+        [
+          "¿Me dice su apellido?",
+          "Nowak, con uve doble."
+        ],
+        [
+          "¿Cuándo estará listo?",
+          "El lunes."
+        ],
+        [
+          "¿Hay que pedir cita?",
+          "No, puede venir por la mañana."
+        ]
+      ],
+      "explanation": "A clerk's questions and a student's questions with their replies.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-university-office-1-03",
+      "type": "gap-fill",
+      "context": "You ask the clerk to sign a document.",
+      "text": "¿Me puede {{1}} este documento?",
+      "gaps": [
+        {
+          "accepted": [
+            "firmar"
+          ]
+        }
+      ],
+      "explanation": "To sign is firmar.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-university-office-1-04",
+      "type": "gap-fill",
+      "context": "You say you are on an exchange.",
+      "text": "{{1}} en el programa de intercambio.",
+      "gaps": [
+        {
+          "accepted": [
+            "Estoy"
+          ],
+          "hint": "estar"
+        }
+      ],
+      "explanation": "Being in a program takes estar.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-university-office-1-05",
+      "type": "gap-fill",
+      "context": "You ask when a document will be ready.",
+      "text": "¿Cuándo {{1}} listo?",
+      "gaps": [
+        {
+          "accepted": [
+            "estará"
+          ],
+          "hint": "estar"
+        }
+      ],
+      "explanation": "Estará: the future of estar.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-university-office-1-06",
+      "type": "translate",
+      "source": "Where do I have to hand in this form?",
+      "accepted": [
+        "¿Dónde tengo que entregar este formulario?",
+        "¿Dónde entrego este formulario?",
+        "¿Dónde hay que entregar este formulario?",
+        "¿Dónde tengo que dejar este formulario?",
+        "¿Dónde se entrega este formulario?"
+      ],
+      "explanation": "Entregar is to hand in.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-university-office-1-07",
+      "type": "translate",
+      "source": "I'm an Erasmus student.",
+      "accepted": [
+        "Soy estudiante de Erasmus.",
+        "Soy estudiante Erasmus.",
+        "Yo soy estudiante de Erasmus.",
+        "Soy estudiante de intercambio.",
+        "Soy Erasmus.",
+        "Soy un estudiante de Erasmus.",
+        "Soy una estudiante de Erasmus."
+      ],
+      "explanation": "Who you are takes ser.",
+      "tags": [
+        "spain-university"
+      ],
+      "hint": "a man or a woman: estudiante is the same"
+    },
+    {
+      "id": "spain-university-office-1-08",
+      "type": "short-answer",
+      "prompt": "You need proof that you arrived. Complete: Necesito un certificado de ___.",
+      "accepted": [
+        "llegada"
+      ],
+      "explanation": "Un certificado de llegada: a certificate of arrival.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-university-office-1-09",
+      "type": "short-answer",
+      "prompt": "You ask if you need an appointment: ¿Hay que pedir ___?",
+      "accepted": [
+        "cita",
+        "cita previa"
+      ],
+      "explanation": "Pedir cita: to make an appointment.",
+      "tags": [
+        "spain-university"
+      ]
+    },
+    {
+      "id": "spain-university-office-1-10",
+      "type": "dictation",
+      "text": "¿Cuál es el horario de atención?",
+      "accepted": [
+        "¿Cuál es el horario de atención?",
+        "Cuál es el horario de atención",
+        "¿Cuál es el horario de atención"
+      ],
+      "explanation": "Cuál and atención have accents.",
+      "tags": [
+        "spain-university"
+      ]
+    }
+  ]
+}
