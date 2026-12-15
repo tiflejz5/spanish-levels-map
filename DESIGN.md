@@ -168,7 +168,7 @@ Files: `index.html` (markup), `js/sidebar.js` (behavior), `js/render.js` (tools 
 
 Stage 9 goal: opening the app leads to learning within one tap.
 
-- **Order** (`.today-stack`, `--w-wide`): the hero, "Next on the trail", the "Flashcards and mistakes" card, a row with Streak | my nearest exam (mini cover) or Shortcuts, then the map card. One column under 800 px.
+- **Order** (`.today-stack`, `--w-wide`): the hero, "You can already…" (stage 12, 3.17), "Next on the trail", the "Flashcards and mistakes" card, a row with Streak | my nearest exam (mini cover) or Shortcuts, then the map card. One column under 800 px.
 - **Hero** (`.today-hero`, background `--lvl-soft` → `--surface` of the current land): date and "**A1 · Madrid**", the greeting h1 (no name while the profile is the default "Me"), the goal countdown "**74** days to *Trip to Spain*" (number in Fraunces, `--accent`), "This week: 2 of 5 stops" with a thin accent bar, and **one** primary button "Start (about 10 min)" (`.btn-large`, ≥ 52 px, full width under 800 px) that opens `#/today/session`. Under it a quiet line with the plan ("Today: reviews, then key sentences, then a quiz."). Without a goal date a folded `<details>` "Set a goal with a date" (`calendar-days`, accent text, ≥ 44 px) holds the goal form; it never competes with Start.
 - **Goal form** (`js/goal.js`, also in the profile menu as "Goal and weekly target…" in a dialog): Goal (text, empty = `LM.APP.goal.defaultName`), Date (required, a real day), Trail stops a week (1–50, default 5). Errors in `.dialog-error` with `aria-invalid` on the field.
 - **Next on the trail** (`.next-card`): h2, "Next stop in A1 · Madrid: **…** · 16 stops left in this place", the unit line, the final-test hint when a level is ready, and a secondary "Open the stop ›" (`#/trail/<stop>`). Level done: "Take the B1 final test" or "Start A2".
@@ -183,7 +183,7 @@ Stage 9 goal: opening the app leads to learning within one tap.
 - Shown once per profile (`slm.celebrated`, in the backup). A profile with existing progress gets its reached milestones recorded silently at start.
 - Form: a toast card at the bottom with the land circle and its ring animated from the previous step to the new one (CSS ≤ 600 ms), the stamp for a passed final test; title in Fraunces and one sentence; 2.8 s, paused on hover, Esc closes; `role="status"`; at most two at once. No confetti. Reduced motion: the final state at once.
 
-- **One-off cards** (stage 9): `LM.celebrate.moment({ icon, title, text })` uses the same card and queue for an event that is not a milestone (the end of the daily session); nothing is stored.
+- **One-off cards** (stage 9): `LM.celebrate.moment({ icon, title, text })` uses the same card and queue for an event that is not a milestone (the end of the daily session; stage 12: a new "I can…" statement, `award` icon); nothing is stored.
 
 ### 3.4 Level pages and "soon" states (spec 06 E1)
 
@@ -253,6 +253,7 @@ Stage 9 goal: opening the app leads to learning within one tap.
 - Charts follow the `dataviz` skill, no library: number tiles, horizontal accuracy bars (track `--lvl-soft`, fill `--lvl`, 4 px round end), trend columns (≤ 24 px, rounded top), an activity map (12 × 7 cells of 16 px).
 - Color is an addition: topic bars carry the level code; values and labels in text colors. Under 5 answers: "not enough data" instead of a percentage; a column with < 5 answers is lighter; `n=` under each column.
 - Trend columns are focusable with `aria-label` and a table in `<details>`; the activity map is `role="img"` with a text summary. No rankings.
+- The first tile is "What you can do" (stage 12, 3.17): "12 of 48 “I can…” statements reached", the latest one, and "See all you can do". It shows even before the first exercise.
 
 ### 3.9 Search and notes
 
@@ -325,6 +326,16 @@ Nothing about the grid is fixed in code: `content/lab/` → `LM.LAB = { axes, ca
 - **Key sentences** (`.daily-read`): kicker with the land symbol "Next stop · Stop 7 of 26 · A1 · Madrid", the topic title (h1, Fraunces), the summary, the section heading, "Listen to each line, then say it aloud.", the table (`.md`, listen buttons per row), then "Next: the quiz (4 questions)" (primary) and "Read the whole topic" (secondary, leaves the session).
 - **End screen** (`.daily-end`): "Session done" (h1), "What you did" rows with icons in `--accent-soft` circles (reviews with % Good or Easy, the key sentences, the quiz score with "stop passed" or "not yet", weak spots), facts in Fraunces (streak, minutes, "Trip to Spain in 74 days" with "This week: 3 of 5 stops"), one primary "Back to Today". A celebration card "Session done" (`LM.celebrate.moment`) plus any milestone reached; reduced motion shows them without animation.
 - **Leaving** at any point keeps what was done: grades and quiz results are saved as they happen; a review part left half-way is closed like a normal session (minutes, a study day from 5 items). Coming back builds a new plan.
+- **New abilities** (stage 12): the session remembers the "I can…" statements reached when it starts; the end screen lists the ones reached since in a `.daily-can` box (`--success-soft`, a ✓ in a `--success-fill` circle, `role="status"`, "See all you can do") and a second celebration card "New: you can now…" names the first one.
+
+### 3.17 "I can…" statements (`js/cando.js`, logic in `js/cando-logic.js`, stage 12)
+
+Percentages do not motivate; concrete abilities do. The source is `content/can-do.json`: per level A1–B2 12 short statements written from the learner's side ("I can order food and drinks in a café and pay"), each linked to 1–4 topic ids; a track group (`track: true`, e.g. Life in Spain, spec 14) links scenario ids.
+
+- **Reached** = every linked stop passed on the trail or ticked "I know this". The learner can tick or untick a statement by hand; the override is stored only where it differs from the automatic value, so later progress still counts. The first day a statement is found reached is kept (`seen`), which orders "the last 3" and lets the daily session announce new ones.
+- **Today card** (`.cando-card`, under the hero): h2 "You can already…" with "12 of 48" (muted), the last three reached as rows with a ✓ in a `--success-fill` circle and the words after "I can" ("order food and drinks in a café and pay"); none yet → one quiet line. Then "Next: **I can …** (2 stops left)" — the open statement the trail completes first (its last open stop comes earliest; then fewer stops left), so a new learner sees an A1 unit 1 statement, not a one-stop topic from unit 4 — a secondary "Open the stop" (its open stop that comes first on the trail) and a link "See all you can do". It never competes with the hero's Start button (secondary and link buttons only).
+- **Full list** (`#/stats/can-do`, breadcrumbs back to Stats; the sidebar keeps Stats active): one card per level with the place symbol, "A1 · Madrid" and "5 of 12", then the tracks; reached statements first, each part in source order. A row: a native checkbox (22 px in a 44 px cell, `accent-color` of the land) with the statement as its `<label>` (≥ 44 px high), the state in words ("reached", "2 stops left", "ticked by hand", "unticked by hand") and the linked stops as pills that link to the pages, a ✓ mark when passed plus "(passed)" / "(not passed yet)" for screen readers. Under 560 px the state moves under the text and the pills under the row. Color is never the only carrier: state words and ✓ marks carry it.
+- **Engine note for the Life in Spain code stage:** `LM.trail.passedIds()` covers the CEFR lessons; when the trail learns tracks (spec 14 §1.4) it should add the passed track stops. "I know this" on scenarios already counts.
 
 ## 4. Motion
 
@@ -375,6 +386,8 @@ Nothing about the grid is fixed in code: `content/lab/` → `LM.LAB = { axes, ca
 
 ## 9. Changelog
 
+- **Stage 12 ("I can…").** `content/can-do.json` (48 statements A1–B2, built and checked by `tools/build/cando.js`), the Today card "You can already…", the announcement at the end of the daily session, the full list `#/stats/can-do` with ticks by hand and a Stats tile (3.17); `slm.cando`.
+- **Stage 10 (phrases first).** Start here on topic pages, dialogue playback with Slower, Listen & repeat, add a table's phrases to my cards (3.6a).
 - **Stage 9 (daily start).** The daily session `#/today/session` (3.16) on the existing review and exercise engines; Today with a hero and one Start button, the goal with a date and the weekly target, the map folded on phones, the full intro once a day (3.2); focus mode with "More" in the sidebar (3.1); no profile wall: a profile "Me" is created silently.
 
 - **Stage 7 (brand, docs, QA).** Terracotta accent and two-tone wordmark, mark in the level gradient, favicon refresh; home page; this file and `README.md` in English; dead-code sweep; portability audit (spec 09).

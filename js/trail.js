@@ -174,6 +174,13 @@ window.LM = window.LM || {};
   /** The node of a stop with its status now, or null (the daily session's end screen). */
   function stopInfo(stopId) { return ready() ? nodeById(trail(), stopId) : null; }
 
+  /** Ids of the passed lesson stops (a Set; empty without a profile) — the "I can…" statements (js/cando.js). */
+  function passedIds() {
+    const out = new Set();
+    if (ready()) trail().nodes.forEach(function (n) { if (n.type === "lesson" && n.status === "done") out.add(n.id); });
+    return out;
+  }
+
   /**
    * After "I know this" was ticked (js/app.js setProgress): every stop with this topic that is now passed by "I know this"
    * gets a date in slm.trail (the weekly goal counts stops passed this week, stage 9).
@@ -642,6 +649,6 @@ window.LM = window.LM || {};
   LM.trail = {
     levelLink: levelLink, statsTile: statsTile,
     HASH: HASH, parseRoute: parseRoute, render: render, loaded: loaded, ready: ready,
-    current: current, levelInfo: levelInfo, quizSession: quizSession, stopInfo: stopInfo, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
+    current: current, levelInfo: levelInfo, quizSession: quizSession, stopInfo: stopInfo, passedIds: passedIds, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
   };
 })(window.LM);
