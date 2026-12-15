@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "id": "spain-transport-card-1",
+  "topic": "spain-transport-card",
+  "level": "A1",
+  "title": "Transport card: check yourself",
+  "intro": "10 tasks: getting a card, finding the line, getting off.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-transport-card-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "recargar la tarjeta",
+          "top up the card"
+        ],
+        [
+          "la parada",
+          "the stop"
+        ],
+        [
+          "la línea",
+          "the line"
+        ],
+        [
+          "bajarse",
+          "to get off"
+        ],
+        [
+          "cambiar de línea",
+          "to change lines"
+        ]
+      ],
+      "explanation": "The basic words of buses and the metro.",
+      "tags": [
+        "spain-transport"
+      ]
+    },
+    {
+      "id": "spain-transport-card-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match each question with a good reply.",
+      "pairs": [
+        [
+          "¿Qué línea va a la universidad?",
+          "La línea tres."
+        ],
+        [
+          "¿Cuántas paradas son?",
+          "Cinco."
+        ],
+        [
+          "¿Dónde se recarga?",
+          "En la estación."
+        ],
+        [
+          "¿Es estudiante?",
+          "Sí, estoy de Erasmus."
+        ]
+      ],
+      "explanation": "A question about a line, a number, a place and a yes/no question.",
+      "tags": [
+        "spain-transport"
+      ]
+    },
+    {
+      "id": "spain-transport-card-1-03",
+      "type": "gap-fill",
+      "context": "You ask for a transport card.",
+      "text": "{{1}} una tarjeta de transporte, por favor.",
+      "gaps": [
+        {
+          "accepted": [
+            "Quería",
+            "Querría",
+            "Quisiera",
+            "Quiero"
+          ],
+          "hint": "querer"
+        }
+      ],
+      "explanation": "Quería… por favor is the polite way to ask for something; quiero is more direct but fine.",
+      "tags": [
+        "spain-transport"
+      ]
+    },
+    {
+      "id": "spain-transport-card-1-04",
+      "type": "gap-fill",
+      "context": "You ask which line goes to the university.",
+      "text": "¿Qué línea va {{1}} la universidad?",
+      "gaps": [
+        {
+          "accepted": [
+            "a",
+            "hasta"
+          ]
+        }
+      ],
+      "explanation": "Going to a place takes a.",
+      "tags": [
+        "spain-transport"
+      ]
+    },
+    {
+      "id": "spain-transport-card-1-05",
+      "type": "gap-fill",
+      "context": "You explain what the card is for.",
+      "text": "Necesito una tarjeta {{1}} el metro.",
+      "gaps": [
+        {
+          "accepted": [
+            "para"
+          ]
+        }
+      ],
+      "explanation": "What something is for takes para.",
+      "tags": [
+        "spain-transport"
+      ]
+    },
+    {
+      "id": "spain-transport-card-1-06",
+      "type": "translate",
+      "source": "Where is the bus stop?",
+      "accepted": [
+        "¿Dónde está la parada del autobús?",
+        "¿Dónde está la parada de autobús?",
+        "¿Dónde está la parada?",
+        "¿Dónde está la parada del bus?",
+        "¿Dónde está la parada de bus?"
+      ],
+      "hint": "la parada",
+      "explanation": "Where a thing is takes estar.",
+      "tags": [
+        "spain-transport"
+      ]
+    },
+    {
+      "id": "spain-transport-card-1-07",
+      "type": "translate",
+      "source": "I'm getting off at the next one.",
+      "accepted": [
+        "Me bajo en la próxima.",
+        "Me bajo en la siguiente.",
+        "Me bajo en la próxima parada.",
+        "Me bajo en la siguiente parada.",
+        "Bajo en la próxima.",
+        "Bajo en la siguiente."
+      ],
+      "explanation": "Me bajo (from bajarse) is the usual form; bajo en la próxima is common too. The present tense works for the near future.",
+      "tags": [
+        "spain-transport"
+      ]
+    },
+    {
+      "id": "spain-transport-card-1-08",
+      "type": "short-answer",
+      "prompt": "The bus is moving and people stand between you and the door. Complete: Perdone, ¿me deja ___?",
+      "accepted": [
+        "pasar"
+      ],
+      "explanation": "¿Me deja pasar? asks people to let you through.",
+      "tags": [
+        "spain-transport"
+      ]
+    },
+    {
+      "id": "spain-transport-card-1-09",
+      "type": "short-answer",
+      "prompt": "You ask how many stops it is: ¿Cuántas paradas ___?",
+      "accepted": [
+        "son",
+        "hay"
+      ],
+      "explanation": "¿Cuántas paradas son? or ¿Cuántas paradas hay?: both ask how many stops it is.",
+      "tags": [
+        "spain-transport"
+      ]
+    },
+    {
+      "id": "spain-transport-card-1-10",
+      "type": "dictation",
+      "text": "Perdone, ¿dónde tengo que bajarme?",
+      "accepted": [
+        "Perdone, ¿dónde tengo que bajarme?",
+        "Perdone ¿dónde tengo que bajarme?",
+        "Perdone, dónde tengo que bajarme",
+        "Perdone. ¿Dónde tengo que bajarme?"
+      ],
+      "explanation": "Dónde has an accent in a question; bajarme is one word.",
+      "tags": [
+        "spain-transport"
+      ]
+    }
+  ]
+}

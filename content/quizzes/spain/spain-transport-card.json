@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-transport-card",
+  "topic": "spain-transport-card",
+  "track": "spain",
+  "level": "A1",
+  "title": "Scenario: a transport card",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-transport-card-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to put more money on your card. You say:",
+      "options": [
+        "Quería recargar la tarjeta.",
+        "Quería cambiar la tarjeta.",
+        "Quería cortar la tarjeta.",
+        "Quería cerrar la tarjeta."
+      ],
+      "correct": 0,
+      "explanation": "To top up a card is recargar.",
+      "optionNotes": [
+        null,
+        "Cambiar is to change or exchange.",
+        "Cortar is to cut.",
+        "Cerrar is to close."
+      ]
+    },
+    {
+      "id": "spain-transport-card-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know which line goes to the university. You ask:",
+      "options": [
+        "¿Qué línea va en la universidad?",
+        "¿Qué línea va a la universidad?",
+        "¿Qué línea es la universidad?",
+        "¿Qué línea va de la universidad?"
+      ],
+      "correct": 1,
+      "explanation": "Going to a place takes a: va a la universidad.",
+      "optionNotes": [
+        "Going somewhere takes a, not en.",
+        null,
+        "This asks which line is the university.",
+        "De is from, not to."
+      ]
+    },
+    {
+      "id": "spain-transport-card-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The bus is full and you need to get to the door. You say:",
+      "options": [
+        "Perdone, ¿me deja pasar?",
+        "Perdone, ¿me deja bajar el autobús?",
+        "Perdone, ¿me pasa?",
+        "Perdone, ¿me da?"
+      ],
+      "correct": 0,
+      "explanation": "¿Me deja pasar? asks people to let you through.",
+      "optionNotes": [
+        null,
+        "Get off the bus is bajar del autobús, not bajar el autobús.",
+        "¿Me pasa? asks someone to pass you something.",
+        "¿Me da? asks someone to give you something."
+      ]
+    },
+    {
+      "id": "spain-transport-card-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Someone asks you: «¿En qué parada te bajas?» What does it mean?",
+      "options": [
+        "Which stop are you getting off at?",
+        "Which stop are you waiting at?",
+        "Which bus are you getting on?",
+        "How many stops is it?"
+      ],
+      "correct": 0,
+      "explanation": "Bajarse is to get off; parada is a stop.",
+      "optionNotes": [
+        null,
+        "Waiting is esperar.",
+        "Getting on is subir or subirse.",
+        "That would be ¿Cuántas paradas son?"
+      ]
+    }
+  ]
+}
