@@ -3257,6 +3257,79 @@ console.log("\nPhrases first (stage 10): Start here, Listen & repeat, Add to my 
   });
 }
 
+console.log("\n\"I can…\" statements: the source check (tools/build/cando.js)");
+{
+  const CD = require(path.join(__dirname, "build", "cando.js"));
+  const topics = {};
+  [["a1-x1", "A1", "a1-u1"], ["a1-x2", "A1", "a1-u1"], ["a1-y1", "A1", "a1-u2"], ["a2-z1", "A2", "a2-u1"]].forEach(function (t) { topics[t[0]] = { id: t[0], level: t[1], unit: t[2] }; });
+  const syl = { levels: [{ id: "A1", units: [{ id: "a1-u1", topics: [{ id: "a1-x1" }, { id: "a1-x2" }] }, { id: "a1-u2", topics: [{ id: "a1-y1" }] }] }, { id: "A2", units: [{ id: "a2-u1", topics: [{ id: "a2-z1" }] }] }] };
+  const env = { topics: topics, syllabus: syl, min: 2, max: 3 };
+  const st = function (id, text, links) { return { id: id, text: text, links: links }; };
+  const good = function () {
+    return { version: 1, groups: [{ id: "A1", statements: [st("a1-one", "I can do one thing", ["a1-x1"]), st("a1-two", "I can do another thing", ["a1-x2", "a1-y1"])] }] };
+  };
+  test("a valid source passes and every unit of a level with a group is covered", function () {
+    assert.deepStrictEqual(CD.check(good(), env).errors, []);
+  });
+  test("an unknown linked id, too many links and a duplicate link are errors", function () {
+    const d = good();
+    d.groups[0].statements[0].links = ["a1-nope"];
+    d.groups[0].statements[1].links = ["a1-x1", "a1-x1"];
+    const e = CD.check(d, env).errors.join("\n");
+    assert.match(e, /a1-nope/);
+    assert.match(e, /twice/);
+    d.groups[0].statements[1].links = ["a1-x1", "a1-x2", "a1-y1", "a2-z1", "a1-x1"];
+    assert.match(CD.check(d, env).errors.join("\n"), /1–4 links/);
+    d.groups[0].statements[1].links = [];
+    assert.match(CD.check(d, env).errors.join("\n"), /1–4 links/);
+  });
+  test("a unit of the group's level without a statement is an error, naming the unit", function () {
+    const d = good();
+    d.groups[0].statements[1].links = ["a1-x2"];
+    assert.match(CD.check(d, env).errors.join("\n"), /a1-u2.*not covered/);
+  });
+  test("statement count per group, the \"I can \" opening, no final full stop, unique ids and texts", function () {
+    const d = good();
+    d.groups[0].statements.push(st("a1-three", "I can three", ["a1-x1"]), st("a1-four", "I can four", ["a1-x1"]));
+    assert.match(CD.check(d, env).errors.join("\n"), /2–3 statements/);
+    const e = good();
+    e.groups[0].statements[0].text = "You can do one thing.";
+    e.groups[0].statements[1].id = "a1-one";
+    const msg = CD.check(e, env).errors.join("\n");
+    assert.match(msg, /I can /);
+    assert.match(msg, /full stop/);
+    assert.match(msg, /duplicate id a1-one/);
+    const f = good();
+    f.groups[0].statements[1].text = "I can do one thing";
+    assert.match(CD.check(f, env).errors.join("\n"), /duplicate text/);
+  });
+  test("group ids: a syllabus level or a track (track: true); a link of another level is a warning", function () {
+    const d = good();
+    d.groups.push({ id: "Z9", statements: [] });
+    assert.match(CD.check(d, env).errors.join("\n"), /Z9/);
+    const t = good();
+    t.groups.push({ id: "spain", track: true, title: "Life in Spain", statements: [st("es-one", "I can one", ["a1-x1"]), st("es-two", "I can two", ["a2-z1"])] });
+    assert.deepStrictEqual(CD.check(t, env).errors, []);
+    const w = good();
+    w.groups[0].statements[1].links = ["a1-y1", "a2-z1"];
+    const r = CD.check(w, env);
+    assert.deepStrictEqual(r.errors, []);
+    assert.match(r.warnings.join("\n"), /a2-z1.*A2/);
+  });
+  test("a wrong version or no groups list is an error", function () {
+    assert.match(CD.check({ version: 2, groups: [] }, env).errors.join("\n"), /version/);
+    assert.match(CD.check({ version: 1 }, env).errors.join("\n"), /groups/);
+  });
+  test("the real content/can-do.json passes against the real syllabus", function () {
+    const C = require(path.join(__dirname, "build", "common.js"));
+    const ctx = { errors: [], warnings: [], log: function () {}, warn: function (m) { ctx.warnings.push(m); }, error: function (m) { ctx.errors.push(m); } };
+    require(path.join(__dirname, "build", "syllabus.js")).load(ctx);
+    const r = CD.check(C.readJson(path.join(C.CONTENT, "can-do.json")), { topics: ctx.topics, syllabus: ctx.syllabus });
+    assert.deepStrictEqual(r.errors, []);
+    assert.deepStrictEqual(r.warnings, []);
+  });
+}
+
 console.log("\nResult: " + passed + " ok, " + failures.length + " failed");
 
 
