@@ -14,11 +14,11 @@ Start values: light `#b4481f (terracotta)`, dark `#f0a070`. Run `npm run contras
 
 ## 3. Lands
 
-A1 Meadow · A2 Forest · B1 Hills · B2 Lake · C1 Mountains · C2 Summit. Same symbols and colours. Unit titles come from the syllabus.
+Stage 13: the lands became **places in Spain**: A1 Madrid · A2 Toledo · B1 Valencia · B2 Sevilla · C1 Granada · C2 Picos de Europa (before: Meadow, Forest, Hills, Lake, Mountains, Summit). Ids, colours, statuses and behaviour do not change; the names are display text in `content/syllabus.json` (field `land`). In the UI the word is *place*; code keeps `land`. New original line symbols in `assets/lands.js` (skyline with a dome, bridge with a tower, pan with steam, open fan, horseshoe arch, snow-capped peaks), Lucide style, no logo, coat of arms or photo copied. Unit titles come from the syllabus.
 
 ## 4. Home page (`content/home.md`)
 
-What this is (3 sentences) · how to start: "Take the placement test (6 minutes)" or "Start the trail at A1" · table "Levels at a glance" (level, land, goal, status) · how it works (trail, I know this, review) · privacy note · how to report mistakes.
+What this is (3 sentences) · how to start: "Take the placement test (6 minutes)" or "Start the trail at A1" · table "Levels at a glance" (level, place, goal, status) · how it works (trail, I know this, review) · privacy note · how to report mistakes.
 
 ## 5. Re-check
 

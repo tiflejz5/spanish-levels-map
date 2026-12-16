@@ -17,7 +17,7 @@
  *   syl.wikiTarget(id)             target of a [[topic-id]] link: { href, level, title, soon } or null (unknown id)
  *   syl.stats(levelId, progress)   { done, total, percent } over the level's topics
  *   syl.countDone(progress)        ticked topics that exist in the syllabus
- *   syl.landName(levelId)          "Meadow"
+ *   syl.landName(levelId)          the place name of the level (syllabus "land")
  *
  * Tracks (spec 14, LM.TRACKS from content/tracks.json): scenarios are topics with ids of their own, so topic(id), routeOf,
  * topicFromPath, hasPage and wikiTarget find them too ({ …, track, level = the language level, goal, needs, procedural, set,

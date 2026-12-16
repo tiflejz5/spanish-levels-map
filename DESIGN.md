@@ -8,7 +8,7 @@ The design system is inherited from `english-levels-map` and kept language-neutr
 
 ## 1. Direction: a travel map with editorial typography
 
-- **Metaphor.** Learning is a journey across a map from A1 to C2. Levels are *lands* with their own colors, progress is a *trail*. The brand gradient runs through the land colors from A1 to C2.
+- **Metaphor.** Learning is a journey across a map from A1 to C2. Levels are *places in Spain* (Madrid, Toledo, Valencia, Sevilla, Granada, Picos de Europa) with their own colors, progress is a *trail*. The brand gradient runs through the land colors from A1 to C2.
 - **Mood.** Calm, warm and grown-up, with a hint of adventure; neither childish nor corporate. Paper of an old atlas (cream, ink) by day, a map at night (deep navy) in the dark theme.
 - **Typography.** Headings, level codes and big numbers in a display serif with character (Fraunces, variable optical size). Body text in a readable sans (Inter).
 - **Color carries meaning.** A land color appears where the level matters: dot, bar, level card, the "I know this" stamp. The interface chrome (buttons, links, borders) is ink plus **one accent**, terracotta.
@@ -53,7 +53,7 @@ All values are CSS custom properties at the top of `css/style.css`. The theme is
 - States `--success`, `--warning`, `--danger` (with `-soft`, `-border`, `-fill`, `-bg`) are **reserved**: never level colors, always with an icon or a word.
 - `--info-bg` / `--info-border` (blue tint): info boxes and tips. Not an accent.
 
-### 2.3 Lands (levels A1–C2)
+### 2.3 Places (levels A1–C2)
 
 Each level has four tokens per theme:
 
@@ -64,21 +64,22 @@ Each level has four tokens per theme:
 | `--lvl-xx-ink` | text on `-soft` (≥ 4.5:1, in practice > 8:1) |
 | `--lvl-xx-glow` | glow (dark theme, highlights) |
 
-| Level | Land | Hue | Light | Dark |
+| Level | Place | Hue | Light | Dark |
 |---|---|---|---|---|
-| A1 | Meadow | green | `#0e9a3f` | `#0e9a3f` |
-| A2 | Forest | blue | `#0991ed` | `#1a97f4` |
-| B1 | Hills | violet | `#6133a2` | `#7d52c3` |
-| B2 | Lake | raspberry | `#b13065` | `#be3d70` |
-| C1 | Mountains | orange | `#e06d00` | `#e06d00` |
-| C2 | Summit | teal | `#06999a` | `#12a7a7` |
+| A1 | Madrid | green | `#0e9a3f` | `#0e9a3f` |
+| A2 | Toledo | blue | `#0991ed` | `#1a97f4` |
+| B1 | Valencia | violet | `#6133a2` | `#7d52c3` |
+| B2 | Sevilla | raspberry | `#b13065` | `#be3d70` |
+| C1 | Granada | orange | `#e06d00` | `#e06d00` |
+| C2 | Picos de Europa | teal | `#06999a` | `#12a7a7` |
 
 - `.lvl-A1` … `.lvl-C2` set the context variables `--lvl`, `--lvl-soft`, `--lvl-ink`, `--lvl-glow`; components use only those.
 - **The palette is computed, not chosen by eye.** The categorical palette validator (skill `dataviz`) on `#fffdf9`/`#faf6ee` and `#151e33`/`#0e1526`: lightness in band, chroma ≥ 0.10, adjacent pairs under protanopia and deuteranopia ΔE ≥ 11.6 (target 8), normal vision ΔE ≥ 17.6 (floor 15), mark contrast ≥ 3:1.
 - In the dark theme `-soft` is mixed with `--bg`, not with the card, so the B1 bar keeps ≥ 3:1 on its track.
-- **A level is never shown by color alone**: the code (A1…C2) or the land name always goes with it.
+- **A level is never shown by color alone**: the code (A1…C2) or the place name always goes with it.
 - Changing a level color means running the validator and `npm run contrast` again.
-- Land symbols: `assets/lands.js` (`LM.ui.LANDS`), same symbols and colors as the original.
+- Place names come from `content/syllabus.json` (field `land`, read by `LM.syl.landName`); no code names a place. In code the old word stays (`land`, `LM.ui.LANDS`, `landIcon`, `--land`), in the UI the word is *place*.
+- Place symbols: `assets/lands.js` (`LM.ui.LANDS`, keys `land-a1` … `land-c2`), stage 13. Original line drawings on the 24 × 24 grid of the Lucide icons (stroke `currentColor`, width 1.75, round caps and joins), readable from 16 px: A1 a skyline with a dome, A2 a bridge with a tower, B1 a pan with steam, B2 an open fan, C1 a horseshoe arch in a frame, C2 snow-capped peaks. They hint at the place and copy no logo, coat of arms or photo. A symbol is never the only label: the code and the place name go with it.
 
 ### 2.4 Brand gradient
 
@@ -150,7 +151,7 @@ Files: `index.html` (markup), `js/sidebar.js` (behavior), `js/render.js` (tools 
 
 - **Order:** logo, expand button, tagline ("Your map of Spanish, A1–C2" from `LM.APP.tagline`), tools — Trail, Today, Review (one badge = `LM.reviewQueue.count()`), Practice, Tense & Mood Lab, Writing — then the six levels, then "My exams" (hidden while the exam registry is empty), the pin.
 - **Focus mode** (stage 9; per profile, `focusMode` in `slm.prefs`, **on by default** — a missing value reads as on, so existing profiles get it without a migration; switch "Focus mode" in the profile menu, Learning settings): tools — Today, Trail, Review, Practice, Stats, Search (a button that opens the search panel) — then the **available** levels, then **More** (`layout-grid`, a button with `aria-expanded` and a turning chevron) that folds out Tense & Mood Lab, Writing, My notes, the "soon" levels (land symbol on `--surface-3`, "soon" as text) and the exam groups. More opens by itself when one of its pages is on screen. Nothing is removed: every route works by its address. Without focus mode the sidebar is as described above. `html[data-focus="on|off"]` mirrors the state.
-- **Level items:** a 36 px circle with the land symbol and a progress ring in the land color; expanded: "A1 · Meadow" and "N / M known" with a bar. A "soon" level shows the text label "soon" under its name (never color alone). Passed final test: `--lvl-soft` fill and the ✓ stamp (`LM.ui.stamp`). Current land: 2 px ring in the land color and "Current land" in `aria-label`.
+- **Level items:** a 36 px circle with the land symbol and a progress ring in the land color; expanded: "A1 · Madrid" and "N / M known" with a bar. A "soon" level shows the text label "soon" under its name (never color alone). Passed final test: `--lvl-soft` fill and the ✓ stamp (`LM.ui.stamp`). Current place: 2 px ring in the land color and "Current place" in `aria-label`.
 - **States:**
 
   | State | When | Look |
@@ -160,7 +161,7 @@ Files: `index.html` (markup), `js/sidebar.js` (behavior), `js/render.js` (tools 
   | Pinned | the pin | full panel, no shadow; the content moves (`html[data-sidebar="pinned"] .main { margin-left: --panel-w }`). |
   | Drawer | under 768 px | "Menu" button in the top bar; the panel slides over a dimmed backdrop; tap outside closes. |
 - **Behavior:** hover opens after 120 ms and closes 250 ms after leaving; keyboard focus expands and losing it collapses (unless pinned); Esc collapses. Pin: `aria-pressed`, labels "Pin sidebar" / "Unpin sidebar". The pinned state is `slm.sidebar` = `{ version: 1, pinned }` (device-wide, read by the `<head>` script, not in the backup).
-- **Accessibility:** labels in the rail are hidden by `opacity` (they stay in the DOM); level items have a full `aria-label` ("Level A1, Meadow: 9 of 26 known (35%)") and the ring is decoration; the active item has `aria-current="page"`; every target ≥ 44 px.
+- **Accessibility:** labels in the rail are hidden by `opacity` (they stay in the DOM); level items have a full `aria-label` ("Level A1, Madrid: 9 of 26 known (35%)") and the ring is decoration; the active item has `aria-current="page"`; every target ≥ 44 px.
 - **Motion:** width in `--dur-base`, labels fade in after 60 ms; rings and bars update in place (`LM.ui.setRing`); instant with reduced motion.
 
 ### 3.2 Today (`#/today`, `js/today.js`)
@@ -168,12 +169,12 @@ Files: `index.html` (markup), `js/sidebar.js` (behavior), `js/render.js` (tools 
 Stage 9 goal: opening the app leads to learning within one tap.
 
 - **Order** (`.today-stack`, `--w-wide`): the hero, "You can already…" (stage 12, 3.17), "Next on the trail", the "Flashcards and mistakes" card, a row with Streak | my nearest exam (mini cover) or Shortcuts, then the map card. One column under 800 px.
-- **Hero** (`.today-hero`, background `--lvl-soft` → `--surface` of the current land): date and "land **A1 · Meadow**", the greeting h1 (no name while the profile is the default "Me"), the goal countdown "**74** days to *Trip to Spain*" (number in Fraunces, `--accent`), "This week: 2 of 5 stops" with a thin accent bar, and **one** primary button "Start (about 10 min)" (`.btn-large`, ≥ 52 px, full width under 800 px) that opens `#/today/session`. Under it a quiet line with the plan ("Today: reviews, then key sentences, then a quiz."). Without a goal date a folded `<details>` "Set a goal with a date" (`calendar-days`, accent text, ≥ 44 px) holds the goal form; it never competes with Start.
+- **Hero** (`.today-hero`, background `--lvl-soft` → `--surface` of the current land): date and "**A1 · Madrid**", the greeting h1 (no name while the profile is the default "Me"), the goal countdown "**74** days to *Trip to Spain*" (number in Fraunces, `--accent`), "This week: 2 of 5 stops" with a thin accent bar, and **one** primary button "Start (about 10 min)" (`.btn-large`, ≥ 52 px, full width under 800 px) that opens `#/today/session`. Under it a quiet line with the plan ("Today: reviews, then key sentences, then a quiz."). Without a goal date a folded `<details>` "Set a goal with a date" (`calendar-days`, accent text, ≥ 44 px) holds the goal form; it never competes with Start.
 - **Goal form** (`js/goal.js`, also in the profile menu as "Goal and weekly target…" in a dialog): Goal (text, empty = `LM.APP.goal.defaultName`), Date (required, a real day), Trail stops a week (1–50, default 5). Errors in `.dialog-error` with `aria-invalid` on the field.
-- **Next on the trail** (`.next-card`): h2, "Next stop in A1 · Meadow: **…** · 16 stops left in this land", the unit line, the final-test hint when a level is ready, and a secondary "Open the stop ›" (`#/trail/<stop>`). Level done: "Take the B1 final test" or "Start A2".
+- **Next on the trail** (`.next-card`): h2, "Next stop in A1 · Madrid: **…** · 16 stops left in this place", the unit line, the final-test hint when a level is ready, and a secondary "Open the stop ›" (`#/trail/<stop>`). Level done: "Take the B1 final test" or "Start A2".
 - **Review card** (`LM.review.todayCard`): the count, three rows (flashcards, mistakes, weak spots; each row marker has its own shape, not only color), "Review now", links Decks · My mistakes · + Add mistake. At zero: one line "Done for today. Next: tomorrow (6)."
 - **Streak:** "Streak · 6 days", seven dots for the last days (18 px, today ringed, text for screen readers).
-- **Map card:** "Your map", "Map covered" with a percentage (Fraunces) and a bar of six segments (`role="img"` with a text summary; available levels only, E1), then the topographic trail (`LM.today.compactTrail` geometry): each land a `--lvl-x-soft` blob with `--lvl-x` contours, stations with the land symbol, "A1 · Meadow" and a percentage; travelled part solid, the rest dotted; vertical under 480 px; a "soon" land dimmed with "soon". **Under 768 px** the trail is folded behind "Show the map" / "Hide the map" (a `<details>` summary with a turning chevron); it draws when opened, and opens by itself when the screen becomes wide again.
+- **Map card:** "Your map", "Map covered" with a percentage (Fraunces) and a bar of six segments (`role="img"` with a text summary; available levels only, E1), then the topographic trail (`LM.today.compactTrail` geometry): each land a `--lvl-x-soft` blob with `--lvl-x` contours, stations with the place symbol, "A1 · Madrid" and a percentage; travelled part solid, the rest dotted; vertical under 480 px; a "soon" land dimmed with "soon". **Under 768 px** the trail is folded behind "Show the map" / "Hide the map" (a `<details>` summary with a turning chevron); it draws when opened, and opens by itself when the screen becomes wide again.
 - **Motion:** the full GSAP intro (tiles, numbers, the path drawing itself, the marker travelling) runs **only on the first visit of the day** (per profile, `introDay` in `slm.prefs`); later visits get a short 250 ms refresh. Nothing with reduced motion.
 
 ### 3.3 Celebrations (`js/celebrate.js`)
@@ -186,7 +187,7 @@ Stage 9 goal: opening the app leads to learning within one tap.
 
 ### 3.4 Level pages and "soon" states (spec 06 E1)
 
-- **Header:** "A1 · Meadow" (land name from `LM.ui.LANDS`), the big level code (`--fs-4xl`, `--lvl-ink`), the goal, the ring of the whole level; background `linear-gradient(--lvl-soft → --surface)`.
+- **Header:** "A1 · Madrid" (place name from the syllabus, symbol from `LM.ui.LANDS`), the big level code (`--fs-4xl`, `--lvl-ink`), the goal, the ring of the whole level; background `linear-gradient(--lvl-soft → --surface)`.
 - **Topics** are grouped by syllabus category (order of first appearance). A row (`.ess-item`): "I know this" 44 px at the left, the title, the set label ("set 8/10", a land-colored dot at ≥ 80 %) and a chevron. A topic of an available level without a page shows "being written".
 - **Level "soon"** (`content/levels.json`):
   - sidebar: "soon" label under the name;
@@ -293,7 +294,7 @@ Stage 9 goal: opening the app leads to learning within one tap.
 
 ### 3.14 Trail (`#/trail`, `js/trail.js`)
 
-- The topographic map of the six lands with one stop per topic and a checkpoint per unit (spec 06 E9). A "soon" land is dimmed with "Coming soon".
+- The topographic map of the six places with one stop per topic and a checkpoint per unit (spec 06 E9). A "soon" land is dimmed with "Coming soon".
 - **Stop sheet** (bottom sheet on a phone, dialog on desktop): the topic, "Read", "Check yourself (4 questions)", "Done" / "Skip"; the result of a quiz suggests "I know this" but never ticks it. Passing rules: quiz ≥ 3 of 4, "I know this", best set ≥ 80 % (when there is no quiz), or Skip.
 - **Report a mistake** (`.report-link`, `LM.ui.reportLink`, E12): a quiet line in `--fs-sm`, `--ink-muted`, underlined link with the `flag` icon, 44 px high, accent on hover / focus. Last on a topic page, under quiz, checkpoint and set results, at the bottom of built-in flashcard backs. Opens the issue form with "<topic id>: " filled in; "by e-mail" when `LM.APP.reportMail` is set. Hidden in print.
 
@@ -322,7 +323,7 @@ Nothing about the grid is fixed in code: `content/lab/` → `LM.LAB = { axes, ca
 - **Plan** (pure, `LM.dailyLogic.plan`): (1) reviews — due flashcards and mistakes from the review queue, capped at 15; with fewer due, new cards fill up to the cap; (2) the next trail stop's **key sentences** — the topic's front-matter summary and the first table of its "Examples" or "Key phrases" section ("Words" on vocabulary pages), read-only, with listen buttons; (3) that stop's 4-question quiz. Nothing to review and the trail done → a weak-spots set (12 items). Nothing at all → an empty state with "Open Practice".
 - **Engines are reused:** the review part is the review session of `js/cards.js` hosted in this view (`LM.cards.hosted`: same cards, grades, undo and shortcuts; "back" goes to Today; each item is shown once so the part stays about 10 minutes — its learning step stays in the schedule); the quiz and the weak-spots set run in the exercise engine (`LM.exercises.startHosted`, quiz results saved in `slm.trail` like on the trail).
 - **Step indicator** (`.daily-steps`): "**Part 1 of 3** · Reviews" and one 6 px segment per part (`--success-fill` done, `--accent-bg` current, `--surface-3` next; the state is also text for screen readers). It sits above every part, also inside the flashcard progress block and above exercise items.
-- **Key sentences** (`.daily-read`): kicker with the land symbol "Next stop · Stop 7 of 26 · A1 · Meadow", the topic title (h1, Fraunces), the summary, the section heading, "Listen to each line, then say it aloud.", the table (`.md`, listen buttons per row), then "Next: the quiz (4 questions)" (primary) and "Read the whole topic" (secondary, leaves the session).
+- **Key sentences** (`.daily-read`): kicker with the land symbol "Next stop · Stop 7 of 26 · A1 · Madrid", the topic title (h1, Fraunces), the summary, the section heading, "Listen to each line, then say it aloud.", the table (`.md`, listen buttons per row), then "Next: the quiz (4 questions)" (primary) and "Read the whole topic" (secondary, leaves the session).
 - **End screen** (`.daily-end`): "Session done" (h1), "What you did" rows with icons in `--accent-soft` circles (reviews with % Good or Easy, the key sentences, the quiz score with "stop passed" or "not yet", weak spots), facts in Fraunces (streak, minutes, "Trip to Spain in 74 days" with "This week: 3 of 5 stops"), one primary "Back to Today". A celebration card "Session done" (`LM.celebrate.moment`) plus any milestone reached; reduced motion shows them without animation.
 - **Leaving** at any point keeps what was done: grades and quiz results are saved as they happen; a review part left half-way is closed like a normal session (minutes, a study day from 5 items). Coming back builds a new plan.
 - **New abilities** (stage 12): the session remembers the "I can…" statements reached when it starts; the end screen lists the ones reached since in a `.daily-can` box (`--success-soft`, a ✓ in a `--success-fill` circle, `role="status"`, "See all you can do") and a second celebration card "New: you can now…" names the first one.
@@ -333,7 +334,7 @@ Percentages do not motivate; concrete abilities do. The source is `content/can-d
 
 - **Reached** = every linked stop passed on the trail or ticked "I know this". The learner can tick or untick a statement by hand; the override is stored only where it differs from the automatic value, so later progress still counts. The first day a statement is found reached is kept (`seen`), which orders "the last 3" and lets the daily session announce new ones.
 - **Today card** (`.cando-card`, under the hero): h2 "You can already…" with "12 of 48" (muted), the last three reached as rows with a ✓ in a `--success-fill` circle and the words after "I can" ("order food and drinks in a café and pay"); none yet → one quiet line. Then "Next: **I can …** (2 stops left)" — the open statement the trail completes first (its last open stop comes earliest; then fewer stops left), so a new learner sees an A1 unit 1 statement, not a one-stop topic from unit 4 — a secondary "Open the stop" (its open stop that comes first on the trail) and a link "See all you can do". It never competes with the hero's Start button (secondary and link buttons only).
-- **Full list** (`#/stats/can-do`, breadcrumbs back to Stats; the sidebar keeps Stats active): one card per level with the land symbol, "A1 · Meadow" and "5 of 12", then the tracks; reached statements first, each part in source order. A row: a native checkbox (22 px in a 44 px cell, `accent-color` of the land) with the statement as its `<label>` (≥ 44 px high), the state in words ("reached", "2 stops left", "ticked by hand", "unticked by hand") and the linked stops as pills that link to the pages, a ✓ mark when passed plus "(passed)" / "(not passed yet)" for screen readers. Under 560 px the state moves under the text and the pills under the row. Color is never the only carrier: state words and ✓ marks carry it.
+- **Full list** (`#/stats/can-do`, breadcrumbs back to Stats; the sidebar keeps Stats active): one card per level with the place symbol, "A1 · Madrid" and "5 of 12", then the tracks; reached statements first, each part in source order. A row: a native checkbox (22 px in a 44 px cell, `accent-color` of the land) with the statement as its `<label>` (≥ 44 px high), the state in words ("reached", "2 stops left", "ticked by hand", "unticked by hand") and the linked stops as pills that link to the pages, a ✓ mark when passed plus "(passed)" / "(not passed yet)" for screen readers. Under 560 px the state moves under the text and the pills under the row. Color is never the only carrier: state words and ✓ marks carry it.
 - **Engine note for the Life in Spain code stage:** `LM.trail.passedIds()` covers the CEFR lessons; when the trail learns tracks (spec 14 §1.4) it should add the passed track stops. "I know this" on scenarios already counts.
 
 ### 3.18 Tracks (`#/<track id>`, `js/track.js`, stage 14, spec 14)

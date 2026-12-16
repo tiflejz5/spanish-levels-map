@@ -4,7 +4,7 @@
  "language": "Spanish",
  "categories": {"verbs": "Verbs: tenses and moods", "grammar": "Grammar", "functions": "Communication", "vocabulary": "Vocabulary"},
  "levels": [
-  {"id": "A1", "land": "Meadow", "goal": "Introduce yourself and handle the simplest everyday situations when people speak slowly and clearly.", "units": [
+  {"id": "A1", "land": "Madrid", "goal": "Introduce yourself and handle the simplest everyday situations when people speak slowly and clearly.", "units": [
    {"id": "a1-u1", "title": "Sounds and first words", "topics": [
     {"id": "a1-grammar-alphabet-pronunciation", "category": "grammar", "title": "Alphabet, pronunciation and stress", "example": "ñ, ll, rr, j, silent h; written accents; ¿…? ¡…!"},
     {"id": "a1-functions-greetings-introductions", "category": "functions", "title": "Greet people, say goodbye and introduce yourself", "example": "Hola, me llamo Ana. Mucho gusto. ¡Hasta luego!"},
@@ -42,7 +42,7 @@
     {"id": "a1-functions-asking-to-repeat", "category": "functions", "title": "Survival phrases: ask people to repeat, slow down, explain", "example": "¿Puede repetir, por favor? Más despacio. ¿Cómo se dice…?"}
    ]}
   ]},
-  {"id": "A2", "land": "Forest", "goal": "Get by in everyday situations: travel, shopping, plans, and simple stories about the past.", "units": [
+  {"id": "A2", "land": "Toledo", "goal": "Get by in everyday situations: travel, shopping, plans, and simple stories about the past.", "units": [
    {"id": "a2-u1", "title": "Talking about the past", "topics": [
     {"id": "a2-verbs-preterite-regular", "category": "verbs", "title": "Pretérito indefinido: regular verbs", "example": "hablé, comiste, vivió; ayer, el año pasado"},
     {"id": "a2-verbs-preterite-irregular", "category": "verbs", "title": "Pretérito indefinido: common irregular verbs", "example": "fui, hice, tuve, estuve, dije, pude, vine"},
@@ -80,7 +80,7 @@
     {"id": "a2-vocabulary-health-body", "category": "vocabulary", "title": "Body, health and feelings", "example": "la espalda, el estómago; estoy resfriado, nervioso, contento"}
    ]}
   ]},
-  {"id": "B1", "land": "Hills", "goal": "Speak in connected sentences about experiences, plans and opinions, and cope with most situations while traveling.", "units": [
+  {"id": "B1", "land": "Valencia", "goal": "Speak in connected sentences about experiences, plans and opinions, and cope with most situations while traveling.", "units": [
    {"id": "b1-u1", "title": "The subjunctive arrives", "topics": [
     {"id": "b1-verbs-present-subjunctive-forms", "category": "verbs", "title": "Present subjunctive: forms", "example": "hable, coma, viva; tenga, sea, vaya, haga"},
     {"id": "b1-verbs-subjunctive-wishes-requests", "category": "verbs", "title": "Subjunctive for wishes and requests", "example": "Quiero que vengas. Espero que estés bien. Ojalá llueva."},
@@ -117,7 +117,7 @@
     {"id": "b1-functions-rescue-strategies", "category": "functions", "title": "Rescue strategies: work around a missing word, keep a conversation going", "example": "Es una cosa que sirve para… ¿Qué significa…? ¿Y tú qué tal?"}
    ]}
   ]},
-  {"id": "B2", "land": "Lake", "goal": "Talk fluently and in detail with native speakers, argue a point and understand the main ideas of complex texts.", "units": [
+  {"id": "B2", "land": "Sevilla", "goal": "Talk fluently and in detail with native speakers, argue a point and understand the main ideas of complex texts.", "units": [
    {"id": "b2-u1", "title": "The past subjunctive", "topics": [
     {"id": "b2-verbs-imperfect-subjunctive", "category": "verbs", "title": "Imperfect subjunctive: forms and uses", "example": "Quería que vinieras. Me pidió que le ayudara / ayudase."},
     {"id": "b2-grammar-si-clauses-unreal", "category": "grammar", "title": "Unreal conditions; como si", "example": "Si tuviera dinero, viajaría más. Habla como si lo supiera todo."},
@@ -152,7 +152,7 @@
     {"id": "b2-functions-accents-varieties", "category": "functions", "title": "Understand different accents and varieties of Spanish", "example": "vosotros / ustedes, voseo, seseo, aspirated s; coche / carro"}
    ]}
   ]},
-  {"id": "C1", "land": "Mountains", "goal": "Express yourself flexibly and precisely in social, academic and professional settings.", "units": [
+  {"id": "C1", "land": "Granada", "goal": "Express yourself flexibly and precisely in social, academic and professional settings.", "units": [
    {"id": "c1-u1", "title": "Mood with nuance", "topics": [
     {"id": "c1-verbs-subjunctive-nuances", "category": "verbs", "title": "Indicative or subjunctive: when the choice changes the meaning", "example": "aunque, el hecho de que, no porque, siempre que, de ahí que"},
     {"id": "c1-verbs-conditional-connectors", "category": "verbs", "title": "Conditions without si", "example": "con tal de que, a no ser que, siempre y cuando, en caso de que; de haberlo sabido"},
@@ -180,7 +180,7 @@
     {"id": "c1-vocabulary-academic-professional", "category": "vocabulary", "title": "Academic and professional vocabulary", "example": "llevar a cabo, poner de manifiesto, en lo que respecta a"}
    ]}
   ]},
-  {"id": "C2", "land": "Summit", "goal": "Understand virtually everything and express fine shades of meaning effortlessly, even in complex situations.", "units": [
+  {"id": "C2", "land": "Picos de Europa", "goal": "Understand virtually everything and express fine shades of meaning effortlessly, even in complex situations.", "units": [
    {"id": "c2-u1", "title": "Structures", "topics": [
     {"id": "c2-grammar-control-under-pressure", "category": "grammar", "title": "Full control of all structures, even under pressure", "example": "no systematic errors in spontaneous speech"},
     {"id": "c2-grammar-archaic-literary-forms", "category": "grammar", "title": "Archaic, legal and literary forms", "example": "future subjunctive (fuere, hubiere), -se forms, sea como fuere"},
