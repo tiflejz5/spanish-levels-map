@@ -3321,11 +3321,20 @@ console.log("\n\"I can…\" statements: the source check (tools/build/cando.js)"
     assert.match(CD.check({ version: 2, groups: [] }, env).errors.join("\n"), /version/);
     assert.match(CD.check({ version: 1 }, env).errors.join("\n"), /groups/);
   });
-  test("the real content/can-do.json passes against the real syllabus", function () {
+  test("the real content/can-do.json passes against the real syllabus and tracks; every scenario of a track group is linked", function () {
     const C = require(path.join(__dirname, "build", "common.js"));
     const ctx = { errors: [], warnings: [], log: function () {}, warn: function (m) { ctx.warnings.push(m); }, error: function (m) { ctx.errors.push(m); } };
     require(path.join(__dirname, "build", "syllabus.js")).load(ctx);
-    const r = CD.check(C.readJson(path.join(C.CONTENT, "can-do.json")), { topics: ctx.topics, syllabus: ctx.syllabus });
+    require(path.join(__dirname, "build", "tracks.js")).load(ctx);
+    const data = C.readJson(path.join(C.CONTENT, "can-do.json"));
+    const r = CD.check(data, { topics: ctx.allTopics, syllabus: ctx.syllabus });
+    data.groups.filter(function (g) { return g.track === true; }).forEach(function (g) {
+      const linked = {};
+      g.statements.forEach(function (s) { s.links.forEach(function (id) { linked[id] = true; }); });
+      const tr = (ctx.tracks || []).filter(function (t) { return t.id === g.id; })[0];
+      assert.ok(tr, "track group " + g.id + " has no track in content/tracks.json");
+      tr.units.forEach(function (u) { u.topics.forEach(function (t) { assert.ok(linked[t.id], "scenario " + t.id + " is not linked by any statement of group " + g.id); }); });
+    });
     assert.deepStrictEqual(r.errors, []);
     assert.deepStrictEqual(r.warnings, []);
   });
