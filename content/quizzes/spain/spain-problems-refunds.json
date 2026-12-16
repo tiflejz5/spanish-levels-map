@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-problems-refunds",
+  "topic": "spain-problems-refunds",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: problems and refunds",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-problems-refunds-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to give back a jacket. You say:",
+      "options": [
+        "Quería retornar esta chaqueta.",
+        "Quería devolver esta chaqueta.",
+        "Quería volver esta chaqueta.",
+        "Quería devolverme esta chaqueta."
+      ],
+      "correct": 1,
+      "explanation": "“To return” a product is devolver.",
+      "optionNotes": [
+        "Retornar is not used for returning a product.",
+        null,
+        "Volver is to come back, not to give back.",
+        "Devolverme would mean give it back to me."
+      ]
+    },
+    {
+      "id": "spain-problems-refunds-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want another size. You ask:",
+      "options": [
+        "¿La puedo cambiar para otra talla?",
+        "¿La puedo cambiar por otra talla?",
+        "¿La puedo cambiar con otra talla?",
+        "¿La puedo cambiar en otra talla?"
+      ],
+      "correct": 1,
+      "explanation": "You exchange one thing for another with por.",
+      "optionNotes": [
+        "Exchange takes por, not para.",
+        null,
+        "Con is with, not for.",
+        "En is not used here; exchange takes por."
+      ]
+    },
+    {
+      "id": "spain-problems-refunds-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You left your phone on the train. You say:",
+      "options": [
+        "Me he dejado el móvil en el tren.",
+        "He dejado el móvil del tren.",
+        "Me ha dejado el móvil en el tren.",
+        "Me he quedado el móvil en el tren."
+      ],
+      "correct": 0,
+      "explanation": "Dejarse algo is to leave something behind by mistake.",
+      "optionNotes": [
+        null,
+        "Del tren means of the train.",
+        "Me ha dejado means someone else (he/she) left it or lent it to you.",
+        "Quedarse algo is to keep something."
+      ]
+    },
+    {
+      "id": "spain-problems-refunds-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "A waiter brings a check with things you didn't order. You say:",
+      "options": [
+        "La cuenta está mal: no hemos pedido esto.",
+        "La cuenta es mal: no hemos pedido esto.",
+        "La cuenta está mala: no hemos pedido esto.",
+        "La cuenta está bien: no hemos pedido esto."
+      ],
+      "correct": 0,
+      "explanation": "Estar mal: to be wrong.",
+      "optionNotes": [
+        null,
+        "With mal, use estar.",
+        "Mala is the adjective; here say está mal.",
+        "Bien says it is right."
+      ]
+    }
+  ]
+}

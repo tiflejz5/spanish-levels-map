@@ -452,6 +452,19 @@
         "spain-professors-classmates",
         "spain-emails"
       ]
+    },
+    {
+      "id": "mix-spain-u4",
+      "title": "Unit review: Health and problems",
+      "description": "The doctor, the pharmacy, and problems and refunds, mixed.",
+      "level": "A2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "spain-health-centre",
+        "spain-pharmacy",
+        "spain-problems-refunds"
+      ]
     }
   ]
 }

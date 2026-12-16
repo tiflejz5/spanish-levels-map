@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "id": "spain-health-centre-1",
+  "topic": "spain-health-centre",
+  "level": "A2",
+  "title": "At the doctor's: check yourself",
+  "intro": "10 tasks: an appointment, what hurts, since when, the doctor's words.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-health-centre-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        [
+          "el centro de salud",
+          "the health center"
+        ],
+        [
+          "la receta",
+          "the prescription"
+        ],
+        [
+          "la fiebre",
+          "the fever"
+        ],
+        [
+          "la tos",
+          "the cough"
+        ],
+        [
+          "mareado",
+          "dizzy"
+        ]
+      ],
+      "explanation": "Words you need at the doctor's.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-health-centre-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match the doctor's question with a good reply.",
+      "pairs": [
+        [
+          "¿Qué le pasa?",
+          "Me duele la garganta."
+        ],
+        [
+          "¿Desde cuándo?",
+          "Desde hace tres días."
+        ],
+        [
+          "¿Es alérgica a algún medicamento?",
+          "No, a ninguno."
+        ],
+        [
+          "¿Tiene fiebre?",
+          "Sí, un poco."
+        ]
+      ],
+      "explanation": "A doctor's questions and short answers.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-health-centre-1-03",
+      "type": "gap-fill",
+      "context": "Your throat hurts.",
+      "text": "Me {{1}} la garganta.",
+      "gaps": [
+        {
+          "accepted": [
+            "duele"
+          ],
+          "hint": "doler"
+        }
+      ],
+      "explanation": "Doler agrees with the body part: duele (singular).",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-health-centre-1-04",
+      "type": "gap-fill",
+      "context": "Your ears hurt.",
+      "text": "Me {{1}} los oídos.",
+      "gaps": [
+        {
+          "accepted": [
+            "duelen"
+          ],
+          "hint": "doler"
+        }
+      ],
+      "explanation": "Los oídos is plural: duelen.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-health-centre-1-05",
+      "type": "gap-fill",
+      "context": "You've been ill for three days.",
+      "text": "Desde {{1}} tres días.",
+      "gaps": [
+        {
+          "accepted": [
+            "hace"
+          ]
+        }
+      ],
+      "explanation": "A length of time takes desde hace.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-health-centre-1-06",
+      "type": "translate",
+      "source": "I have a fever.",
+      "accepted": [
+        "Tengo fiebre."
+      ],
+      "explanation": "Tener fiebre, with no article.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-health-centre-1-07",
+      "type": "translate",
+      "source": "I feel unwell.",
+      "accepted": [
+        "Me encuentro mal.",
+        "Me siento mal.",
+        "Estoy mal.",
+        "No me encuentro bien.",
+        "No me siento bien."
+      ],
+      "explanation": "Encontrarse mal / sentirse mal: to feel unwell.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-health-centre-1-08",
+      "type": "short-answer",
+      "prompt": "You ask for an appointment: Quería pedir ___ con el médico.",
+      "accepted": [
+        "cita",
+        "una cita",
+        "hora"
+      ],
+      "explanation": "Pedir cita (or pedir hora) con el médico.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-health-centre-1-09",
+      "type": "short-answer",
+      "prompt": "The doctor says «Abra la ___» and looks at your throat.",
+      "accepted": [
+        "boca"
+      ],
+      "explanation": "Abra la boca: open your mouth.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-health-centre-1-10",
+      "type": "dictation",
+      "text": "Me duele mucho la garganta y tengo fiebre.",
+      "accepted": [
+        "Me duele mucho la garganta y tengo fiebre.",
+        "Me duele mucho la garganta y tengo fiebre"
+      ],
+      "explanation": "Duele agrees with la garganta.",
+      "tags": [
+        "spain-health"
+      ]
+    }
+  ]
+}

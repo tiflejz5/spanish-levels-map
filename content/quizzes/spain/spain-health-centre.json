@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-health-centre",
+  "topic": "spain-health-centre",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: at the doctor's",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-health-centre-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your head hurts. You tell the doctor:",
+      "options": [
+        "Tengo dolor en mi cabeza.",
+        "Me duele la cabeza.",
+        "Me duelo la cabeza.",
+        "Mi cabeza duele."
+      ],
+      "correct": 1,
+      "explanation": "Spanish uses doler with the body part as the subject: me duele la cabeza.",
+      "optionNotes": [
+        "Say tengo dolor de cabeza or me duele la cabeza; not en mi cabeza.",
+        null,
+        "Doler takes me + duele, not me duelo.",
+        "This needs me: me duele la cabeza."
+      ]
+    },
+    {
+      "id": "spain-health-centre-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Both your ears hurt. You say:",
+      "options": [
+        "Me duele los oídos.",
+        "Me duelen los oídos.",
+        "Me duelo los oídos.",
+        "Me duelen mis oídos."
+      ],
+      "correct": 1,
+      "explanation": "The verb agrees with what hurts: duelen (plural).",
+      "optionNotes": [
+        "The verb agrees with los oídos: duelen.",
+        null,
+        "Doler takes me + duele / duelen.",
+        "Body parts take los, not mis."
+      ]
+    },
+    {
+      "id": "spain-health-centre-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The doctor says: «Respire hondo». What do you do?",
+      "options": [
+        "Breathe deeply",
+        "Lie down",
+        "Open your mouth",
+        "Come back tomorrow"
+      ],
+      "correct": 0,
+      "explanation": "Respirar hondo is to breathe deeply.",
+      "optionNotes": [
+        null,
+        "Lie down is túmbese.",
+        "Open your mouth is abra la boca.",
+        "Come back is vuelva."
+      ]
+    },
+    {
+      "id": "spain-health-centre-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You say you have a cold. In Spain:",
+      "options": [
+        "Estoy constipado.",
+        "Estoy estreñido.",
+        "Tengo un frío.",
+        "Estoy frío."
+      ],
+      "correct": 0,
+      "explanation": "In Spain, estar constipado (a woman: constipada) means to have a cold.",
+      "optionNotes": [
+        null,
+        "Estreñido means constipated.",
+        "Un frío is not used for an illness; say un resfriado.",
+        "Estoy frío means your body is cold to the touch; to feel cold is tengo frío."
+      ]
+    }
+  ]
+}

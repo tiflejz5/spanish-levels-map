@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-emergencies",
+  "topic": "spain-emergencies",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: an emergency",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-emergencies-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You need an ambulance. You say:",
+      "options": [
+        "Necesito un ambulancia.",
+        "Necesito una ambulancia.",
+        "Necesito la ambulancia mía.",
+        "Necesito ambulancias."
+      ],
+      "correct": 1,
+      "explanation": "Ambulancia is feminine: una ambulancia.",
+      "optionNotes": [
+        "Ambulancia is feminine.",
+        null,
+        "This means my own ambulance.",
+        "You need one ambulance."
+      ]
+    },
+    {
+      "id": "spain-emergencies-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Your friend fell in the street. You say:",
+      "options": [
+        "Mi amiga ha caído.",
+        "Mi amiga se ha caído.",
+        "Mi amiga se ha caída.",
+        "Mi amiga ha cayado."
+      ],
+      "correct": 1,
+      "explanation": "People fall with caerse: se ha caído.",
+      "optionNotes": [
+        "For a person falling over, say se ha caído.",
+        null,
+        "The participle stays caído.",
+        "The participle is caído."
+      ]
+    },
+    {
+      "id": "spain-emergencies-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "There has been an accident. You say:",
+      "options": [
+        "Es un accidente.",
+        "Ha habido un accidente.",
+        "Está un accidente.",
+        "Tiene un accidente."
+      ],
+      "correct": 1,
+      "explanation": "“There has been” is ha habido.",
+      "optionNotes": [
+        "Es un accidente means “it's an accident”.",
+        null,
+        "Estar does not introduce an event.",
+        "Tiene means has."
+      ]
+    },
+    {
+      "id": "spain-emergencies-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want help in English. You ask:",
+      "options": [
+        "¿Alguien habla inglés?",
+        "¿Alguien hablan inglés?",
+        "¿Alguno habla inglés tú?",
+        "¿Habla alguien de inglés?"
+      ],
+      "correct": 0,
+      "explanation": "¿Alguien habla inglés? Does anyone speak English?",
+      "optionNotes": [
+        null,
+        "Alguien takes a singular verb.",
+        "This mixes two questions.",
+        "Hablar inglés has no de."
+      ]
+    }
+  ]
+}
