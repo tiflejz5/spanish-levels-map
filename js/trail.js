@@ -100,7 +100,7 @@ window.LM = window.LM || {};
   function pageHref(stop) { return "#/" + stop.page; }
   function setHref(stop) { return "#/practice/set/" + stop.set; }
 
-  /** Label text: "Stop 7 of 26 · A1 · Meadow"; a track stop: "Scenario 3 of 22 · <track title>". */
+  /** Label text: "Stop 7 of 26 · A1 · <place>"; a track stop: "Scenario 3 of 22 · <track title>". */
   function positionText(n) {
     if (n.track) return "Scenario " + n.number + " of " + n.levelTotal + " · " + trackTitle(n.track);
     return "Stop " + n.number + " of " + n.levelTotal + " · " + LM.ui.landLabel(n.level);
@@ -379,7 +379,7 @@ window.LM = window.LM || {};
     const rec = opts.force || n.track ? null : recommendFirst(tr, n);
     if (rec) {
       parts.push(el("div", { class: "sz-recommend", role: "note" }, [
-        el("p", { text: "We suggest finishing " + LM.ui.landLabel(rec) + " first. Later lands are open, but the trail suggests an order." }),
+        el("p", { text: "We suggest finishing " + LM.ui.landLabel(rec) + " first. Later places are open, but the trail suggests an order." }),
         el("button", { type: "button", class: "btn btn-secondary btn-small", onclick: function () { paintSheet(body, id, { force: true }); } }, "Open it anyway")
       ]));
       body.replaceChildren.apply(body, parts);
@@ -474,7 +474,7 @@ window.LM = window.LM || {};
       }));
       LM.dialogs.open({
         title: "Change the start",
-        body: [el("p", { text: "Lands before the start get the status “skipped”. They block nothing, and you can go back to them." }), form],
+        body: [el("p", { text: "Places before the start get the status “skipped”. They block nothing, and you can go back to them." }), form],
         cancelValue: false,
         actions: [
           { label: "Cancel", value: false },
@@ -600,7 +600,7 @@ window.LM = window.LM || {};
   function firstRun() {
     return el("section", { class: "card sz-first", "aria-labelledby": "sz-first-title" }, [
       el("h2", { class: "sz-first-title", id: "sz-first-title", text: "Where do we start?" }),
-      el("p", { text: "The trail is one path through six lands. You can start at the beginning, or take the short placement test and the trail sets itself where it makes sense to start." }),
+      el("p", { text: "The trail is one path through six places. You can start at the beginning, or take the short placement test and the trail sets itself where it makes sense to start." }),
       el("div", { class: "tool-actions" }, [
         el("a", { class: "btn btn-primary", href: LM.placement ? LM.placement.HASH : "#/placement" }, LM.ui.withIcon("target", "Take the placement test (6 min)")),
         el("button", { type: "button", class: "btn btn-secondary", onclick: function () { ST().setStart("A1", "default"); refreshView(); } }, "Start at A1")
@@ -629,7 +629,7 @@ window.LM = window.LM || {};
     const tr = trail();
     const start = startInfo();
     const cur = tr.current;
-    view.appendChild(LM.ui.pageHead({ eyebrow: "Learn", title: "Trail", lead: "One path through the lands from A1 to C2: small stops with a checkpoint every few steps. The trail suggests an order, but nothing is locked." }));
+    view.appendChild(LM.ui.pageHead({ eyebrow: "Learn", title: "Trail", lead: "One path through six places from A1 to C2: small stops with a checkpoint every few steps. The trail suggests an order, but nothing is locked." }));
     if (needsFirstRun()) view.appendChild(firstRun());
 
     const startText = start.source === "test" ? "from the placement test" : start.source === "manual" ? "chosen by you" : "default";
@@ -672,7 +672,7 @@ window.LM = window.LM || {};
     }
   }
 
-  /** "See A1 · Meadow on the trail" link on the level page. */
+  /** "See A1 · <place> on the trail" link on the level page. */
   function levelLink(level) {
     if (!loaded()) return null;
     return el("a", { class: "btn btn-link btn-small sz-level-link", href: HASH }, LM.ui.withIcon("route", "See " + LM.ui.landLabel(level) + " on the trail"));

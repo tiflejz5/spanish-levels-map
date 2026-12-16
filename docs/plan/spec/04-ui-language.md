@@ -38,7 +38,7 @@ Use exactly these terms everywhere (UI, README, DESIGN.md, specs).
 | podstrona, temat | topic page, topic | |
 | Umiem | I know this | toggle and checklist; progress text: "12 of 26 known" |
 | Poziomy · wszystkie kategorie | Levels · all categories | |
-| kraina | land | Meadow, Forest, Hills, Lake, Mountains, Summit |
+| kraina | place (stage 13; before: land) | Madrid, Toledo, Valencia, Sevilla, Granada, Picos de Europa |
 | Dziś | Today | |
 | Kontynuuj | Continue | |
 | Szlak | Trail | |

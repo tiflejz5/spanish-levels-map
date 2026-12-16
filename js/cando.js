@@ -67,7 +67,7 @@ window.LM = window.LM || {};
     return items().filter(function (x) { return x.reached && !had.has(x.id); });
   }
 
-  /** Group label: "A1 · Meadow" for a level, the title for a track. */
+  /** Group label: "A1 · <place>" for a level, the title for a track. */
   function groupLabel(g) {
     if (g.track) return g.title || g.id;
     return g.id + " · " + LM.ui.landLabel(g.id);

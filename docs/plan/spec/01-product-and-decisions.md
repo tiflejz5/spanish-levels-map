@@ -40,7 +40,7 @@ Levels with categories and an "I know this" checklist · topic pages · level su
 
 **D14. Usable early.** A level without content shows as "coming soon". The app is deployed to GitHub Pages as soon as A1 is done, for the owner's own study; it is announced to others only after a native speaker has spot-checked the published levels. Every page has a "Report a mistake" link (E12).
 
-**D15. Lands are reused** with English names: Meadow (A1), Forest (A2), Hills (B1), Lake (B2), Mountains (C1), Summit (C2). Same symbols and level colours (they are computed for colour-blind safety).
+**D15. Lands are reused** with English names: Meadow (A1), Forest (A2), Hills (B1), Lake (B2), Mountains (C1), Summit (C2). Same symbols and level colours (they are computed for colour-blind safety). *Changed in stage 13:* the lands are places in Spain — Madrid (A1), Toledo (A2), Valencia (B1), Sevilla (B2), Granada (C1), Picos de Europa (C2) — with new symbols; ids and colours unchanged (spec 11 §3).
 
 ## 4. Out of scope
 
