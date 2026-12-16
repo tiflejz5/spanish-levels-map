@@ -1129,24 +1129,36 @@ async function main() {
     ok(!p.errs.length, "JS errors: " + p.errs[0]);
     await s.ctx.close();
   });
-  // A scenario of the real track has content when its page exists (the session may take only those)
-  const fs_has = function (id) { const t = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "tracks.json"), "utf8")).tracks[0]; return fs.existsSync(path.join(ROOT, "content", "pages", t.id, id.slice(t.id.length + 1) + ".md")); };
-  await test("the real track while \"soon\": its page and scenario pages open by link, no sidebar entry, the daily session takes only written scenarios", async function () {
+  // The real track (spec 14): "soon" while it is written, "available" once every scenario has a page (batch 4)
+  await test("the real track: every scenario page exists when it is available; sidebar entry and Home card match its status; the daily session takes only written scenarios", async function () {
     const real = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "tracks.json"), "utf8")).tracks[0];
+    const slugOf = function (t) { return t.id.slice(real.id.length + 1); };
+    const has = function (id) { return fs.existsSync(path.join(ROOT, "content", "pages", real.id, id.slice(real.id.length + 1) + ".md")); };
+    const all = [].concat.apply([], real.units.map(function (u) { return u.topics; }));
     const s = await session(1280, 860, true);
     const p = s.page;
     await visit(p, "#/" + real.id, 900);
-    ok((await viewText(p)).indexOf(real.title) !== -1 && /Being written/.test(await viewText(p)), "track page");
-    ok(await p.locator(".sb-track").count() === 0, "a soon track in the sidebar");
-    const slugOf = function (t) { return t.id.slice(real.id.length + 1); };
-    const all = [].concat.apply([], real.units.map(function (u) { return u.topics; }));
-    const unwritten = all.find(function (t) { return !fs.existsSync(path.join(ROOT, "content", "pages", real.id, slugOf(t) + ".md")); });
-    if (unwritten) {
-      await visit(p, "#/" + real.id + "/" + slugOf(unwritten), 900);
-      ok(/is being written/.test(await viewText(p)) && (await viewText(p)).indexOf(unwritten.title) !== -1, "scenario page without content");
+    const text = await viewText(p);
+    ok(text.indexOf(real.title) !== -1, "track page");
+    if (real.status === "available") {
+      ok(all.every(function (t) { return has(t.id); }), "an available track with an unwritten scenario");
+      ok(!/Being written/.test(text), "an available track says Being written");
+      ok(await p.locator('.sb-track a[href="#/' + real.id + '"], a.is-track[href="#/' + real.id + '"]').count() === 1, "no sidebar entry for the available track");
+      await visit(p, "#/" + real.id + "/" + slugOf(all[all.length - 1]), 900);
+      ok((await viewText(p)).indexOf(all[all.length - 1].title) !== -1 && !/is being written/.test(await viewText(p)), "the last scenario page");
+      await visit(p, "#/", 900);
+      ok(await p.locator(".trk-home").count() === 1, "no Home card for the available track");
+    } else {
+      ok(/Being written/.test(text), "a soon track without its note");
+      ok(await p.locator(".sb-track").count() === 0, "a soon track in the sidebar");
+      const unwritten = all.find(function (t) { return !has(t.id); });
+      if (unwritten) {
+        await visit(p, "#/" + real.id + "/" + slugOf(unwritten), 900);
+        ok(/is being written/.test(await viewText(p)) && (await viewText(p)).indexOf(unwritten.title) !== -1, "scenario page without content");
+      }
     }
     const plan = await p.evaluate(function () { return LM.daily.planNow().steps.filter(function (x) { return x.stop; }).map(function (x) { return x.stop.id; }); });
-    ok(plan.every(function (id) { return id.indexOf(real.id + "-") !== 0 || fs_has(id); }), "the session took a scenario without content: " + plan.join());
+    ok(plan.every(function (id) { return id.indexOf(real.id + "-") !== 0 || has(id); }), "the session took a scenario without content: " + plan.join());
     ok(!p.errs.length, "JS errors: " + p.errs[0]);
     await s.ctx.close();
   });
