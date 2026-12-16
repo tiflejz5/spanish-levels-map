@@ -941,7 +941,7 @@ async function main() {
     const tools = function () { return p.$$eval("#tools-nav .sb-label-title", function (n) { return n.map(function (x) { return x.textContent; }); }); };
     ok(JSON.stringify(await tools()) === JSON.stringify(["Today", "Trail", "Review", "Practice", "Stats", "Search"]), "focus tools: " + (await tools()).join(", "));
     const available = syllabus.levels.filter(function (l) { return status[l.id] === "available"; }).length;
-    ok(await p.locator("#level-list li:not([hidden])").count() === available, "levels shown in focus mode");
+    ok(await p.locator("#level-list li:not([hidden]):not(.sb-track)").count() === available, "levels shown in focus mode");
     ok(await p.getAttribute("#more-nav .sb-more", "aria-expanded") === "false", "More open at start");
     await p.click("#more-nav .sb-more");
     const more = await p.$$eval("#sb-more-list .sb-label-title", function (n) { return n.map(function (x) { return x.textContent; }); });
@@ -960,7 +960,7 @@ async function main() {
     ok(await p.locator("#more-nav").isHidden(), "More shown with focus mode off");
     await visit(p, "#/lab", 900);
     ok(await p.evaluate(function () { return LM.profileData.prefs().focusMode; }) === false, "not saved");
-    ok(await p.locator("#level-list li:not([hidden])").count() === syllabus.levels.length, "all levels with focus mode off");
+    ok(await p.locator("#level-list li:not([hidden]):not(.sb-track)").count() === syllabus.levels.length, "all levels with focus mode off");
     ok(!p.errs.length, "JS errors: " + p.errs[0]);
     await s.ctx.close();
   });
