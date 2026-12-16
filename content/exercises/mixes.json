@@ -465,6 +465,18 @@
         "spain-pharmacy",
         "spain-problems-refunds"
       ]
+    },
+    {
+      "id": "mix-spain-u5",
+      "title": "Unit review: Friends, going out and weekends",
+      "description": "Bars and tapas and colloquial Spain, mixed.",
+      "level": "A2",
+      "count": 12,
+      "mode": "learn",
+      "topics": [
+        "spain-bars-tapas",
+        "spain-colloquial"
+      ]
     }
   ]
 }

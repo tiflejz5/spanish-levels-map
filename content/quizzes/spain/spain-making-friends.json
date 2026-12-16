@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-making-friends",
+  "topic": "spain-making-friends",
+  "track": "spain",
+  "level": "A1",
+  "title": "Scenario: meeting people",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-making-friends-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You tell a new friend you are on an exchange. You say:",
+      "options": [
+        "Soy de Erasmus.",
+        "Estoy de Erasmus.",
+        "Tengo Erasmus.",
+        "Hago de Erasmus."
+      ],
+      "correct": 1,
+      "explanation": "Being on an exchange is estar de: Estoy de Erasmus.",
+      "optionNotes": [
+        "Soy de is for where you are from.",
+        null,
+        "Tener is not used here.",
+        "Hacer de means to play a role."
+      ]
+    },
+    {
+      "id": "spain-making-friends-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You have lived in the city for two weeks. You say:",
+      "options": [
+        "Vivo aquí desde dos semanas.",
+        "Vivo aquí desde hace dos semanas.",
+        "Vivo aquí hace desde dos semanas.",
+        "Vivo aquí por dos semanas hace."
+      ],
+      "correct": 1,
+      "explanation": "With a length of time, use desde hace.",
+      "optionNotes": [
+        "With a length of time, use desde hace.",
+        null,
+        "The order is desde hace.",
+        "This word order is not Spanish."
+      ]
+    },
+    {
+      "id": "spain-making-friends-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "Kasia (a woman) meets Andrea for the first time. Kasia says:",
+      "options": [
+        "¡Encantado!",
+        "¡Encantada!",
+        "¡Encantados!",
+        "¡Encantadas!"
+      ],
+      "correct": 1,
+      "explanation": "Encantada agrees with the speaker: Kasia is a woman.",
+      "optionNotes": [
+        "Encantado is said by a man.",
+        null,
+        "Encantados is said by a group.",
+        "Encantadas is said by a group of women."
+      ]
+    },
+    {
+      "id": "spain-making-friends-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "A new friend says: «¿Quedamos un día?» What does he suggest?",
+      "options": [
+        "Meeting up some day.",
+        "Staying here one more day.",
+        "Waiting one day.",
+        "Calling you one day."
+      ],
+      "correct": 0,
+      "explanation": "Quedar: to meet up with friends.",
+      "optionNotes": [
+        null,
+        "That is quedarse.",
+        "That is esperar.",
+        "That is llamar."
+      ]
+    }
+  ]
+}

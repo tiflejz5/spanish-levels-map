@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-phone-voice-messages",
+  "topic": "spain-phone-voice-messages",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: phone calls and voice messages",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-phone-voice-messages-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You call a friend. You say who you are:",
+      "options": [
+        "Hola, es Kasia.",
+        "Hola, soy Kasia.",
+        "Hola, estoy Kasia.",
+        "Hola, aquí es Kasia."
+      ],
+      "correct": 1,
+      "explanation": "On the phone you say who you are with soy.",
+      "optionNotes": [
+        "'It's Kasia' is soy Kasia in Spanish.",
+        null,
+        "Estar is not used for who you are.",
+        "Aquí es is not Spanish here."
+      ]
+    },
+    {
+      "id": "spain-phone-voice-messages-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The line is bad. You say:",
+      "options": [
+        "No te oigo bien.",
+        "No te veo bien.",
+        "No te llamo bien.",
+        "No te hablo bien."
+      ],
+      "correct": 0,
+      "explanation": "Oír: to hear. No te oigo bien.",
+      "optionNotes": [
+        null,
+        "Ver is to see.",
+        "Llamar is to call.",
+        "This says you don't talk well to them."
+      ]
+    },
+    {
+      "id": "spain-phone-voice-messages-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "You can't talk now. You say: «Ahora no puedo, ___ conduciendo.»",
+      "options": [
+        "soy",
+        "estoy",
+        "tengo",
+        "hago"
+      ],
+      "correct": 1,
+      "explanation": "Estar + gerund for what you are doing now: estoy conduciendo.",
+      "optionNotes": [
+        "Ser is not used with the gerund.",
+        null,
+        "Tener is not used with the gerund.",
+        "Hacer is not used with the gerund."
+      ]
+    },
+    {
+      "id": "spain-phone-voice-messages-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Your friend says: «Mándame un audio.» What does she want?",
+      "options": [
+        "A voice message.",
+        "A photo.",
+        "A song.",
+        "A call now."
+      ],
+      "correct": 0,
+      "explanation": "Un audio: a voice message.",
+      "optionNotes": [
+        null,
+        "That is una foto.",
+        "That is una canción.",
+        "That is llámame."
+      ]
+    }
+  ]
+}
