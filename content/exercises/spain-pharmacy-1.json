@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "id": "spain-pharmacy-1",
+  "topic": "spain-pharmacy",
+  "level": "A1",
+  "title": "At the pharmacy: check yourself",
+  "intro": "10 tasks: asking for something, the problem, how to take it.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-pharmacy-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each phrase with its meaning.",
+      "pairs": [
+        [
+          "un resfriado",
+          "a cold"
+        ],
+        [
+          "la tos",
+          "a cough"
+        ],
+        [
+          "la receta",
+          "the prescription"
+        ],
+        [
+          "la farmacia de guardia",
+          "the on-duty pharmacy"
+        ],
+        [
+          "el jarabe",
+          "the syrup"
+        ]
+      ],
+      "explanation": "Words you hear at the pharmacy.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match the pharmacist's question with a good reply.",
+      "pairs": [
+        [
+          "¿Para quién es?",
+          "Para mí."
+        ],
+        [
+          "¿Desde cuándo lo tiene?",
+          "Desde ayer."
+        ],
+        [
+          "¿Es alérgico a algo?",
+          "No, a nada."
+        ],
+        [
+          "¿Tiene fiebre?",
+          "No, solo tos."
+        ]
+      ],
+      "explanation": "Short questions and answers at the counter.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-1-03",
+      "type": "gap-fill",
+      "context": "You ask for something for a headache.",
+      "text": "¿Tiene algo {{1}} el dolor de cabeza?",
+      "gaps": [
+        {
+          "accepted": [
+            "para"
+          ]
+        }
+      ],
+      "explanation": "What something is for takes para.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-1-04",
+      "type": "gap-fill",
+      "context": "You ask how many times a day.",
+      "text": "¿Cuántas veces {{1}} día?",
+      "gaps": [
+        {
+          "accepted": [
+            "al",
+            "por"
+          ]
+        }
+      ],
+      "explanation": "Al día: a day (a + el).",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-1-05",
+      "type": "gap-fill",
+      "context": "You say you have a cold.",
+      "text": "Tengo un {{1}}.",
+      "gaps": [
+        {
+          "accepted": [
+            "resfriado",
+            "catarro",
+            "constipado"
+          ]
+        }
+      ],
+      "explanation": "A cold is un resfriado (or un catarro).",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-1-06",
+      "type": "translate",
+      "source": "Do I need a prescription?",
+      "accepted": [
+        "¿Se necesita receta?",
+        "¿Necesito receta?",
+        "¿Hace falta receta?",
+        "¿Necesito una receta?",
+        "¿Hace falta una receta?",
+        "¿Se necesita una receta?"
+      ],
+      "explanation": "Receta: prescription.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-1-07",
+      "type": "translate",
+      "source": "My throat hurts.",
+      "accepted": [
+        "Me duele la garganta.",
+        "Tengo dolor de garganta."
+      ],
+      "explanation": "Doler with the body part: me duele la garganta.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-1-08",
+      "type": "short-answer",
+      "prompt": "You ask how to take the medicine: ¿Cómo se ___?",
+      "accepted": [
+        "toma"
+      ],
+      "explanation": "¿Cómo se toma? How do you take it?",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-1-09",
+      "type": "short-answer",
+      "prompt": "You have an allergy: Tengo ___.",
+      "accepted": [
+        "alergia",
+        "una alergia"
+      ],
+      "explanation": "Tener alergia: to have an allergy.",
+      "tags": [
+        "spain-health"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-1-10",
+      "type": "dictation",
+      "text": "Hola, ¿tiene algo para la tos?",
+      "accepted": [
+        "Hola, ¿tiene algo para la tos?",
+        "Hola ¿tiene algo para la tos?",
+        "Hola, tiene algo para la tos"
+      ],
+      "explanation": "Para says what it is for.",
+      "tags": [
+        "spain-health"
+      ]
+    }
+  ]
+}

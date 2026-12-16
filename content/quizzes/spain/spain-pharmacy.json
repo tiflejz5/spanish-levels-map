@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-pharmacy",
+  "topic": "spain-pharmacy",
+  "track": "spain",
+  "level": "A1",
+  "title": "Scenario: at the pharmacy",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-pharmacy-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want something for your cough. You ask:",
+      "options": [
+        "¿Tiene algo por la tos?",
+        "¿Tiene algo para la tos?",
+        "¿Tiene algo de la tos?",
+        "¿Tiene la tos?"
+      ],
+      "correct": 1,
+      "explanation": "What something is for takes para.",
+      "optionNotes": [
+        "What something is for takes para.",
+        null,
+        "De does not say what it is for.",
+        "This asks if the pharmacist has a cough."
+      ]
+    },
+    {
+      "id": "spain-pharmacy-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You have a cold. You say:",
+      "options": [
+        "Tengo un frío.",
+        "Tengo un resfriado.",
+        "Estoy frío.",
+        "Hace resfriado."
+      ],
+      "correct": 1,
+      "explanation": "A cold (illness) is un resfriado.",
+      "optionNotes": [
+        "Frío is the cold weather, not the illness.",
+        null,
+        "Estoy frío means you are cold to the touch.",
+        "Hace is for the weather."
+      ]
+    },
+    {
+      "id": "spain-pharmacy-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "The pharmacist asks: «¿Para quién es?» What does she want to know?",
+      "options": [
+        "Who is it for?",
+        "How much is it?",
+        "Who are you?",
+        "What is it for?"
+      ],
+      "correct": 0,
+      "explanation": "¿Para quién es? asks who the medicine is for.",
+      "optionNotes": [
+        null,
+        "That is ¿Cuánto es?",
+        "That is ¿Quién es usted?",
+        "That is ¿Para qué es?"
+      ]
+    },
+    {
+      "id": "spain-pharmacy-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to know how to take the medicine. You ask:",
+      "options": [
+        "¿Cómo se toma?",
+        "¿Cómo se llama?",
+        "¿Cómo está?",
+        "¿Qué se toma?"
+      ],
+      "correct": 0,
+      "explanation": "¿Cómo se toma? asks how you take it.",
+      "optionNotes": [
+        null,
+        "This asks what it is called.",
+        "This asks how someone is.",
+        "This asks what you take."
+      ]
+    }
+  ]
+}
