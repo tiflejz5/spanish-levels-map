@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-bars-tapas",
+  "topic": "spain-bars-tapas",
+  "track": "spain",
+  "level": "A1",
+  "title": "Scenario: bars and tapas",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-bars-tapas-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want another small beer. You say:",
+      "options": [
+        "Una otra caña, por favor.",
+        "Otra caña, por favor.",
+        "Más una caña, por favor.",
+        "La otra caña, por favor."
+      ],
+      "correct": 1,
+      "explanation": "No un / una before otra.",
+      "optionNotes": [
+        "No una before otra.",
+        null,
+        "Más una is not Spanish here.",
+        "La otra caña means 'the other beer'."
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want a portion of patatas bravas for the whole group. You say:",
+      "options": [
+        "Una ración de bravas para compartir.",
+        "Una ración de bravas por compartir.",
+        "Una ración de bravas en compartir.",
+        "Una ración de bravas de compartir."
+      ],
+      "correct": 0,
+      "explanation": "The purpose takes para: para compartir.",
+      "optionNotes": [
+        null,
+        "The purpose takes para, not por.",
+        "En does not say what it is for.",
+        "De compartir does not say what it is for."
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want to pay at the end. You say to the waiter:",
+      "options": [
+        "¿Nos pagas?",
+        "¿Nos cobras?",
+        "¿Te cobramos?",
+        "¿Cuánto cobras?"
+      ],
+      "correct": 1,
+      "explanation": "¿Nos cobras? asks the waiter to charge you: you want to pay.",
+      "optionNotes": [
+        "This asks the waiter to pay you.",
+        null,
+        "This says you will charge the waiter.",
+        "This asks about the waiter's rate or pay, not for your bill."
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "Your friend says: «Invito yo». What does she mean?",
+      "options": [
+        "She invites you to her house.",
+        "It's on her: she pays.",
+        "She wants to order now.",
+        "She asks who is paying."
+      ],
+      "correct": 1,
+      "explanation": "Invito yo: I'm paying, it's on me.",
+      "optionNotes": [
+        "In a bar, invito yo is about paying.",
+        null,
+        "That is ¿Pedimos?",
+        "That is ¿Quién paga?"
+      ]
+    }
+  ]
+}

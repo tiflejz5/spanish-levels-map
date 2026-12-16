@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-colloquial",
+  "topic": "spain-colloquial",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: everyday colloquial Spain",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-colloquial-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "A friend asks: «¿Te vienes al concierto?» You want to go. You say:",
+      "options": [
+        "¡Qué va!",
+        "¡Me apunto!",
+        "¡Qué rollo!",
+        "¡Me aburro!"
+      ],
+      "correct": 1,
+      "explanation": "¡Me apunto! I'm in!",
+      "optionNotes": [
+        "¡Qué va! means not at all.",
+        null,
+        "¡Qué rollo! means what a drag.",
+        "This says you are bored."
+      ]
+    },
+    {
+      "id": "spain-colloquial-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "A friend asks: «¿Es caro?» It is free. You say:",
+      "options": [
+        "¡Qué va! Es gratis.",
+        "¡Qué guay! Es caro.",
+        "¡Vale! Es caro.",
+        "¡Qué va! Es muy caro."
+      ],
+      "correct": 0,
+      "explanation": "¡Qué va! means not at all, so it says no.",
+      "optionNotes": [
+        null,
+        "This says it is expensive.",
+        "This says it is expensive.",
+        "¡Qué va! disagrees, so it cannot say very expensive."
+      ]
+    },
+    {
+      "id": "spain-colloquial-q3",
+      "type": "multiple-choice",
+      "kind": "form",
+      "prompt": "Which sentence is right?",
+      "options": [
+        "Me mola los conciertos.",
+        "Me molan los conciertos.",
+        "Yo molo los conciertos.",
+        "Me mola de los conciertos."
+      ],
+      "correct": 1,
+      "explanation": "Molar works like gustar: plural thing, molan.",
+      "optionNotes": [
+        "With a plural thing, use molan.",
+        null,
+        "Molar works like gustar.",
+        "No de after mola."
+      ]
+    },
+    {
+      "id": "spain-colloquial-q4",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You write an email to your professor. Which greeting fits?",
+      "options": [
+        "Hola, tío:",
+        "¡Venga, profe!",
+        "Estimado profesor:",
+        "¿Qué pasa, tío?"
+      ],
+      "correct": 2,
+      "explanation": "Tío and venga are for friends; an email to a professor stays formal.",
+      "optionNotes": [
+        "Tío is only for friends.",
+        "Too colloquial for an email to a professor.",
+        null,
+        "Too colloquial for a professor."
+      ]
+    }
+  ]
+}

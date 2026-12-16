@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "spain-weekend-travel",
+  "topic": "spain-weekend-travel",
+  "track": "spain",
+  "level": "A2",
+  "title": "Scenario: weekend trips",
+  "passScore": 3,
+  "items": [
+    {
+      "id": "spain-weekend-travel-q1",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You want a ticket to Toledo and back. You say:",
+      "options": [
+        "Un billete de ida y volver a Toledo.",
+        "Un billete de ida y vuelta a Toledo.",
+        "Un billete de ir y volver a Toledo.",
+        "Un billete de vuelta y ida a Toledo."
+      ],
+      "correct": 1,
+      "explanation": "Round trip: de ida y vuelta.",
+      "optionNotes": [
+        "Vuelta is the noun: ida y vuelta.",
+        null,
+        "The fixed phrase uses the nouns ida and vuelta.",
+        "The order is ida y vuelta."
+      ]
+    },
+    {
+      "id": "spain-weekend-travel-q2",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "You and a friend arrive late and the train has gone. You say:",
+      "options": [
+        "Hemos echado de menos el tren.",
+        "Hemos perdido el tren.",
+        "Hemos faltado el tren.",
+        "Hemos olvidado el tren."
+      ],
+      "correct": 1,
+      "explanation": "To miss a train is perder el tren.",
+      "optionNotes": [
+        "Echar de menos is to miss a person.",
+        null,
+        "Faltar does not work here.",
+        "Olvidar is to forget."
+      ]
+    },
+    {
+      "id": "spain-weekend-travel-q3",
+      "type": "multiple-choice",
+      "kind": "function",
+      "prompt": "At the station you want to know where the train leaves from. You ask:",
+      "options": [
+        "¿De qué andén sale?",
+        "¿A qué hora sale?",
+        "¿Cuánto tarda?",
+        "¿Es directo?"
+      ],
+      "correct": 0,
+      "explanation": "El andén: the platform.",
+      "optionNotes": [
+        null,
+        "This asks what time it leaves.",
+        "This asks how long it takes.",
+        "This asks if it is direct."
+      ]
+    },
+    {
+      "id": "spain-weekend-travel-q4",
+      "type": "multiple-choice",
+      "kind": "meaning",
+      "prompt": "At the hostel you ask: «¿El desayuno está incluido?» What do you want to know?",
+      "options": [
+        "If breakfast is included.",
+        "What time breakfast is.",
+        "Where breakfast is.",
+        "If breakfast is good."
+      ],
+      "correct": 0,
+      "explanation": "Incluido: included in the price.",
+      "optionNotes": [
+        null,
+        "That is ¿A qué hora es el desayuno?",
+        "That is ¿Dónde es el desayuno?",
+        "That is ¿El desayuno está bueno?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "spain-bars-tapas-1",
+  "topic": "spain-bars-tapas",
+  "level": "A1",
+  "title": "Bars and tapas: check yourself",
+  "intro": "10 tasks: ordering, sharing, another round and paying.",
+  "passage": null,
+  "items": [
+    {
+      "id": "spain-bars-tapas-1-01",
+      "type": "match",
+      "mode": "translation",
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        [
+          "una caña",
+          "a small draught beer"
+        ],
+        [
+          "una ración",
+          "a portion to share"
+        ],
+        [
+          "una ronda",
+          "a round of drinks"
+        ],
+        [
+          "las aceitunas",
+          "the olives"
+        ],
+        [
+          "picar",
+          "to nibble"
+        ]
+      ],
+      "explanation": "Words you hear in a Spanish bar.",
+      "tags": [
+        "spain-social"
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-1-02",
+      "type": "match",
+      "mode": "response",
+      "prompt": "Match each line with a good reply.",
+      "pairs": [
+        [
+          "¿Qué queréis tomar?",
+          "Para mí, una caña."
+        ],
+        [
+          "¿Nos cobras?",
+          "Sí, son quince euros."
+        ],
+        [
+          "¿Pedimos algo para picar?",
+          "Vale, unas bravas."
+        ],
+        [
+          "Invito yo.",
+          "¡Gracias! La próxima, yo."
+        ]
+      ],
+      "explanation": "Short questions and answers at the bar.",
+      "tags": [
+        "spain-social"
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-1-03",
+      "type": "gap-fill",
+      "context": "You order one more small beer.",
+      "text": "{{1}} caña, por favor.",
+      "gaps": [
+        {
+          "accepted": [
+            "Otra"
+          ]
+        }
+      ],
+      "explanation": "No un / una before otra.",
+      "tags": [
+        "spain-social"
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-1-04",
+      "type": "gap-fill",
+      "context": "You order a portion for the group.",
+      "text": "Una ración de patatas bravas {{1}} compartir.",
+      "gaps": [
+        {
+          "accepted": [
+            "para",
+            "a"
+          ]
+        }
+      ],
+      "explanation": "The purpose takes para (menus also say a compartir).",
+      "tags": [
+        "spain-social"
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-1-05",
+      "type": "gap-fill",
+      "context": "You say you like croquetas a lot.",
+      "text": "Me {{1}} mucho las croquetas.",
+      "gaps": [
+        {
+          "accepted": [
+            "gustan",
+            "molan"
+          ]
+        }
+      ],
+      "explanation": "Plural thing: gustan.",
+      "tags": [
+        "spain-social"
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-1-06",
+      "type": "translate",
+      "source": "Another round, please.",
+      "accepted": [
+        "Otra ronda, por favor.",
+        "Otra ronda, porfa.",
+        "Otra ronda por favor."
+      ],
+      "explanation": "Otra ronda: another round.",
+      "tags": [
+        "spain-social"
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-1-07",
+      "type": "translate",
+      "source": "Shall we split it half and half?",
+      "accepted": [
+        "¿Pagamos a medias?",
+        "¿Lo pagamos a medias?",
+        "¿Vamos a medias?",
+        "¿Pagamos a pachas?"
+      ],
+      "explanation": "A medias: half each.",
+      "tags": [
+        "spain-social"
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-1-08",
+      "type": "short-answer",
+      "prompt": "You ask the bar staff what tapas they have: ¿Qué ___ de tapas? (tener)",
+      "accepted": [
+        "tenéis",
+        "tienen",
+        "tiene"
+      ],
+      "explanation": "¿Qué tenéis de tapas? (ustedes: ¿Qué tienen…? usted: ¿Qué tiene…?)",
+      "tags": [
+        "spain-social"
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-1-09",
+      "type": "short-answer",
+      "prompt": "You want to pay for this round: Esta ronda la ___ yo. (pagar)",
+      "accepted": [
+        "pago",
+        "pagaré"
+      ],
+      "explanation": "Esta ronda la pago yo: this round is on me.",
+      "tags": [
+        "spain-social"
+      ]
+    },
+    {
+      "id": "spain-bars-tapas-1-10",
+      "type": "dictation",
+      "text": "Una caña y un tinto de verano, por favor.",
+      "accepted": [
+        "Una caña y un tinto de verano, por favor.",
+        "Una caña y un tinto de verano por favor."
+      ],
+      "explanation": "Un tinto de verano: red wine with lemon soda.",
+      "tags": [
+        "spain-social"
+      ]
+    }
+  ]
+}
