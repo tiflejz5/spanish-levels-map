@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "\"I can…\" statements (stage 12). One group per level A1–B2; a group \"spain\" (track: true) is added with the Life in Spain scenarios. Each statement links 1–4 topic or scenario ids; it is reached when every linked stop is passed on the trail or ticked \"I know this\". Ids are frozen once released: they are storage keys (slm.cando).",
+  "about": "\"I can…\" statements (stage 12). One group per level A1–B2; the group \"spain\" (track: true) holds the Life in Spain scenarios. Each statement links 1–4 topic or scenario ids; it is reached when every linked stop is passed on the trail or ticked \"I know this\". Ids are frozen once released: they are storage keys (slm.cando).",
   "groups": [
     {
       "id": "A1",
@@ -68,6 +68,25 @@
         { "id": "b2-argue-a-case", "text": "I can argue for a point of view and answer the other side", "links": ["b2-functions-arguing", "b2-functions-interrupting-softening"] },
         { "id": "b2-meetings-interviews", "text": "I can negotiate and hold my own in a meeting or a job interview", "links": ["b2-functions-negotiating", "b2-functions-work-interviews"] },
         { "id": "b2-different-accents", "text": "I can handle the main differences between Spanish from Spain and Latin America", "links": ["b2-functions-accents-varieties"] }
+      ]
+    },
+    {
+      "id": "spain",
+      "track": true,
+      "title": "Life in Spain",
+      "statements": [
+        { "id": "spain-airport-to-city", "text": "I can get from the airport to the city and buy a transport card", "links": ["spain-airport-arrival", "spain-transport-card"] },
+        { "id": "spain-sim-and-food", "text": "I can get a SIM card and buy food at the market and the supermarket", "links": ["spain-phone-shop", "spain-supermarket-market"] },
+        { "id": "spain-visit-a-room", "text": "I can ask the right questions when I visit a room in a shared flat", "links": ["spain-flat-viewing"] },
+        { "id": "spain-talk-to-landlord", "text": "I can talk to my landlord about the rent, the bills and something that is broken", "links": ["spain-landlord-bills", "spain-something-broken"] },
+        { "id": "spain-live-with-flatmates", "text": "I can agree on cleaning and shopping with my flatmates", "links": ["spain-flatmates"] },
+        { "id": "spain-university-office", "text": "I can ask for a document or a signature at the university office", "links": ["spain-university-office"] },
+        { "id": "spain-professors-emails", "text": "I can talk to professors and classmates and write a short, polite email", "links": ["spain-professors-classmates", "spain-emails"] },
+        { "id": "spain-bank-and-offices", "text": "I can ask about a bank account, block a lost card and handle an office appointment", "links": ["spain-bank", "spain-office-appointment"] },
+        { "id": "spain-doctor-pharmacy", "text": "I can tell a doctor what hurts and get something for a small problem at a pharmacy", "links": ["spain-health-centre", "spain-pharmacy"] },
+        { "id": "spain-problems-help", "text": "I can report something I lost, return a product or call for help", "links": ["spain-problems-refunds", "spain-emergencies"] },
+        { "id": "spain-friends-bars", "text": "I can meet people, chat with friends in everyday Spanish and order in a bar", "links": ["spain-making-friends", "spain-colloquial", "spain-bars-tapas"] },
+        { "id": "spain-calls-trips", "text": "I can make a phone call, leave a voice message and book a weekend trip", "links": ["spain-phone-voice-messages", "spain-weekend-travel"] }
       ]
     }
   ]
