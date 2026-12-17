@@ -45,6 +45,10 @@
  *   slm.cando     { version: 1, profiles: { <id>: { manual: { <statement id>: true | false }, seen: { <statement id>: "YYYY-MM-DD" } } } }
  *                    — "I can…" statements (stage 12, js/cando-logic.js): manual = ticked / unticked by hand where it differs from
  *                      the trail; seen = the day a statement was first found reached; statement ids from content/can-do.json
+ *   slm.studytime { version: 1, profiles: { <id>: { days: { "YYYY-MM-DD": { topic, quiz, practice, review, scenario, lab } }, seeded } } }
+ *                    — active study time in whole seconds per day and kind (stage 22, js/studytime-logic.js, js/studytime.js);
+ *                      seeded = the day the record was first created: flashcard-session minutes of earlier days were copied in
+ *                      as "review" once (a new key, so no migration of an existing schema)
  *
  * Mistake log entry:
  *   { id, createdAt: "YYYY-MM-DD", context, myAnswer, correct, rule, source,
@@ -74,7 +78,7 @@ window.LM = window.LM || {};
   // Per-profile learning data kept by this file: kind → key id (key = PREFIX + id)
   const KIND_IDS = { journal: "journal", activity: "activity", levelTest: "placement", celebrated: "celebrated", exercises: "exercises",
     attempts: "attempts", autojournal: "autojournal", prefs: "prefs", notes: "notes",
-    exams: "exams", speaking: "speaking", levelTests: "finals", phrases: "phrases", cando: "cando" };
+    exams: "exams", speaking: "speaking", levelTests: "finals", phrases: "phrases", cando: "cando", studytime: "studytime" };
   const KEYS = {};
   Object.keys(KIND_IDS).forEach(function (kind) { KEYS[kind] = PREFIX + KIND_IDS[kind]; });
   const VERSION = 1;
@@ -152,6 +156,7 @@ window.LM = window.LM || {};
     if (kind === "levelTests") return { levels: {} };
     if (kind === "phrases") return { starred: [] };
     if (kind === "cando") return { manual: {}, seen: {} };
+    if (kind === "studytime") return LM.studyTimeLogic.emptyRecord();
     return { last: null };
   }
 
@@ -306,6 +311,7 @@ window.LM = window.LM || {};
       });
       return { starred: starred };
     }
+    if (kind === "studytime") return LM.studyTimeLogic.normalizeRecord(raw, learn().isDay);
     if (kind === "prefs") {
       return { autoJournal: raw.autoJournal !== false, selectionMenu: raw.selectionMenu !== false, highlightWords: raw.highlightWords === true,
         lenientAccents: raw.lenientAccents === true, voiceVariant: voiceVariantOf(raw.voiceVariant), autoPlayCards: raw.autoPlayCards === true,
@@ -762,6 +768,39 @@ window.LM = window.LM || {};
   }
 
   // =====================================================================
+  // STUDY TIME (stage 22)
+  // =====================================================================
+
+  /** The record of a profile, seeded once from the flashcard-session minutes of earlier days. */
+  function studyRecord(pid) {
+    const rec = record("studytime", pid);
+    if (!rec.seeded && pid) {
+      let daily = {};
+      try { daily = (LM.cardsStore && LM.cardsStore.load(pid).daily) || {}; } catch (e) { daily = {}; }
+      LM.studyTimeLogic.seedFromCards(rec, daily, learn().today());
+      save("studytime");
+    }
+    return rec;
+  }
+
+  /** Study time of the active profile: { days, seeded } (a copy). */
+  function studyTime() {
+    const pid = activeId();
+    return pid ? JSON.parse(JSON.stringify(studyRecord(pid))) : LM.studyTimeLogic.emptyRecord();
+  }
+
+  /**
+   * Adds whole seconds of one kind to a day of a profile. The key is read again from localStorage first, so another tab's
+   * time saved in the meantime is kept (both tabs add, neither overwrites).
+   */
+  function addStudyTime(pid, day, kind, sec) {
+    if (!pid || !(sec > 0)) return;
+    delete memory.studytime;
+    LM.studyTimeLogic.addSeconds(studyRecord(pid), day, kind, sec);
+    save("studytime");
+  }
+
+  // =====================================================================
   // LEARNING SETTINGS
   // =====================================================================
 
@@ -1179,6 +1218,8 @@ window.LM = window.LM || {};
     togglePhraseStar: togglePhraseStar,
     candoState: candoState,
     saveCandoState: saveCandoState,
+    studyTime: studyTime,
+    addStudyTime: addStudyTime,
     passedLevels: passedLevels,
     saveFinalResult: saveFinalResult,
     setScore: setScore,

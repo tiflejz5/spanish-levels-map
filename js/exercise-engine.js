@@ -170,6 +170,7 @@ window.LM = window.LM || {};
       // Shared recording of a set (listening parts): one play counter for all items
       script: cfg.script || null, listen: { plays: 0, readMode: false },
       profileId: profile ? profile.id : null,
+      timeKind: cfg.timeKind || null, // study-time kind (stage 22): "quiz", "scenario", "lab"; null = practice
       phase: "intro",
       mode: cfg.mode === "exam" ? "exam" : "learn",
       i: 0,
@@ -1831,8 +1832,12 @@ window.LM = window.LM || {};
     return box;
   }
 
+  /** Study-time kind of the current session (js/studytime.js, stage 22): the kind its starter gave, or null (= practice). */
+  function timeKind() { return run ? run.timeKind : null; }
+
   LM.exercises = {
     BASE: BASE,
+    timeKind: timeKind,
     TYPE_SHORT: TYPE_SHORT,
     TYPE_LABEL: TYPE_LABEL,
     playablePool: playablePool,

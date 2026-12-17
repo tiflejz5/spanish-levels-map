@@ -943,6 +943,37 @@ test("import: a damaged or too new slm.finals key → error, junk in the data fi
   assert.deepStrictEqual([lv.A1.passedAt, lv.A1.best.score, lv.A1.last.score], [null, 15, 15]);
   assert.deepStrictEqual([lv.A2.passedAt, lv.A2.last.score], ["2026-02-03", 16]);
 });
+test("slm.studytime: addStudyTime per profile, another tab's time kept, export / import / delete / reset", function () {
+  freshPD();
+  assert.strictEqual(PD.KEYS.studytime, "slm.studytime");
+  PD.addStudyTime("p1", "2026-12-17", "topic", 120);
+  // another tab saved more in the meantime: the next add starts from localStorage, not from this tab's memory
+  const raw = JSON.parse(global.localStorage.getItem("slm.studytime"));
+  raw.profiles.p1.days["2026-12-17"].quiz = 60;
+  global.localStorage.setItem("slm.studytime", JSON.stringify(raw));
+  PD.addStudyTime("p1", "2026-12-17", "topic", 30);
+  assert.deepStrictEqual(PD.studyTime().days["2026-12-17"], { topic: 150, quiz: 60 });
+  assert.ok(PD.studyTime().seeded);
+  activeProfile = "p2";
+  assert.deepStrictEqual(PD.studyTime().days, {});
+  activeProfile = "p1";
+  PD.addStudyTime(null, "2026-12-17", "topic", 30);
+  PD.addStudyTime("p1", "2026-12-17", "topic", 0);
+  const exported = JSON.parse(JSON.stringify(LEARN.exportData()));
+  assert.strictEqual(exported.studytime.profiles.p1.days["2026-12-17"].topic, 150);
+  LEARN.clearAll();
+  assert.strictEqual(global.localStorage.getItem("slm.studytime"), null);
+  LEARN.applyImport(LEARN.parseImport(exported), ["p1"]);
+  assert.strictEqual(PD.studyTime().days["2026-12-17"].quiz, 60);
+  LEARN.removeProfile("p1");
+  assert.strictEqual(JSON.parse(global.localStorage.getItem("slm.studytime")).profiles.p1, undefined);
+  // a backup from before stage 22 has no studytime part: this browser's data stays
+  PD.addStudyTime("p1", "2026-12-16", "lab", 40);
+  const old = JSON.parse(JSON.stringify(LEARN.exportData()));
+  delete old.studytime;
+  LEARN.applyImport(LEARN.parseImport(old), ["p1"]);
+  assert.strictEqual(PD.studyTime().days["2026-12-16"].lab, 40);
+});
 test("slm.finals: a damaged record in localStorage → an empty state and a _corrupt_backup copy", function () {
   // A new module instance (the profileData cache fills only on the first read)
   const file = path.join(__dirname, "..", "js", "profile-data.js");
