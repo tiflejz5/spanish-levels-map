@@ -259,12 +259,14 @@ window.LM = window.LM || {};
   /** Refreshes the learning badges in the left panel (e.g. the number of reviews due today). */
   function refreshLearning() {
     LM.render.renderToolsNav();
+    if (LM.motivation) LM.motivation.reconcile(); // XP for what was just passed (stage 23)
   }
 
   /** Refreshes counters and progress bars without redrawing the content (focus stays). */
   function refreshProgress() {
     LM.render.renderSidebar();
     LM.render.updateEssentialsProgress();
+    if (LM.motivation) LM.motivation.reconcile(); // "I know this" may pass a stop (stage 23)
   }
 
   // =====================================================================

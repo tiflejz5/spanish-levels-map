@@ -72,6 +72,7 @@ window.LM = window.LM || {};
       const rest = ms - sec * 1000;
       if (all || rest <= 0 || !profileExists(parts[0])) delete pending[key]; else pending[key] = rest;
     });
+    if (LM.motivation) LM.motivation.reconcile(); // the daily goal may have just been reached (stage 23)
   }
 
   function onInput() { lastInput = Date.now(); }

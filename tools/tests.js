@@ -1060,6 +1060,30 @@ test("slm.studytime: addStudyTime per profile, another tab's time kept, export /
   LEARN.applyImport(LEARN.parseImport(old), ["p1"]);
   assert.strictEqual(PD.studyTime().days["2026-12-16"].lab, 40);
 });
+test("slm.motivation: editMotivation per profile from a fresh read, setBests, prefs defaults, export / import / delete", function () {
+  freshPD();
+  assert.strictEqual(PD.KEYS.motivation, "slm.motivation");
+  const p = PD.prefs();
+  assert.deepStrictEqual([p.motivation, p.dailyMinutes], [true, 20]);
+  PD.setPref("dailyMinutes", 3); assert.strictEqual(PD.prefs().dailyMinutes, 20);
+  PD.setPref("dailyMinutes", 45); assert.strictEqual(PD.prefs().dailyMinutes, 45);
+  PD.setPref("motivation", false); assert.strictEqual(PD.prefs().motivation, false);
+  PD.editMotivation("p1", function (rec) { global.LM.motivationLogic.award(rec, "stop:a1-x", "2026-12-17", 20); });
+  const raw = JSON.parse(global.localStorage.getItem("slm.motivation"));
+  raw.profiles.p1.events["2026-12-16"] = 9; // another tab
+  global.localStorage.setItem("slm.motivation", JSON.stringify(raw));
+  PD.editMotivation("p1", function (rec) { global.LM.motivationLogic.addEvent(rec, "2026-12-17", 5); });
+  assert.deepStrictEqual(PD.motivation().events, { "2026-12-16": 9, "2026-12-17": 25 });
+  PD.saveSetScore("a1-verbs-ser-1", 7, 10);
+  assert.deepStrictEqual(PD.setBests().map(function (s) { return [s.id, s.score]; }), [["a1-verbs-ser-1", 7]]);
+  const exported = JSON.parse(JSON.stringify(LEARN.exportData()));
+  LEARN.clearAll();
+  assert.deepStrictEqual(PD.motivation().events, {});
+  LEARN.applyImport(LEARN.parseImport(exported), ["p1"]);
+  assert.strictEqual(PD.motivation().awarded["stop:a1-x"], "2026-12-17");
+  LEARN.removeProfile("p1");
+  assert.strictEqual(JSON.parse(global.localStorage.getItem("slm.motivation")).profiles.p1, undefined);
+});
 test("slm.finals: a damaged record in localStorage → an empty state and a _corrupt_backup copy", function () {
   // A new module instance (the profileData cache fills only on the first read)
   const file = path.join(__dirname, "..", "js", "profile-data.js");
