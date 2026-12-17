@@ -16,7 +16,8 @@ The engine is a port of `english-levels-map` (the owner's Polish app for learnin
 | A2 | Toledo | available: all 26 topics, summary, cheat sheet, final test |
 | B1 | Valencia | available: all 25 topics, summary, cheat sheet, final test |
 | B2 | Sevilla | available: all 23 topics, summary, cheat sheet, final test |
-| C1 – C2 | Granada, Picos de Europa | coming soon (the topics are visible) |
+| C1 | Granada | being written: all 18 topics written (pages, quizzes, exercise sets); the summary, cheat sheet and final test are still to come |
+| C2 | Picos de Europa | coming soon (the topics are visible) |
 | Life in Spain | track (spec 14) | available: all 22 scenarios in 5 units (Spain Spanish, A1–A2) |
 
 Content: 130 topics in `content/syllabus.json`.
@@ -25,11 +26,12 @@ Content: 130 topics in `content/syllabus.json`.
 - A2: 26 topic pages, 26 trail quizzes (104 items), 16 exercise sets (160 items), 5 unit reviews and 2 thematic mixes, a level summary, a cheat sheet, a final-test pool of 30 items.
 - B1: 25 topic pages, 25 trail quizzes (100 items), 15 exercise sets (150 items), 5 unit reviews and 2 thematic mixes, a level summary, a cheat sheet, a final-test pool of 30 items.
 - B2: 23 topic pages, 23 trail quizzes (92 items), 18 exercise sets (170 items), 5 unit reviews and 2 thematic mixes, a level summary, a cheat sheet, a final-test pool of 30 items.
+- C1: 18 topic pages, 18 trail quizzes (72 items), 18 exercise sets (162 items), 4 unit reviews; no summary, cheat sheet or final test yet.
 - Life in Spain: 22 scenario pages, 22 quizzes (88 items), 14 exercise sets (140 items), 5 unit reviews.
 - Flashcards: 25 decks, 809 cards: 4 A1, 4 A2, 3 B1 and 3 B2 vocabulary decks (30 cards each) and the form decks verbs-core-100 (100), verbs-preterite-irregular (40), ser-estar (40), verbs-stem-changing (30), por-para (30), verbs-like-gustar (24), subjunctive-triggers (40), false-friends (30), connectors (20 of 30, B1–B2 part), verbs-with-prepositions (20 of 30, B1–B2 part) and idioms (15 of 30, B2 part).
 - Placement test: 60 questions (10 per level). Lab: 16 cards, 6 contrast cards, 4 decision trees.
 - Writing: a phrase bank of 157 phrases in 15 groups (B1–C1).
-- "I can…" statements: 48 (12 per level A1–B2), each linked to the topics that teach it.
+- "I can…" statements: 60 (12 per level A1–B2 and 12 for Life in Spain), each linked to the topics or scenarios that teach it.
 
 ## Run it
 
