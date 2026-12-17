@@ -8,7 +8,7 @@ window.LM = window.LM || {};
 (function (LM) {
   "use strict";
 
-  LM.VERSION = "187"; // lm-version (rewritten by tools/build.js --bump; do not edit by hand)
+  LM.VERSION = "188"; // lm-version (rewritten by tools/build.js --bump; do not edit by hand)
 
   LM.APP = {
     id: "es",
@@ -34,7 +34,9 @@ window.LM = window.LM || {};
     mistakesHeading: "Common mistakes",
     lab: { title: "Tense & Mood Lab" },
     // The goal with a date on Today (stage 9): the default name when the learner leaves the field empty
-    goal: { defaultName: "Trip to Spain" },
+    // stage 24: the plan to the trip — the default date, the place named in "N days until Spain", what to finish before
+    // the date (level ids and track ids) and study days a week
+    goal: { defaultName: "Trip to Spain", defaultDate: "2027-02-27", place: "Spain", defaultScope: ["A1", "A2", "spain"], studyDaysPerWeek: 6 },
     // Motivation (stage 23): every XP value, the rank curve and names, the streak freezes and the default daily goal.
     // Ranks are independent of the CEFR levels; XP from rank n to n + 1 = rankBase × n^rankExp.
     motivation: {

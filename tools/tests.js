@@ -953,7 +953,10 @@ test("pace plan: stops a day or a week, today's target, done and past", function
   assert.strictEqual(p.status, "on-track"); // nothing passed yet, but the plan asks for very little
   // stops passed today count toward today's target
   p = PL.plan({ stops: stopsOf(30, ["2026-12-17", "2026-12-17"]), today: "2026-12-17", date: "2026-12-31", perWeek: 7 });
-  assert.deepStrictEqual([p.doneToday, p.rate, p.todayTarget], [2, 30 / 14, 1]);
+  assert.deepStrictEqual([p.doneToday, p.rate, p.todayTarget, p.pace], [2, 30 / 14, 0, { n: 3, per: "day" }]);
+  // 1.2 a day reads as stops a week, not an overstated 2 a day; today: 1
+  p = PL.plan({ stops: stopsOf(84, []), today: "2026-12-17", date: "2027-02-27", perWeek: 6 });
+  assert.deepStrictEqual([p.studyDays, p.pace, p.todayTarget], [62, { n: 9, per: "week" }, 1]);
   assert.strictEqual(PL.plan({ stops: stopsOf(3, ["2026-12-01", "2026-12-02", "2026-12-03"]), today: "2026-12-17", date: "2027-01-01", perWeek: 6 }).status, "done");
   assert.strictEqual(PL.plan({ stops: stopsOf(3, []), today: "2027-02-27", date: "2027-02-27", perWeek: 6 }).status, "past");
   assert.strictEqual(PL.plan({ stops: stopsOf(3, []), today: "2027-02-27", date: "", perWeek: 6 }).status, "past");
@@ -968,10 +971,10 @@ test("pace plan: ahead / on track / behind from the stops of the last 14 days", 
 });
 test("pace scopeLabel: level ranges and tracks", function () {
   const L = function (id, index) { return { id: id, index: index }; };
-  assert.strictEqual(PL.scopeLabel([L("A1", 0), L("A2", 1)], ["Life in Spain"]), "A1–A2 and Life in Spain");
+  assert.strictEqual(PL.scopeLabel([L("A1", 0), L("A2", 1)], ["Living abroad"]), "A1–A2 and Living abroad");
   assert.strictEqual(PL.scopeLabel([L("A1", 0), L("B1", 2)], []), "A1 and B1");
   assert.strictEqual(PL.scopeLabel([L("A1", 0), L("A2", 1), L("B1", 2), L("C1", 4)], ["T"]), "A1–B1, C1 and T");
-  assert.strictEqual(PL.scopeLabel([], ["Life in Spain"]), "Life in Spain");
+  assert.strictEqual(PL.scopeLabel([], ["Living abroad"]), "Living abroad");
 });
 
 // ---------- Profile data: slm.finals (level stamps) ----------

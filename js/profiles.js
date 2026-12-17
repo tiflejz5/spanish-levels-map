@@ -256,7 +256,7 @@ window.LM = window.LM || {};
       parts.push(el("button", {
         type: "button", class: "menu-action", "data-menu-item": "", "data-goal": "",
         onclick: function () { close(false); LM.goal.editDialog(); }
-      }, LM.ui.withIcon("calendar-days", "Goal, daily and weekly target…")));
+      }, LM.ui.withIcon("calendar-days", "Goal and plan…")));
     }
 
     // The daily session's stop (stage 14, spec 14 §1.4): the course, a track, or one after the other; only with tracks

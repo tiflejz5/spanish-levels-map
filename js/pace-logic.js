@@ -10,8 +10,10 @@
  *     rate = stops per study day still needed; recentRate = stops per study day passed in the last 14 days;
  *     ahead when recentRate ≥ 1.2 × rate, behind when < 0.8 × rate; with nothing passed yet in 14 days and a plan
  *     that needs more than 0.3 stops a day: behind, else on track
- *     todayTarget = whole stops for today (rate rounded up) minus the stops already passed today (never below 0)
- *   scopeLabel(levels, tracks)            "A1–A2 and Life in Spain" (consecutive levels as a range; track titles)
+ *     pace: whole stops a day from 1.75 a day up (rounded up), else stops a week (rate × study days, rounded up), so a
+ *     rate of 1.2 reads "8 stops a week" rather than an overstated "2 stops a day"
+ *     todayTarget = the rate rounded (at least 1) minus the stops already passed today (never below 0)
+ *   scopeLabel(levels, tracks)            "A1–A2 and <track title>" (consecutive levels as a range; track titles)
  */
 window.LM = window.LM || {};
 
@@ -50,8 +52,8 @@ window.LM = window.LM || {};
     const rate = (remaining + doneToday) / studyDays;
     out.studyDays = studyDays;
     out.rate = rate;
-    out.pace = rate >= 1 ? { n: Math.ceil(rate), per: "day" } : { n: Math.max(1, Math.ceil(rate * perWeek)), per: "week" };
-    out.todayTarget = Math.max(0, Math.ceil(rate) - doneToday);
+    out.pace = rate >= 1.75 ? { n: Math.ceil(rate), per: "day" } : { n: Math.max(1, Math.ceil(rate * perWeek - 1e-9)), per: "week" };
+    out.todayTarget = Math.max(0, Math.max(1, Math.round(rate)) - doneToday);
     if (recentRate >= 1.2 * rate) out.status = "ahead";
     else if (since === 0 ? rate > 0.3 : recentRate < 0.8 * rate) out.status = "behind";
     return out;
