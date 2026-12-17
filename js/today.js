@@ -138,8 +138,10 @@ window.LM = window.LM || {};
         el("p", { class: "today-date" }, [LM.fmt.weekday(d) + ", " + LM.fmt.dayMonth(d) + " · ", el("strong", { class: "map-land", text: LM.ui.landLabel(cur.id) })]),
         el("h1", { class: "hero-title", id: "today-title", text: greetingWord() + (p && p.name !== LM.APP.defaultProfileName ? ", " + p.name : "") }),
         g && g.date ? el("p", { class: "goal-count" }, g.days > 0
-          ? [el("span", { class: "goal-count-n num", text: String(g.days) }), " " + (g.days === 1 ? "day" : "days") + " to ", el("strong", { text: g.name })]
+          ? [el("span", { class: "goal-count-n num", text: String(g.days) }), " " + (g.days === 1 ? "day" : "days") + (g.custom ? " to " : " until "),
+            el("strong", { text: g.custom ? g.name : (LM.APP.goal.place || g.name) })]
           : [el("strong", { text: LM.goal.countdownText(g) })]) : null,
+        g && g.date ? planLine(g) : null, // stage 24: the pace to the date and the status
         LM.motivation ? LM.motivation.heroPanel() : null, // stage 23: daily-goal ring, streak, XP to the next rank
         g ? el("div", { class: "goal-week" }, [
           el("p", { class: "goal-week-text num", text: LM.goal.weekText(g) }),
@@ -151,6 +153,29 @@ window.LM = window.LM || {};
         parts.length ? el("p", { class: "hero-plan", text: "Today: " + parts.join(", then ") + "." }) : el("p", { class: "hero-plan", text: "Nothing is due: open Practice from the session." })
       ]),
       g && !g.date ? goalSetter() : null
+    ]);
+  }
+
+  const PLAN_ICON = { ahead: "sparkles", "on-track": "check", behind: "triangle-alert", done: "flag", past: "flag" };
+
+  /**
+   * Stage 24: "2 stops a day to finish A1–A2 and <track title> on time", a status chip (icon + word, a soft colour, never colour
+   * alone) and one sentence on what to do today; "Change plan" opens the goal dialog. Recomputed on every render.
+   */
+  function planLine(g) {
+    const p = LM.goal.plan(g);
+    const t = LM.goal.planTexts(p);
+    if (!t) return null;
+    return el("div", { class: "plan-line is-" + p.status }, [
+      el("p", { class: "plan-pace" }, [el("strong", { text: t.pace })]),
+      el("p", { class: "plan-status" }, [
+        el("span", { class: "plan-chip" }, [LM.icon(PLAN_ICON[p.status], { size: 14 }), " " + t.status]),
+        " ", t.today
+      ]),
+      el("p", { class: "plan-note" }, [
+        t.note ? el("span", { class: "num", text: t.note + " · " }) : null,
+        el("button", { type: "button", class: "btn-link plan-change", onclick: function () { LM.goal.editDialog(); } }, "Change plan")
+      ])
     ]);
   }
 
