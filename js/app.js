@@ -147,6 +147,7 @@ window.LM = window.LM || {};
     ["lab", function () { return LM.lab; }],               // #/lab[/…]
     ["stats", function () { return LM.statsPage; }],       // #/stats
     ["cando", function () { return LM.cando; }],           // #/stats/can-do (js/cando.js, stage 12)
+    ["badges", function () { return LM.badges; }],         // #/stats/badges (js/badges.js, stage 25)
     ["notes", function () { return LM.notes; }],           // #/notes
     ["trail", function () { return LM.trail; }],           // #/trail
     ["writing", function () { return LM.writing; }],       // #/writing[/…]

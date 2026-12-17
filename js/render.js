@@ -117,7 +117,7 @@ window.LM = window.LM || {};
       badge: reviews ? String(reviews) : null, badgeLabel: reviews ? reviews + " due" : null };
     const practice = { href: "#/practice", label: "Practice", icon: "dumbbell", active: st.view === "exercises" && !finalTestLevel() };
     const items = focus
-      ? [today, trail, review, practice, { href: "#/stats", label: "Stats", icon: "chart-column", active: st.view === "stats" || st.view === "cando" }]
+      ? [today, trail, review, practice, { href: "#/stats", label: "Stats", icon: "chart-column", active: st.view === "stats" || st.view === "cando" || st.view === "badges" }]
       : [trail, today, review, practice,
         { href: "#/lab", label: LM.APP.lab.title, icon: "flask-conical", active: st.view === "lab" },
         { href: "#/writing", label: "Writing", icon: "pencil", active: st.view === "writing" }];
@@ -274,7 +274,7 @@ window.LM = window.LM || {};
   // =====================================================================
 
   /** Views that show profile data: without a profile they show a welcome card instead. */
-  const PERSONAL_VIEWS = ["today", "daily", "review", "mistakes", "cards", "stats", "cando", "notes", "placement", "trail"];
+  const PERSONAL_VIEWS = ["today", "daily", "review", "mistakes", "cards", "stats", "cando", "badges", "notes", "placement", "trail"];
 
   function renderMain(opts) {
     opts = opts || {};
@@ -295,6 +295,7 @@ window.LM = window.LM || {};
     if (LM.state.view === "lab") return LM.lab.render(LM.state.toolRoute);
     if (LM.state.view === "stats") return LM.statsPage.render();
     if (LM.state.view === "cando") return LM.cando.render();
+    if (LM.state.view === "badges") return LM.badges.render();
     if (LM.state.view === "notes") return LM.notes.render();
     if (LM.state.view === "cards") return LM.cards.render();
     if (LM.state.view === "writing") return LM.writing.render();
