@@ -12,6 +12,8 @@
  *   LM.motivation.heroPanel()      Today: the daily-goal ring, the streak and the XP bar to the next rank (null when off)
  *   LM.motivation.streakTile()     Today: the goal streak with freezes (null when off: Today keeps its activity streak)
  *   LM.motivation.badgeFacts()     stage 25: the numbers the badge rules read (js/badges-logic.js)
+ *   LM.motivation.xpByDay()        stage 27: { day: xp } of the active profile (the week summary, js/week.js)
+ *   LM.motivation.localDay(iso)    stage 27: the learner's own calendar day of an ISO time
  *   LM.motivation.badges()         stage 25: [{ def, earned: day | null, progress: { now, of } }] in the order of LM.APP.motivation.badges
  *
  * Stage 25: badges are checked in reconcile(); the first check of a profile records the badges already earned silently.
@@ -290,6 +292,7 @@ window.LM = window.LM || {};
   LM.motivation = {
     badgeFacts: badgeFacts, badges: badges,
     enabled: enabled, goalMinutes: goalMinutes, reconcile: reconcile, reconcileNow: reconcileNow, sessionDone: sessionDone,
-    state: state, heroPanel: heroPanel, streakTile: streakTile
+    state: state, heroPanel: heroPanel, streakTile: streakTile,
+    xpByDay: function () { return ML().totals(pd().motivation(), sources(), cfg()).byDay; }, localDay: localDay
   };
 })(window.LM);

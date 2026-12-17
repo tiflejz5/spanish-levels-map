@@ -4310,3 +4310,34 @@ a.trk-title:hover { color: var(--accent); }
 .trail-caption { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: var(--space-2) 0 0; font-size: var(--fs-sm); color: var(--ink-muted); }
 .trail-caption strong { color: var(--ink); font-weight: 600; }
 .trail-caption .icon { color: var(--accent); }
+
+/* Stage 27: the week summary — Stats "This week vs last week" and the Monday card on Today (js/week.js).
+   Up is green with an arrow and a plus; down is calm (muted ink, arrow and minus): only the learner against themself. */
+.wk-lead { margin: 0 0 var(--space-2); }
+.wk-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.wk-table th, .wk-table td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.wk-table thead th { font-size: var(--fs-xs-plus); font-weight: 600; color: var(--ink-muted); }
+.wk-table tbody th { text-align: left; font-weight: 500; color: var(--ink); padding-left: 0; }
+.wk-table tr:last-child th, .wk-table tr:last-child td { border-bottom: 0; }
+.wk-table td:last-child, .wk-table th:last-child { padding-right: 0; }
+.wk-now, .wk-before { white-space: nowrap; }
+.wk-now { font-weight: 600; color: var(--ink); }
+.wk-before { color: var(--ink-muted); }
+.wk-change { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-weight: 600; }
+.wk-change.is-up { color: var(--success); }
+.wk-change.is-up .wk-arrow { transform: rotate(-90deg); }
+.wk-change.is-down { color: var(--ink-muted); }
+.wk-change.is-down .wk-arrow { transform: rotate(90deg); }
+.wk-change.is-same, .wk-change.is-none { color: var(--ink-muted); font-weight: 400; }
+.wk-change.is-none { white-space: normal; }
+.wk-arrow { display: inline-flex; }
+.wk-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.wk-card-head .tile-title { margin: 0; }
+.wk-card-range { margin: 2px 0 0; }
+.wk-card-words { margin: 0; color: var(--ink); }
+.wk-close { flex: 0 0 auto; margin: -8px -8px 0 0; }
+.wk-card-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+@media (max-width: 400px) {
+  .wk-table th, .wk-table td { padding: 8px 3px; }
+  .wk-table { font-size: var(--fs-xs-plus); }
+}
