@@ -1078,6 +1078,38 @@ test("motivation record: weekClosed is kept when it is a day, dropped otherwise"
   assert.strictEqual(global.LM.motivationLogic.normalizeRecord({ weekClosed: "soon" }).weekClosed, "");
 });
 
+// ---------- Voice choice (stage 28, js/voice-logic.js) ----------
+console.log("\nVoice choice");
+require(path.join(__dirname, "..", "js", "voice-logic.js"));
+const VL = global.LM.voiceLogic;
+test("voice fits and order: locale prefixes, underscores, local voices first", function () {
+  assert.strictEqual(VL.fits("es_ES", "es-ES"), true);
+  assert.strictEqual(VL.fits("es-MX", "es"), true);
+  assert.strictEqual(VL.fits("est-EE", "es"), false);
+  assert.strictEqual(VL.fits("es-ES", "es-MX"), false);
+  const vs = [{ name: "a", lang: "es-MX", localService: false }, { name: "b", lang: "es-ES", localService: false }, { name: "c", lang: "es-ES", localService: true }, { name: "d", lang: "en-US" }];
+  assert.deepStrictEqual(VL.order(vs, ["es-ES", "es-MX"]).map(function (v) { return v.name; }), ["c", "b", "a"]);
+});
+test("voice choose: the wanted variant, else another accent, else none", function () {
+  const all = ["es-ES", "es-MX", "es-US", "es"];
+  const mx = [{ name: "m", lang: "es-MX" }, { name: "u", lang: "es-US" }];
+  assert.deepStrictEqual(VL.choose(mx, ["es-ES"], all), { voice: mx[0], match: "other" });
+  assert.deepStrictEqual(VL.choose(mx, ["es-MX", "es-US", "es"], all), { voice: mx[0], match: "exact" });
+  assert.deepStrictEqual(VL.choose([{ name: "e", lang: "en-GB" }], ["es-ES"], all), { voice: null, match: "none" });
+  assert.deepStrictEqual(VL.choose([], ["es-ES"], all), { voice: null, match: "none" });
+  assert.strictEqual(VL.region("es-MX"), "MX");
+  assert.strictEqual(VL.region("es_419"), "419");
+  assert.strictEqual(VL.region("es"), "");
+});
+test("voice detectOS: Windows, macOS, iPadOS reported as a Mac, iPhone, Android, other", function () {
+  assert.strictEqual(VL.detectOS("Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Win32", 0), "windows");
+  assert.strictEqual(VL.detectOS("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5)", "MacIntel", 0), "macos");
+  assert.strictEqual(VL.detectOS("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "MacIntel", 5), "ios");
+  assert.strictEqual(VL.detectOS("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", "iPhone", 5), "ios");
+  assert.strictEqual(VL.detectOS("Mozilla/5.0 (Linux; Android 14; Pixel 8)", "Linux armv8l", 5), "android");
+  assert.strictEqual(VL.detectOS("Mozilla/5.0 (X11; Linux x86_64)", "Linux x86_64", 0), "other");
+});
+
 // ---------- Profile data: slm.finals (level stamps) ----------
 global.localStorage = { _d: {}, getItem: function (k) { return Object.prototype.hasOwnProperty.call(this._d, k) ? this._d[k] : null; }, setItem: function (k, v) { this._d[k] = String(v); }, removeItem: function (k) { delete this._d[k]; } };
 require(path.join(__dirname, "..", "js", "utils.js"));
