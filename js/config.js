@@ -8,7 +8,7 @@ window.LM = window.LM || {};
 (function (LM) {
   "use strict";
 
-  LM.VERSION = "186"; // lm-version (rewritten by tools/build.js --bump; do not edit by hand)
+  LM.VERSION = "187"; // lm-version (rewritten by tools/build.js --bump; do not edit by hand)
 
   LM.APP = {
     id: "es",
@@ -44,7 +44,8 @@ window.LM = window.LM || {};
       ranks: ["Turista", "Mochilero", "Viajero", "Vecino", "Local", "Madrileño de adopción"],
       freezeEvery: 7,      // every 7 days of streak earn one freeze
       maxFreezes: 2,
-      dailyMinutes: 20     // default daily goal in minutes of active study (js/studytime.js)
+      dailyMinutes: 20,    // default daily goal in minutes of active study (js/studytime.js)
+      topRankText: "The top rank. ¡Enhorabuena!"
     },
     // The profile created silently on the first visit (stage 9: no profile wall; one learner)
     defaultProfileName: "Me",

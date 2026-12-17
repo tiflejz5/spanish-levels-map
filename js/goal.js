@@ -61,6 +61,8 @@ window.LM = window.LM || {};
     const name = el("input", { type: "text", class: "field", id: id("name"), maxlength: "60", autocomplete: "off", value: p.goalName, placeholder: defaultName() });
     const date = el("input", { type: "date", class: "field", id: id("date"), value: p.goalDate, min: LM.learn.today(), required: true, "aria-describedby": id("error") });
     const target = el("input", { type: "number", class: "field goal-target", id: id("target"), min: "1", max: "50", step: "1", inputmode: "numeric", value: String(p.weeklyTarget) });
+    // stage 23: the daily goal in minutes of active study (the streak counts days that reach it)
+    const minutes = el("input", { type: "number", class: "field goal-target", id: id("minutes"), min: "5", max: "240", step: "5", inputmode: "numeric", value: String(p.dailyMinutes) });
     const error = el("p", { class: "dialog-error", id: id("error"), "aria-live": "polite" });
     function submit() {
       const day = date.value;
@@ -77,11 +79,19 @@ window.LM = window.LM || {};
         target.focus();
         return false;
       }
-      [date, target].forEach(function (x) { x.removeAttribute("aria-invalid"); });
+      const m = Math.floor(Number(minutes.value));
+      if (!(m >= 5 && m <= 240)) {
+        error.textContent = "Choose a daily goal between 5 and 240 minutes.";
+        minutes.setAttribute("aria-invalid", "true");
+        minutes.focus();
+        return false;
+      }
+      [date, target, minutes].forEach(function (x) { x.removeAttribute("aria-invalid"); });
       error.textContent = "";
       LM.profileData.setPref("goalName", name.value);
       LM.profileData.setPref("goalDate", day);
       LM.profileData.setPref("weeklyTarget", t);
+      LM.profileData.setPref("dailyMinutes", m);
       if (opts.onSaved) opts.onSaved();
       return true;
     }
@@ -92,7 +102,8 @@ window.LM = window.LM || {};
       el("div", { class: "goal-fields" }, [
         field(name, "Goal", "Empty = “" + defaultName() + "”"),
         field(date, "Date"),
-        field(target, "Trail stops a week")
+        field(target, "Trail stops a week"),
+        field(minutes, "Daily goal (minutes)", "Active study time")
       ]),
       error,
       opts.submitLabel ? el("button", { type: "submit", class: "btn " + (opts.submitVariant || "btn-primary") }, opts.submitLabel) : null
@@ -105,9 +116,9 @@ window.LM = window.LM || {};
       let dlg = null;
       const f = form({ onSaved: function () { if (dlg) dlg.close(true); } });
       dlg = LM.dialogs.open({
-        title: "Goal and weekly target",
+        title: "Goal, daily and weekly target",
         className: "dialog-goal",
-        body: [el("p", { class: "tool-note", text: "Today counts down to the date and shows your trail stops this week (Monday to Sunday)." }), f.node],
+        body: [el("p", { class: "tool-note", text: "Today counts down to the date, shows your trail stops this week (Monday to Sunday) and your minutes of study today." }), f.node],
         cancelValue: false,
         actions: [
           { label: "Cancel", value: false },

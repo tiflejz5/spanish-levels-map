@@ -225,7 +225,8 @@ window.LM = window.LM || {};
         ["highlightWords", "Underline my words in texts"],
         ["lenientAccents", "Accept answers without accents – you still see the correct spelling"],
         ["autoPlayCards", "Play the " + LM.APP.language + " side of a flashcard automatically"],
-        ["focusMode", "Focus mode – a short sidebar, the rest under “More”"]
+        ["focusMode", "Focus mode – a short sidebar, the rest under “More”"],
+        ["motivation", "Motivation features (XP, streak, badges)"]
       ].forEach(function (sw) {
         const on = !!prefs[sw[0]];
         parts.push(el("button", {
@@ -239,6 +240,7 @@ window.LM = window.LM || {};
             LM.profileData.setPref(sw[0], !on);
             if (LM.words) LM.words.prefsChanged();
             if (sw[0] === "focusMode") LM.render.renderSidebar();
+            if (sw[0] === "motivation" && LM.state && LM.state.view === "today") LM.app.renderAll(); // Today shows or hides XP and the goal streak
             renderMenu();
             focusInMenu('[data-switch="' + sw[0] + '"]');
           }
@@ -254,7 +256,7 @@ window.LM = window.LM || {};
       parts.push(el("button", {
         type: "button", class: "menu-action", "data-menu-item": "", "data-goal": "",
         onclick: function () { close(false); LM.goal.editDialog(); }
-      }, LM.ui.withIcon("calendar-days", "Goal and weekly target…")));
+      }, LM.ui.withIcon("calendar-days", "Goal, daily and weekly target…")));
     }
 
     // The daily session's stop (stage 14, spec 14 §1.4): the course, a track, or one after the other; only with tracks
