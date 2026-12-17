@@ -429,9 +429,15 @@ window.LM = window.LM || {};
     const marker = svgEl("g", { class: "trail-marker" });
     // The pin in fixed screen pixels: 32 px above the station centre, whatever the viewBox scale
     const k = vertical ? 1 : g.w / Math.max(1, stage.clientWidth);
-    const lift = svgEl("g", { transform: "translate(0 " + (-32 * k).toFixed(2) + ") scale(" + k.toFixed(3) + ")" });
-    lift.appendChild(svgEl("path", { d: "M0 0c-7-8-11-13-11-19a11 11 0 0 1 22 0c0 6-4 11-11 19Z", class: "trail-marker-pin" }));
-    lift.appendChild(svgEl("circle", { cx: 0, cy: -19, r: 4.2, class: "trail-marker-dot" }));
+    const lift = svgEl("g", { transform: vertical ? "" : "translate(0 " + (-32 * k).toFixed(2) + ") scale(" + k.toFixed(3) + ")" });
+    if (vertical) {
+      // Vertical layout (stage 26): a dot on the path instead of a pin, so it never covers a place symbol or name
+      lift.appendChild(svgEl("circle", { r: 8, class: "trail-marker-pin" }));
+      lift.appendChild(svgEl("circle", { r: 3.5, class: "trail-marker-dot" }));
+    } else {
+      lift.appendChild(svgEl("path", { d: "M0 0c-7-8-11-13-11-19a11 11 0 0 1 22 0c0 6-4 11-11 19Z", class: "trail-marker-pin" }));
+      lift.appendChild(svgEl("circle", { cx: 0, cy: -19, r: 4.2, class: "trail-marker-dot" }));
+    }
     marker.appendChild(lift);
     stage.appendChild(svg);
     // The marker on its own layer ABOVE the stations (same viewBox), transparent to clicks
@@ -469,13 +475,57 @@ window.LM = window.LM || {};
     stage.appendChild(overlay);
     list.querySelectorAll(".ring").forEach(function (r) { r.setAttribute("aria-hidden", "true"); r.removeAttribute("role"); });
 
-    // End state without animation: the path covered up to the current station, the marker on the station
+    // Stage 26: the path is covered up to "You are here" — part of the way to the next place by the current place's percent
+    // (js/map-logic.js) — and the marker stands at that point. End state first; a glide from the last position seen in this
+    // tab follows when it changed (not with reduced motion, not during the Today intro, which animates by itself).
     const total = base.getTotalLength();
-    const reach = lengthTo(done, d, cur);
+    const lengths = g.pts.map(function (p, i) { return lengthTo(done, d, i); });
+    const pos = LM.mapLogic.routePosition(stats, cur);
+    const reach = LM.mapLogic.lengthAt(lengths, pos.at);
     const frac = total ? reach / total : 0;
-    done.style.strokeDasharray = reach + " " + total;
-    marker.setAttribute("transform", "translate(" + g.pts[cur][0] + " " + g.pts[cur][1] + ")");
-    return { svg: svg, base: base, done: done, marker: marker, frac: frac, vertical: vertical };
+    const place = function (len) {
+      done.style.strokeDasharray = len + " " + total;
+      const p = base.getPointAtLength(len);
+      marker.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
+    };
+    place(reach);
+    caption(stage, stats, pos);
+    const key = (LM.app.getActiveProfile() || { id: "guest" }).id;
+    const prev = lastAt[key];
+    lastAt[key] = pos.at;
+    if (opts.glide !== false && LM.mapLogic.glideSteps(prev, pos.at) && !LM.reducedMotion()) glide(place, LM.mapLogic.lengthAt(lengths, prev), reach);
+    return { svg: svg, base: base, done: done, marker: marker, frac: frac, vertical: vertical, at: pos.at };
+  }
+
+  const lastAt = {}; // the last "You are here" position drawn per profile in this tab (stage 26), for the glide
+
+  /** Moves the marker and the covered path from one length to another in about a second (ease in and out). */
+  function glide(place, from, to) {
+    const start = performance.now(), dur = 1000;
+    place(from);
+    function frame(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      place(from + (to - from) * e);
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /** "You are here: 40% of the way from A1 · Madrid to A2 · Toledo." under the map — the position in words, not only a pin. */
+  function caption(stage, stats, pos) {
+    const host = stage.parentNode;
+    if (!host) return;
+    let cap = host.querySelector(":scope > .trail-caption");
+    if (!cap) { cap = el("p", { class: "trail-caption" }); host.insertBefore(cap, stage.nextSibling); }
+    const from = LM.ui.landLabel(stats[pos.from].id), to = LM.ui.landLabel(stats[pos.to].id);
+    cap.replaceChildren(LM.icon("map-pin", { size: 16 }), " ", el("strong", { text: "You are here: " }),
+      pos.to !== pos.from ? Math.round(pos.frac * 100) + "% of the way from " + from + " to " + to + "." : "in " + from + ".");
+    // The station labels hang below the drawing: the caption starts under the lowest one
+    const bottom = stage.getBoundingClientRect().bottom;
+    let low = bottom;
+    stage.querySelectorAll(".trail-station *").forEach(function (n) { low = Math.max(low, n.getBoundingClientRect().bottom); });
+    cap.style.marginTop = Math.round(Math.max(0, low - bottom) + 12) + "px";
   }
 
   // =====================================================================
@@ -509,7 +559,7 @@ window.LM = window.LM || {};
     const details = map._details;
     let parts = null;
     const draw = function () {
-      parts = drawTrail(stage, stats);
+      parts = drawTrail(stage, stats, { glide: !first }); // the first visit of the day has its own intro animation
       // Trail horizontal ↔ vertical when the width changes
       if (trailObserver) trailObserver.disconnect();
       if (window.ResizeObserver) {
