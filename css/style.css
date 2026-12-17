@@ -4341,3 +4341,15 @@ a.trk-title:hover { color: var(--accent); }
   .wk-table th, .wk-table td { padding: 8px 3px; }
   .wk-table { font-size: var(--fs-xs-plus); }
 }
+
+/* Stage 28: the voice — a note when the voice is missing or has another accent, and the dialog "How to add a voice" (js/voice-help.js) */
+.menu-note.is-voice-warn { margin: 2px 8px 4px; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--info-border); background: var(--info-bg); color: var(--ink); }
+.voice-dialog .dialog-body > p { margin: 0 0 var(--space-3); }
+.voice-steps { margin: 0 0 var(--space-3); padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.voice-steps-title { margin: 0 0 6px; font-size: var(--fs-md); font-weight: 600; }
+.voice-steps-list { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.voice-steps .tool-note { margin: 8px 0 0; }
+.voice-os-label { margin: 0 0 6px; font-size: var(--fs-sm); color: var(--ink-muted); }
+.voice-os-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.voice-os { min-height: 44px; }
+.voice-os[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }

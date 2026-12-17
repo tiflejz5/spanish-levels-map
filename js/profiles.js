@@ -34,6 +34,7 @@ window.LM = window.LM || {};
   // Menu state
   let root = null, button = null, menu = null;
   let isOpen = false;
+  let voiceHooked = false; // stage 28: one listener for voice-list changes
   let openedBy = null;      // "click" | "hover"
   let form = null;          // null | { type: "add" } | { type: "rename", id }
   let errorText = "";
@@ -99,6 +100,21 @@ window.LM = window.LM || {};
       if (isOpen && to && !root.contains(to) && !to.closest("dialog")) close(false);
     });
     document.getElementById("profile-slot").replaceChildren(root);
+    // Stage 28: the voice list arrives late; an open menu shows the new state (focus stays on the same item where it can)
+    if (LM.speech && !voiceHooked) {
+      voiceHooked = true;
+      let lastState = "";
+      LM.speech.onChange(function () {
+        const now = LM.speech.status().state;
+        const was = lastState;
+        lastState = now;
+        if (!isOpen || now === was) return;
+        const f = document.activeElement;
+        const inside = !!(f && menu.contains(f));
+        renderMenu();
+        if (inside) focusInMenu();
+      });
+    }
   }
 
   function render() {
@@ -279,13 +295,14 @@ window.LM = window.LM || {};
       })));
     }
 
-    // Voice variant (spec 06 E5): radio buttons from LM.APP.speech.variants; a note when the browser has no voice
+    // Voice variant (spec 06 E5): radio buttons from LM.APP.speech.variants. Stage 28: one line about the voice in use (or why
+    // there is none, or that it has another accent), "Test voice", and "How to add a voice…" (js/voice-help.js)
     if (activeId && LM.profileData && LM.speech) {
       const variants = LM.speech.variants();
+      const st = LM.speech.status();
+      const help = LM.voiceHelp;
       parts.push(el("p", { class: "menu-title", id: "menu-voice-title", text: "Voice" }));
-      if (!LM.speech.available()) {
-        parts.push(el("p", { class: "menu-note", role: "note", text: "This browser has no " + LM.APP.language + " voice: listening shows the transcript and dictation is skipped." }));
-      } else {
+      if (st.state === "exact" || st.state === "other") {
         parts.push(el("div", { class: "menu-radios", role: "radiogroup", "aria-labelledby": "menu-voice-title" }, variants.map(function (v) {
           return el("button", {
             type: "button", class: "menu-action menu-radio", role: "radio", "aria-checked": v.current ? "true" : "false",
@@ -302,6 +319,20 @@ window.LM = window.LM || {};
             el("span", { class: "menu-switch-text" }, v.label + (v.hasVoice ? "" : " (no voice in this browser)"))
           ]);
         })));
+      }
+      const note = help ? help.statusText(st) : "";
+      if (note) parts.push(el("p", { class: "menu-note" + (st.state === "other" || st.state === "none" ? " is-voice-warn" : ""), role: "note", text: note }));
+      if (st.state === "exact" || st.state === "other") {
+        parts.push(el("button", {
+          type: "button", class: "menu-action", "data-menu-item": "", "data-voice-test": "",
+          onclick: function () { LM.speech.test(); }
+        }, LM.ui.withIcon("volume-2", "Test voice")));
+      }
+      if (help && (st.state === "none" || st.state === "other")) {
+        parts.push(el("button", {
+          type: "button", class: "menu-action", "data-menu-item": "", "data-voice-help": "",
+          onclick: function () { close(false); help.openDialog(); }
+        }, LM.ui.withIcon("circle-question-mark", st.state === "other" ? "How to add a voice from " + st.variant + "…" : "How to add a voice…")));
       }
     }
 
