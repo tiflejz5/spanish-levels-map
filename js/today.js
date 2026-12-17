@@ -140,6 +140,7 @@ window.LM = window.LM || {};
         g && g.date ? el("p", { class: "goal-count" }, g.days > 0
           ? [el("span", { class: "goal-count-n num", text: String(g.days) }), " " + (g.days === 1 ? "day" : "days") + " to ", el("strong", { text: g.name })]
           : [el("strong", { text: LM.goal.countdownText(g) })]) : null,
+        LM.motivation ? LM.motivation.heroPanel() : null, // stage 23: daily-goal ring, streak, XP to the next rank
         g ? el("div", { class: "goal-week" }, [
           el("p", { class: "goal-week-text num", text: LM.goal.weekText(g) }),
           el("div", { class: "progress goal-week-bar", "aria-hidden": "true" }, el("div", { class: "progress-fill", style: "transform:scaleX(" + pct / 100 + ")" }))
@@ -463,6 +464,7 @@ window.LM = window.LM || {};
     const map = mapCard(stats);
     const exam = LM.examCover ? LM.examCover.todayTiles()[0] : null; // my exam with the nearest date (mini cover)
 
+    if (LM.motivation) LM.motivation.reconcileNow(); // fresh XP and goal before the hero draws them (stage 23)
     view.className = "view tool-view today-view";
     view.dataset.file = HASH;
     // Stage 9 order: hero (one Start button), next stop, reviews, streak, the map; stage 12: "You can already…" under the hero
@@ -471,7 +473,7 @@ window.LM = window.LM || {};
       LM.cando ? LM.cando.todayCard() : null, // stage 12: "You can already…"
       nextCard(stats),
       LM.review ? LM.review.todayCard() : null, // "Review": state with a number or a low zero card
-      el("div", { class: "today-row" }, [streakTile(), exam || shortcutsTile()]),
+      el("div", { class: "today-row" }, [(LM.motivation && LM.motivation.streakTile()) || streakTile(), exam || shortcutsTile()]),
       map
     ]));
     document.title = "Today · " + LM.APP.appTitle;

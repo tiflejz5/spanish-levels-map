@@ -229,6 +229,24 @@ window.LM = window.LM || {};
   }
 
   /**
+   * Passed stops and checkpoints of the CEFR trail and every track, for XP (js/motivation.js, stage 23):
+   * [{ id, type: "lesson" | "review", track: <track id> | null, at: ISO time | null }]; [] while the trail is not ready.
+   */
+  function doneNodes() {
+    if (!ready()) return [];
+    const st = ST().data();
+    const out = [];
+    [trail()].concat(allTracks()).forEach(function (tr) {
+      tr.nodes.forEach(function (n) {
+        if (n.status !== "done" || (n.type !== "lesson" && n.type !== "review")) return;
+        const rec = n.type === "review" ? st.reviews[n.id] : st.stops[n.id];
+        out.push({ id: n.id, type: n.type, track: n.track || null, at: rec && rec.at ? rec.at : null });
+      });
+    });
+    return out;
+  }
+
+  /**
    * After "I know this" was ticked (js/app.js setProgress): every stop with this topic that is now passed by "I know this"
    * gets a date in slm.trail (the weekly goal counts stops passed this week, stage 9).
    */
@@ -716,6 +734,6 @@ window.LM = window.LM || {};
   LM.trail = {
     levelLink: levelLink, statsTile: statsTile,
     HASH: HASH, parseRoute: parseRoute, render: render, loaded: loaded, ready: ready,
-    current: current, levelInfo: levelInfo, trackTrail: trackTrail, trackCurrent: trackCurrent, trackInfo: trackInfo, findNode: findNode, quizSession: quizSession, stopInfo: stopInfo, passedIds: passedIds, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
+    current: current, levelInfo: levelInfo, trackTrail: trackTrail, trackCurrent: trackCurrent, trackInfo: trackInfo, findNode: findNode, quizSession: quizSession, stopInfo: stopInfo, passedIds: passedIds, doneNodes: doneNodes, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
   };
 })(window.LM);

@@ -218,6 +218,7 @@ window.LM = window.LM || {};
       const pass = LM.trailLogic.PASS_QUIZ;
       LM.exercises.startHosted({
         title: set.title, intro: set.intro, items: set.items, back: BACK,
+        timeKind: s.kind === "quiz" ? "quiz" : null, // a stop's quiz is not an exercise set (no set XP, stage 23)
         hooks: {
           lead: stepper,
           nextLabel: "Next",

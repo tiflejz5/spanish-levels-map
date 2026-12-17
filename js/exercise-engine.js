@@ -368,6 +368,7 @@ window.LM = window.LM || {};
     run.suggest = knownSuggestion();
     if (run.isMix) pd().setLastMix(run.items.map(function (p) { return p.item.id; }));
     LM.markActivity(); // a finished session = a study day
+    if (LM.motivation) LM.motivation.sessionDone(run, s); // set XP = its points (stage 23; trail quizzes and review items excluded there)
     if (LM.app.refreshLearning) LM.app.refreshLearning();
     if (run.hooks && run.hooks.afterFinish) run.hooks.afterFinish(run); // e.g. congratulations on a passed level
     render();
@@ -1612,7 +1613,7 @@ window.LM = window.LM || {};
    * (hooks.lead() → a node above each item; hooks.finish(run, score) → saving, e.g. a trail quiz).
    */
   function startHosted(cfg) {
-    newRun({ key: "custom:", isMix: true, title: cfg.title, intro: cfg.intro, items: cfg.items, mode: "learn", back: cfg.back, hooks: cfg.hooks });
+    newRun({ key: "custom:", isMix: true, title: cfg.title, intro: cfg.intro, items: cfg.items, mode: "learn", back: cfg.back, hooks: cfg.hooks, timeKind: cfg.timeKind });
     run.phase = "item";
     run.hosted = true;
     run.fixedRoute = { kind: "custom" };

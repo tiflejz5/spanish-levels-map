@@ -49,6 +49,10 @@
  *                    — active study time in whole seconds per day and kind (stage 22, js/studytime-logic.js, js/studytime.js);
  *                      seeded = the day the record was first created: flashcard-session minutes of earlier days were copied in
  *                      as "review" once (a new key, so no migration of an existing schema)
+ *   slm.motivation { version: 1, profiles: { <id>: { seeded, events: { day: xp }, awarded: { "stop:<id>" | "cp:<id>" | "scn:<id>" | "set:<id>": day },
+ *                    goalDays: [day…], legacyDays: [day…], rank } } }
+ *                    — XP events and the daily-goal days (stage 23, js/motivation-logic.js, js/motivation.js); minute and flashcard XP
+ *                      are derived from slm.studytime and slm.cards, never stored; seeded = the day the history was read in once
  *
  * Mistake log entry:
  *   { id, createdAt: "YYYY-MM-DD", context, myAnswer, correct, rule, source,
@@ -78,7 +82,7 @@ window.LM = window.LM || {};
   // Per-profile learning data kept by this file: kind → key id (key = PREFIX + id)
   const KIND_IDS = { journal: "journal", activity: "activity", levelTest: "placement", celebrated: "celebrated", exercises: "exercises",
     attempts: "attempts", autojournal: "autojournal", prefs: "prefs", notes: "notes",
-    exams: "exams", speaking: "speaking", levelTests: "finals", phrases: "phrases", cando: "cando", studytime: "studytime" };
+    exams: "exams", speaking: "speaking", levelTests: "finals", phrases: "phrases", cando: "cando", studytime: "studytime", motivation: "motivation" };
   const KEYS = {};
   Object.keys(KIND_IDS).forEach(function (kind) { KEYS[kind] = PREFIX + KIND_IDS[kind]; });
   const VERSION = 1;
@@ -157,6 +161,7 @@ window.LM = window.LM || {};
     if (kind === "phrases") return { starred: [] };
     if (kind === "cando") return { manual: {}, seen: {} };
     if (kind === "studytime") return LM.studyTimeLogic.emptyRecord();
+    if (kind === "motivation") return LM.motivationLogic.emptyRecord();
     return { last: null };
   }
 
@@ -312,13 +317,16 @@ window.LM = window.LM || {};
       return { starred: starred };
     }
     if (kind === "studytime") return LM.studyTimeLogic.normalizeRecord(raw, learn().isDay);
+    if (kind === "motivation") return LM.motivationLogic.normalizeRecord(raw, learn().isDay);
     if (kind === "prefs") {
       return { autoJournal: raw.autoJournal !== false, selectionMenu: raw.selectionMenu !== false, highlightWords: raw.highlightWords === true,
         lenientAccents: raw.lenientAccents === true, voiceVariant: voiceVariantOf(raw.voiceVariant), autoPlayCards: raw.autoPlayCards === true,
         // stage 9: the goal with a date, the weekly target, focus mode (a missing field = on, read at runtime: no migration), the intro day
         goalName: goalNameOf(raw.goalName), goalDate: dayOrEmpty(raw.goalDate), weeklyTarget: weeklyTargetOf(raw.weeklyTarget),
         focusMode: raw.focusMode !== false, introDay: dayOrEmpty(raw.introDay),
-        slowSpeech: raw.slowSpeech === true, dailySource: dailySourceOf(raw.dailySource) };
+        slowSpeech: raw.slowSpeech === true, dailySource: dailySourceOf(raw.dailySource),
+        // stage 23: XP, streak and badges on (a missing field = on), the daily goal in minutes
+        motivation: raw.motivation !== false, dailyMinutes: dailyMinutesOf(raw.dailyMinutes) };
     }
     if (kind === "speaking") {
       const out = { sessions: (Array.isArray(raw.sessions) ? raw.sessions : []).slice(-SPEAKING_MAX).map(normalizeSpeakingSession).filter(Boolean) };
@@ -431,6 +439,10 @@ window.LM = window.LM || {};
   /** stage 14: where the daily session takes its stop: "course", "alternate" (default, a missing field) or "track:<id>". */
   function dailySourceOf(v) { return typeof v === "string" && (v === "course" || v === "alternate" || /^track:[a-z]{3,12}$/.test(v)) ? v : "alternate"; }
 
+  function dailyMinutesOf(v) {
+    const d = (LM.APP && LM.APP.motivation && LM.APP.motivation.dailyMinutes) || 20;
+    return typeof v === "number" && isFinite(v) && v >= 5 && v <= 240 ? Math.floor(v) : d;
+  }
   function weeklyTargetOf(v) { return typeof v === "number" && isFinite(v) && v >= 1 && v <= 50 ? Math.floor(v) : 5; }
 
   function voiceVariantOf(v) {
@@ -768,6 +780,34 @@ window.LM = window.LM || {};
   }
 
   // =====================================================================
+  // MOTIVATION (stage 23)
+  // =====================================================================
+
+  /**
+   * Changes the motivation record of a profile: fn(rec) after a fresh read from localStorage (another tab's XP is kept),
+   * then saves. → fn's result.
+   */
+  function editMotivation(pid, fn) {
+    if (!pid) return undefined;
+    delete memory.motivation;
+    const res = fn(record("motivation", pid));
+    save("motivation");
+    return res;
+  }
+
+  /** The motivation record of the active profile (a copy). */
+  function motivation() {
+    const pid = activeId();
+    return JSON.parse(JSON.stringify(pid ? record("motivation", pid) : LM.motivationLogic.emptyRecord()));
+  }
+
+  /** Best results of every exercise set: [{ id, score, date }] (the XP seed). */
+  function setBests() {
+    const sets = record("exercises", activeId()).sets;
+    return Object.keys(sets).map(function (id) { return { id: id, score: sets[id].best.score, date: sets[id].best.date }; });
+  }
+
+  // =====================================================================
   // STUDY TIME (stage 22)
   // =====================================================================
 
@@ -822,6 +862,8 @@ window.LM = window.LM || {};
     if (key === "focusMode") rec.focusMode = value !== false;          // stage 9: a shorter sidebar, on by default
     if (key === "introDay") rec.introDay = dayOrEmpty(value);           // the day of the last full Today intro animation
     if (key === "slowSpeech") rec.slowSpeech = value === true;
+    if (key === "motivation") rec.motivation = value !== false;          // stage 23: XP, streak and badges, on by default
+    if (key === "dailyMinutes") rec.dailyMinutes = dailyMinutesOf(value); // stage 23: the daily goal in minutes (5–240)
     if (key === "dailySource") rec.dailySource = dailySourceOf(value);   // stage 14: the daily session's stop: course, a track, or alternate          // "Slower" (rate 0.7) in dialogues and Listen & repeat (stage 10), off by default
     save("prefs");
   }
@@ -1219,6 +1261,9 @@ window.LM = window.LM || {};
     candoState: candoState,
     saveCandoState: saveCandoState,
     studyTime: studyTime,
+    motivation: motivation,
+    editMotivation: editMotivation,
+    setBests: setBests,
     addStudyTime: addStudyTime,
     passedLevels: passedLevels,
     saveFinalResult: saveFinalResult,

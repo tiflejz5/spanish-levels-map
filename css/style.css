@@ -4049,11 +4049,26 @@ html[data-voice="none"] .md td.md-target-cell { padding-right: 14px; }
 .goal-week { max-width: 300px; }
 .goal-week-text { margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
 .goal-week-bar .progress-fill { background: var(--accent-bg); }
+/* Stage 23: the daily-goal ring, the goal streak and the XP bar (js/motivation.js) — calm, text first, the accent only as a fill */
+.hero-motivation { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin: var(--space-2) 0 var(--space-1); }
+.hm-item { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.hm-goal .ring { --lvl: var(--accent); --lvl-soft: var(--surface-3); }
+.hm-goal .ring-text { font-size: var(--fs-md); font-weight: 650; color: var(--ink); }
+.hm-text { display: flex; flex-direction: column; margin: 0; line-height: 1.3; }
+.hm-text strong { font-size: var(--fs-md); }
+.hm-sub { font-size: var(--fs-xs-plus); color: var(--ink-muted); }
+.hm-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.hm-xp { flex-direction: column; align-items: stretch; gap: 4px; flex: 1 1 180px; max-width: 260px; }
+.hm-xp .hm-text { flex-direction: row; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.hm-xp-bar .progress-fill { background: var(--accent-bg); }
+.hm-xp > .hm-sub { margin: 0; }
+.streak-freezes { font-size: var(--fs-xs-plus); }
+.week-day.is-frozen .week-dot { border-style: dashed; border-color: var(--accent); color: var(--accent); font-weight: 700; line-height: 1; }
 .goal-set { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: var(--space-2); }
 .goal-set-summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer; font-weight: 600; color: var(--accent); }
 .goal-set-summary:hover { text-decoration: underline; }
 .goal-set[open] .goal-set-summary { margin-bottom: var(--space-1); }
-.goal-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.goal-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); align-items: start; }
 .goal-field .field { width: 100%; }
 .goal-form .btn { margin-top: var(--space-1); }
 .daily-goal strong { font-size: var(--fs-md); font-family: var(--font); }

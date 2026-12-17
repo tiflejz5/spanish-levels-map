@@ -845,6 +845,92 @@ test("studytime seedFromCards: flashcard minutes before today become review time
   assert.deepStrictEqual(Object.keys(r.days), ["2026-12-10"]);
 });
 
+// ---------- Motivation (stage 23, js/motivation-logic.js) ----------
+console.log("\nMotivation: XP, ranks, streak");
+require(path.join(__dirname, "..", "js", "config.js"));
+require(path.join(__dirname, "..", "js", "motivation-logic.js"));
+const ML = global.LM.motivationLogic;
+const MCFG = global.LM.APP.motivation;
+test("motivation config: every XP value in one place, six ranks, freezes", function () {
+  assert.deepStrictEqual(MCFG.xp, { stop: 20, checkpoint: 40, scenario: 30, setPoint: 1, cardGood: 2, minute: 1, dailyGoal: 25 });
+  assert.strictEqual(MCFG.ranks.length, 6);
+  assert.deepStrictEqual([MCFG.freezeEvery, MCFG.maxFreezes, MCFG.dailyMinutes], [7, 2, 20]);
+});
+test("ranks: XP to the next rank = base × n^1.4, growing; rankOf in the middle and at the top", function () {
+  const t = ML.rankThresholds(MCFG);
+  assert.deepStrictEqual(t, [0, 250, 910, 2074, 3815, 6195]);
+  for (let i = 2; i < t.length; i++) assert.ok(t[i] - t[i - 1] > t[i - 1] - t[i - 2]);
+  const r = ML.rankOf(500, MCFG);
+  assert.deepStrictEqual([r.index, r.name, r.next, r.into, r.need, r.top], [1, MCFG.ranks[1], MCFG.ranks[2], 250, 410, false]);
+  assert.ok(Math.abs(r.progress - 250 / 660) < 1e-9);
+  assert.strictEqual(ML.rankOf(0, MCFG).index, 0);
+  assert.strictEqual(ML.rankOf(249, MCFG).index, 0);
+  assert.strictEqual(ML.rankOf(250, MCFG).index, 1);
+  const top = ML.rankOf(99999, MCFG);
+  assert.deepStrictEqual([top.index, top.next, top.need, top.progress, top.top], [5, null, 0, 1, true]);
+});
+test("award: once per key, keeps the day; addEvent without a key; bad keys refused", function () {
+  const r = ML.emptyRecord();
+  assert.strictEqual(ML.award(r, "stop:a1-verbs-ser", "2026-12-17", 20), true);
+  assert.strictEqual(ML.award(r, "stop:a1-verbs-ser", "2026-12-18", 20), false);
+  assert.strictEqual(ML.award(r, "Bad Key", "2026-12-17", 20), false);
+  ML.addEvent(r, "2026-12-17", 12);
+  ML.addEvent(r, "nope", 12);
+  assert.deepStrictEqual(r.events, { "2026-12-17": 32 });
+  assert.deepStrictEqual(r.awarded, { "stop:a1-verbs-ser": "2026-12-17" });
+});
+test("seed: once; activity days before today become legacy days, set bests become events", function () {
+  const r = ML.emptyRecord();
+  ML.seed(r, "2026-12-17", { activityDays: ["2026-12-15", "2026-12-16", "2026-12-17"], setBests: [{ id: "a1-verbs-ser-1", score: 9, date: "2026-12-10" }] });
+  assert.deepStrictEqual(r.legacyDays, ["2026-12-15", "2026-12-16"]);
+  assert.deepStrictEqual(r.events, { "2026-12-10": 9 });
+  assert.strictEqual(r.awarded["set:a1-verbs-ser-1"], "2026-12-10");
+  ML.seed(r, "2026-12-18", { activityDays: ["2026-12-17"], setBests: [{ id: "x-1", score: 5 }] });
+  assert.deepStrictEqual([r.legacyDays.length, Object.keys(r.events).length, r.seeded], [2, 1, "2026-12-17"]);
+});
+test("markGoal and goalRing: a day enters once when its minutes reach the goal", function () {
+  const r = ML.emptyRecord();
+  assert.strictEqual(ML.markGoal(r, "2026-12-17", 19, 20), false);
+  assert.strictEqual(ML.markGoal(r, "2026-12-17", 20, 20), true);
+  assert.strictEqual(ML.markGoal(r, "2026-12-17", 40, 20), false);
+  assert.deepStrictEqual(r.goalDays, ["2026-12-17"]);
+  assert.deepStrictEqual(ML.goalRing(5, 20), { minutes: 5, goal: 20, progress: 0.25, done: false });
+  assert.deepStrictEqual(ML.goalRing(45.7, 20), { minutes: 45, goal: 20, progress: 1, done: true });
+});
+test("totals: events + whole minutes + Good cards × 2 + daily goal bonus, also per day", function () {
+  const r = ML.emptyRecord();
+  r.events = { "2026-12-16": 40 };
+  r.goalDays = ["2026-12-16"];
+  const t = ML.totals(r, { studyDays: { "2026-12-16": 1259, "2026-12-17": 59 }, cardsDaily: { "2026-12-17": { good: 7 } } }, MCFG);
+  assert.deepStrictEqual([t.events, t.minutes, t.cards, t.goal, t.total], [40, 20, 14, 25, 99]);
+  assert.deepStrictEqual(t.byDay, { "2026-12-16": 85, "2026-12-17": 14 });
+});
+test("streak: goal days in a row, a freeze every 7 days (max 2) saves one missed day, today never breaks it", function () {
+  const run = function (from, n) { const out = []; let d = from; for (let i = 0; i < n; i++) { out.push(d); d = global.LM.studyTimeLogic.addDays(d, 1); } return out; };
+  assert.deepStrictEqual(ML.streak([], "2026-12-17", MCFG), { current: 0, longest: 0, freezes: 0, frozen: [], todayDone: false });
+  // 3 days up to yesterday, today not yet: the streak stays 3
+  let s = ML.streak(run("2026-12-14", 3), "2026-12-17", MCFG);
+  assert.deepStrictEqual([s.current, s.todayDone, s.freezes], [3, false, 0]);
+  // 6 days then a miss: no freeze yet → broken
+  s = ML.streak(run("2026-12-01", 6).concat(["2026-12-08"]), "2026-12-08", MCFG);
+  assert.deepStrictEqual([s.current, s.longest], [1, 6]);
+  // 7 days, a miss, 2 more: the freeze saves it (8 + 2 = 9 days of study, the frozen day not counted)
+  s = ML.streak(run("2026-12-01", 7).concat(["2026-12-09", "2026-12-10"]), "2026-12-10", MCFG);
+  assert.deepStrictEqual([s.current, s.freezes, s.frozen], [9, 0, ["2026-12-08"]]);
+  // two missed days in a row break it even with two freezes
+  s = ML.streak(run("2026-11-01", 14).concat(["2026-11-17"]), "2026-11-17", MCFG);
+  assert.deepStrictEqual([s.current, s.freezes, s.longest], [1, 0, 14]);
+  // at most 2 freezes after 21 days
+  s = ML.streak(run("2026-11-01", 21), "2026-11-22", MCFG);
+  assert.deepStrictEqual([s.current, s.freezes], [21, 2]);
+});
+test("motivation normalizeRecord: junk filtered, keys and days checked", function () {
+  const n = ML.normalizeRecord({ seeded: "2026-12-17", events: { "2026-12-01": 30.9, "bad": 5, "2026-12-02": -3 }, awarded: { "stop:a1-x": "2026-12-01", "BAD": "2026-12-01", "cp:a1-u1": "nope" },
+    goalDays: ["2026-12-01", "2026-12-01", "x"], legacyDays: "x", rank: 3 });
+  assert.deepStrictEqual(n, { seeded: "2026-12-17", events: { "2026-12-01": 30 }, awarded: { "stop:a1-x": "2026-12-01", "cp:a1-u1": "2026-12-17" }, goalDays: ["2026-12-01"], legacyDays: [], rank: 3 });
+  assert.deepStrictEqual(ML.normalizeRecord(null), ML.emptyRecord());
+});
+
 // ---------- Profile data: slm.finals (level stamps) ----------
 global.localStorage = { _d: {}, getItem: function (k) { return Object.prototype.hasOwnProperty.call(this._d, k) ? this._d[k] : null; }, setItem: function (k, v) { this._d[k] = String(v); }, removeItem: function (k) { delete this._d[k]; } };
 require(path.join(__dirname, "..", "js", "utils.js"));
@@ -973,6 +1059,30 @@ test("slm.studytime: addStudyTime per profile, another tab's time kept, export /
   delete old.studytime;
   LEARN.applyImport(LEARN.parseImport(old), ["p1"]);
   assert.strictEqual(PD.studyTime().days["2026-12-16"].lab, 40);
+});
+test("slm.motivation: editMotivation per profile from a fresh read, setBests, prefs defaults, export / import / delete", function () {
+  freshPD();
+  assert.strictEqual(PD.KEYS.motivation, "slm.motivation");
+  const p = PD.prefs();
+  assert.deepStrictEqual([p.motivation, p.dailyMinutes], [true, 20]);
+  PD.setPref("dailyMinutes", 3); assert.strictEqual(PD.prefs().dailyMinutes, 20);
+  PD.setPref("dailyMinutes", 45); assert.strictEqual(PD.prefs().dailyMinutes, 45);
+  PD.setPref("motivation", false); assert.strictEqual(PD.prefs().motivation, false);
+  PD.editMotivation("p1", function (rec) { global.LM.motivationLogic.award(rec, "stop:a1-x", "2026-12-17", 20); });
+  const raw = JSON.parse(global.localStorage.getItem("slm.motivation"));
+  raw.profiles.p1.events["2026-12-16"] = 9; // another tab
+  global.localStorage.setItem("slm.motivation", JSON.stringify(raw));
+  PD.editMotivation("p1", function (rec) { global.LM.motivationLogic.addEvent(rec, "2026-12-17", 5); });
+  assert.deepStrictEqual(PD.motivation().events, { "2026-12-16": 9, "2026-12-17": 25 });
+  PD.saveSetScore("a1-verbs-ser-1", 7, 10);
+  assert.deepStrictEqual(PD.setBests().map(function (s) { return [s.id, s.score]; }), [["a1-verbs-ser-1", 7]]);
+  const exported = JSON.parse(JSON.stringify(LEARN.exportData()));
+  LEARN.clearAll();
+  assert.deepStrictEqual(PD.motivation().events, {});
+  LEARN.applyImport(LEARN.parseImport(exported), ["p1"]);
+  assert.strictEqual(PD.motivation().awarded["stop:a1-x"], "2026-12-17");
+  LEARN.removeProfile("p1");
+  assert.strictEqual(JSON.parse(global.localStorage.getItem("slm.motivation")).profiles.p1, undefined);
 });
 test("slm.finals: a damaged record in localStorage → an empty state and a _corrupt_backup copy", function () {
   // A new module instance (the profileData cache fills only on the first read)
