@@ -9,7 +9,8 @@
  *     Good or Easy (the daily counters of slm.cards, so an undone rating takes its XP back);
  *   - the daily-goal bonus for every day in goalDays (a day enters goalDays once, when its minutes first reach the goal).
  *
- *   emptyRecord()                         { seeded, events: { day: xp }, awarded: { key: day }, goalDays: [], legacyDays: [], rank }
+ *   emptyRecord()                         { seeded, events: { day: xp }, awarded: { key: day }, goalDays: [], legacyDays: [], rank,
+ *                                           badges: { id: day }, badgeSeeded: day | "", exam90: day | "" }  (badges: stage 25)
  *   normalizeRecord(raw, isDay)           a clean copy (import, damaged data)
  *   award(rec, key, day, xp)              → true when the key is new (adds the event XP); a known key changes nothing
  *   addEvent(rec, day, xp)                adds XP to a day without a key (a finished set)
@@ -42,7 +43,7 @@ window.LM = window.LM || {};
   function addDays(day, n) { const d = toDate(day); d.setDate(d.getDate() + n); return fromDate(d); }
   function int(v, max) { return typeof v === "number" && isFinite(v) && v > 0 ? Math.min(max, Math.floor(v)) : 0; }
 
-  function emptyRecord() { return { seeded: "", events: {}, awarded: {}, goalDays: [], legacyDays: [], rank: 0 }; }
+  function emptyRecord() { return { seeded: "", events: {}, awarded: {}, goalDays: [], legacyDays: [], rank: 0, badges: {}, badgeSeeded: "", exam90: "" }; }
 
   function dayList(raw, okDay) {
     return Array.from(new Set((Array.isArray(raw) ? raw : []).filter(okDay))).sort().slice(-MAX_DAYS);
@@ -60,6 +61,10 @@ window.LM = window.LM || {};
     out.goalDays = dayList(raw.goalDays, okDay);
     out.legacyDays = dayList(raw.legacyDays, okDay);
     out.rank = int(raw.rank, 100);
+    const bd = raw.badges && typeof raw.badges === "object" && !Array.isArray(raw.badges) ? raw.badges : {};
+    Object.keys(bd).slice(0, 200).forEach(function (id) { if (/^[a-z0-9][a-z0-9-]{0,39}$/.test(id) && okDay(bd[id])) out.badges[id] = bd[id]; });
+    out.badgeSeeded = okDay(raw.badgeSeeded) ? raw.badgeSeeded : "";
+    out.exam90 = okDay(raw.exam90) ? raw.exam90 : "";
     return out;
   }
 

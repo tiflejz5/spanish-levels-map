@@ -927,7 +927,9 @@ test("streak: goal days in a row, a freeze every 7 days (max 2) saves one missed
 test("motivation normalizeRecord: junk filtered, keys and days checked", function () {
   const n = ML.normalizeRecord({ seeded: "2026-12-17", events: { "2026-12-01": 30.9, "bad": 5, "2026-12-02": -3 }, awarded: { "stop:a1-x": "2026-12-01", "BAD": "2026-12-01", "cp:a1-u1": "nope" },
     goalDays: ["2026-12-01", "2026-12-01", "x"], legacyDays: "x", rank: 3 });
-  assert.deepStrictEqual(n, { seeded: "2026-12-17", events: { "2026-12-01": 30 }, awarded: { "stop:a1-x": "2026-12-01", "cp:a1-u1": "2026-12-17" }, goalDays: ["2026-12-01"], legacyDays: [], rank: 3 });
+  assert.deepStrictEqual(n, { seeded: "2026-12-17", events: { "2026-12-01": 30 }, awarded: { "stop:a1-x": "2026-12-01", "cp:a1-u1": "2026-12-17" }, goalDays: ["2026-12-01"], legacyDays: [], rank: 3, badges: {}, badgeSeeded: "", exam90: "" });
+  const b = ML.normalizeRecord({ badges: { "first-stop": "2026-12-17", "Bad!": "2026-12-17", "x": "nope" }, badgeSeeded: "2026-12-17", exam90: "2026-12-16" });
+  assert.deepStrictEqual([b.badges, b.badgeSeeded, b.exam90], [{ "first-stop": "2026-12-17" }, "2026-12-17", "2026-12-16"]);
   assert.deepStrictEqual(ML.normalizeRecord(null), ML.emptyRecord());
 });
 
@@ -975,6 +977,35 @@ test("pace scopeLabel: level ranges and tracks", function () {
   assert.strictEqual(PL.scopeLabel([L("A1", 0), L("B1", 2)], []), "A1 and B1");
   assert.strictEqual(PL.scopeLabel([L("A1", 0), L("A2", 1), L("B1", 2), L("C1", 4)], ["T"]), "A1–B1, C1 and T");
   assert.strictEqual(PL.scopeLabel([], ["Living abroad"]), "Living abroad");
+});
+
+// ---------- Badges (stage 25, js/badges-logic.js) ----------
+console.log("\nBadges");
+require(path.join(__dirname, "..", "js", "badges-logic.js"));
+const BL = global.LM.badgesLogic;
+const BDEFS = global.LM.APP.motivation.badges;
+test("badges config: about 20, unique ids, a Spanish name and an English way to earn, known rule kinds", function () {
+  assert.ok(BDEFS.length >= 18 && BDEFS.length <= 24);
+  assert.strictEqual(new Set(BDEFS.map(function (d) { return d.id; })).size, BDEFS.length);
+  BDEFS.forEach(function (d) {
+    assert.ok(d.name && d.text && /^[a-z0-9-]+$/.test(d.id), d.id);
+    assert.ok(["stops", "checkpoints", "goalDays", "level", "unit", "streak", "hours", "cards", "exam90", "candoAll"].indexOf(d.kind) !== -1, d.kind);
+  });
+});
+test("badges progress / earned: counts, hours in tenths, yes-no rules, every I can…", function () {
+  const def = function (id) { return BDEFS.find(function (d) { return d.id === id; }); };
+  const unit = BDEFS.find(function (d) { return d.kind === "unit"; });
+  const units = {}; units[unit.unit] = true;
+  const f = { stops: 3, checkpoints: 0, goalDays: 1, longestStreak: 8, studySeconds: 5400, cardAnswers: 120, exam90: false,
+    levels: { A1: true }, units: units, cando: { reached: 59, total: 60 } };
+  assert.deepStrictEqual(BL.progress(def("hours-10"), f), { now: 1.5, of: 10 });
+  assert.deepStrictEqual(BL.progress(def("cards-500"), f), { now: 120, of: 500 });
+  assert.deepStrictEqual(BL.progress(def("cando-all"), f), { now: 59, of: 60 });
+  assert.deepStrictEqual(BL.newlyEarned(BDEFS, f, { "first-stop": "2026-12-01" }).sort(),
+    ["cards-100", "goal-first", "hours-1", "level-a1", unit.id, "streak-7"].sort());
+  assert.strictEqual(BL.earned(def("cando-all"), { cando: { reached: 0, total: 0 } }), false); // no list → never
+  assert.strictEqual(BL.earned(def("exam-90"), { exam90: true }), true);
+  assert.deepStrictEqual(BL.newlyEarned(BDEFS, {}, {}), []);
 });
 
 // ---------- Profile data: slm.finals (level stamps) ----------
