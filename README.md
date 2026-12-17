@@ -63,7 +63,7 @@ npm run assets         # copy fonts, Lucide icons and GSAP from node_modules int
 - Plain `<script defer src>` files, one global `window.LM`, no modules, no `fetch()`, no framework, no CDN. Big data files load on demand with `LM.loadModule()` (a `<script>` tag, so `file://` works).
 - `content/` holds the **sources** (JSON and Markdown); `tools/build.js` turns them into `data/*.js` (committed, never edited by hand).
 - DOM is built with `LM.utils.el`; user text goes in through `textContent` / `value`, never `innerHTML`.
-- Language layer: `LM.APP` (`js/config.js`: names, storage prefix, voices, characters, report links) and `LM.lang` (`js/lang.js`: answer normalisation, accents, near-miss hints, folding for search). Every other file reads language facts from them.
+- Language layer: `LM.APP` (`js/config.js`: names, storage prefix, voices with the "Test voice" sentence and the steps to add a voice per system, characters, report links) and `LM.lang` (`js/lang.js`: answer normalisation, accents, near-miss hints, folding for search). Every other file reads language facts from them.
 - Design system: [`DESIGN.md`](DESIGN.md) (tokens, components, light and dark themes, accessibility).
 - Plan and specs: [`docs/plan/00-READ-ME.md`](docs/plan/00-READ-ME.md).
 
