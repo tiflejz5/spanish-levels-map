@@ -1008,6 +1008,27 @@ test("badges progress / earned: counts, hours in tenths, yes-no rules, every I c
   assert.deepStrictEqual(BL.newlyEarned(BDEFS, {}, {}), []);
 });
 
+// ---------- Live map (stage 26, js/map-logic.js) ----------
+console.log("\nLive map");
+require(path.join(__dirname, "..", "js", "map-logic.js"));
+const MAPL = global.LM.mapLogic;
+test("map routePosition: part of the way to the next place by the current percent; the last place and a soon next one", function () {
+  const st = function (p) { return p.map(function (x) { return { id: "x", percent: x[0], soon: !!x[1] }; }); };
+  assert.deepStrictEqual(MAPL.routePosition(st([[100], [40], [0], [0, 1]]), 1), { at: 1.4, from: 1, to: 2, frac: 0.4 });
+  assert.deepStrictEqual(MAPL.routePosition(st([[0], [0]]), 0), { at: 0, from: 0, to: 0, frac: 0 });
+  assert.strictEqual(MAPL.routePosition(st([[100], [100]]), 0).at, 0.999);           // never on the next place
+  assert.deepStrictEqual(MAPL.routePosition(st([[100], [100, 1]]), 0), { at: 0, from: 0, to: 0, frac: 0 }); // next is soon
+  assert.deepStrictEqual(MAPL.routePosition(st([[100], [70]]), 1), { at: 1, from: 1, to: 1, frac: 0 });    // the last place
+  assert.strictEqual(MAPL.routePosition([], 3).at, 0);
+  assert.strictEqual(MAPL.routePosition(st([[30], [0]]), 9).at, 1);                   // index clamped
+});
+test("map lengthAt and glideSteps", function () {
+  const L = [0, 100, 250, 300];
+  assert.deepStrictEqual([0, 0.5, 1, 1.4, 2.999, 3, 7].map(function (a) { return Math.round(MAPL.lengthAt(L, a) * 100) / 100; }), [0, 50, 100, 160, 299.95, 300, 300]);
+  assert.strictEqual(MAPL.lengthAt([], 1), 0);
+  assert.deepStrictEqual([MAPL.glideSteps(null, 1), MAPL.glideSteps(1, 1.001), MAPL.glideSteps(1, 1.4)], [false, false, true]);
+});
+
 // ---------- Profile data: slm.finals (level stamps) ----------
 global.localStorage = { _d: {}, getItem: function (k) { return Object.prototype.hasOwnProperty.call(this._d, k) ? this._d[k] : null; }, setItem: function (k, v) { this._d[k] = String(v); }, removeItem: function (k) { delete this._d[k]; } };
 require(path.join(__dirname, "..", "js", "utils.js"));
