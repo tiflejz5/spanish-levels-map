@@ -777,6 +777,74 @@ test("breakdown: points by category, topics with lost points, skipped ones do no
   assert.deepStrictEqual(F.breakdown([], catOf), { categories: [], topics: [] });
 });
 
+// ---------- Study time (stage 22, js/studytime-logic.js) ----------
+console.log("\nStudy time");
+require(path.join(__dirname, "..", "js", "studytime-logic.js"));
+const STL = global.LM.studyTimeLogic;
+test("studytime kindOfView: learning views count, home / Stats / Today / settings do not", function () {
+  assert.strictEqual(STL.kindOfView("page", {}), "topic");
+  assert.strictEqual(STL.kindOfView("page", { trackPage: true }), "scenario");
+  assert.strictEqual(STL.kindOfView("exercises", {}), "practice");
+  assert.strictEqual(STL.kindOfView("exercises", { engineKind: "quiz" }), "quiz");
+  assert.strictEqual(STL.kindOfView("exercises", { engineKind: "nonsense" }), "practice");
+  ["review", "cards", "mistakes", "listen"].forEach(function (v) { assert.strictEqual(STL.kindOfView(v, {}), "review"); });
+  assert.strictEqual(STL.kindOfView("lab", {}), "lab");
+  assert.strictEqual(STL.kindOfView("daily", { dailyKind: "topic" }), "topic");
+  assert.strictEqual(STL.kindOfView("daily", {}), null);
+  ["home", "stats", "today", "level", "trail", "cando", "notes", "notfound", "placement"].forEach(function (v) { assert.strictEqual(STL.kindOfView(v, {}), null, v); });
+});
+test("studytime accrue: counts only visible + learning page + input in the last 60 s, at most 5 s per tick", function () {
+  const ctx = { visible: true, kind: "topic", lastInput: 1000 };
+  assert.strictEqual(STL.accrue(1000, 2000, ctx), 1000);
+  assert.strictEqual(STL.accrue(1000, 2000, Object.assign({}, ctx, { visible: false })), 0);
+  assert.strictEqual(STL.accrue(1000, 2000, Object.assign({}, ctx, { kind: null })), 0);
+  assert.strictEqual(STL.accrue(1000, 30000, ctx), 5000);               // a long gap (sleep, throttled timer) is capped
+  assert.strictEqual(STL.accrue(60000, 62000, ctx), 1000);              // idle after lastInput + 60 s: only up to 61 000
+  assert.strictEqual(STL.accrue(62000, 63000, ctx), 0);                 // idle: the clock stands
+  assert.strictEqual(STL.accrue(2000, 1000, ctx), 0);                   // a clock going back
+  assert.strictEqual(STL.accrue(1000, 2000, { visible: true, kind: "topic" }), 0); // no input yet
+});
+test("studytime record: addSeconds, daySeconds, normalize drops junk and caps a day", function () {
+  const r = STL.emptyRecord();
+  STL.addSeconds(r, "2026-12-14", "topic", 90.7);
+  STL.addSeconds(r, "2026-12-14", "quiz", 30);
+  STL.addSeconds(r, "2026-12-14", "bogus", 30);
+  STL.addSeconds(r, "nope", "topic", 30);
+  STL.addSeconds(r, "2026-12-14", "topic", -5);
+  assert.deepStrictEqual(r.days, { "2026-12-14": { topic: 90, quiz: 30 } });
+  assert.strictEqual(STL.daySeconds(r, "2026-12-14"), 120);
+  assert.strictEqual(STL.daySeconds(r, "2026-12-15"), 0);
+  const n = STL.normalizeRecord({ days: { "2026-12-01": { review: 99999, lab: "x", topic: 12 }, "2026-13-01": { topic: 5 }, "2026-12-02": {} }, seeded: "2026-12-17" });
+  assert.deepStrictEqual(n, { days: { "2026-12-01": { review: 86400, topic: 12 } }, seeded: "2026-12-17" });
+  assert.deepStrictEqual(STL.normalizeRecord("junk"), { days: {}, seeded: "" });
+  assert.deepStrictEqual(STL.normalizeRecord({ days: [], seeded: 5 }), { days: {}, seeded: "" });
+});
+test("studytime summary: today, this week Mon–Sun, total, last 7 days and the daily average", function () {
+  const r = STL.emptyRecord();
+  STL.addSeconds(r, "2026-12-17", "topic", 600);   // Thursday (today)
+  STL.addSeconds(r, "2026-12-14", "review", 1200); // Monday of this week
+  STL.addSeconds(r, "2026-12-13", "lab", 300);     // Sunday of last week (inside the last 7 days)
+  STL.addSeconds(r, "2026-11-01", "quiz", 60);     // long ago
+  const s = STL.summary(r, "2026-12-17");
+  assert.deepStrictEqual([s.today, s.week, s.total], [600, 1800, 2160]);
+  assert.strictEqual(s.last7.length, 7);
+  assert.deepStrictEqual([s.last7[0].day, s.last7[6].day], ["2026-12-11", "2026-12-17"]);
+  assert.strictEqual(s.average, Math.round(2100 / 7));
+  assert.strictEqual(STL.weekStart("2026-12-13"), "2026-12-07");
+});
+test("studytime heatLevel and formatDuration", function () {
+  assert.deepStrictEqual([0, 0.5, 1, 9, 10, 19, 20, 39, 40, 200].map(STL.heatLevel), [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]);
+  assert.deepStrictEqual([0, 59, 60, 720, 3600, 3900, 10800].map(STL.formatDuration), ["0 min", "0 min", "1 min", "12 min", "1 h", "1 h 05 min", "3 h"]);
+});
+test("studytime seedFromCards: flashcard minutes before today become review time, only once", function () {
+  const r = STL.emptyRecord();
+  STL.seedFromCards(r, { "2026-12-10": { minutes: 7 }, "2026-12-17": { minutes: 4 }, "bad": { minutes: 3 }, "2026-12-11": { good: 2 } }, "2026-12-17");
+  assert.deepStrictEqual(r.days, { "2026-12-10": { review: 420 } });
+  assert.strictEqual(r.seeded, "2026-12-17");
+  STL.seedFromCards(r, { "2026-12-12": { minutes: 5 } }, "2026-12-18");
+  assert.deepStrictEqual(Object.keys(r.days), ["2026-12-10"]);
+});
+
 // ---------- Profile data: slm.finals (level stamps) ----------
 global.localStorage = { _d: {}, getItem: function (k) { return Object.prototype.hasOwnProperty.call(this._d, k) ? this._d[k] : null; }, setItem: function (k, v) { this._d[k] = String(v); }, removeItem: function (k) { delete this._d[k]; } };
 require(path.join(__dirname, "..", "js", "utils.js"));
