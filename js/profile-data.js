@@ -20,7 +20,9 @@
  *   slm.prefs { version: 1, profiles: { <id>: { autoJournal: true|false, selectionMenu: true|false, highlightWords: true|false,
  *                    lenientAccents: true|false, voiceVariant: <LM.APP.speech.variants id> | "", autoPlayCards: true|false,
  *                    goalName: text | "", goalDate: "YYYY-MM-DD" | "", weeklyTarget: 1–50, focusMode: true|false, introDay: "YYYY-MM-DD" | "",
- *                    slowSpeech: true|false, dailySource: "course" | "alternate" | "track:<id>" } } }
+ *                    slowSpeech: true|false, dailySource: "course" | "alternate" | "track:<id>",
+ *                    motivation: true|false, dailyMinutes: 5–240, planScope: [level or track id…] | null, studyDays: 1–7 } } }
+ *                    — stage 23: the motivation switch and the daily goal; stage 24: the plan to the goal date (null scope = the default)
  *                    — learning settings, the goal with a date and focus mode (stage 9); slowSpeech: "Slower" in dialogues and Listen & repeat (stage 10);
  *                      dailySource: the daily session's stop — course, a track, or alternate (stage 14, default alternate)
  *                    (selectionMenu and highlightWords — "My words", pack v6; lenientAccents, voiceVariant, autoPlayCards — spec 06 E4, E5;
@@ -326,7 +328,9 @@ window.LM = window.LM || {};
         focusMode: raw.focusMode !== false, introDay: dayOrEmpty(raw.introDay),
         slowSpeech: raw.slowSpeech === true, dailySource: dailySourceOf(raw.dailySource),
         // stage 23: XP, streak and badges on (a missing field = on), the daily goal in minutes
-        motivation: raw.motivation !== false, dailyMinutes: dailyMinutesOf(raw.dailyMinutes) };
+        motivation: raw.motivation !== false, dailyMinutes: dailyMinutesOf(raw.dailyMinutes),
+        // stage 24: the plan to the goal date — what to finish (null = LM.APP.goal.defaultScope) and study days a week
+        planScope: planScopeOf(raw.planScope), studyDays: studyDaysOf(raw.studyDays) };
     }
     if (kind === "speaking") {
       const out = { sessions: (Array.isArray(raw.sessions) ? raw.sessions : []).slice(-SPEAKING_MAX).map(normalizeSpeakingSession).filter(Boolean) };
@@ -439,6 +443,16 @@ window.LM = window.LM || {};
   /** stage 14: where the daily session takes its stop: "course", "alternate" (default, a missing field) or "track:<id>". */
   function dailySourceOf(v) { return typeof v === "string" && (v === "course" || v === "alternate" || /^track:[a-z]{3,12}$/.test(v)) ? v : "alternate"; }
 
+  function planScopeOf(v) {
+    if (!Array.isArray(v)) return null;
+    const out = [];
+    v.forEach(function (x) { if (typeof x === "string" && /^[A-Za-z0-9]{2,12}$/.test(x) && out.indexOf(x) === -1 && out.length < 12) out.push(x); });
+    return out;
+  }
+  function studyDaysOf(v) {
+    const d = (LM.APP && LM.APP.goal && LM.APP.goal.studyDaysPerWeek) || 6;
+    return typeof v === "number" && isFinite(v) && v >= 1 && v <= 7 ? Math.floor(v) : d;
+  }
   function dailyMinutesOf(v) {
     const d = (LM.APP && LM.APP.motivation && LM.APP.motivation.dailyMinutes) || 20;
     return typeof v === "number" && isFinite(v) && v >= 5 && v <= 240 ? Math.floor(v) : d;
@@ -864,6 +878,8 @@ window.LM = window.LM || {};
     if (key === "slowSpeech") rec.slowSpeech = value === true;
     if (key === "motivation") rec.motivation = value !== false;          // stage 23: XP, streak and badges, on by default
     if (key === "dailyMinutes") rec.dailyMinutes = dailyMinutesOf(value); // stage 23: the daily goal in minutes (5–240)
+    if (key === "planScope") rec.planScope = planScopeOf(value);        // stage 24: levels and tracks to finish before the date
+    if (key === "studyDays") rec.studyDays = studyDaysOf(value);        // stage 24: study days a week (1–7)
     if (key === "dailySource") rec.dailySource = dailySourceOf(value);   // stage 14: the daily session's stop: course, a track, or alternate          // "Slower" (rate 0.7) in dialogues and Listen & repeat (stage 10), off by default
     save("prefs");
   }

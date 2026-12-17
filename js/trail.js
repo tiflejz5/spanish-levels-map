@@ -247,6 +247,21 @@ window.LM = window.LM || {};
   }
 
   /**
+   * Stops of a plan (stage 24, js/goal.js): every lesson stop of the given levels and tracks that has content
+   * (not "soon"): [{ id, done, at: ISO time | null }].
+   */
+  function scopeStops(levels, tracks) {
+    if (!ready()) return [];
+    const st = ST().data();
+    const pick = function (n) { return n.type === "lesson" && n.status !== "soon"; };
+    const out = [];
+    const add = function (n) { const rec = st.stops[n.id]; out.push({ id: n.id, done: n.status === "done", at: rec && rec.at ? rec.at : null }); };
+    trail().nodes.forEach(function (n) { if (pick(n) && (levels || []).indexOf(n.level) !== -1) add(n); });
+    allTracks().forEach(function (tr) { tr.nodes.forEach(function (n) { if (pick(n) && (tracks || []).indexOf(n.track) !== -1) add(n); }); });
+    return out;
+  }
+
+  /**
    * After "I know this" was ticked (js/app.js setProgress): every stop with this topic that is now passed by "I know this"
    * gets a date in slm.trail (the weekly goal counts stops passed this week, stage 9).
    */
@@ -734,6 +749,6 @@ window.LM = window.LM || {};
   LM.trail = {
     levelLink: levelLink, statsTile: statsTile,
     HASH: HASH, parseRoute: parseRoute, render: render, loaded: loaded, ready: ready,
-    current: current, levelInfo: levelInfo, trackTrail: trackTrail, trackCurrent: trackCurrent, trackInfo: trackInfo, findNode: findNode, quizSession: quizSession, stopInfo: stopInfo, passedIds: passedIds, doneNodes: doneNodes, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
+    current: current, levelInfo: levelInfo, trackTrail: trackTrail, trackCurrent: trackCurrent, trackInfo: trackInfo, findNode: findNode, quizSession: quizSession, stopInfo: stopInfo, passedIds: passedIds, doneNodes: doneNodes, scopeStops: scopeStops, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
   };
 })(window.LM);

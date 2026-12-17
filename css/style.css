@@ -4047,6 +4047,21 @@ html[data-voice="none"] .md td.md-target-cell { padding-right: 14px; }
 .goal-count { margin: var(--space-1) 0 0; font-size: var(--fs-md); }
 .goal-count-n { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 640; line-height: 1; color: var(--accent); }
 .goal-week { max-width: 300px; }
+/* Stage 24: the plan to the date — pace, a status chip in a soft status colour with an icon and a word, one sentence for today */
+.plan-line { display: flex; flex-direction: column; gap: 4px; max-width: 60ch; }
+.plan-line p { margin: 0; }
+.plan-pace strong { font-size: var(--fs-md); }
+.plan-status { font-size: var(--fs-sm); color: var(--ink); }
+.plan-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-xs-plus); font-weight: 600; color: var(--ink); vertical-align: 1px; }
+.plan-line.is-ahead .plan-chip, .plan-line.is-done .plan-chip { background: var(--success-soft); border-color: var(--success-border); }
+.plan-line.is-on-track .plan-chip { background: var(--info-bg); border-color: var(--info-border); }
+.plan-line.is-behind .plan-chip { background: var(--warning-soft); border-color: var(--warning-border); }
+.plan-note { font-size: var(--fs-xs-plus); color: var(--ink-muted); }
+.plan-change { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.goal-scope { margin: var(--space-2) 0 0; padding: 0; border: 0; }
+.goal-scope-list { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.goal-scope-item { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.goal-scope-item input { width: 20px; height: 20px; accent-color: var(--accent); }
 .goal-week-text { margin: 0 0 var(--space-1); font-size: var(--fs-sm); color: var(--ink-muted); }
 .goal-week-bar .progress-fill { background: var(--accent-bg); }
 /* Stage 23: the daily-goal ring, the goal streak and the XP bar (js/motivation.js) — calm, text first, the accent only as a fill */
