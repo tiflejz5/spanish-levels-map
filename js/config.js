@@ -8,7 +8,7 @@ window.LM = window.LM || {};
 (function (LM) {
   "use strict";
 
-  LM.VERSION = "189"; // lm-version (rewritten by tools/build.js --bump; do not edit by hand)
+  LM.VERSION = "191"; // lm-version (rewritten by tools/build.js --bump; do not edit by hand)
 
   LM.APP = {
     id: "es",
@@ -47,7 +47,31 @@ window.LM = window.LM || {};
       freezeEvery: 7,      // every 7 days of streak earn one freeze
       maxFreezes: 2,
       dailyMinutes: 20,    // default daily goal in minutes of active study (js/studytime.js)
-      topRankText: "The top rank. ¡Enhorabuena!"
+      topRankText: "The top rank. ¡Enhorabuena!",
+      // stage 25: badges — Spanish names, English "how to earn"; the rule (kind and n / level / unit) is checked by js/badges-logic.js
+      badges: [
+        { id: "first-stop", kind: "stops", n: 1, name: "Primer paso", text: "Pass your first trail stop." },
+        { id: "first-checkpoint", kind: "checkpoints", n: 1, name: "Control superado", text: "Pass your first unit checkpoint." },
+        { id: "goal-first", kind: "goalDays", n: 1, name: "Meta cumplida", text: "Reach your daily goal for the first time." },
+        { id: "level-a1", kind: "level", level: "A1", name: "Madrid, conquistado", text: "Pass every A1 stop." },
+        { id: "level-a2", kind: "level", level: "A2", name: "Toledo, a tus pies", text: "Pass every A2 stop." },
+        { id: "level-b1", kind: "level", level: "B1", name: "Valencia, al día", text: "Pass every B1 stop." },
+        { id: "level-b2", kind: "level", level: "B2", name: "Sevilla, con arte", text: "Pass every B2 stop." },
+        { id: "spain-u1", kind: "unit", unit: "spain-u1", name: "Recién llegado", text: "Pass every scenario of Life in Spain unit 1, The first days." },
+        { id: "spain-u2", kind: "unit", unit: "spain-u2", name: "Con las llaves", text: "Pass every scenario of Life in Spain unit 2, Your flat." },
+        { id: "spain-u3", kind: "unit", unit: "spain-u3", name: "Papeles en regla", text: "Pass every scenario of Life in Spain unit 3, University and offices." },
+        { id: "spain-u4", kind: "unit", unit: "spain-u4", name: "Más vale prevenir", text: "Pass every scenario of Life in Spain unit 4, Health and problems." },
+        { id: "spain-u5", kind: "unit", unit: "spain-u5", name: "De tapas", text: "Pass every scenario of Life in Spain unit 5, Friends, going out and weekends." },
+        { id: "streak-7", kind: "streak", n: 7, name: "Una semana seguida", text: "Keep a 7-day goal streak." },
+        { id: "streak-30", kind: "streak", n: 30, name: "Constancia de hierro", text: "Keep a 30-day goal streak." },
+        { id: "hours-1", kind: "hours", n: 1, name: "La primera hora", text: "Study for 1 hour in total." },
+        { id: "hours-10", kind: "hours", n: 10, name: "Diez horas", text: "Study for 10 hours in total." },
+        { id: "hours-50", kind: "hours", n: 50, name: "Medio centenar", text: "Study for 50 hours in total." },
+        { id: "cards-100", kind: "cards", n: 100, name: "Cien tarjetas", text: "Review 100 flashcards." },
+        { id: "cards-500", kind: "cards", n: 500, name: "Memoria de elefante", text: "Review 500 flashcards." },
+        { id: "exam-90", kind: "exam90", name: "Sobresaliente", text: "Score 90 % or more in a practice set in Exam mode." },
+        { id: "cando-all", kind: "candoAll", name: "¡Lo puedo todo!", text: "Reach every “I can…” statement." }
+      ]
     },
     // The profile created silently on the first visit (stage 9: no profile wall; one learner)
     defaultProfileName: "Me",

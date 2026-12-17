@@ -261,6 +261,20 @@ window.LM = window.LM || {};
     return out;
   }
 
+  /** Track units (stage 25 badges): { <unit id>: true when every scenario of the unit is passed } (a unit being written: false). */
+  function unitsDone() {
+    const out = {};
+    if (!ready()) return out;
+    allTracks().forEach(function (tr) {
+      tr.nodes.forEach(function (n) {
+        if (n.type !== "lesson" || !n.unitId) return;
+        if (!(n.unitId in out)) out[n.unitId] = true;
+        if (n.status !== "done") out[n.unitId] = false;
+      });
+    });
+    return out;
+  }
+
   /**
    * After "I know this" was ticked (js/app.js setProgress): every stop with this topic that is now passed by "I know this"
    * gets a date in slm.trail (the weekly goal counts stops passed this week, stage 9).
@@ -749,6 +763,6 @@ window.LM = window.LM || {};
   LM.trail = {
     levelLink: levelLink, statsTile: statsTile,
     HASH: HASH, parseRoute: parseRoute, render: render, loaded: loaded, ready: ready,
-    current: current, levelInfo: levelInfo, trackTrail: trackTrail, trackCurrent: trackCurrent, trackInfo: trackInfo, findNode: findNode, quizSession: quizSession, stopInfo: stopInfo, passedIds: passedIds, doneNodes: doneNodes, scopeStops: scopeStops, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
+    current: current, levelInfo: levelInfo, trackTrail: trackTrail, trackCurrent: trackCurrent, trackInfo: trackInfo, findNode: findNode, quizSession: quizSession, stopInfo: stopInfo, passedIds: passedIds, doneNodes: doneNodes, scopeStops: scopeStops, unitsDone: unitsDone, noteKnown: noteKnown, weekCount: weekCount, startLevel: startLevelId, barFor: barFor, openSheet: openSheet, startQuiz: startQuiz, positionText: positionText
   };
 })(window.LM);

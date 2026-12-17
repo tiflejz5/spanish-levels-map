@@ -12,7 +12,7 @@ The design system is inherited from `english-levels-map` and kept language-neutr
 - **Mood.** Calm, warm and grown-up, with a hint of adventure; neither childish nor corporate. Paper of an old atlas (cream, ink) by day, a map at night (deep navy) in the dark theme.
 - **Typography.** Headings, level codes and big numbers in a display serif with character (Fraunces, variable optical size). Body text in a readable sans (Inter).
 - **Color carries meaning.** A land color appears where the level matters: dot, bar, level card, the "I know this" stamp. The interface chrome (buttons, links, borders) is ink plus **one accent**, terracotta.
-- **Gamification only at milestones.** Otherwise the app is quiet.
+- **Gamification only at milestones.** Otherwise the app is quiet. Stage 23–25 (the owner's request) add XP, ranks, a goal streak and badges behind one profile switch; they stay calm: no rankings, no comparisons with others, small toasts, confetti only for a checkpoint, a new rank or a new badge.
 - **Avoid.** White cards with grey borders as the only means of expression, meaningless rainbows, heavy effects (WebGL, particles), smooth-scroll libraries, the "SaaS dashboard" template.
 
 ## 2. Tokens
@@ -183,7 +183,8 @@ Stage 9 goal: opening the app leads to learning within one tap.
 
 - Milestones: first "I know this", 10 / 25 / 50 / 100 ticks; a level at 25 / 50 / 75 / 100 %; streak 3 / 7 / 14 / 30 days; first review session; placement test done; final test passed.
 - Shown once per profile (`slm.celebrated`, in the backup). A profile with existing progress gets its reached milestones recorded silently at start.
-- Form: a toast card at the bottom with the land circle and its ring animated from the previous step to the new one (CSS ≤ 600 ms), the stamp for a passed final test; title in Fraunces and one sentence; 2.8 s, paused on hover, Esc closes; `role="status"`; at most two at once. No confetti. Reduced motion: the final state at once.
+- Form: a toast card at the bottom with the land circle and its ring animated from the previous step to the new one (CSS ≤ 600 ms), the stamp for a passed final test; title in Fraunces and one sentence; 2.8 s, paused on hover, Esc closes; `role="status"`; at most two at once. Reduced motion: the final state at once.
+- **Confetti** (stage 25, `js/confetti.js`, replaces the old "no confetti" rule for three moments only): a passed checkpoint, a new rank and a new badge. About 90 paper pieces in `--accent` and the six level colours, from the upper centre, 1.6 s with a fade over the last 30 %, on a fixed canvas with `pointer-events: none` and `aria-hidden`; one burst at a time; none with `prefers-reduced-motion` or with motivation off. A plain stop gets only the XP toast. When a badge or rank card shows, the XP line goes on that card instead of a toast, so the two never cover each other.
 
 - **XP toasts** (stage 23, `js/motivation.js`): one small `LM.ui.toast` that gathers what happened within a moment — "+20 XP · Stop passed", "+9 XP · Set finished", "+25 XP · Daily goal reached" (2.8 s, `sparkles`). A new rank uses `LM.celebrate.moment` (`award`). Nothing is announced with motivation off, and nothing for history read in at the first start.
 - **One-off cards** (stage 9): `LM.celebrate.moment({ icon, title, text })` uses the same card and queue for an event that is not a milestone (the end of the daily session; stage 12: a new "I can…" statement, `award` icon); nothing is stored.
@@ -258,6 +259,7 @@ Stage 9 goal: opening the app leads to learning within one tap.
 - Trend columns are focusable with `aria-label` and a table in `<details>`; the activity map is `role="img"` with a text summary. No rankings.
 - **Study time** (stage 22, `.st-wide`): four number tiles (Today, This week Monday to today, In total, Daily average of the last 7 days, all as "1 h 05 min"), seven columns of minutes (≤ 40 px, rounded top, `--accent`, the axis in round minutes, today's label in bold, minutes under each column), a table in `<details>` and one note on what is counted. Without any time only the tiles and the note.
 - **Activity map by minutes** (stage 22): four steps of `--accent` mixed into `--surface-3` (30 %, 55 %, 78 %, 100 %) for under 10, 10–19, 20–39 and 40+ minutes; a study day from before the clock existed gets the lightest step. Each square's `title` gives its minutes; the legend runs "no study … 40+ min" with a sentence that names the steps, so the shade is never the only carrier.
+- **Badges** (stage 25, `js/badges.js`): a Stats tile ("5 of 21 earned", the latest three with an `award` icon, "See all badges"; hidden with motivation off) and the screen `#/stats/badges` (breadcrumbs back to Stats, the sidebar keeps Stats active). Cards in a grid (min 260 px): earned first, newest first — `award` in an `--accent-soft` circle, the Spanish name in Fraunces, how it was earned, "✓ Earned Dec 17, 2026" in `--success`; then the others with a dashed border on `--surface-2`, a muted `star`, the same text at full contrast and either "12 of 100" with a thin bar or "Not earned yet". The list and the rules live in `LM.APP.motivation.badges` (21 badges: first stop, first checkpoint, first daily goal, each level, each Life in Spain unit, 7 / 30-day streak, 1 / 10 / 50 hours, 100 / 500 flashcards, an Exam-mode set ≥ 90 %, every "I can…").
 - The first tile is "What you can do" (stage 12, 3.17): "12 of 48 “I can…” statements reached", the latest one, and "See all you can do". It shows even before the first exercise.
 
 ### 3.9 Search and notes
@@ -402,6 +404,7 @@ A track is a list of practical scenarios next to the levels (Life in Spain), not
 
 ## 9. Changelog
 
+- **Stage 25 (badges and celebrations).** 21 badges with Spanish names, the badges screen and Stats tile (3.8), confetti for a checkpoint, a rank and a badge (3.3), badges already earned recorded silently on the first check; the "No confetti" rule narrowed to those three moments.
 - **Stage 24 (trip plan).** The trip date by default, the plan scope and study days a week in the goal form, the plan line on Today with the pace, the status and one sentence for today (3.2); pure logic in `js/pace-logic.js`.
 - **Stage 23 (XP, ranks, streak, daily goal).** XP for stops, checkpoints, scenarios, sets, Good flashcards, minutes of study and the daily goal (values in `LM.APP.motivation`); six ranks on a 250 × n^1.4 curve; a goal streak with up to two freezes; the motivation row on Today and the goal streak tile (3.2); XP toasts (3.3); the daily goal in the goal form; the profile switch; `slm.motivation`.
 - **Stage 22 (study time).** Active time on learning pages (topic, quiz, practice, review, scenario, Lab), stopped when the tab is hidden or after 60 s without input; daily sums per kind in `slm.studytime`; the Stats card "Study time" and the activity map shaded by minutes (3.8).
