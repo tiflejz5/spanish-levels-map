@@ -253,6 +253,8 @@ Stage 9 goal: opening the app leads to learning within one tap.
 - Charts follow the `dataviz` skill, no library: number tiles, horizontal accuracy bars (track `--lvl-soft`, fill `--lvl`, 4 px round end), trend columns (≤ 24 px, rounded top), an activity map (12 × 7 cells of 16 px).
 - Color is an addition: topic bars carry the level code; values and labels in text colors. Under 5 answers: "not enough data" instead of a percentage; a column with < 5 answers is lighter; `n=` under each column.
 - Trend columns are focusable with `aria-label` and a table in `<details>`; the activity map is `role="img"` with a text summary. No rankings.
+- **Study time** (stage 22, `.st-wide`): four number tiles (Today, This week Monday to today, In total, Daily average of the last 7 days, all as "1 h 05 min"), seven columns of minutes (≤ 40 px, rounded top, `--accent`, the axis in round minutes, today's label in bold, minutes under each column), a table in `<details>` and one note on what is counted. Without any time only the tiles and the note.
+- **Activity map by minutes** (stage 22): four steps of `--accent` mixed into `--surface-3` (30 %, 55 %, 78 %, 100 %) for under 10, 10–19, 20–39 and 40+ minutes; a study day from before the clock existed gets the lightest step. Each square's `title` gives its minutes; the legend runs "no study … 40+ min" with a sentence that names the steps, so the shade is never the only carrier.
 - The first tile is "What you can do" (stage 12, 3.17): "12 of 48 “I can…” statements reached", the latest one, and "See all you can do". It shows even before the first exercise.
 
 ### 3.9 Search and notes
@@ -397,6 +399,7 @@ A track is a list of practical scenarios next to the levels (Life in Spain), not
 
 ## 9. Changelog
 
+- **Stage 22 (study time).** Active time on learning pages (topic, quiz, practice, review, scenario, Lab), stopped when the tab is hidden or after 60 s without input; daily sums per kind in `slm.studytime`; the Stats card "Study time" and the activity map shaded by minutes (3.8).
 - **Stage 14 (tracks engine, spec 14).** `content/tracks.json` (Life in Spain, 22 scenarios, "soon"), scenarios in `LM.syl`, `LM.TRAIL.tracks` and `buildTrack`, the track page and scenario pages (3.18), the daily session source (alternate by default), the validators of spec 14 §5.3.
 - **Stage 12 ("I can…").** `content/can-do.json` (48 statements A1–B2, built and checked by `tools/build/cando.js`), the Today card "You can already…", the announcement at the end of the daily session, the full list `#/stats/can-do` with ticks by hand and a Stats tile (3.17); `slm.cando`.
 - **Stage 10 (phrases first).** Start here on topic pages, dialogue playback with Slower, Listen & repeat, add a table's phrases to my cards (3.6a).

@@ -253,6 +253,7 @@ window.LM = window.LM || {};
     const n = cfg.node;
     LM.exercises.startCustom({
       title: cfg.title, intro: cfg.intro, items: cfg.items, mode: "learn", autostart: true, // key "custom:" — the session at #/practice/session
+      timeKind: n.track ? "scenario" : "quiz", // study time (stage 22): a scenario's quiz and checkpoint count as the scenario
       back: { href: homeOf(n).href, label: n.track ? "Back to " + homeOf(n).label : "Back to the trail" },
       hooks: {
         finish: function (run, s) {

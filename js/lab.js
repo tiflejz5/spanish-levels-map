@@ -328,7 +328,7 @@ window.LM = window.LM || {};
       return Object.assign({ topic: (k.topicIds || [])[0] || null, level: k.level, setId: "lab-" + k.id, tags: ["lab"] }, it);
     });
     LM.exercises.startCustom({
-      title: "Quiz: " + LL().contrastTitle(k), intro: k.summary, items: items, mode: "learn", autostart: true,
+      title: "Quiz: " + LL().contrastTitle(k), intro: k.summary, items: items, mode: "learn", autostart: true, timeKind: "lab",
       back: { href: LL().routeOf("contrast", k.id), label: "Back to the contrast card" }
     });
   }

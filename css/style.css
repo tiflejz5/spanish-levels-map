@@ -2588,6 +2588,7 @@ a.st-bar-label:hover { text-decoration-color: currentColor; }
 /* Trend: columns ≤ 24 px, rounded top end, a continuous 1 px grid */
 .st-chart-wrap { overflow-x: auto; }
 .st-chart { display: block; width: 100%; max-width: 820px; min-width: 480px; height: auto; }
+.st-chart.is-fit { min-width: 0; } /* seven columns fit a phone: no sideways scroll (stage 22) */
 .st-grid line { stroke: var(--line); stroke-width: 1; }
 .st-baseline { stroke: var(--line-control); stroke-width: 1; }
 .st-axis { fill: var(--ink-muted); font: 500 11px var(--font); }
@@ -2608,6 +2609,12 @@ a.st-bar-label:hover { text-decoration-color: currentColor; }
 .st-heat-day { grid-column: 1; font-size: var(--fs-2xs); line-height: 16px; color: var(--ink-muted); }
 .st-cell { display: inline-block; width: 16px; height: 16px; border-radius: 3px; background: var(--surface-3); vertical-align: middle; }
 .st-cell.is-on { background: var(--accent); }
+.st-cell.is-l1 { background: color-mix(in srgb, var(--accent) 30%, var(--surface-3)); }
+.st-cell.is-l2 { background: color-mix(in srgb, var(--accent) 55%, var(--surface-3)); }
+.st-cell.is-l3 { background: color-mix(in srgb, var(--accent) 78%, var(--surface-3)); }
+.st-cell.is-l4 { background: var(--accent); }
+.st-legend-note { margin: 4px 0 0; font-size: var(--fs-xs); color: var(--ink-muted); }
+.st-axis.is-today { font-weight: 600; fill: var(--ink); }
 .st-cell.is-future { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
 .st-cell.is-today { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--ink); }
 .st-legend { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: var(--fs-sm); color: var(--ink-muted); }

@@ -311,5 +311,9 @@ window.LM = window.LM || {};
 
   window.addEventListener("hashchange", function () { if (ds && !parseRoute(location.hash)) leave(); });
 
-  LM.daily = { HASH: HASH, parseRoute: parseRoute, render: render, planNow: buildPlan };
+  /** Study-time kind of the current part (js/studytime.js, stage 22); null on the end screen or without a session. */
+  const TIME_KIND = { review: "review", read: "topic", quiz: "quiz", weak: "practice" };
+  function timeKind() { const s = step(); return s ? TIME_KIND[s.kind] || null : null; }
+
+  LM.daily = { HASH: HASH, parseRoute: parseRoute, render: render, planNow: buildPlan, timeKind: timeKind };
 })(window.LM);
