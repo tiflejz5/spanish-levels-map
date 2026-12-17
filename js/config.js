@@ -8,7 +8,7 @@ window.LM = window.LM || {};
 (function (LM) {
   "use strict";
 
-  LM.VERSION = "196"; // lm-version (rewritten by tools/build.js --bump; do not edit by hand)
+  LM.VERSION = "198"; // lm-version (rewritten by tools/build.js --bump; do not edit by hand)
 
   LM.APP = {
     id: "es",
@@ -26,7 +26,39 @@ window.LM = window.LM || {};
       variants: [
         { id: "es-ES", label: "Spain", voices: ["es-ES"] },
         { id: "es-419", label: "Latin America", voices: ["es-MX", "es-US", "es"] }
-      ]
+      ],
+      // Stage 28: the "Test voice" sentence and how to add a voice, per system (js/voice-help.js picks the learner's system)
+      sample: "Hola, ¿qué tal? Vamos a aprender español juntos.",
+      voiceName: "Spanish (Spain)",
+      install: {
+        windows: { label: "Windows", steps: [
+          "Open Settings → Time & language → Speech.",
+          "Under “Manage voices”, choose “Add voices”.",
+          "Find “Spanish (Spain)” – Español (España) – tick it and choose Add.",
+          "When it is installed, close every browser window and open the app again."
+        ], tip: "Microsoft Edge also brings its own online Spanish voices, with nothing to install." },
+        macos: { label: "macOS", steps: [
+          "Open System Settings → Accessibility → Spoken Content.",
+          "Next to “System voice”, open the list and choose “Manage Voices…”.",
+          "Open “Spanish (Spain)” and tick a voice, for example Mónica, to download it.",
+          "Quit the browser (⌘Q) and open the app again."
+        ], tip: "" },
+        ios: { label: "iPhone and iPad", steps: [
+          "Open Settings → Accessibility → Spoken Content → Voices.",
+          "Choose Spanish, then a voice under “Spain” (for example Mónica) and download it.",
+          "Close Safari completely (swipe it away) and open the app again."
+        ], tip: "" },
+        android: { label: "Android", steps: [
+          "Open Settings and search for “Text-to-speech output”.",
+          "Choose “Speech Services by Google” as the preferred engine and open its settings (the gear).",
+          "Open “Install voice data”, choose Spanish (Spain) and download a voice.",
+          "Close the browser completely and open the app again."
+        ], tip: "Menu names differ a little between phone makers; the search in Settings finds the page." },
+        other: { label: "Other systems", steps: [
+          "Open your system's speech or text-to-speech settings and add a Spanish (Spain) voice.",
+          "Restart the browser and open the app again."
+        ], tip: "Google Chrome and Microsoft Edge bring their own online Spanish voices on most systems." }
+      }
     },
     chars: "á é í ó ú ü ñ ¿ ¡".split(" "),
     // Example rows in the flashcard import field (tab-separated: type, front, back)

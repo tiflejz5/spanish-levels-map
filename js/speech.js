@@ -13,6 +13,14 @@
  *   LM.speech.speaking(owner?)             whether something (of this owner) is being read
  *   LM.speech.onChange(fn)                 called when the voice list or the voice variant changes
  *   LM.speech.variants()                   LM.APP.speech.variants with the current one marked { id, label, current, hasVoice }
+ *   LM.speech.status()                     stage 28: { state, voice, variant, region } — state "unsupported", "loading" (the
+ *                                          browser is still listing voices), "none" (no target voice at all), "exact" (a voice of
+ *                                          the chosen variant) or "other" (only another accent: the voice of another variant)
+ *   LM.speech.test()                       stage 28: reads LM.APP.speech.sample (the "Test voice" button); false without a voice
+ *
+ * Stage 28: the voice list is read on "voiceschanged" and polled for a few seconds as well (some browsers never send the
+ * event); after that an empty list means "no voice", so the app stops assuming one is coming. The choice itself is pure
+ * logic in js/voice-logic.js: the chosen variant first (the first variant by default), then any other target voice with a note.
  *
  * Only target-language text may be passed here (never English instructions). Gaps are read as a short pause " … ".
  * Without a voice the views fall back: transcript instead of listening, dictation skipped, listen buttons hidden
@@ -29,6 +37,8 @@ window.LM = window.LM || {};
   const SPEAKER = /^(\p{Lu}[\p{L}\p{N}]*(?: [\p{Lu}\p{N}][\p{L}\p{N}]*)?):\s*(.*)$/u;
 
   let current = null;       // { owner, cancelled }
+  let loaded = false;       // the browser has listed its voices (or stopped trying)
+  const POLL_MS = 250, POLL_MAX = 12; // 3 s of polling for browsers without "voiceschanged"
   const listeners = [];
 
   function cfg() { return (LM.APP && LM.APP.speech) || { voices: [], rate: 1, variants: [] }; }
@@ -36,8 +46,7 @@ window.LM = window.LM || {};
     return typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function" ? window.speechSynthesis : null;
   }
   function allVoices() { const s = synth(); try { return s ? s.getVoices() || [] : []; } catch (e) { return []; } }
-  function langOf(v) { return String(v && v.lang || "").replace(/_/g, "-").toLowerCase(); }
-  function fits(v, prefix) { const l = langOf(v), p = String(prefix).toLowerCase(); return l === p || l.indexOf(p + "-") === 0 || (p.indexOf("-") === -1 && l.indexOf(p) === 0); }
+  function VL() { return LM.voiceLogic; }
 
   /** The voice variant chosen in the learning settings (an entry of LM.APP.speech.variants), or the first one. */
   function variant() {
@@ -48,16 +57,7 @@ window.LM = window.LM || {};
   }
 
   /** Voices matching a list of locale prefixes, in the order of the prefixes, local voices first within each. */
-  function matching(prefixes) {
-    const all = allVoices();
-    const out = [];
-    prefixes.forEach(function (p) {
-      const group = all.filter(function (v) { return fits(v, p) && out.indexOf(v) === -1; });
-      group.sort(function (a, b) { return (b.localService ? 1 : 0) - (a.localService ? 1 : 0); });
-      group.forEach(function (v) { out.push(v); });
-    });
-    return out;
-  }
+  function matching(prefixes) { return VL().order(allVoices(), prefixes); }
 
   /** Target-language voices, best first: the chosen variant, then any other target voice. */
   function voices() {
@@ -67,11 +67,26 @@ window.LM = window.LM || {};
 
   function supported() { return !!synth(); }
 
-  /** A target voice exists; while the browser has not loaded its voice list yet, we assume it will. */
+  /** A target voice exists; while the browser is still listing its voices, we assume one will come. */
   function available() {
     if (!synth()) return false;
-    return !allVoices().length || voices().length > 0;
+    if (!allVoices().length) return !loaded;
+    return voices().length > 0;
   }
+
+  function status() {
+    const v = variant();
+    const out = { state: "unsupported", voice: null, variant: v ? v.label : "", region: "" };
+    if (!synth()) return out;
+    if (!allVoices().length && !loaded) { out.state = "loading"; return out; }
+    const c = VL().choose(allVoices(), (v && v.voices) || [], cfg().voices || []);
+    out.state = c.match;
+    out.voice = c.voice ? { name: c.voice.name || "", lang: c.voice.lang || "" } : null;
+    out.region = c.voice ? VL().region(c.voice.lang) : "";
+    return out;
+  }
+
+  function test() { return speak(cfg().sample || "", { force: true, owner: "voice-test" }); }
 
   function mark() {
     try { document.documentElement.setAttribute("data-voice", available() ? "ok" : "none"); } catch (e) { /* no DOM */ }
@@ -177,10 +192,20 @@ window.LM = window.LM || {};
   (function init() {
     const s = synth();
     if (s) {
+      const onVoices = function () { if (allVoices().length) loaded = true; changed(); };
       try {
-        if (typeof s.addEventListener === "function") s.addEventListener("voiceschanged", changed);
-        else s.onvoiceschanged = changed;
+        if (typeof s.addEventListener === "function") s.addEventListener("voiceschanged", onVoices);
+        else s.onvoiceschanged = onVoices;
       } catch (e) { /* ignore */ }
+      // Some browsers list voices late without the event, some have none at all: poll a little, then decide
+      let n = 0;
+      const poll = function () {
+        if (loaded) return;
+        if (allVoices().length) { loaded = true; changed(); return; }
+        if (++n >= POLL_MAX) { loaded = true; changed(); return; }
+        setTimeout(poll, POLL_MS);
+      };
+      if (typeof setTimeout === "function") setTimeout(poll, POLL_MS);
     }
     if (typeof document !== "undefined") {
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mark); else mark();
@@ -198,6 +223,8 @@ window.LM = window.LM || {};
     speaking: speaking,
     onChange: onChange,
     variants: variants,
+    status: status,
+    test: test,
     changed: changed,
     SPEAKER: SPEAKER
   };

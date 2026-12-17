@@ -2,12 +2,12 @@
  * voice-logic.js — pure logic of choosing a speech voice (stage 28): no DOM and no speechSynthesis (tests: node tools/tests.js).
  * The locale codes come from LM.APP.speech (js/config.js); this file knows no language.
  *
- *   fits(lang, prefix)                  "es_ES" / "es-es" fits "es-ES"; a bare prefix "es" fits every "es-…"
+ *   fits(lang, prefix)                  "fr_FR" / "fr-fr" fits "fr-FR"; a bare prefix "fr" fits every "fr-…"
  *   order(voices, prefixes)             voices matching the prefixes, in the order of the prefixes, local voices first in each
  *   choose(voices, wanted, all)         → { voice, match: "exact" | "other" | "none" }
- *                                         wanted = the chosen variant's prefixes (e.g. ["es-ES"]), all = every target prefix;
+ *                                         wanted = the chosen variant's prefixes (e.g. ["fr-FR"]), all = every target prefix;
  *                                         "other": no voice of the wanted variant, a voice of another one (another accent)
- *   region(lang)                        "es-MX" → "MX" ("" for a bare language)
+ *   region(lang)                        "fr-CA" → "CA" ("" for a bare language)
  *   detectOS(ua, platform, touchPoints) → "windows" | "macos" | "ios" | "android" | "other"
  *                                         (an iPad that reports a Mac with a touch screen counts as iOS)
  */
