@@ -201,5 +201,5 @@ window.LM = window.LM || {};
     })));
   }
 
-  LM.cando = { HASH: HASH, parseRoute: parseRoute, render: render, ready: ready, todayCard: todayCard, statsTile: statsTile, reachedIds: reachedIds, newlySince: newlySince };
+  LM.cando = { HASH: HASH, parseRoute: parseRoute, render: render, ready: ready, todayCard: todayCard, statsTile: statsTile, reachedIds: reachedIds, newlySince: newlySince, total: total };
 })(window.LM);

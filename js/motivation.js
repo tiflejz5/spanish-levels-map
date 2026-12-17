@@ -11,6 +11,11 @@
  *   LM.motivation.state()          { total, rank, streak, ring, today } for the views
  *   LM.motivation.heroPanel()      Today: the daily-goal ring, the streak and the XP bar to the next rank (null when off)
  *   LM.motivation.streakTile()     Today: the goal streak with freezes (null when off: Today keeps its activity streak)
+ *   LM.motivation.badgeFacts()     stage 25: the numbers the badge rules read (js/badges-logic.js)
+ *   LM.motivation.badges()         stage 25: [{ def, earned: day | null, progress: { now, of } }] in the order of LM.APP.motivation.badges
+ *
+ * Stage 25: badges are checked in reconcile(); the first check of a profile records the badges already earned silently.
+ * A new badge, a new rank and a passed checkpoint get confetti (js/confetti.js) on top of their card or toast.
  *
  * XP is always counted, also with the features off, so turning them on later shows the right numbers; only what is shown
  * and announced depends on the switch. Announcements: one small toast ("+20 XP · Stop passed"), a celebration for a new rank.
@@ -78,6 +83,43 @@ window.LM = window.LM || {};
     return { key: "stop:" + n.id, xp: xp.stop, label: "Stop passed" };
   }
 
+  // ---------- badges (stage 25) ----------
+
+  function badgeFacts(rec) {
+    rec = rec || pd().motivation();
+    const nodes = LM.trail && LM.trail.ready && LM.trail.ready() ? LM.trail.doneNodes() : [];
+    const study = studyDays(), daily = cardsDaily();
+    const levels = {};
+    if (LM.trail && LM.trail.ready && LM.trail.ready()) {
+      LM.LEVEL_IDS.forEach(function (lv) {
+        const st = LM.trail.scopeStops([lv], []);
+        levels[lv] = st.length > 0 && st.every(function (s) { return s.done; });
+      });
+    }
+    return {
+      stops: nodes.filter(function (n) { return n.type === "lesson"; }).length,
+      checkpoints: nodes.filter(function (n) { return n.type === "review"; }).length,
+      goalDays: rec.goalDays.length,
+      longestStreak: ML().streak(rec.goalDays.concat(rec.legacyDays), today(), cfg()).longest,
+      studySeconds: Object.keys(study).reduce(function (s, d) { return s + study[d]; }, 0),
+      cardAnswers: Object.keys(daily).reduce(function (s, d) { return s + ((daily[d] && daily[d].answers) || 0); }, 0),
+      exam90: !!rec.exam90,
+      levels: levels,
+      units: LM.trail && LM.trail.unitsDone ? LM.trail.unitsDone() : {},
+      cando: LM.cando && LM.cando.ready && LM.cando.ready() ? { reached: LM.cando.reachedIds().length, total: LM.cando.total() } : { reached: 0, total: 0 }
+    };
+  }
+
+  function badgeDef(id) { return (cfg().badges || []).find(function (d) { return d.id === id; }) || null; }
+
+  function badges() {
+    const rec = pd().motivation();
+    const facts = badgeFacts(rec);
+    return (cfg().badges || []).map(function (d) {
+      return { def: d, earned: rec.badges[d.id] || null, progress: LM.badgesLogic.progress(d, facts) };
+    });
+  }
+
   function reconcileNow() {
     scheduled = false;
     const pid = profileId();
@@ -87,6 +129,7 @@ window.LM = window.LM || {};
     const nodes = ready ? LM.trail.doneNodes() : [];
     const mins = minutesToday(), goal = goalMinutes();
     const src = sources();
+    const facts = LM.badgesLogic ? badgeFacts() : null;
     const news = pd().editMotivation(pid, function (rec) {
       const out = [];
       let seeding = false;
@@ -98,9 +141,21 @@ window.LM = window.LM || {};
       nodes.forEach(function (n) {
         const a = nodeAward(n);
         const when = (n.at && localDay(n.at)) || day;
-        if (ML().award(rec, a.key, when, a.xp) && !seeding && when === day) out.push({ xp: a.xp, label: a.label });
+        if (ML().award(rec, a.key, when, a.xp) && !seeding && when === day) out.push({ xp: a.xp, label: a.label, confetti: n.type === "review" });
       });
       if (ML().markGoal(rec, day, mins, goal)) out.push({ xp: cfg().xp.dailyGoal, label: "Daily goal reached" });
+      if (facts) {
+        // the goal day just added and the stops just awarded count at once
+        facts.goalDays = rec.goalDays.length;
+        facts.longestStreak = ML().streak(rec.goalDays.concat(rec.legacyDays), day, cfg()).longest;
+        facts.exam90 = !!rec.exam90;
+        const quiet = !rec.badgeSeeded; // the first check records what was earned before badges existed, silently
+        LM.badgesLogic.newlyEarned(cfg().badges, facts, rec.badges).forEach(function (id) {
+          rec.badges[id] = day;
+          if (!quiet && !seeding) out.push({ badge: badgeDef(id) });
+        });
+        rec.badgeSeeded = rec.badgeSeeded || day;
+      }
       const rank = ML().rankOf(ML().totals(rec, src, cfg()).total, cfg());
       if (rank.index > rec.rank) {
         if (!seeding) out.push({ rank: rank });
@@ -123,22 +178,21 @@ window.LM = window.LM || {};
     if (!pid || !run || !score || !(score.score > 0)) return;
     if (run.key === "single:" || run.timeKind === "quiz" || run.timeKind === "scenario") return; // trail quizzes give stop XP; review items give card XP
     const xp = score.score * cfg().xp.setPoint;
-    pd().editMotivation(pid, function (rec) { ML().addEvent(rec, today(), xp); });
+    // stage 25: an exercise set in Exam mode with 90 % or more (not a level final test) earns the "exam-90" badge
+    const exam90 = run.mode === "exam" && !/^final:/.test(run.key || "") && score.total > 0 && score.score / score.total >= 0.9;
+    pd().editMotivation(pid, function (rec) { ML().addEvent(rec, today(), xp); if (exam90 && !rec.exam90) rec.exam90 = today(); });
     announce({ xp: xp, label: "Set finished" });
     reconcile();
   }
 
   // ---------- announcements ----------
 
-  /** Gathers what happened within a moment into one toast; a new rank gets its own celebration card. */
+  /**
+   * Gathers what happened within a moment. XP alone → one small toast. With a new badge or rank → their celebration cards
+   * (and confetti), the XP line on the first card instead of a toast, so the two never cover each other.
+   */
   function announce(item) {
     if (!enabled()) return;
-    if (item.rank) {
-      if (LM.celebrate && LM.celebrate.moment) {
-        LM.celebrate.moment({ icon: "award", title: "New rank: " + item.rank.name, text: item.rank.next ? "Next: " + item.rank.next + " in " + item.rank.need + " XP." : cfg().topRankText });
-      }
-      return;
-    }
     buffer.push(item);
     clearTimeout(bufferTimer);
     bufferTimer = setTimeout(flushAnnouncements, 120);
@@ -147,11 +201,24 @@ window.LM = window.LM || {};
   function flushAnnouncements() {
     const items = buffer;
     buffer = [];
-    if (!items.length || !LM.ui || !LM.ui.toast) return;
-    const xp = items.reduce(function (s, x) { return s + x.xp; }, 0);
+    if (!items.length) return;
+    const xpItems = items.filter(function (x) { return x.xp; });
+    const xp = xpItems.reduce(function (s, x) { return s + x.xp; }, 0);
     const labels = [];
-    items.forEach(function (x) { if (labels.indexOf(x.label) === -1) labels.push(x.label); });
-    LM.ui.toast({ text: "+" + xp + " XP · " + labels.join(", "), icon: "sparkles", duration: 2800 });
+    xpItems.forEach(function (x) { if (labels.indexOf(x.label) === -1) labels.push(x.label); });
+    const xpLine = xp ? "+" + xp + " XP · " + labels.join(", ") : "";
+    const cards = [];
+    items.forEach(function (x) {
+      if (x.badge) cards.push({ icon: "award", title: x.badge.name, text: "Badge earned · " + x.badge.text });
+      if (x.rank) cards.push({ icon: "award", title: "New rank: " + x.rank.name, text: x.rank.next ? "Next: " + x.rank.next + " in " + x.rank.need + " XP." : cfg().topRankText });
+    });
+    if (cards.length || items.some(function (x) { return x.confetti; })) confetti();
+    if (cards.length && LM.celebrate && LM.celebrate.moment) {
+      if (xpLine) cards[0].text = xpLine + ". " + cards[0].text;
+      cards.forEach(function (c) { LM.celebrate.moment(c); });
+      return;
+    }
+    if (xpLine && LM.ui && LM.ui.toast) LM.ui.toast({ text: xpLine, icon: "sparkles", duration: 2800 });
   }
 
   // ---------- views (Today) ----------
@@ -218,7 +285,10 @@ window.LM = window.LM || {};
     ]);
   }
 
+  function confetti() { if (LM.confetti) LM.confetti.burst(); }
+
   LM.motivation = {
+    badgeFacts: badgeFacts, badges: badges,
     enabled: enabled, goalMinutes: goalMinutes, reconcile: reconcile, reconcileNow: reconcileNow, sessionDone: sessionDone,
     state: state, heroPanel: heroPanel, streakTile: streakTile
   };
