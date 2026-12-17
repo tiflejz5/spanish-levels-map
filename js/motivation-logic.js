@@ -10,7 +10,8 @@
  *   - the daily-goal bonus for every day in goalDays (a day enters goalDays once, when its minutes first reach the goal).
  *
  *   emptyRecord()                         { seeded, events: { day: xp }, awarded: { key: day }, goalDays: [], legacyDays: [], rank,
- *                                           badges: { id: day }, badgeSeeded: day | "", exam90: day | "" }  (badges: stage 25)
+ *                                           badges: { id: day }, badgeSeeded: day | "", exam90: day | "", weekClosed: day | "" }
+ *                                         (badges: stage 25; weekClosed: the Monday of the week whose summary was closed, stage 27)
  *   normalizeRecord(raw, isDay)           a clean copy (import, damaged data)
  *   award(rec, key, day, xp)              → true when the key is new (adds the event XP); a known key changes nothing
  *   addEvent(rec, day, xp)                adds XP to a day without a key (a finished set)
@@ -43,7 +44,7 @@ window.LM = window.LM || {};
   function addDays(day, n) { const d = toDate(day); d.setDate(d.getDate() + n); return fromDate(d); }
   function int(v, max) { return typeof v === "number" && isFinite(v) && v > 0 ? Math.min(max, Math.floor(v)) : 0; }
 
-  function emptyRecord() { return { seeded: "", events: {}, awarded: {}, goalDays: [], legacyDays: [], rank: 0, badges: {}, badgeSeeded: "", exam90: "" }; }
+  function emptyRecord() { return { seeded: "", events: {}, awarded: {}, goalDays: [], legacyDays: [], rank: 0, badges: {}, badgeSeeded: "", exam90: "", weekClosed: "" }; }
 
   function dayList(raw, okDay) {
     return Array.from(new Set((Array.isArray(raw) ? raw : []).filter(okDay))).sort().slice(-MAX_DAYS);
@@ -65,6 +66,7 @@ window.LM = window.LM || {};
     Object.keys(bd).slice(0, 200).forEach(function (id) { if (/^[a-z0-9][a-z0-9-]{0,39}$/.test(id) && okDay(bd[id])) out.badges[id] = bd[id]; });
     out.badgeSeeded = okDay(raw.badgeSeeded) ? raw.badgeSeeded : "";
     out.exam90 = okDay(raw.exam90) ? raw.exam90 : "";
+    out.weekClosed = okDay(raw.weekClosed) ? raw.weekClosed : "";
     return out;
   }
 

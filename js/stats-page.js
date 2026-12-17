@@ -365,6 +365,7 @@ window.LM = window.LM || {};
     const grid = el("div", { class: "st-grid-layout" });
     if (LM.cando) { const c = LM.cando.statsTile(); if (c) grid.appendChild(c); } // "What you can do" first (stage 12)
     if (LM.badges) { const b = LM.badges.statsTile(); if (b) grid.appendChild(b); } // badges (stage 25)
+    if (LM.week) { const w = LM.week.statsTile(); if (w) grid.appendChild(w); } // this week vs last week (stage 27)
     if (hasData) {
       grid.appendChild(summaryTile(rec, today));
       grid.appendChild(topicsTile(rec));

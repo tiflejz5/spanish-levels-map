@@ -52,7 +52,7 @@
  *                      seeded = the day the record was first created: flashcard-session minutes of earlier days were copied in
  *                      as "review" once (a new key, so no migration of an existing schema)
  *   slm.motivation { version: 1, profiles: { <id>: { seeded, events: { day: xp }, awarded: { "stop:<id>" | "cp:<id>" | "scn:<id>" | "set:<id>": day },
- *                    goalDays: [day…], legacyDays: [day…], rank } } }
+ *                    goalDays: [day…], legacyDays: [day…], rank, badges, badgeSeeded, exam90, weekClosed } } }
  *                    — XP events and the daily-goal days (stage 23, js/motivation-logic.js, js/motivation.js); minute and flashcard XP
  *                      are derived from slm.studytime and slm.cards, never stored; seeded = the day the history was read in once
  *

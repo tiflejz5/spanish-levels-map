@@ -545,6 +545,7 @@ window.LM = window.LM || {};
     // Stage 9 order: hero (one Start button), next stop, reviews, streak, the map; stage 12: "You can already…" under the hero
     view.replaceChildren(el("div", { class: "today-stack" }, [
       heroCard(stats),
+      LM.week ? LM.week.todayCard() : null, // stage 27: on a Monday, last week against the week before (closable)
       LM.cando ? LM.cando.todayCard() : null, // stage 12: "You can already…"
       nextCard(stats),
       LM.review ? LM.review.todayCard() : null, // "Review": state with a number or a low zero card

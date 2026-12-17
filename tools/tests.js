@@ -927,7 +927,7 @@ test("streak: goal days in a row, a freeze every 7 days (max 2) saves one missed
 test("motivation normalizeRecord: junk filtered, keys and days checked", function () {
   const n = ML.normalizeRecord({ seeded: "2026-12-17", events: { "2026-12-01": 30.9, "bad": 5, "2026-12-02": -3 }, awarded: { "stop:a1-x": "2026-12-01", "BAD": "2026-12-01", "cp:a1-u1": "nope" },
     goalDays: ["2026-12-01", "2026-12-01", "x"], legacyDays: "x", rank: 3 });
-  assert.deepStrictEqual(n, { seeded: "2026-12-17", events: { "2026-12-01": 30 }, awarded: { "stop:a1-x": "2026-12-01", "cp:a1-u1": "2026-12-17" }, goalDays: ["2026-12-01"], legacyDays: [], rank: 3, badges: {}, badgeSeeded: "", exam90: "" });
+  assert.deepStrictEqual(n, { seeded: "2026-12-17", events: { "2026-12-01": 30 }, awarded: { "stop:a1-x": "2026-12-01", "cp:a1-u1": "2026-12-17" }, goalDays: ["2026-12-01"], legacyDays: [], rank: 3, badges: {}, badgeSeeded: "", exam90: "", weekClosed: "" });
   const b = ML.normalizeRecord({ badges: { "first-stop": "2026-12-17", "Bad!": "2026-12-17", "x": "nope" }, badgeSeeded: "2026-12-17", exam90: "2026-12-16" });
   assert.deepStrictEqual([b.badges, b.badgeSeeded, b.exam90], [{ "first-stop": "2026-12-17" }, "2026-12-17", "2026-12-16"]);
   assert.deepStrictEqual(ML.normalizeRecord(null), ML.emptyRecord());
@@ -1027,6 +1027,55 @@ test("map lengthAt and glideSteps", function () {
   assert.deepStrictEqual([0, 0.5, 1, 1.4, 2.999, 3, 7].map(function (a) { return Math.round(MAPL.lengthAt(L, a) * 100) / 100; }), [0, 50, 100, 160, 299.95, 300, 300]);
   assert.strictEqual(MAPL.lengthAt([], 1), 0);
   assert.deepStrictEqual([MAPL.glideSteps(null, 1), MAPL.glideSteps(1, 1.001), MAPL.glideSteps(1, 1.4)], [false, false, true]);
+});
+
+// ---------- Week summary (stage 27, js/week-logic.js) ----------
+console.log("\nWeek summary");
+require(path.join(__dirname, "..", "js", "week-logic.js"));
+const WKL = global.LM.weekLogic;
+test("week spans: this week so far against the same days of last week; the whole last week on Monday", function () {
+  // 2026-12-17 is a Thursday
+  assert.deepStrictEqual(WKL.spans("2026-12-17"), { now: { from: "2026-12-14", to: "2026-12-17" }, before: { from: "2026-12-07", to: "2026-12-10" }, days: 4 });
+  assert.deepStrictEqual(WKL.spans("2026-12-14").before, { from: "2026-12-07", to: "2026-12-07" });
+  assert.deepStrictEqual(WKL.spans("2026-12-20").before, { from: "2026-12-07", to: "2026-12-13" });
+  assert.deepStrictEqual(WKL.lastWeeks("2026-12-14"), { now: { from: "2026-12-07", to: "2026-12-13" }, before: { from: "2026-11-30", to: "2026-12-06" } });
+  assert.deepStrictEqual(WKL.lastWeeks("2027-01-04").now, { from: "2026-12-28", to: "2027-01-03" }); // across the new year
+});
+test("week collect: minutes, XP, stops, scenarios, new cards and words, accuracy only from 5 answers", function () {
+  const span = { from: "2026-12-14", to: "2026-12-20" };
+  const src = {
+    studySec: { "2026-12-13": 6000, "2026-12-14": 600, "2026-12-15": 959 },
+    xpByDay: { "2026-12-14": 40, "2026-12-21": 99 },
+    nodes: [{ day: "2026-12-14", type: "stop" }, { day: "2026-12-15", type: "stop" }, { day: "2026-12-15", type: "scenario" }, { day: "2026-12-16", type: "checkpoint" }, { day: "2026-12-01", type: "stop" }],
+    cardsDaily: { "2026-12-14": { new: 5 }, "2026-12-16": { new: 3 }, "2026-12-10": { new: 50 } },
+    wordDays: ["2026-12-15", "2026-12-15", "2026-11-01"],
+    attempts: [{ day: "2026-12-14", correct: true }, { day: "2026-12-14", correct: false }, { day: "2026-12-15", correct: true }, { day: "2026-12-15", correct: true }]
+  };
+  const s = WKL.collect(src, span);
+  assert.deepStrictEqual(s, { minutes: 25, xp: 40, stops: 2, scenarios: 1, checkpoints: 1, newCards: 8, newWords: 2, answers: 4, correct: 3, accuracy: null });
+  src.attempts.push({ day: "2026-12-16", correct: true });
+  assert.strictEqual(WKL.collect(src, span).accuracy, 80);
+  assert.strictEqual(WKL.any(WKL.collect({}, span)), false);
+  assert.strictEqual(WKL.any(s), true);
+});
+test("week compare: up, down, same, and none for accuracy without enough answers", function () {
+  const a = { minutes: 30, xp: 50, stops: 2, scenarios: 0, newWords: 1, newCards: 4, accuracy: 80 };
+  const b = { minutes: 20, xp: 60, stops: 2, scenarios: 0, newWords: 0, newCards: 4, accuracy: null };
+  const rows = WKL.compare(a, b);
+  assert.deepStrictEqual(rows.map(function (r) { return r.key + ":" + r.dir; }), ["minutes:up", "xp:down", "stops:same", "scenarios:same", "newWords:up", "newCards:same", "accuracy:none"]);
+  assert.strictEqual(rows[0].diff, 10);
+  assert.strictEqual(WKL.compare({ accuracy: 70 }, { accuracy: 85 }).filter(function (r) { return r.key === "accuracy"; })[0].diff, -15);
+});
+test("week mondayDue: only on Monday, until that week is closed", function () {
+  assert.strictEqual(WKL.mondayDue("2026-12-14", ""), true);
+  assert.strictEqual(WKL.mondayDue("2026-12-14", "2026-12-07"), false);
+  assert.strictEqual(WKL.mondayDue("2026-12-14", "2026-11-30"), true);
+  assert.strictEqual(WKL.mondayDue("2026-12-15", ""), false);
+});
+test("motivation record: weekClosed is kept when it is a day, dropped otherwise", function () {
+  assert.strictEqual(global.LM.motivationLogic.emptyRecord().weekClosed, "");
+  assert.strictEqual(global.LM.motivationLogic.normalizeRecord({ weekClosed: "2026-12-07" }).weekClosed, "2026-12-07");
+  assert.strictEqual(global.LM.motivationLogic.normalizeRecord({ weekClosed: "soon" }).weekClosed, "");
 });
 
 // ---------- Profile data: slm.finals (level stamps) ----------
