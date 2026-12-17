@@ -1057,6 +1057,7 @@ window.LM = window.LM || {};
   const REGISTRY = [
     { id: "theme", scope: "device" },
     { id: "sidebar", scope: "device" },
+    { id: "toc", scope: "device" },
     { id: "ui", scope: "device", reset: true },
     { id: "search-recent", scope: "device", reset: true },
     { id: "profiles", scope: "app", handler: function () { return LM.store && LM.store.profilesHandler; } }

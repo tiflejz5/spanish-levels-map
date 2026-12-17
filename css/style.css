@@ -1171,6 +1171,9 @@ html.theme-anim *::after {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
+/* A transform would make the fixed table of contents (js/toc.js) move with the view: opacity only there */
+.view-enter:has(.page-with-toc) { animation-name: view-fade; }
+@keyframes view-fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* ===================== TOUCH SCREENS: targets at least 44 × 44 px ===================== */
 @media (pointer: coarse) {
@@ -3652,15 +3655,37 @@ a.pw-row-label:hover { text-decoration: underline; }
 .toc-list a.is-current { color: var(--ink); font-weight: 600; }
 .page-aside, .page-toc.is-side { display: none; }
 .toc-title { margin: 0 0 8px; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-muted); }
+/* Wide screens: a narrow list pinned to the right edge of the window, so the text column keeps its place.
+   Shown only where it cannot touch the text: text ends at rail + (main - --w-wide)/2 + 56 + --w-text;
+   unpinned sidebar → from 1200 px, pinned (--panel-w 288 px) → from 1360 px; an open notes panel → the inline list. */
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 0 0 4px; }
+.toc-head .toc-title { margin: 0; }
+.toc-show { display: none; }
 @media (min-width: 1200px) {
-  .page-toc.is-inline { display: none; }
-  .page-with-toc .page-body { display: grid; grid-template-columns: minmax(0, var(--w-text)) 240px; gap: 40px; }
-  .page-aside { display: block; }
-  .page-toc.is-side { display: block; position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; padding-left: 16px; border-left: 1px solid var(--line); }
-  .toc-list { padding-left: 0; list-style: none; }
-  .toc-list a { position: relative; }
-  .toc-list a.is-current::before { content: ""; position: absolute; left: -17px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background: var(--accent); }
+  :root:not([data-sidebar="pinned"]) body:not(.notes-open) .page-with-toc .page-toc.is-inline { display: none; }
+  :root:not([data-sidebar="pinned"]) body:not(.notes-open) .page-with-toc .page-aside { display: block; }
 }
+@media (min-width: 1360px) {
+  :root[data-sidebar="pinned"] body:not(.notes-open) .page-with-toc .page-toc.is-inline { display: none; }
+  :root[data-sidebar="pinned"] body:not(.notes-open) .page-with-toc .page-aside { display: block; }
+}
+.page-aside .page-toc.is-side {
+  display: block; position: fixed; z-index: 15; top: 96px; right: 16px; width: 200px;
+  max-height: calc(100vh - 120px); overflow-y: auto;
+  padding: 8px 4px 8px 14px; border-left: 1px solid var(--line);
+}
+.page-aside .toc-list { padding-left: 0; list-style: none; gap: 0; }
+.page-aside .toc-list a { position: relative; min-height: 32px; font-size: var(--fs-xs-plus); }
+.page-aside .toc-list a.is-current::before { content: ""; position: absolute; left: -15px; top: 7px; bottom: 7px; width: 2px; border-radius: 1px; background: var(--accent); }
+.toc-hide { width: 44px; height: 44px; flex-shrink: 0; }
+.page-with-toc.toc-hidden .page-aside .page-toc.is-side { display: none; }
+.page-with-toc.toc-hidden .page-aside .toc-show {
+  display: inline-flex; align-items: center; gap: 6px; position: fixed; z-index: 15; top: 96px; right: 0;
+  min-height: 44px; padding: 0 12px 0 14px; border: 1px solid var(--line); border-right: 0;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill); background: var(--surface); color: var(--ink-muted);
+  font: inherit; font-size: var(--fs-xs-plus); font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm);
+}
+.page-with-toc.toc-hidden .page-aside .toc-show:hover { color: var(--ink); }
 
 /* ===================== CONTENT: set label on the level list (S4) ===================== */
 .ess-set { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; padding: 1px 9px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-muted); font-size: var(--fs-xs-plus); font-weight: 600; line-height: 1.5; white-space: nowrap; vertical-align: 1px; }

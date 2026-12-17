@@ -11,7 +11,7 @@
 @page { size: auto; margin: 12mm; } /* the paper size comes from the print dialog: A4 and US Letter both fit (spec 11 §5) */
 
 @media print {
-  .page-toc { display: none !important; }
+  .page-toc, .toc-show { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   body { font-size: 10.5pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .app { display: block !important; }
