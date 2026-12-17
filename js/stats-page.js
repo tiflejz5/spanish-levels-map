@@ -226,7 +226,9 @@ window.LM = window.LM || {};
     if (!s.total) return tile("Study time", "st-time", [stats, note], "st-wide");
     const mins = s.last7.map(function (x) { return Math.floor(x.sec / 60); });
     const top = niceMax(Math.max(10, Math.max.apply(null, mins)));
-    const W = 600, H = 200, top0 = 16, base = 150, left = 44, right = 590;
+    // A phone gets a narrower drawing, so the labels stay at their real size (≥ 12 px) without sideways scrolling
+    const narrow = !!(window.matchMedia && window.matchMedia("(max-width: 600px)").matches);
+    const W = narrow ? 320 : 600, H = 200, top0 = 16, base = 150, left = 44, right = W - 10;
     const step = (right - left) / 7;
     const bw = Math.min(40, step - 16);
     const yOf = function (m) { return base - (m / top) * (base - top0); };
@@ -249,10 +251,10 @@ window.LM = window.LM || {};
         g.appendChild(svg("path", { class: "st-bar", d: "M" + x + " " + base + "V" + (base - h + 4) + "Q" + x + " " + (base - h) + " " + (x + 4) + " " + (base - h) + "H" + (x + bw - 4) + "Q" + (x + bw) + " " + (base - h) + " " + (x + bw) + " " + (base - h + 4) + "V" + base + "Z" }));
       }
       g.appendChild(svg("text", { x: x + bw / 2, y: base + 18, "text-anchor": "middle", class: "st-axis" + (d.day === today ? " is-today" : "") }, [d.day === today ? "Today" : weekdayOf(d.day)]));
-      g.appendChild(svg("text", { x: x + bw / 2, y: base + 34, "text-anchor": "middle", class: "st-axis st-n" }, [m ? m + " min" : ""]));
+      g.appendChild(svg("text", { x: x + bw / 2, y: base + 34, "text-anchor": "middle", class: "st-axis st-n" }, [m ? (narrow ? String(m) : m + " min") : ""]));
       return g;
     });
-    const chart = svg("svg", { class: "st-chart", viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": "Study time in the last 7 days, in minutes" },
+    const chart = svg("svg", { class: "st-chart is-fit", viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": "Study time in the last 7 days, in minutes" },
       grid.concat([svg("line", { x1: left, x2: right, y1: base, y2: base, class: "st-baseline" })]).concat(cols));
     const table = el("details", { class: "st-table" }, [
       el("summary", null, "Show as a table"),
