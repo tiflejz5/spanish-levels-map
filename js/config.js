@@ -35,6 +35,17 @@ window.LM = window.LM || {};
     lab: { title: "Tense & Mood Lab" },
     // The goal with a date on Today (stage 9): the default name when the learner leaves the field empty
     goal: { defaultName: "Trip to Spain" },
+    // Motivation (stage 23): every XP value, the rank curve and names, the streak freezes and the default daily goal.
+    // Ranks are independent of the CEFR levels; XP from rank n to n + 1 = rankBase × n^rankExp.
+    motivation: {
+      xp: { stop: 20, checkpoint: 40, scenario: 30, setPoint: 1, cardGood: 2, minute: 1, dailyGoal: 25 },
+      rankBase: 250,
+      rankExp: 1.4,
+      ranks: ["Turista", "Mochilero", "Viajero", "Vecino", "Local", "Madrileño de adopción"],
+      freezeEvery: 7,      // every 7 days of streak earn one freeze
+      maxFreezes: 2,
+      dailyMinutes: 20     // default daily goal in minutes of active study (js/studytime.js)
+    },
     // The profile created silently on the first visit (stage 9: no profile wall; one learner)
     defaultProfileName: "Me",
     reportUrl: "https://github.com/tiflejz5/spanish-levels-map/issues/new?labels=content&title=",
