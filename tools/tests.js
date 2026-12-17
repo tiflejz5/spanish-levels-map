@@ -931,6 +931,49 @@ test("motivation normalizeRecord: junk filtered, keys and days checked", functio
   assert.deepStrictEqual(ML.normalizeRecord(null), ML.emptyRecord());
 });
 
+// ---------- Trip plan (stage 24, js/pace-logic.js) ----------
+console.log("\nTrip plan: pace and status");
+require(path.join(__dirname, "..", "js", "pace-logic.js"));
+const PL = global.LM.paceLogic;
+function stopsOf(total, doneDays) { const out = []; for (let i = 0; i < total; i++) out.push({ done: i < doneDays.length, at: doneDays[i] || null }); return out; }
+test("pace studyDaysLeft: days before the date at N days a week, at least 1 while ahead", function () {
+  assert.strictEqual(PL.studyDaysLeft("2026-12-17", "2027-02-27", 6), Math.round(72 * 6 / 7));
+  assert.strictEqual(PL.studyDaysLeft("2026-12-17", "2027-02-27", 7), 72);
+  assert.strictEqual(PL.studyDaysLeft("2026-12-17", "2026-12-18", 3), 1);
+  assert.strictEqual(PL.studyDaysLeft("2026-12-17", "2026-12-17", 6), 0);
+  assert.strictEqual(PL.studyDaysLeft("2026-12-17", "2026-12-01", 6), 0);
+});
+test("pace plan: stops a day or a week, today's target, done and past", function () {
+  // 70 stops left, 14 days ahead at 7 a week → 5 a day
+  let p = PL.plan({ stops: stopsOf(70, []), today: "2026-12-17", date: "2026-12-31", perWeek: 7 });
+  assert.deepStrictEqual([p.remaining, p.studyDays, p.rate, p.pace, p.todayTarget, p.status], [70, 14, 5, { n: 5, per: "day" }, 5, "behind"]);
+  // few stops, long time → per week
+  p = PL.plan({ stops: stopsOf(6, []), today: "2026-12-17", date: "2027-02-27", perWeek: 6 });
+  assert.deepStrictEqual(p.pace, { n: 1, per: "week" });
+  assert.strictEqual(p.status, "on-track"); // nothing passed yet, but the plan asks for very little
+  // stops passed today count toward today's target
+  p = PL.plan({ stops: stopsOf(30, ["2026-12-17", "2026-12-17"]), today: "2026-12-17", date: "2026-12-31", perWeek: 7 });
+  assert.deepStrictEqual([p.doneToday, p.rate, p.todayTarget], [2, 30 / 14, 1]);
+  assert.strictEqual(PL.plan({ stops: stopsOf(3, ["2026-12-01", "2026-12-02", "2026-12-03"]), today: "2026-12-17", date: "2027-01-01", perWeek: 6 }).status, "done");
+  assert.strictEqual(PL.plan({ stops: stopsOf(3, []), today: "2027-02-27", date: "2027-02-27", perWeek: 6 }).status, "past");
+  assert.strictEqual(PL.plan({ stops: stopsOf(3, []), today: "2027-02-27", date: "", perWeek: 6 }).status, "past");
+});
+test("pace plan: ahead / on track / behind from the stops of the last 14 days", function () {
+  const recent = function (n) { const out = []; for (let i = 0; i < n; i++) out.push(global.LM.studyTimeLogic.addDays("2026-12-16", -(i % 13))); return out; };
+  // 100 stops, 50 study days (7 a week) → rate ≈ 2 / day (counting what is still left)
+  const base = function (n) { return PL.plan({ stops: stopsOf(100 + n, recent(n)), today: "2026-12-17", date: "2027-02-05", perWeek: 7 }); };
+  assert.strictEqual(base(40).status, "ahead");      // 40 in 14 days ≈ 2.9 a day
+  assert.strictEqual(base(28).status, "on-track");   // 2 a day
+  assert.strictEqual(base(14).status, "behind");     // 1 a day
+});
+test("pace scopeLabel: level ranges and tracks", function () {
+  const L = function (id, index) { return { id: id, index: index }; };
+  assert.strictEqual(PL.scopeLabel([L("A1", 0), L("A2", 1)], ["Life in Spain"]), "A1–A2 and Life in Spain");
+  assert.strictEqual(PL.scopeLabel([L("A1", 0), L("B1", 2)], []), "A1 and B1");
+  assert.strictEqual(PL.scopeLabel([L("A1", 0), L("A2", 1), L("B1", 2), L("C1", 4)], ["T"]), "A1–B1, C1 and T");
+  assert.strictEqual(PL.scopeLabel([], ["Life in Spain"]), "Life in Spain");
+});
+
 // ---------- Profile data: slm.finals (level stamps) ----------
 global.localStorage = { _d: {}, getItem: function (k) { return Object.prototype.hasOwnProperty.call(this._d, k) ? this._d[k] : null; }, setItem: function (k, v) { this._d[k] = String(v); }, removeItem: function (k) { delete this._d[k]; } };
 require(path.join(__dirname, "..", "js", "utils.js"));
